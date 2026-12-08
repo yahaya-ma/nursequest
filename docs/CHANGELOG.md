@@ -1,20 +1,30 @@
 # Changelog
 
 ## 2026-12-08 — Phase 0 scaffold created
-- Created a separate local NurseQuest starter directory under `/mnt/data/nursequest`.
-- Added initial Next.js App Router, React, TypeScript and Tailwind scaffold.
-- Added environment template with Supabase placeholders only.
-- Added project documentation files and an explicit Master Blueprint import gate.
-- Initialized a local Git repository and committed the clean scaffold (`b9626b8` at the time of this entry; final commit hash recorded in PROJECT_STATUS.md).
-- Attempted `npm install --no-audit --no-fund`; package registry DNS lookup failed (`EAI_AGAIN`), so dependencies could not be downloaded.
-- No build run, no remote repository created, no Supabase project provisioned and no deployment performed.
+- Created a separate NurseQuest starter project with Next.js App Router, React, TypeScript and Tailwind.
+- Added an environment template with Supabase placeholders only.
+- Added the project documentation set and an explicit Master Blueprint import gate.
+- Initialized the local Git repository.
+- The first dependency installation attempt failed because package registry DNS resolution returned `EAI_AGAIN`; this was later resolved when the user installed dependencies locally.
 
 ## 2026-12-08 — Master Blueprint imported and documentation reconciled
 - Imported the uploaded `NurseQuest_Master_Product_Blueprint_Updated.docx` into `docs/MASTER_BLUEPRINT.md`.
-- Preserved the document's stated provenance caveat that it is a consolidated reconstruction and may need reconciliation if a more detailed original is supplied.
-- Reconciled product requirements against the full source.
+- Preserved the document's provenance caveat that it is a consolidated reconstruction and may need reconciliation if a more detailed original is supplied.
+- Reconciled product requirements against the imported source.
 - Added `DEFERRED_INTEGRATIONS.md` for zero-cost feature classifications and reconsideration gates.
-- Updated `PROJECT_STATUS.md` and recorded the source-of-truth import decision.
-- No application feature, paid integration, Supabase project or deployment was added in this documentation milestone.
 - Retained the uploaded original DOCX in `docs/source/` alongside the Markdown working copy.
-- Retried dependency installation after blueprint import; npm stalled for 60 seconds and was interrupted. No `node_modules` directory or build verification resulted.
+- No application feature, paid integration, Supabase project or deployment was added in this documentation milestone.
+
+## 2026-12-08 — Dependency security and local verification
+- User installed project dependencies successfully and generated the committed `package-lock.json`.
+- Added an npm PostCSS override referencing the project's direct PostCSS specification (`"$postcss"`) so the dependency tree resolves to the patched PostCSS 8.5.34 without forcing a major Next.js upgrade.
+- Removed an unnecessary duplicate PostCSS declaration from `dependencies`; PostCSS remains in `devDependencies`.
+- Verified `npm audit`: 0 vulnerabilities.
+- Verified `npm run typecheck`: passed.
+- Verified `npm run lint`: passed with no ESLint warnings or errors.
+- Verified `npm run build`: passed on Next.js 15.5.29; static pages generated 4/4.
+- Added `.eslintrc.json` for the working ESLint setup and added `*.tsbuildinfo` to `.gitignore`.
+- Next.js currently warns that `next lint` is deprecated and will be removed in Next.js 16; it remains functional and passed this verification.
+- Committed and pushed as `d020dbe fix: secure PostCSS dependencies and configure linting`.
+- Confirmed the user's local `main` branch tracks `origin/main` and the working tree was clean after the push.
+- No Supabase project, production deployment or learning features were configured or implemented in this milestone.
