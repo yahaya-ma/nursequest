@@ -27,7 +27,7 @@ export default async function LevelPage({
   if (!level) notFound();
 
   const { data: quests } = await supabase.from("quests")
-    .select("id,title,description,quest_type,sort_order")
+    .select("id,slug,title,description,quest_type,sort_order")
     .eq("level_id",level.id).eq("publication_status","published").order("sort_order");
 
   return (
@@ -49,7 +49,7 @@ export default async function LevelPage({
           <h2>Quests in this level</h2>
           {quests.map((quest,index)=><article className="map-level-card" key={quest.id}>
             <span className="map-index">QUEST {String(index+1).padStart(2,"0")} · {quest.quest_type.replace("_"," ").toUpperCase()}</span>
-            <h3>{quest.title}</h3><p>{quest.description}</p>
+            <h3>{quest.title}</h3><p>{quest.description}</p><Link className="map-card-link" href={`/regions/${regionSlug}/levels/${levelSlug}/quests/${quest.slug}`}>Start quest <span aria-hidden="true">→</span></Link>
           </article>)}
         </section>
       ) : <section className="map-preparing">
