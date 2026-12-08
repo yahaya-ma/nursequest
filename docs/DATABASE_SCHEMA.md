@@ -1,6 +1,6 @@
 # Database Schema and Security Design
 
-**Status:** Design proposal — not applied to Supabase.  
+**Status:** Design proposal with unapplied SQL drafts in `supabase/migrations/` — not applied to Supabase.  
 **Reviewed against:** `MASTER_BLUEPRINT.md`, `PRODUCT_REQUIREMENTS.md`, and the current `ARCHITECTURE.md`.  
 **Database inspection:** On 2026-12-08, the Supabase `public` schema contained no application tables.  
 **Implementation gate:** Do not apply migrations until this design and the generated SQL have been reviewed.
@@ -197,3 +197,8 @@ The following are implementation choices, not reasons to block the design:
 Default recommendation: use one qualified independent reviewer for ordinary content and a second independent review for medication calculations, emergency/resuscitation protocols and invasive procedures; verify assessor authorization outside learner-controlled profile data; use the learner's selected IANA timezone for streak boundaries; version the mastery algorithm; and define retention/deletion rules before launch.
 
 **Gate:** This is a design specification, not applied SQL. Generate migration files only after the owner has reviewed this structure and the security model.
+
+
+## 13. Migration draft status
+
+Three initial migration drafts now exist: `001_identity_catalogue.sql`, `002_clinical_content.sql`, and `003_learning_progression.sql`. They have not been executed or parsed against a live PostgreSQL instance. Treat them as review candidates, not verified production migrations. The current RLS is a baseline: trusted server-side services and complete content review/publication controls still need implementation and testing. See `DATABASE_MIGRATION_RUNBOOK.md` before any database operation.
