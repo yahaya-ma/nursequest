@@ -38,7 +38,8 @@ export async function startQuestSession(questId: string): Promise<SessionStartRe
     .select("content_version_id,is_correct")
     .eq("session_id", sessionId)
     .eq("user_id", user.id)
-    .not("submitted_at", "is", null);
+    .not("submitted_at", "is", null)
+    .order("submitted_at", { ascending: true });
 
   const completedVersionIds = (attempts ?? []).map((attempt) => attempt.content_version_id);
   const results: Record<string, { isCorrect: boolean; xpAwarded: number }> = {};
@@ -49,6 +50,81 @@ export async function startQuestSession(questId: string): Promise<SessionStartRe
   }
 
   return { ok: true, sessionId, completedVersionIds, results };
+}
+
+export async function startSpacedRepetitionSession(reviewItemId: string): Promise<SessionStartResult> {
+  if (!UUID_PATTERN.test(reviewItemId)) return { ok: false, error: "This review item is invalid." };
+
+  const supabase = await createClient();
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError || !user) return { ok: false, error: "Your session has expired. Sign in again." };
+
+  const { data, error } = await supabase.rpc("start_spaced_repetition_session", {
+    p_review_item_id: reviewItemId,
+  });
+  const sessionId = data && typeof data === "object" && "session_id" in data
+    ? (data as { session_id?: unknown }).session_id : null;
+  if (error || typeof sessionId !== "string" || !UUID_PATTERN.test(sessionId)) {
+    return { ok: false, error: error?.message?.includes("not due yet")
+      ? "This question is not due for review yet."
+      : "We could not start this review. Please try again." };
+  }
+
+  const { data: attempts } = await supabase.from("question_attempts")
+    .select("content_version_id,is_correct")
+    .eq("session_id", sessionId)
+    .eq("user_id", user.id)
+    .not("submitted_at", "is", null)
+    .order("submitted_at", { ascending: true });
+
+  const completedVersionIds = (attempts ?? []).map((attempt) => attempt.content_version_id);
+  const results: Record<string, { isCorrect: boolean; xpAwarded: number }> = {};
+  for (const attempt of attempts ?? []) {
+    if (typeof attempt.is_correct === "boolean") {
+      results[attempt.content_version_id] = { isCorrect: attempt.is_correct, xpAwarded: 0 };
+    }
+  }
+  return { ok: true, sessionId, completedVersionIds, results };
+}
+
+export type ReviewCompletionResult =
+  | { ok: true; completed: true; correct: boolean; xpAwarded: number; intervalDays: number; nextDueAt: string }
+  | { ok: false; error: string };
+
+export async function completeSpacedRepetitionReview(sessionId: string): Promise<ReviewCompletionResult> {
+  if (!UUID_PATTERN.test(sessionId)) return { ok: false, error: "This review session is invalid." };
+
+  const supabase = await createClient();
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError || !user) return { ok: false, error: "Your session has expired. Sign in again." };
+
+  const { data, error } = await supabase.rpc("complete_spaced_repetition_review", {
+    p_session_id: sessionId,
+  });
+  if (error || !data || typeof data !== "object") {
+    return { ok: false, error: error?.message?.includes("Submit the review question")
+      ? "Submit the review question before finishing."
+      : "We could not complete this review. Please try again." };
+  }
+
+  const result = data as {
+    completed?: unknown;
+    correct?: unknown;
+    xp_awarded?: unknown;
+    interval_days?: unknown;
+    next_due_at?: unknown;
+  };
+  if (result.completed !== true || typeof result.next_due_at !== "string") {
+    return { ok: false, error: "The server could not verify this review." };
+  }
+  return {
+    ok: true,
+    completed: true,
+    correct: result.correct === true,
+    xpAwarded: typeof result.xp_awarded === "number" ? result.xp_awarded : 0,
+    intervalDays: typeof result.interval_days === "number" ? result.interval_days : 1,
+    nextDueAt: result.next_due_at,
+  };
 }
 
 export async function submitQuestion(

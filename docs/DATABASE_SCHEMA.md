@@ -259,3 +259,19 @@ Temporary PostgreSQL CI tests assert the mission state, achievement state, rewar
 - This migration establishes initial scheduling only. Learner-facing due-review sessions, validated review attempts and interval rescheduling are still required. The due-review daily mission remains inactive.
 
 Migration 012 and the CI fixture tests are pending CI verification. No live Supabase migration has been applied.
+
+
+## 17. Validated spaced-review sessions (migration 013)
+
+- `learning_sessions.session_type` distinguishes `quest` and `review`; `review_item_id` links review sessions to one learner-owned `spaced_repetition_items` row.
+- Active quest sessions are unique per learner/quest; active review sessions are unique per learner/review item.
+- `start_spaced_repetition_session(review_item_id)` validates ownership, due date, question item and published catalogue path before creating/resuming a review session.
+- `submit_question_attempt` validates review session ownership and requires the submitted content item to match the session's scheduled review item. Review attempts award no per-attempt XP and do not count toward the ordinary distinct-question mission.
+- `complete_quest_session` rejects review sessions.
+- `complete_spaced_repetition_review(session_id)` requires a submitted attempt for the scheduled item, uses the latest review answer, marks the session completed, and updates the schedule atomically.
+- Correct review: double current interval (minimum 3, maximum 60 days) and reduce difficulty slightly. Incorrect review: reset to 1 day, increment lapse count and increase difficulty slightly.
+- Review completion awards 5 XP once per session. The daily review mission is completed once per local day and awards 5 coins once.
+- Review sessions are idempotent; a completed review cannot be completed again for additional rewards.
+- Learner-facing queue and player use authenticated reads and server actions; private answer keys remain server-only.
+
+Migration 013 and review lifecycle tests are pending CI verification. No live Supabase migration has been applied.

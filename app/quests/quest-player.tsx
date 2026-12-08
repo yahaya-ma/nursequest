@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
-import { completeQuestSession, startQuestSession, submitQuestion } from "./actions";
+import { completeQuestSession, completeSpacedRepetitionReview, startQuestSession, startSpacedRepetitionSession, submitQuestion } from "./actions";
 
 type LessonSection = { heading?: string; body?: string };
 type QuestionOption = { id: string; text: string };
@@ -41,7 +41,17 @@ function hasAnswer(value: AnswerValue | undefined): boolean {
   return false;
 }
 
-export default function QuestPlayer({ questId, items }: { questId: string; items: PlayerItem[] }) {
+export default function QuestPlayer({
+  questId,
+  items,
+  mode = "quest",
+  reviewItemId,
+}: {
+  questId: string;
+  items: PlayerItem[];
+  mode?: "quest" | "review";
+  reviewItemId?: string;
+}) {
   const [answers, setAnswers] = useState<Record<string, AnswerValue>>({});
   const [calculationInputs, setCalculationInputs] = useState<Record<string, string>>({});
   const [results, setResults] = useState<Record<string, { isCorrect: boolean; xpAwarded: number }>>({});
@@ -54,7 +64,10 @@ export default function QuestPlayer({ questId, items }: { questId: string; items
 
   useEffect(() => {
     let active = true;
-    startQuestSession(questId).then((result) => {
+    const sessionRequest = mode === "review" && reviewItemId
+      ? startSpacedRepetitionSession(reviewItemId)
+      : startQuestSession(questId);
+    sessionRequest.then((result) => {
       if (!active) return;
       if (!result.ok) {
         setSessionError(result.error);
@@ -68,18 +81,25 @@ export default function QuestPlayer({ questId, items }: { questId: string; items
         setResults(restored);
         const requiredQuestions = items.filter((item) => item.itemType === "question" && item.isRequired);
         if (requiredQuestions.length > 0 && requiredQuestions.every((item) => Boolean(result.results[item.versionId]))) {
-          completeQuestSession(result.sessionId).then((completion) => {
-            if (!active) return;
-            if (completion.ok) {
-              setCompletionMessage(completion.levelCompleted
-                ? "Quest completed. You have also completed this level."
-                : completion.nextLevelUnlocked
-                  ? "Quest completed. The next level is now unlocked."
-                  : "Quest completed. Your progress has been saved.");
-            } else {
-              setCompletionMessage(completion.error);
-            }
-          });
+          if (mode === "review") {
+            completeSpacedRepetitionReview(result.sessionId).then((completion) => {
+              if (!active) return;
+              setCompletionMessage(completion.ok
+                ? "Review completed. Your next review is scheduled in " + completion.intervalDays + " days."
+                : completion.error);
+            });
+          } else {
+            completeQuestSession(result.sessionId).then((completion) => {
+              if (!active) return;
+              setCompletionMessage(completion.ok
+                ? completion.levelCompleted
+                  ? "Quest completed. You have also completed this level."
+                  : completion.nextLevelUnlocked
+                    ? "Quest completed. The next level is now unlocked."
+                    : "Quest completed. Your progress has been saved."
+                : completion.error);
+            });
+          }
         }
       }
       setSessionLoading(false);
@@ -89,7 +109,7 @@ export default function QuestPlayer({ questId, items }: { questId: string; items
       setSessionLoading(false);
     });
     return () => { active = false; };
-  }, [questId, items]);
+  }, [questId, items, mode, reviewItemId]);
 
   function choose(itemId: string, value: AnswerValue) {
     if (results[itemId]) return;
@@ -121,15 +141,20 @@ export default function QuestPlayer({ questId, items }: { questId: string; items
       setResults(nextResults);
       const requiredQuestions = items.filter((candidate) => candidate.itemType === "question" && candidate.isRequired);
       if (requiredQuestions.length > 0 && requiredQuestions.every((candidate) => Boolean(nextResults[candidate.id]))) {
-        const completion = await completeQuestSession(sessionId);
-        if (completion.ok) {
-          setCompletionMessage(completion.levelCompleted
-            ? "Quest completed. You have also completed this level."
-            : completion.nextLevelUnlocked
-              ? "Quest completed. The next level is now unlocked."
-              : "Quest completed. Your progress has been saved.");
+        if (mode === "review") {
+          const completion = await completeSpacedRepetitionReview(sessionId);
+          setCompletionMessage(completion.ok
+            ? "Review completed. Your next review is scheduled in " + completion.intervalDays + " days."
+            : completion.error);
         } else {
-          setCompletionMessage(completion.error);
+          const completion = await completeQuestSession(sessionId);
+          setCompletionMessage(completion.ok
+            ? completion.levelCompleted
+              ? "Quest completed. You have also completed this level."
+              : completion.nextLevelUnlocked
+                ? "Quest completed. The next level is now unlocked."
+                : "Quest completed. Your progress has been saved."
+            : completion.error);
         }
       }
     });
@@ -145,15 +170,15 @@ export default function QuestPlayer({ questId, items }: { questId: string; items
     choose(item.id, next);
   }
 
-  if (sessionLoading) return <div className="map-preparing"><h2>Preparing your quest…</h2><p>Restoring your learning session.</p></div>;
-  if (sessionError && !sessionId) return <div className="map-preparing"><h2>Quest unavailable</h2><p role="alert">{sessionError}</p></div>;
+  if (sessionLoading) return <div className="map-preparing"><h2>{mode === "review" ? "Preparing your review…" : "Preparing your quest…"}</h2><p>Restoring your learning session.</p></div>;
+  if (sessionError && !sessionId) return <div className="map-preparing"><h2>{mode === "review" ? "Review unavailable" : "Quest unavailable"}</h2><p role="alert">{sessionError}</p></div>;
   if (!items.length) {
     return <div className="map-preparing"><h2>Learning content is being prepared.</h2><p>This quest has no published lesson or question items yet.</p></div>;
   }
 
   return (
     <div className="quest-player">
-      {completionMessage && <div className="answer-feedback correct" role="status"><strong>Quest progress</strong><p>{completionMessage}</p></div>}
+      {completionMessage && <div className="answer-feedback correct" role="status"><strong>{mode === "review" ? "Review complete" : "Quest progress"}</strong><p>{completionMessage}</p></div>}
       {sessionError && <p className="form-error" role="alert">{sessionError}</p>}
       {items.map((item, index) => {
         const content = item.content;
@@ -169,7 +194,7 @@ export default function QuestPlayer({ questId, items }: { questId: string; items
         const supported = ["mcq", "true_false", "multiple_select", "matching", "ordering", "calculation"].includes(format ?? "");
         return (
           <article className="player-item" key={item.id}>
-            <span className="map-index">{item.itemType === "lesson" ? "LEARN" : `CHECK YOUR KNOWLEDGE · ${index + 1}`}</span>
+            <span className="map-index">{mode === "review" ? "SPACED REVIEW" : item.itemType === "lesson" ? "LEARN" : `CHECK YOUR KNOWLEDGE · ${index + 1}`}</span>
             {item.itemType === "lesson" ? (
               <>
                 <h2>{content.title ?? content.heading ?? "Lesson"}</h2>
@@ -287,7 +312,7 @@ export default function QuestPlayer({ questId, items }: { questId: string; items
                       <div className={result.isCorrect ? "answer-feedback correct" : "answer-feedback incorrect"} role="status">
                         <strong>{result.isCorrect ? "Correct!" : "Not quite."}</strong>
                         <p>{content.explanation ?? "Review the lesson and try another question."}</p>
-                        <span>{result.xpAwarded > 0 ? `+${result.xpAwarded} XP awarded` : "This question was already completed in your resumed session."}</span>
+                        <span>{result.xpAwarded > 0 ? `+${result.xpAwarded} XP awarded` : mode === "review" ? "Review answer recorded." : "This question was already completed in your resumed session."}</span>
                       </div>
                     )}
                   </>

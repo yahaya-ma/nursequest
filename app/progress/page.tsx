@@ -37,7 +37,7 @@ export default async function ProgressPage() {
         <Link href="/" className="brand-mark">NQ <span>NurseQuest</span></Link>
         <nav className="dashboard-nav" aria-label="Account navigation">
           <Link href="/dashboard">Dashboard</Link><Link href="/worlds">Learning map</Link>
-          <Link href="/profile">Profile</Link><form action={signOut}><button className="text-button" type="submit">Sign out</button></form>
+          <Link href="/review">Review queue</Link><Link href="/profile">Profile</Link><form action={signOut}><button className="text-button" type="submit">Sign out</button></form>
         </nav>
       </header>
       <section className="map-intro">
