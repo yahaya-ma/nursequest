@@ -181,7 +181,33 @@ SELECT public.submit_question_attempt(
 SELECT public.complete_spaced_repetition_review((SELECT id FROM ci_review_session));
 SELECT public.complete_spaced_repetition_review((SELECT id FROM ci_review_session));
 
-DO $$
+RESET ROLE;
+UPDATE public.spaced_repetition_items sri
+SET due_at=now()-interval '1 minute'
+FROM public.content_items ci
+WHERE sri.content_item_id=ci.id AND ci.slug='ci-calculation'
+  AND sri.user_id='00000000-0000-4000-8000-000000000001';
+CREATE TEMP TABLE ci_review_session_two(id uuid);
+GRANT ALL ON ci_review_session_two TO authenticated;
+SET ROLE authenticated;
+INSERT INTO ci_review_session_two
+SELECT (public.start_spaced_repetition_session(
+  (SELECT id FROM public.spaced_repetition_items sri
+   JOIN public.content_items ci ON ci.id=sri.content_item_id
+   WHERE ci.slug='ci-calculation' AND sri.user_id='00000000-0000-4000-8000-000000000001')
+)->>'session_id')::uuid;
+SELECT public.submit_question_attempt(
+  (SELECT cv.id FROM public.content_versions cv
+   JOIN public.content_items ci ON ci.id=cv.content_item_id
+   WHERE ci.slug='ci-calculation' AND cv.status='published'),
+  '{"answer":{"value":2,"unit":"mL"}}'::jsonb,
+  '00000000-0000-4000-8000-000000000208',
+  (SELECT id FROM ci_review_session_two)
+);
+SELECT public.complete_spaced_repetition_review((SELECT id FROM ci_review_session_two));
+SELECT public.complete_spaced_repetition_review((SELECT id FROM ci_review_session_two));
+
+DO $
 BEGIN
   BEGIN
     PERFORM public.start_spaced_repetition_session(
@@ -200,6 +226,7 @@ RESET ROLE;
 DO $$
 DECLARE
   v_review_attempts integer;
+  v_completed_reviews integer;
   v_review_xp integer;
   v_question_xp_count integer;
   v_coin_total integer;
@@ -211,7 +238,11 @@ DECLARE
 BEGIN
   SELECT count(*) INTO v_review_attempts
   FROM public.question_attempts a
-  WHERE a.session_id=(SELECT id FROM ci_review_session);
+  WHERE a.session_id IN ((SELECT id FROM ci_review_session),(SELECT id FROM ci_review_session_two));
+  SELECT count(*) INTO v_completed_reviews
+  FROM public.learning_sessions
+  WHERE id IN ((SELECT id FROM ci_review_session),(SELECT id FROM ci_review_session_two))
+    AND status='completed';
   SELECT coalesce(sum(amount),0) INTO v_review_xp
   FROM public.reward_ledger
   WHERE user_id='00000000-0000-4000-8000-000000000001'
@@ -238,12 +269,12 @@ BEGIN
   WHERE sri.user_id='00000000-0000-4000-8000-000000000001' AND ci.slug='ci-calculation';
   SELECT status INTO v_session_status FROM public.learning_sessions WHERE id=(SELECT id FROM ci_review_session);
 
-  IF v_review_attempts<>1 OR v_review_xp<>5 OR v_question_xp_count<>6
+  IF v_review_attempts<>2 OR v_completed_reviews<>2 OR v_review_xp<>10 OR v_question_xp_count<>6
      OR v_coin_total<>43 OR v_mission_completed IS DISTINCT FROM true
-     OR v_mission_reward_count<>1 OR v_interval<>1 OR v_lapses<>1
+     OR v_mission_reward_count<>1 OR v_interval<>6 OR v_lapses<>1
      OR v_session_status<>'completed' THEN
-    RAISE EXCEPTION 'Review workflow failed: attempts %, review XP %, question XP events %, coins %, mission %, mission rewards %, interval %, lapses %, session %',
-      v_review_attempts,v_review_xp,v_question_xp_count,v_coin_total,v_mission_completed,
+    RAISE EXCEPTION 'Review workflow failed: attempts %, completed reviews %, review XP %, question XP events %, coins %, mission %, mission rewards %, interval %, lapses %, session %',
+      v_review_attempts,v_completed_reviews,v_review_xp,v_question_xp_count,v_coin_total,v_mission_completed,
       v_mission_reward_count,v_interval,v_lapses,v_session_status;
   END IF;
 END;
