@@ -231,8 +231,8 @@ begin
 
     if v_format='mcq' and (
       jsonb_typeof(v_answer)<>'string'
-      or not exists(select 1 from jsonb_array_elements(p_content_json->'options') o
-        where o->>'id'=v_answer#>>'{}')
+      or not exists(select 1 from jsonb_array_elements(p_content_json->'options') as opts(option)
+        where option->>'id'=v_answer#>>'{}')
     ) then
       raise exception 'MCQ answer key must reference a valid option ID';
     elsif v_format='true_false' and (jsonb_typeof(v_answer)<>'string' or v_answer not in ('"true"'::jsonb,'"false"'::jsonb)) then
@@ -243,16 +243,16 @@ begin
       or (select count(*) from jsonb_array_elements_text(v_answer))<>
          (select count(distinct value) from jsonb_array_elements_text(v_answer) as x(value))
       or exists(select 1 from jsonb_array_elements_text(v_answer) as a(value)
-        where not exists(select 1 from jsonb_array_elements(p_content_json->'options') o where o->>'id'=a.value))
+        where not exists(select 1 from jsonb_array_elements(p_content_json->'options') as opts(option) where option->>'id'=a.value))
     ) then
       raise exception 'Multiple-select answer key must contain unique valid option IDs';
     elsif v_format='matching' and (
       jsonb_typeof(v_answer)<>'object'
       or (select count(*) from jsonb_object_keys(v_answer))<>jsonb_array_length(p_content_json->'left_items')
-      or exists(select 1 from jsonb_object_keys(v_answer) k
-        where not exists(select 1 from jsonb_array_elements(p_content_json->'left_items') l where l->>'id'=k))
+      or exists(select 1 from jsonb_object_keys(v_answer) as answer_keys(key)
+        where not exists(select 1 from jsonb_array_elements(p_content_json->'left_items') as left_items(item) where item->>'id'=key))
       or exists(select 1 from jsonb_each_text(v_answer) m
-        where not exists(select 1 from jsonb_array_elements(p_content_json->'right_options') r where r->>'id'=m.value))
+        where not exists(select 1 from jsonb_array_elements(p_content_json->'right_options') as right_options(option) where option->>'id'=m.value))
     ) then
       raise exception 'Matching answer key must map every left item to a valid right option';
     elsif v_format='ordering' and (
@@ -261,7 +261,7 @@ begin
       or (select count(*) from jsonb_array_elements_text(v_answer))<>
          (select count(distinct value) from jsonb_array_elements_text(v_answer) as x(value))
       or exists(select 1 from jsonb_array_elements_text(v_answer) as a(value)
-        where not exists(select 1 from jsonb_array_elements(p_content_json->'items') i where i->>'id'=a.value))
+        where not exists(select 1 from jsonb_array_elements(p_content_json->'items') as items(item) where item->>'id'=a.value))
     ) then
       raise exception 'Ordering answer key must contain every item ID exactly once';
     end if;
