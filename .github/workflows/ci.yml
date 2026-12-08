@@ -27,6 +27,8 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
+      - name: Validate clinical content drafts
+        run: npm run validate:content-drafts
       - name: Production build
         run: npm run build
       - name: Dependency audit

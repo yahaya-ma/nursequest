@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-08  
 **Current phase:** Phase 4 — Clinical content and governance. PRs #20 and #21 have merged the clinical authoring/review workflow, staff workbench and administrator-managed staff access.  
-**Status:** PRs #8–#21 are merged. PR #21 head `92bef43864a493448b63618f1fb367566414d677` passed TypeScript, lint, production build, dependency audit, ordered PostgreSQL migrations, RLS, clinical governance and staff role management tests. Main merge commit `6335886d8eca3026079d277856d3a046501fe2a1` is undergoing main-branch CI. No clinical lessons or questions have been authored, reviewed or published.
+**Status:** PRs #8–#21 are merged. PR #21 head `92bef43864a493448b63618f1fb367566414d677` passed TypeScript, lint, production build, dependency audit, ordered PostgreSQL migrations, RLS, clinical governance and staff role management tests. Main merge commit `6335886d8eca3026079d277856d3a046501fe2a1` is undergoing main-branch CI. One seven-question Vital Signs and Patient Assessment draft package has been authored in the public repository without private answer keys. It has not been clinically reviewed or published.
 
 ## Completed and verified
 
@@ -77,4 +77,4 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Next single action
 
-After main-branch CI passes, the project owner must bootstrap the first administrator using `docs/STAFF_ROLE_BOOTSTRAP.md`, then assign qualified clinical reviewers and a publisher. Next: author and review the first Vital Signs and Patient Assessment level.
+PR #23 prepares the first Vital Signs and Patient Assessment level as a public learner-content draft package with seven questions, five formats, source mapping and a structural/private-data validator. It remains unreviewed and unpublished. Next: verify/merge PR #23, then bootstrap the first administrator and assign qualified reviewers before importing private answer keys and submitting content for clinical review.

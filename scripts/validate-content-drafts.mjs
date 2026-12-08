@@ -1,0 +1,117 @@
+import { readdir, readFile } from "node:fs/promises";
+import { join, relative } from "node:path";
+
+const root=join(process.cwd(),"content","drafts");
+const supported=new Set(["mcq","true_false","multiple_select","matching","ordering","calculation"]);
+const forbiddenKeys=new Set(["answer_key","answerKey","correct_answer","correctAnswer","scoring_rules","scoringRules"]);
+const errors=[];
+const packages=[];
+
+async function walk(directory) {
+  let entries;
+  try { entries=await readdir(directory,{withFileTypes:true}); }
+  catch { return []; }
+  const files=[];
+  for(const entry of entries) {
+    const path=join(directory,entry.name);
+    if(entry.isDirectory()) files.push(...await walk(path));
+    else if(entry.isFile()&&entry.name.endsWith(".json")) files.push(path);
+  }
+  return files;
+}
+
+function inspectForbidden(value,path,file) {
+  if(!value||typeof value!=="object") return;
+  for(const [key,child] of Object.entries(value)) {
+    if(forbiddenKeys.has(key)) errors.push(file+": public draft contains private answer/scoring field at "+path+"."+key);
+    inspectForbidden(child,path+"."+key,file);
+  }
+}
+
+function requireText(value,label,file,min=1) {
+  if(typeof value!=="string"||value.trim().length<min) errors.push(file+": "+label+" is missing or too short");
+}
+
+function validatePackage(data,file) {
+  if(data.status!=="draft"||data.publish_status!=="not_published"||data.clinical_review_status==="published") {
+    errors.push(file+": draft package has an invalid publication/review status");
+  }
+  if(!data.level_slug||!data.region_slug||!data.world_slug) errors.push(file+": curriculum location is incomplete");
+  requireText(data.level_title,"level title",file,3);
+  if(!Array.isArray(data.references)||data.references.length===0) errors.push(file+": at least one clinical reference is required");
+  const referenceKeys=new Set();
+  for(const reference of data.references??[]) {
+    requireText(reference.key,"reference key",file,3);
+    requireText(reference.title,"reference title",file,5);
+    requireText(reference.issuing_organization,"reference issuing organization",file,2);
+    requireText(reference.jurisdiction,"reference jurisdiction",file,2);
+    if(typeof reference.source_url!=="string"||!reference.source_url.startsWith("https://")) errors.push(file+": reference URL must use HTTPS");
+    if(referenceKeys.has(reference.key)) errors.push(file+": duplicate reference key "+reference.key);
+    referenceKeys.add(reference.key);
+  }
+
+  if(!data.lesson||data.lesson.item_type!=="lesson") errors.push(file+": one lesson item is required");
+  else {
+    requireText(data.lesson.slug,"lesson slug",file,3);
+    requireText(data.lesson.rationale,"lesson rationale",file,10);
+    if(!data.lesson.content_json||data.lesson.content_json.schema_version!==1) errors.push(file+": lesson content schema version must be 1");
+    requireText(data.lesson.content_json?.title,"lesson title",file,3);
+    if(!data.lesson.content_json?.body&&!Array.isArray(data.lesson.content_json?.sections)) errors.push(file+": lesson requires body text or sections");
+    for(const key of data.lesson.reference_keys??[]) if(!referenceKeys.has(key)) errors.push(file+": unknown lesson reference key "+key);
+  }
+
+  if(!Array.isArray(data.questions)||data.questions.length<5) errors.push(file+": at least five draft questions are required");
+  const slugs=new Set();
+  for(const question of data.questions??[]) {
+    requireText(question.slug,"question slug",file,3);
+    if(slugs.has(question.slug)) errors.push(file+": duplicate content item slug "+question.slug);
+    slugs.add(question.slug);
+    if(question.item_type!=="question"||question.is_required!==true) errors.push(file+": MVP question must be a required question item");
+    requireText(question.rationale,"question rationale",file,10);
+    const content=question.content_json;
+    if(!content||content.schema_version!==1) errors.push(file+": "+question.slug+" must use content schema version 1");
+    if(!supported.has(content?.question_format)) errors.push(file+": "+question.slug+" uses an unsupported question format");
+    requireText(content?.prompt,"question prompt",file,5);
+    requireText(content?.explanation,"learner explanation",file,10);
+    if(!Array.isArray(question.reference_keys)||question.reference_keys.length===0) errors.push(file+": "+question.slug+" needs at least one reference");
+    for(const key of question.reference_keys??[]) if(!referenceKeys.has(key)) errors.push(file+": "+question.slug+" uses unknown reference "+key);
+
+    switch(content?.question_format) {
+      case "mcq":
+      case "multiple_select":
+        if(!Array.isArray(content.options)||content.options.length<2) errors.push(file+": "+question.slug+" requires at least two options");
+        break;
+      case "matching":
+        if(!Array.isArray(content.left_items)||content.left_items.length<2||!Array.isArray(content.right_options)||content.right_options.length<2) errors.push(file+": "+question.slug+" requires at least two matching items on each side");
+        break;
+      case "ordering":
+        if(!Array.isArray(content.items)||content.items.length<2) errors.push(file+": "+question.slug+" requires at least two ordering items");
+        break;
+    }
+  }
+  if(data.review_requirements?.required_reviewers<1) errors.push(file+": at least one independent reviewer is required");
+  inspectForbidden(data,"$",file);
+  packages.push({file,questions:data.questions?.length??0,formats:[...new Set((data.questions??[]).map((q)=>q.content_json?.question_format))]});
+}
+
+const files=await walk(root);
+if(files.length===0) {
+  console.log("No clinical content draft packages found; validation skipped.");
+} else {
+  for(const path of files) {
+    const file=relative(process.cwd(),path);
+    try {
+      const data=JSON.parse(await readFile(path,"utf8"));
+      validatePackage(data,file);
+    } catch(error) {
+      errors.push(file+": invalid JSON or unreadable file ("+String(error)+")");
+    }
+  }
+}
+if(errors.length) {
+  for(const error of errors) console.error("✖ "+error);
+  process.exitCode=1;
+} else {
+  for(const item of packages) console.log("✓ "+item.file+": "+item.questions+" questions; formats: "+item.formats.join(", "));
+  console.log("Clinical content draft validation passed. This does not constitute clinical review or approval.");
+}

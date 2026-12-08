@@ -127,3 +127,12 @@
 **Role bootstrap:** The first administrator is provisioned manually by the Supabase project owner after confirmed signup. Thereafter role assignments are managed through the administrator workbench. Migrations never silently grant production staff roles.
 
 **Status:** PR #21 merged. PR CI passed; main CI pending. Live roles and migrations remain unapplied.
+
+
+## 2026-12-08 — Public draft content and private answer keys
+
+**Decision:** The public NurseQuest repository may contain learner-visible draft content, rationales and source metadata, but must never contain private answer keys or scoring rules. Those remain in the protected Supabase `question_answer_keys` table and are created through the authenticated workbench.
+
+**First content package:** Purpose of Patient Assessment has seven questions across five supported formats. NICE CG50 is clearly identified as UK adult acute-hospital guidance and is not represented as Nigerian national policy. NMCN Code of Professional Conduct is the primary Nigerian professional reference for consent, autonomy and confidentiality.
+
+**Status:** PR #23 draft package is unreviewed and unpublished. Structural validation is not clinical approval.
