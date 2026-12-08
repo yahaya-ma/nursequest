@@ -140,7 +140,7 @@ SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
 INSERT INTO ci_review_session
 SELECT (public.start_spaced_repetition_session(
-  (SELECT id FROM public.spaced_repetition_items sri
+  (SELECT sri.id FROM public.spaced_repetition_items sri
    JOIN public.content_items ci ON ci.id=sri.content_item_id
    WHERE ci.slug='ci-calculation' AND sri.user_id='00000000-0000-4000-8000-000000000001')
 )->>'session_id')::uuid;
@@ -192,7 +192,7 @@ GRANT ALL ON ci_review_session_two TO authenticated;
 SET ROLE authenticated;
 INSERT INTO ci_review_session_two
 SELECT (public.start_spaced_repetition_session(
-  (SELECT id FROM public.spaced_repetition_items sri
+  (SELECT sri.id FROM public.spaced_repetition_items sri
    JOIN public.content_items ci ON ci.id=sri.content_item_id
    WHERE ci.slug='ci-calculation' AND sri.user_id='00000000-0000-4000-8000-000000000001')
 )->>'session_id')::uuid;
@@ -211,7 +211,7 @@ DO $
 BEGIN
   BEGIN
     PERFORM public.start_spaced_repetition_session(
-      (SELECT id FROM public.spaced_repetition_items sri
+      (SELECT sri.id FROM public.spaced_repetition_items sri
        JOIN public.content_items ci ON ci.id=sri.content_item_id
        WHERE ci.slug='ci-calculation' AND sri.user_id='00000000-0000-4000-8000-000000000001')
     );
