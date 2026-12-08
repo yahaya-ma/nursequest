@@ -202,3 +202,18 @@ Default recommendation: use one qualified independent reviewer for ordinary cont
 ## 13. Migration draft status
 
 Three initial migration drafts now exist: `001_identity_catalogue.sql`, `002_clinical_content.sql`, and `003_learning_progression.sql`. They have not been executed or parsed against a live PostgreSQL instance. Treat them as review candidates, not verified production migrations. The current RLS is a baseline: trusted server-side services and complete content review/publication controls still need implementation and testing. See `DATABASE_MIGRATION_RUNBOOK.md` before any database operation.
+
+
+## 14. Implemented learning-session lifecycle (migration 010)
+
+The initial progression schema has been extended by `010_learning_session_lifecycle.sql`:
+
+- `question_attempts.session_id` is required. Every submitted question must be associated with an authenticated learner-owned session.
+- A partial unique index permits one `in_progress` session per learner and quest.
+- `start_quest_session(uuid)` validates the complete published catalogue path, enforces sequential level unlocking within a region, initializes learner progress and resumes an existing active session.
+- `complete_quest_session(uuid)` locks and validates the learner-owned session, requires an attempt for each required question's latest published version, marks the session and quest complete, awards a fixed 10 XP completion bonus once per quest, and completes/unlocks levels server-side.
+- Both functions use `SECURITY DEFINER`, an empty fixed search path, authenticated execution grants and explicit ownership/state checks.
+- Completion is attempt-based, not correctness-based. This supports learning progression without treating a game score as clinical competence.
+- Migration 010 and lifecycle tests pass in temporary PostgreSQL CI. They have **not** been applied to the live Supabase project.
+
+The quest-completion bonus is a server-side product rule for this implementation: 10 XP, once per quest. It does not award coins. Coin rewards, full mission/achievement rules, mastery and spaced repetition remain separate work.
