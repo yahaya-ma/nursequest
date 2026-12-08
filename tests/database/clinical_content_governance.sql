@@ -92,7 +92,7 @@ SELECT public.submit_content_for_review((SELECT id FROM ci_content_workflow_ids 
 SELECT public.submit_content_for_review((SELECT id FROM ci_content_workflow_ids WHERE kind='lesson_version'));
 
 -- Even an account with both roles cannot review content it authored.
-DO $$
+DO $
 BEGIN
   BEGIN
     PERFORM public.record_content_review_decision(
@@ -102,8 +102,16 @@ BEGIN
   EXCEPTION WHEN raise_exception THEN
     IF SQLERRM<>'Authors cannot review their own content' THEN RAISE; END IF;
   END;
+  BEGIN
+    PERFORM public.get_content_review_packet(
+      (SELECT id FROM ci_content_workflow_ids WHERE kind='mcq_version')
+    );
+    RAISE EXCEPTION 'Expected author review packet access to be rejected';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM<>'Authors cannot review their own content' THEN RAISE; END IF;
+  END;
 END;
-$$;
+$;
 RESET ROLE;
 
 SET ROLE authenticated;
@@ -117,6 +125,21 @@ SELECT public.record_content_review_decision(
 SELECT public.record_content_review_decision(
   (SELECT id FROM ci_content_workflow_ids WHERE kind='lesson_version'),'approved','Lesson approved.'
 );
+
+DO $
+DECLARE packet jsonb;
+BEGIN
+  packet:=public.get_content_review_packet(
+    (SELECT id FROM ci_content_workflow_ids WHERE kind='mcq_version')
+  );
+  IF packet->'answer_key' IS DISTINCT FROM '{"answer":"a"}'::jsonb
+     OR jsonb_array_length(packet->'references')<>1
+     OR packet->>'rationale' IS NULL
+     OR (packet->>'required_independent_reviews')::integer<>1 THEN
+    RAISE EXCEPTION 'Clinical review packet is incomplete or private answer key unavailable';
+  END IF;
+END;
+$;
 
 -- One approval is insufficient for a medication/high-risk calculation.
 RESET ROLE;
