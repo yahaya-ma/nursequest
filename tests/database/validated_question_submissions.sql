@@ -1,8 +1,7 @@
 -- Runs after all migrations and the base migration smoke test.
 \set ON_ERROR_STOP on
 
-UPDATE public.levels
-SET publication_status='published'
+UPDATE public.levels SET publication_status='published'
 WHERE slug='vital-signs-patient-assessment';
 
 INSERT INTO public.quests(level_id,slug,title,sort_order,publication_status)
@@ -24,8 +23,11 @@ SELECT id,'{"answer":"b"}'::jsonb,'strict-jsonb-v1'
 FROM public.content_versions
 WHERE content_item_id=(SELECT id FROM public.content_items WHERE slug='ci-mcq');
 
-CREATE TEMP TABLE ci_session AS
-SELECT (public.start_quest_session((SELECT id FROM public.quests WHERE slug='ci-question-quest'))->>'session_id')::uuid AS id;
+CREATE TEMP TABLE ci_session(id uuid);
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
+INSERT INTO ci_session
+SELECT (public.start_quest_session((SELECT id FROM public.quests WHERE slug='ci-question-quest'))->>'session_id')::uuid;
 
 DO $$
 DECLARE first_id uuid; second_id uuid;
@@ -38,8 +40,6 @@ BEGIN
 END;
 $$;
 
-SET ROLE authenticated;
-SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
 SELECT public.submit_question_attempt(
   (SELECT id FROM public.content_versions WHERE content_item_id=(SELECT id FROM public.content_items WHERE slug='ci-mcq')),
   '{"answer":"b"}'::jsonb,
