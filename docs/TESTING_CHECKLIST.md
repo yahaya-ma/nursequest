@@ -49,3 +49,16 @@
 - [ ] Offline progress synchronization handles conflicts and failures safely.
 - [ ] Functional, security, clinical and responsive checks completed.
 - [ ] Pilot feedback reviewed before public launch.
+
+
+## Phase 0 additions — pending execution
+- [ ] Run clean `npm ci` on the migration branch.
+- [ ] Run typecheck, lint, production build and npm audit on the migration branch.
+- [ ] Confirm GitHub Actions CI workflow executes and passes.
+- [ ] Test sign-up with email confirmation enabled and disabled.
+- [ ] Test sign-in, sign-out, session refresh and expired-session behavior.
+- [ ] Confirm unauthenticated users cannot access the dashboard.
+- [ ] Apply migrations to a disposable Supabase project and inspect all constraints, triggers, grants and RLS policies.
+- [ ] Test all allowed/denied RLS cases using separate real Auth identities through the API.
+- [ ] Confirm learner answer-key queries are denied.
+- [ ] Confirm staff roles cannot be self-assigned and content/reward writes are only possible through future trusted server paths.
