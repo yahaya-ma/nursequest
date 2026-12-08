@@ -41,7 +41,7 @@ export default async function RegionPage({ params }: { params: Promise<{ regionS
           {levels.map((level, index) => (
             <article className="map-level-card" key={level.id}>
               <span className="map-index">LEVEL {String(index + 1).padStart(2, "0")}</span>
-              <h2>{level.title}</h2><p>{level.description}</p>
+              <h2>{level.title}</h2><p>{level.description}</p><Link className="map-card-link" href={`/regions/${regionSlug}/levels/${level.slug}`}>View level <span aria-hidden="true">→</span></Link>
               <span className="map-difficulty">Difficulty {level.difficulty}/5</span>
             </article>
           ))}
