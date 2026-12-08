@@ -110,3 +110,25 @@ a { color: inherit; }
 .pathway-option-copy > span { color: var(--muted); font-size: 12px; line-height: 1.55; }
 .onboarding-form .primary-button { width: 100%; margin-top: 8px; }
 @media (max-width: 520px) { .pathway-option { grid-template-columns: 18px 26px 1fr; gap: 9px; padding: 13px; } }
+
+
+/* Phase 1: account navigation and profile settings */
+.dashboard-nav { display: flex; align-items: center; gap: 22px; }
+.dashboard-nav > a { color: #475467; font-size: 13px; font-weight: 700; text-decoration: none; }
+.dashboard-nav > a[aria-current="page"] { color: var(--teal); }
+.dashboard-nav form { margin: 0; }
+.profile-panel { width: min(100%, 720px); margin: 44px auto 0; padding: clamp(24px, 5vw, 42px); border: 1px solid #e3e9ef; border-radius: 20px; background: white; }
+.profile-panel .eyebrow { margin-top: 0; }
+.profile-panel h1 { margin: 0; color: var(--navy); font-size: clamp(30px, 5vw, 42px); letter-spacing: -.04em; }
+.profile-form { display: grid; gap: 12px; margin-top: 28px; }
+.profile-form > label, .profile-form legend { color: #344054; font-size: 13px; font-weight: 700; }
+.profile-form > input { min-height: 48px; padding: 12px 14px; border: 1px solid #d0d5dd; border-radius: 10px; background: white; color: var(--foreground); font: inherit; }
+.profile-form > input:focus { outline: 3px solid rgba(43,122,120,.16); border-color: var(--teal); }
+.profile-form fieldset { display: grid; gap: 10px; margin: 16px 0 4px; padding: 0; border: 0; }
+.profile-form legend { margin-bottom: 10px; }
+.profile-pathway { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid #e1e7ee; border-radius: 12px; color: #344054; font-size: 13px; cursor: pointer; }
+.profile-pathway:has(input:checked) { border-color: var(--teal); background: #f1f8f7; }
+.profile-pathway input { accent-color: var(--teal); }
+.profile-form .primary-button { width: 100%; }
+.form-success { margin: 20px 0 0; padding: 12px; border-radius: 10px; background: #ecfdf3; color: #027a48; font-size: 13px; }
+@media (max-width: 520px) { .dashboard-nav { gap: 12px; } .dashboard-nav > a, .text-button { font-size: 12px; } }
