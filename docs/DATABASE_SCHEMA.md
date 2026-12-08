@@ -217,3 +217,30 @@ The initial progression schema has been extended by `010_learning_session_lifecy
 - Migration 010 and lifecycle tests pass in temporary PostgreSQL CI. They have **not** been applied to the live Supabase project.
 
 The quest-completion bonus is a server-side product rule for this implementation: 10 XP, once per quest. It does not award coins. Coin rewards, full mission/achievement rules, mastery and spaced repetition remain separate work.
+
+
+## 15. Secure gamification event processing (migration 011)
+
+Migration `011_secure_gamification_rewards.sql` introduces an internal `SECURITY DEFINER` trigger function on the append-only reward ledger. It reacts only to trusted XP events created by the existing server-side question submission and quest completion functions.
+
+- Question submission updates the assigned three-distinct-question recall mission using distinct content items for the learner's local calendar date.
+- Quest completion updates the daily quest mission using persisted completed quest progress.
+- The mission is marked complete once; its coin reward is appended with a unique learner-scoped idempotency key.
+- Quest completion also awards 5 coins once per quest.
+- Achievements are evaluated from persisted learning records: first published quest, five distinct published quests, three distinct local learning dates, all four Foundations Realm regions, and all published Medication Safety Fundamentals quests.
+- Each achievement is awarded once and grants 25 coins through the reward ledger.
+- The due-review mission is deactivated until the spaced-repetition scheduler and review completion validation exist.
+- Mission assignment occurs on qualifying learning events, not only when the learner visits the Progress page.
+- Authenticated users cannot execute the internal trigger function directly. Reward ledger writes remain server-controlled.
+
+Current reward schedule:
+| Event | Reward |
+|---|---:|
+| Correct question | 10 XP |
+| Incorrect question | 2 XP |
+| Quest completion | 10 XP + 5 coins |
+| Daily quest mission | 5 coins |
+| Three distinct questions mission | 3 coins |
+| Achievement unlocked | 25 coins |
+
+Temporary PostgreSQL CI tests assert the mission state, achievement state, reward totals and idempotency. Migration 011 has not been applied to live Supabase. No coin redemption/store is implemented.
