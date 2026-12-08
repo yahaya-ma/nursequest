@@ -47,3 +47,14 @@
 - Quest completion and the 10 XP completion bonus are idempotent. Level completion and the next-level unlock are calculated server-side.
 - Clinical-case and image-identification formats remain disabled. No clinical content is published by this milestone.
 - CI uses temporary PostgreSQL and does not constitute live Supabase verification.
+
+
+## Spaced-review player (PR #19)
+
+- The authenticated `/review` queue lists only the learner's due review items.
+- A review route starts/resumes a distinct review session tied to exactly one scheduled content item.
+- The shared question player supports review mode without invoking quest completion.
+- Review attempts are scored server-side but do not award per-attempt XP. Completing the review awards 5 XP once and reschedules the item.
+- Correct review doubles the interval up to 60 days; incorrect review resets to one day and increments lapse count.
+- The daily review mission completes only after the server validates a completed review session; it awards 5 coins once per learner-local day.
+- The review session cannot be used to answer another item in the same quest or complete the quest itself.
