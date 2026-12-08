@@ -13,3 +13,26 @@ Every clinical learning item follows: **Draft → Clinically Reviewed → Publis
 
 ## Safety boundaries
 NurseQuest is an educational tool, not a substitute for clinical supervision, professional judgement or institutional protocols. Game scores do not demonstrate clinical competence. Distinguish theoretical knowledge from procedures formally assessed by qualified clinical assessors.
+
+
+## Enforced authoring and release workflow
+
+The database workflow implements the lifecycle as:
+
+**Draft → In Review → Reviewed → Published**
+
+- Content editors create draft quests, items, versions and reference records through role-checked server functions.
+- Every content version must cite at least one HTTPS clinical reference with issuing organization and jurisdiction.
+- Question answer keys are stored separately from learner-visible content and remain private.
+- Supported question formats at this stage: MCQ, true/false, multiple-select, matching, ordering and calculation. Clinical-case and image-identification authoring remain disabled until their dedicated player and evaluator exist.
+- Content editors submit their own drafts for review. Clinical reviewers cannot approve content they authored.
+- Routine content requires one independent approval. Medication Safety Fundamentals content, calculations and high/critical-risk content require two distinct clinical reviewers.
+- Reviewer decisions are append-only. Changes requested or rejected content must be revised as a new version; prior decisions are preserved.
+- Only a publisher or administrator can publish a reviewed latest version. A separate level-bundle release verifies that every quest has content, a required question, published current versions and private answer keys.
+- AI can assist drafting and validation but cannot create reviewer decisions or invoke publisher permissions on its own.
+
+## Reviewer responsibilities
+
+Reviewers must independently verify clinical correctness, scope, rationale, answer key, distractors, terminology, reference currency, jurisdictional fit and patient-safety implications. Medication doses, calculations, emergency care, resuscitation and invasive procedures require additional scrutiny and two independent reviewers under the implemented rules.
+
+A passing automated schema or database test is not a clinical review. No content should be published until qualified human reviewers have approved it.

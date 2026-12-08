@@ -1,8 +1,8 @@
 # Project Status
 
 **Last updated:** 2026-12-08  
-**Current phase:** Phase 3 — Gamification and retention (secure rewards, achievements, evidence-based mastery and initial review scheduling are merged; validated review sessions are implemented in PR #19). Phase 2 learner session and quest progression are merged.  
-**Status:** PRs #8–#18 are merged. Main commit `38779a2ec185a756cbaed883a145ea0159275d1d` passed TypeScript, lint, production build, dependency audit and PostgreSQL migration/RLS/mastery/review-scheduling tests. PR #19 is open; CI pending. No clinical lessons or questions have been authored or published.
+**Current phase:** Phase 4 — Clinical content and governance. Phase 2 learning engine and Phase 3 gamification/retention foundations are merged.  
+**Status:** PRs #8–#19 are merged. Main commit `2d211ad5a6ffd7464434b802bd5136d736408fff` passed TypeScript, lint, production build, dependency audit and PostgreSQL migration/RLS/review workflow tests. PR #20 adds role-checked clinical content authoring, independent review and publisher-controlled release; CI pending. No clinical lessons or questions have been authored, reviewed or published.
 
 ## Completed and verified
 
@@ -58,8 +58,8 @@
 
 - The uploaded master blueprint identifies itself as a consolidated reconstruction; reconcile against a more detailed original if supplied later.
 - Temporary PostgreSQL CI does not prove live Supabase behavior.
-- Clinical content has not yet been authored, clinically reviewed or published.
-- Mastery algorithm and spaced-repetition scheduling need implementation and tests.
+- Clinical content has not yet been authored, clinically reviewed or published. PR #20 establishes the database workflow but does not replace the need for qualified independent reviewers.
+- Mastery and initial spaced-repetition scheduling are implemented. Review sessions and interval rescheduling are implemented; broader retention QA remains.
 - Procedural assessments remain separate from gamification and require verified assessor permissions.
 - PWA installation/offline sync is not implemented.
 - No Vercel deployment is verified.
@@ -72,8 +72,8 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Last verified commit
 
-`38779a2ec185a756cbaed883a145ea0159275d1d` — PR #18 merge; main-branch CI passed. PR #19 is under CI verification.
+`2d211ad5a6ffd7464434b802bd5136d736408fff` — PR #19 merge; main-branch CI passed. PR #20 is under CI verification.
 
 ## Next single action
 
-Verify and merge PR #19 after CI passes; then begin Foundations Realm content production with topic mapping, references and clinical review workflow.
+Verify and merge PR #20 after CI passes; then begin drafting Foundations Realm content with authoritative references, topic mappings and independent clinical review.

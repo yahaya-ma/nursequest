@@ -275,3 +275,20 @@ Migration 012 and the CI fixture tests are pending CI verification. No live Supa
 - Learner-facing queue and player use authenticated reads and server actions; private answer keys remain server-only.
 
 Migration 013 and review lifecycle tests are pending CI verification. No live Supabase migration has been applied.
+
+
+## 18. Clinical content governance (migration 014)
+
+- `create_content_quest`, `create_content_item`, `create_clinical_reference` and `create_content_version` are authenticated, content-editor-only security-definer functions.
+- Content creation is restricted to draft quests and levels. Content versions are immutable after publication under the existing publication guard.
+- Every version requires at least one registered HTTPS clinical reference. Question versions require a private answer key and one of the implemented evaluator formats; unsupported clinical-case/image-identification formats are rejected.
+- `submit_content_for_review` is author-only and moves a draft version into `in_review`.
+- `record_content_review_decision` is clinical-reviewer-only, append-only, and rejects author self-review. A reviewer may submit only one decision per version.
+- Routine content requires one independent approval. Calculation questions, Medication Safety Fundamentals content and explicitly high/critical-risk content require two distinct clinical reviewers.
+- Requested changes or rejection return the version to draft; the author must create a new version before resubmission.
+- `publish_content_version` requires publisher/administrator role, reviewed status, the latest version, required independent approvals, references and a private answer key for questions.
+- `publish_level_bundle` atomically publishes the level and its quests only when every quest has content, every quest has a required question, all latest versions are published and all question answer keys exist.
+- Authors can read decisions on their own versions; answer keys remain inaccessible to authenticated clients.
+- CI uses synthetic staff identities and fixture content only. No real clinical content is published.
+
+Migration 014 and governance tests are pending CI verification. No live Supabase migration has been applied.
