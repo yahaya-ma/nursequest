@@ -26,7 +26,7 @@ begin
   if actor_id is null or not public.has_role('content_editor') then
     raise exception 'Content editor role required';
   end if;
-  if p_level_id is null or p_slug !~ '^[a-z0-9]+(-[a-z0-9]+)*$'
+  if p_level_id is null or p_quest_type is null or p_sort_order is null or p_slug !~ '^[a-z0-9]+(-[a-z0-9]+)*$'
      or length(p_title) not between 3 and 160
      or p_sort_order<1
      or p_quest_type not in ('lesson','practice','case','boss_battle','review') then
@@ -75,7 +75,7 @@ begin
   if actor_id is null or not public.has_role('content_editor') then
     raise exception 'Content editor role required';
   end if;
-  if p_quest_id is null or p_slug !~ '^[a-z0-9]+(-[a-z0-9]+)*$'
+  if p_quest_id is null or p_item_type is null or p_sort_order is null or p_slug !~ '^[a-z0-9]+(-[a-z0-9]+)*$'
      or p_item_type not in ('lesson','question') or p_sort_order<1 then
     raise exception 'Content item details are invalid';
   end if;
@@ -159,7 +159,8 @@ begin
   end if;
   if p_content_item_id is null or p_content_json is null
      or jsonb_typeof(p_content_json)<>'object'
-     or length(coalesce(p_rationale,''))<10 then
+     or length(coalesce(p_rationale,''))<10 or length(coalesce(p_rationale,''))>5000
+     or octet_length(p_content_json::text)>50000 then
     raise exception 'Content version details are invalid';
   end if;
   select ci.item_type into v_item_type
@@ -194,7 +195,7 @@ begin
     v_format:=p_content_json->>'question_format';
     v_answer:=p_answer_key->'answer';
     if length(coalesce(p_content_json->>'prompt',''))<5
-       or v_format not in ('mcq','true_false','multiple_select','matching','ordering','calculation')
+       or v_format is null or v_format not in ('mcq','true_false','multiple_select','matching','ordering','calculation')
        or jsonb_typeof(p_answer_key)<>'object' or v_answer is null
        or coalesce(p_evaluator_version,'') not in ('format-evaluators-v1','strict-jsonb-v1') then
       raise exception 'Question format, prompt, answer key or evaluator version is invalid';
@@ -228,16 +229,41 @@ begin
       end if;
     end if;
 
-    if v_format='mcq' and jsonb_typeof(v_answer)<>'string' then
-      raise exception 'MCQ answer key must be a string option ID';
+    if v_format='mcq' and (
+      jsonb_typeof(v_answer)<>'string'
+      or not exists(select 1 from jsonb_array_elements(p_content_json->'options') o
+        where o->>'id'=v_answer#>>'{}')
+    ) then
+      raise exception 'MCQ answer key must reference a valid option ID';
     elsif v_format='true_false' and (jsonb_typeof(v_answer)<>'string' or v_answer not in ('"true"'::jsonb,'"false"'::jsonb)) then
       raise exception 'True/false answer key must be true or false';
-    elsif v_format='multiple_select' and jsonb_typeof(v_answer)<>'array' then
-      raise exception 'Multiple-select answer key must be an array';
-    elsif v_format='matching' and jsonb_typeof(v_answer)<>'object' then
-      raise exception 'Matching answer key must be an object';
-    elsif v_format='ordering' and jsonb_typeof(v_answer)<>'array' then
-      raise exception 'Ordering answer key must be an array';
+    elsif v_format='multiple_select' and (
+      jsonb_typeof(v_answer)<>'array'
+      or jsonb_array_length(v_answer)=0
+      or (select count(*) from jsonb_array_elements_text(v_answer))<>
+         (select count(distinct value) from jsonb_array_elements_text(v_answer) as x(value))
+      or exists(select 1 from jsonb_array_elements_text(v_answer) as a(value)
+        where not exists(select 1 from jsonb_array_elements(p_content_json->'options') o where o->>'id'=a.value))
+    ) then
+      raise exception 'Multiple-select answer key must contain unique valid option IDs';
+    elsif v_format='matching' and (
+      jsonb_typeof(v_answer)<>'object'
+      or (select count(*) from jsonb_object_keys(v_answer))<>jsonb_array_length(p_content_json->'left_items')
+      or exists(select 1 from jsonb_object_keys(v_answer) k
+        where not exists(select 1 from jsonb_array_elements(p_content_json->'left_items') l where l->>'id'=k))
+      or exists(select 1 from jsonb_each_text(v_answer) m
+        where not exists(select 1 from jsonb_array_elements(p_content_json->'right_options') r where r->>'id'=m.value))
+    ) then
+      raise exception 'Matching answer key must map every left item to a valid right option';
+    elsif v_format='ordering' and (
+      jsonb_typeof(v_answer)<>'array'
+      or jsonb_array_length(v_answer)<>jsonb_array_length(p_content_json->'items')
+      or (select count(*) from jsonb_array_elements_text(v_answer))<>
+         (select count(distinct value) from jsonb_array_elements_text(v_answer) as x(value))
+      or exists(select 1 from jsonb_array_elements_text(v_answer) as a(value)
+        where not exists(select 1 from jsonb_array_elements(p_content_json->'items') i where i->>'id'=a.value))
+    ) then
+      raise exception 'Ordering answer key must contain every item ID exactly once';
     end if;
   end if;
 
