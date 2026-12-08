@@ -24,13 +24,16 @@ export default async function DashboardPage() {
   };
   const name = profile?.display_name || user.email?.split("@")[0] || "Learner";
   const pathwayTitle = profile?.pathway ? pathwayTitles[profile.pathway] ?? "Nursing Learner" : "Nursing Learner";
+  const staffRoleNames=["content_editor","clinical_reviewer","publisher","administrator"];
+  const staffRoleChecks=await Promise.all(staffRoleNames.map((required_role)=>supabase.rpc("has_role",{required_role})));
+  const isStaff=staffRoleChecks.some((result)=>result.data===true);
   const { data: featuredWorld } = await supabase.from("worlds").select("id,title,description").eq("slug","foundations-realm").eq("publication_status","published").maybeSingle();
   const { data: featuredRegions } = featuredWorld ? await supabase.from("regions").select("id,title,slug").eq("world_id",featuredWorld.id).eq("publication_status","published").order("sort_order") : { data: [] };
   return (
     <main className="dashboard-shell">
       <header className="dashboard-header">
         <Link href="/" className="brand-mark">NQ <span>NurseQuest</span></Link>
-        <nav className="dashboard-nav" aria-label="Account navigation"><Link href="/dashboard" aria-current="page">Dashboard</Link><Link href="/progress">Progress</Link><Link href="/profile">Profile</Link><form action={signOut}><button className="text-button" type="submit">Sign out</button></form></nav>
+        <nav className="dashboard-nav" aria-label="Account navigation"><Link href="/dashboard" aria-current="page">Dashboard</Link><Link href="/progress">Progress</Link><Link href="/review">Review queue</Link>{isStaff?<Link href="/staff">Content workbench</Link>:null}<Link href="/profile">Profile</Link><form action={signOut}><button className="text-button" type="submit">Sign out</button></form></nav>
       </header>
       <section className="welcome-panel">
         <p className="eyebrow">YOUR LEARNING JOURNEY</p>
