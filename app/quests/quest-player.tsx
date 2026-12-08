@@ -94,8 +94,12 @@ export default function QuestPlayer({ items }: { items: PlayerItem[] }) {
         const result = results[item.id];
         const format = content.question_format;
         const options = content.options ?? (format === "true_false" ? [{ id: "true", text: "True" }, { id: "false", text: "False" }] : []);
-        const selected = answers[item.id];
+        const selected = answers[item.id] ?? (format === "ordering" ? (content.items ?? []).map((entry) => entry.id) : undefined);
         const locked = Boolean(result) || pending;
+        const matchingComplete = format !== "matching" || Boolean(content.left_items?.length) && content.left_items.every((entry) => {
+          const mapping = selected && !Array.isArray(selected) && typeof selected === "object" ? selected as Record<string, string> : {};
+          return Boolean(mapping[entry.id]);
+        });
         const supported = ["mcq", "true_false", "multiple_select", "matching", "ordering", "calculation"].includes(format ?? "");
         return (
           <article className="player-item" key={item.id}>
@@ -211,7 +215,7 @@ export default function QuestPlayer({ items }: { items: PlayerItem[] }) {
                       </div>
                     ) : null}
 
-                    {!result && <button className="primary-button" type="button" onClick={() => submit(item)} disabled={pending || !hasAnswer(selected)}>{pending ? "Checking…" : "Check answer"}</button>}
+                    {!result && <button className="primary-button" type="button" onClick={() => submit(item)} disabled={pending || !hasAnswer(selected) || !matchingComplete}>{pending ? "Checking…" : "Check answer"}</button>}
                     {errors[item.id] && <p className="form-error" role="alert">{errors[item.id]}</p>}
                     {result && (
                       <div className={result.isCorrect ? "answer-feedback correct" : "answer-feedback incorrect"} role="status">
