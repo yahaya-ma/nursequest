@@ -270,3 +270,12 @@
 - Live API/RLS integration checks, learner signup/session/profile checks and first-administrator bootstrap remain outstanding. No live staff roles were granted and no clinical content was reviewed or published.
 - A pre-migration backup/export was not evidenced in the operation record. Verify available free-tier recovery/export options and record the limitation; do not claim a backup exists.
 - No paid services or upgrades were enabled; approved budget remains $0 / ₦0.
+
+
+## 2026-12-09 — Live learner profile flow verified; update confirmation hardened
+
+- User completed signup/login in the local browser, opened the dashboard and learning map, changed the profile display name, received the success confirmation, refreshed the profile, and confirmed the updated name remained visible on both profile and dashboard.
+- This provides direct end-to-end evidence for the tested profile update and subsequent profile reads against the configured Supabase project; it does not replace cross-user RLS isolation or full Auth lifecycle testing.
+- Identified a defensive gap: the profile server action previously treated a no-error UPDATE response as success even if zero rows were returned.
+- Proposed a hardening change requiring the updated profile row to be returned with `.select("id").single()` before showing the success redirect.
+- Change is isolated on `fix/profile-update-row-verification`; CI and review are pending.
