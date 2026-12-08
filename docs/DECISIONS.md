@@ -51,3 +51,16 @@
 **Reason:** Progression should reward engagement with the required learning material without confusing game correctness with clinical competence. Server-side enforcement prevents client-controlled completion and reward manipulation.
 
 **Status:** Implemented in migration 010 and learner player PR #16; temporary PostgreSQL CI passed. Not yet applied to live Supabase.
+
+
+## 2026-12-08 — Server-side gamification reward rules
+
+**Decision:** The trusted reward ledger is the only source of XP and coin balances. A completed quest earns 5 coins once per quest. Completing the daily quest mission earns 5 coins; completing the three-distinct-question recall mission earns 3 coins. Each achievement awards 25 coins once. These rewards are appended by a database trigger reacting to server-created XP events; no client may submit a reward amount or achievement claim.
+
+**Mission availability:** The due spaced-repetition review mission remains inactive until the review scheduler and due-review completion workflow are implemented and tested. It must not be presented as an actionable mission before then.
+
+**Achievement evidence:** First Quest requires one published quest completion; Curious Learner requires five distinct published quests; Steady Progress requires submitted learning on three distinct local calendar days; Foundations Explorer requires completed quests across all four published Foundations Realm regions; Safety First requires every published quest in Medication Safety Fundamentals to be complete.
+
+**Reason:** Rewards must reflect persisted learning activity and be idempotent. A mission should never claim completion for a workflow the product cannot yet validate. Game rewards do not establish clinical competence.
+
+**Status:** Implemented in migration 011 and PR #17; awaiting CI verification. No live Supabase migration applied.

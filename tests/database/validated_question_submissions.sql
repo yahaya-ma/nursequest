@@ -66,6 +66,10 @@ DECLARE
   completion_reward_count integer;
   session_status text;
   quest_status text;
+  coin_total integer;
+  achievement_count integer;
+  learn_mission_completed boolean;
+  review_mission_assigned boolean;
 BEGIN
   SELECT count(*) INTO attempt_count FROM public.question_attempts
   WHERE user_id='00000000-0000-4000-8000-000000000001';
@@ -80,14 +84,26 @@ BEGIN
   WHERE user_id='00000000-0000-4000-8000-000000000001'
     AND idempotency_key like 'quest-completion-xp:%';
   SELECT status INTO session_status FROM public.learning_sessions WHERE id=(SELECT id FROM ci_session);
+  SELECT coalesce(sum(amount),0) INTO coin_total FROM public.reward_ledger
+  WHERE user_id='00000000-0000-4000-8000-000000000001' AND currency='coins';
+  SELECT count(*) INTO achievement_count FROM public.user_achievements
+  WHERE user_id='00000000-0000-4000-8000-000000000001';
+  SELECT completed_at IS NOT NULL INTO learn_mission_completed
+  FROM public.user_daily_missions udm JOIN public.daily_missions dm ON dm.id=udm.mission_id
+  WHERE udm.user_id='00000000-0000-4000-8000-000000000001' AND dm.slug='daily-learn-one';
+  SELECT EXISTS(SELECT 1 FROM public.user_daily_missions udm JOIN public.daily_missions dm ON dm.id=udm.mission_id
+    WHERE udm.user_id='00000000-0000-4000-8000-000000000001' AND dm.slug='daily-review-one') INTO review_mission_assigned;
   SELECT status INTO quest_status FROM public.user_quest_progress
   WHERE user_id='00000000-0000-4000-8000-000000000001'
     AND quest_id=(SELECT id FROM public.quests WHERE slug='ci-question-quest');
 
   IF attempt_count <> 1 OR reward_count <> 1 OR xp_total <> 20 OR streak_count <> 1
-     OR completion_reward_count <> 1 OR session_status <> 'completed' OR quest_status <> 'completed' THEN
-    RAISE EXCEPTION 'Session lifecycle/idempotency/reward test failed: attempts %, question rewards %, xp %, streak %, completion rewards %, session %, quest %',
-      attempt_count,reward_count,xp_total,streak_count,completion_reward_count,session_status,quest_status;
+     OR completion_reward_count <> 1 OR session_status <> 'completed' OR quest_status <> 'completed'
+     OR coin_total <> 35 OR achievement_count <> 1 OR learn_mission_completed IS DISTINCT FROM true
+     OR review_mission_assigned THEN
+    RAISE EXCEPTION 'Session lifecycle/idempotency/reward test failed: attempts %, question rewards %, xp %, streak %, completion rewards %, session %, quest %, coins %, achievements %, learn mission %, review mission assigned %',
+      attempt_count,reward_count,xp_total,streak_count,completion_reward_count,session_status,quest_status,
+      coin_total,achievement_count,learn_mission_completed,review_mission_assigned;
   END IF;
   IF has_table_privilege('authenticated','public.question_answer_keys','SELECT') THEN
     RAISE EXCEPTION 'Authenticated learner can read private answer keys';

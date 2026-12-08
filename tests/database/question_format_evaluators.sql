@@ -71,7 +71,7 @@ SELECT public.submit_question_attempt(
 RESET ROLE;
 
 DO $$
-DECLARE total_attempts integer; correct_attempts integer; xp_total integer;
+DECLARE total_attempts integer; correct_attempts integer; xp_total integer; coin_total integer; recall_completed boolean;
 BEGIN
   SELECT count(*),count(*) FILTER (WHERE is_correct)
     INTO total_attempts,correct_attempts
@@ -80,9 +80,18 @@ BEGIN
   SELECT coalesce(sum(amount),0) INTO xp_total
   FROM public.reward_ledger
   WHERE user_id='00000000-0000-4000-8000-000000000001' AND currency='xp';
-  IF total_attempts<>6 OR correct_attempts<>5 OR xp_total<>62 THEN
-    RAISE EXCEPTION 'Format evaluator tests failed: attempts %, correct %, XP %',
-      total_attempts,correct_attempts,xp_total;
+  SELECT coalesce(sum(amount),0) INTO coin_total
+  FROM public.reward_ledger
+  WHERE user_id='00000000-0000-4000-8000-000000000001' AND currency='coins';
+  SELECT EXISTS(
+    SELECT 1 FROM public.user_daily_missions udm
+    JOIN public.daily_missions dm ON dm.id=udm.mission_id
+    WHERE udm.user_id='00000000-0000-4000-8000-000000000001'
+      AND dm.slug='daily-recall-three' AND udm.completed_at IS NOT NULL
+  ) INTO recall_completed;
+  IF total_attempts<>6 OR correct_attempts<>5 OR xp_total<>62 OR coin_total<>38 OR recall_completed IS DISTINCT FROM true THEN
+    RAISE EXCEPTION 'Format evaluator/gamification tests failed: attempts %, correct %, XP %, coins %, recall mission %',
+      total_attempts,correct_attempts,xp_total,coin_total,recall_completed;
   END IF;
 END;
 $$;

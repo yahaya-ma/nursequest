@@ -1,8 +1,8 @@
 # Project Status
 
 **Last updated:** 2026-12-08  
-**Current phase:** Phase 2 — Learning Engine (authenticated sessions and quest completion implemented in PR #16); Phase 3 submission/evaluator foundation is merged.  
-**Status:** PRs #8–#15 are merged. PR #16 is open; its latest tested commit `5ba9c32aa4e20479f75dd7e09a1e9a5007ad86e7` passed TypeScript, lint, production build, dependency audit, ordered PostgreSQL migrations, RLS, question evaluator and session lifecycle tests. No clinical lessons or questions have been authored or published.
+**Current phase:** Phase 3 — Gamification (secure coin rewards, daily mission completion and achievement awarding implemented in PR #17). Phase 2 learner session and quest progression are merged.  
+**Status:** PRs #8–#16 are merged. PR #17 is open; its CI is pending. Main commit `f862253092f427511c97e0877816bbad8ad2a484` passed TypeScript, lint, production build, dependency audit and PostgreSQL migration/RLS/lifecycle tests. No clinical lessons or questions have been authored or published.
 
 ## Completed and verified
 
@@ -41,14 +41,15 @@
 - Implemented and merged: database-driven worlds/regions map, region route, dashboard entry point, responsive map styling, twelve draft level outlines and published-level route.
 - Learner player supports published lesson text, MCQ, true/false, multiple-select, matching, ordering and calculation submissions through the server evaluator.
 - Clinical-case and image-identification remain disabled pending dedicated interaction/evaluator design and tests.
-- PR #16 implements authenticated session creation/resumption, session-bound submissions, attempt-based quest completion, idempotent quest XP, level completion and next-level unlocking. It remains unmerged pending documentation updates and final CI.
+- PR #16 merged authenticated session creation/resumption, session-bound submissions, attempt-based quest completion, idempotent quest XP, level completion and next-level unlocking. Main-branch CI passed.
 - No clinical lessons, quests or questions are published. Do not create or imply approved clinical teaching content.
 
 ## Phase 3 status
 
 - Merged: progress dashboard, achievement catalogue, daily mission catalogue, idempotent mission assignment and validated question submission with server-side XP.
-- PR #16 implements server-validated quest/level progression and a 10 XP quest-completion bonus, protected by idempotency. Coins, full mission/achievement rules, mastery and spaced repetition remain outstanding.
-- Remaining: complete quest/level progression, coins, all mission and achievement rules, mastery, spaced repetition and thorough timezone/idempotency edge-case tests.
+- PR #16 merged server-validated quest/level progression and a 10 XP quest-completion bonus, protected by idempotency.
+- PR #17 adds server-side coin rewards for quest completion and supported daily missions, awards achievements from persisted learning events, disables the unsupported spaced-repetition mission until that engine exists, and displays earned/locked achievements plus mission progress. CI is pending.
+- Remaining: mastery and spaced repetition, review mission activation after review engine verification, streak/timezone edge-case tests, and expanded gamification QA.
 - Format-specific evaluators are implemented for six formats. Multiple-select is order-insensitive with duplicates rejected; matching uses exact key/value mappings; ordering preserves sequence; calculation requires identical explicit units and supports a bounded private absolute tolerance. Partial credit and unit conversion are not implemented. Clinical-case and image-identification are disabled.
 
 ## Known risks and limitations
@@ -69,8 +70,8 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Last verified commit
 
-`c9da341a6ca7943e2540b28611d41d4d0e487dd5` — PR #15 merge; main-branch CI passed. PR #16 test commit `5ba9c32aa4e20479f75dd7e09a1e9a5007ad86e7` passed all current CI jobs.
+`f862253092f427511c97e0877816bbad8ad2a484` — PR #16 merge; main-branch CI passed. PR #17 is under CI verification.
 
 ## Next single action
 
-Merge PR #16 after the documentation update passes CI, then implement remaining Phase 3 gamification rules (coins, missions, achievements, mastery and spaced repetition).
+Verify and merge PR #17 after CI passes; then implement mastery and spaced repetition with evidence thresholds, retention-aware scheduling and anti-repeat safeguards.
