@@ -30,7 +30,6 @@
 - No Supabase project, production deployment or learning features were configured or implemented in this milestone.
 
 ## 2026-12-08 — Supabase client configuration and verification
-
 - Provisioned a Supabase free-tier project.
 - Installed `@supabase/supabase-js` 2.120.0 and `@supabase/ssr` 0.12.7.
 - Added browser and server Supabase client helpers under `lib/supabase/`.
@@ -42,3 +41,13 @@
 - Verified TypeScript typecheck, lint and production build successfully.
 - Ran `npm audit`; zero vulnerabilities reported.
 - No application schema migrations, authentication flows or Vercel deployment have been completed.
+- Committed and pushed as `99269a6 feat: configure Supabase clients and document setup`.
+
+## 2026-12-08 — Database design preparation
+- Inspected the live repository tree and confirmed there is no existing `supabase/` migration directory to preserve or reconcile.
+- Created isolated branch `phase-0/database-design`; existing `main` was not modified.
+- Expanded `docs/DATABASE_SCHEMA.md` into a detailed proposal covering identity, protected roles, learning catalogue, immutable clinical content versions, review decisions, private answer keys, learner activity, mastery, spaced repetition, rewards, procedural assessment, error reporting, RLS and verification cases.
+- Clarified that the earlier Master Blueprint import-gate decision is superseded by the later successful import decision while retaining its history.
+- Corrected `PROJECT_STATUS.md` to reflect the actual Supabase provisioning/client setup and current verified commit; earlier status text incorrectly said no Supabase project was connected.
+- No SQL migrations were generated or applied. No database objects were changed.
+- No tests were run for these documentation-only changes yet; branch review and verification remain outstanding.
