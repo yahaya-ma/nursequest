@@ -1,8 +1,8 @@
 # Project Status
 
 **Last updated:** 2026-12-08  
-**Current phase:** Phase 4 — Clinical content and governance. PR #20 merged the role-checked authoring, independent review and publisher release workflow. PR #21 adds the staff workbench and administrator-managed staff access.  
-**Status:** PRs #8–#20 are merged. Main commit `bd62c497ee51da2476d07ed81819e6a5602e808c` passed TypeScript, lint, production build, dependency audit and PostgreSQL migration/RLS/clinical governance tests. PR #21 is open; CI pending. No clinical lessons or questions have been authored, reviewed or published.
+**Current phase:** Phase 4 — Clinical content and governance. PRs #20 and #21 have merged the clinical authoring/review workflow, staff workbench and administrator-managed staff access.  
+**Status:** PRs #8–#21 are merged. PR #21 head `92bef43864a493448b63618f1fb367566414d677` passed TypeScript, lint, production build, dependency audit, ordered PostgreSQL migrations, RLS, clinical governance and staff role management tests. Main merge commit `6335886d8eca3026079d277856d3a046501fe2a1` is undergoing main-branch CI. No clinical lessons or questions have been authored, reviewed or published.
 
 ## Completed and verified
 
@@ -77,4 +77,4 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Next single action
 
-Verify and merge PR #21 after CI passes; then, after the owner bootstraps the first administrator and qualified reviewers are assigned, begin Foundations Realm draft authoring and independent review.
+After main-branch CI passes, the project owner must bootstrap the first administrator using `docs/STAFF_ROLE_BOOTSTRAP.md`, then assign qualified clinical reviewers and a publisher. Next: author and review the first Vital Signs and Patient Assessment level.
