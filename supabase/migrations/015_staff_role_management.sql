@@ -1,5 +1,8 @@
 begin;
 
+create unique index if not exists user_roles_one_active_role_idx
+  on public.user_roles(user_id,role) where revoked_at is null;
+
 create or replace function public.list_staff_roles()
 returns table(user_id uuid,email text,display_name text,role text,granted_at timestamptz,granted_by uuid)
 language plpgsql
@@ -33,7 +36,7 @@ begin
   if actor_id is null or not public.has_role('administrator') then
     raise exception 'Administrator role required';
   end if;
-  if p_user_id is null or p_role not in (
+  if p_user_id is null or p_role is null or p_role not in (
     'content_editor','clinical_reviewer','publisher','assessor','administrator'
   ) then
     raise exception 'Staff role details are invalid';
@@ -41,6 +44,7 @@ begin
   if not exists(select 1 from auth.users u where u.id=p_user_id) then
     raise exception 'User account not found';
   end if;
+  perform pg_advisory_xact_lock(hashtext('nursequest-staff-role-management'));
   if exists(select 1 from public.user_roles r
     where r.user_id=p_user_id and r.role=p_role and r.revoked_at is null) then
     raise exception 'User already has this active role';
@@ -71,6 +75,7 @@ begin
   ) then
     raise exception 'Staff role details are invalid';
   end if;
+  perform pg_advisory_xact_lock(hashtext('nursequest-staff-role-management'));
   if p_role='administrator' then
     select count(*) into active_admins
     from public.user_roles r
