@@ -279,3 +279,12 @@
 - Identified a defensive gap: the profile server action previously treated a no-error UPDATE response as success even if zero rows were returned.
 - Proposed a hardening change requiring the updated profile row to be returned with `.select("id").single()` before showing the success redirect.
 - Change is isolated on `fix/profile-update-row-verification`; CI and review are pending.
+
+
+## 2026-12-09 — Vercel deployment prerequisite identified
+
+- Inspected the connected Vercel account: the team is on the Hobby plan and currently has only the MedSurg Mentor Git-linked project.
+- Attempted to create a separate `nursequest` Git-linked project under the same Hobby team.
+- Vercel rejected project creation because its GitHub integration is not installed/authorized for the NurseQuest repository.
+- No Vercel project was created, no existing MedSurg Mentor project was changed, and no paid plan or service was enabled.
+- Next deployment prerequisite: the owner must install/authorize the Vercel GitHub App for `yahaya-ma/nursequest`; then create a separate NurseQuest project and verify its deployment.
