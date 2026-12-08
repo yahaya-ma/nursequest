@@ -81,23 +81,25 @@ export default function QuestPlayer({
         setResults(restored);
         const requiredQuestions = items.filter((item) => item.itemType === "question" && item.isRequired);
         if (requiredQuestions.length > 0 && requiredQuestions.every((item) => Boolean(result.results[item.versionId]))) {
-          const completionRequest = mode === "review"
-            ? completeSpacedRepetitionReview(result.sessionId)
-            : completeQuestSession(result.sessionId);
-          completionRequest.then((completion) => {
-            if (!active) return;
-            if (completion.ok) {
-              setCompletionMessage(mode === "review"
+          if (mode === "review") {
+            completeSpacedRepetitionReview(result.sessionId).then((completion) => {
+              if (!active) return;
+              setCompletionMessage(completion.ok
                 ? "Review completed. Your next review is scheduled in " + completion.intervalDays + " days."
-                : completion.levelCompleted
+                : completion.error);
+            });
+          } else {
+            completeQuestSession(result.sessionId).then((completion) => {
+              if (!active) return;
+              setCompletionMessage(completion.ok
+                ? completion.levelCompleted
                   ? "Quest completed. You have also completed this level."
                   : completion.nextLevelUnlocked
                     ? "Quest completed. The next level is now unlocked."
-                    : "Quest completed. Your progress has been saved.");
-            } else {
-              setCompletionMessage(completion.error);
-            }
-          });
+                    : "Quest completed. Your progress has been saved."
+                : completion.error);
+            });
+          }
         }
       }
       setSessionLoading(false);
@@ -139,19 +141,20 @@ export default function QuestPlayer({
       setResults(nextResults);
       const requiredQuestions = items.filter((candidate) => candidate.itemType === "question" && candidate.isRequired);
       if (requiredQuestions.length > 0 && requiredQuestions.every((candidate) => Boolean(nextResults[candidate.id]))) {
-        const completion = mode === "review"
-          ? await completeSpacedRepetitionReview(sessionId)
-          : await completeQuestSession(sessionId);
-        if (completion.ok) {
-          setCompletionMessage(mode === "review"
+        if (mode === "review") {
+          const completion = await completeSpacedRepetitionReview(sessionId);
+          setCompletionMessage(completion.ok
             ? "Review completed. Your next review is scheduled in " + completion.intervalDays + " days."
-            : completion.levelCompleted
+            : completion.error);
+        } else {
+          const completion = await completeQuestSession(sessionId);
+          setCompletionMessage(completion.ok
+            ? completion.levelCompleted
               ? "Quest completed. You have also completed this level."
               : completion.nextLevelUnlocked
                 ? "Quest completed. The next level is now unlocked."
-                : "Quest completed. Your progress has been saved.");
-        } else {
-          setCompletionMessage(completion.error);
+                : "Quest completed. Your progress has been saved."
+            : completion.error);
         }
       }
     });
