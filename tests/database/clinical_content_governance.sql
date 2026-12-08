@@ -111,7 +111,7 @@ BEGIN
     IF SQLERRM<>'Authors cannot review their own content' THEN RAISE; END IF;
   END;
 END;
-$;
+$$;
 RESET ROLE;
 
 SET ROLE authenticated;
@@ -139,7 +139,7 @@ BEGIN
     RAISE EXCEPTION 'Clinical review packet is incomplete or private answer key unavailable';
   END IF;
 END;
-$;
+$$;
 
 -- One approval is insufficient for a medication/high-risk calculation.
 RESET ROLE;
