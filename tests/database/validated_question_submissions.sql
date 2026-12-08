@@ -3,11 +3,11 @@
 
 UPDATE public.levels
 SET publication_status='published'
-WHERE slug='purpose-of-patient-assessment';
+WHERE slug='vital-signs-patient-assessment';
 
 INSERT INTO public.quests(level_id,slug,title,sort_order,publication_status)
 SELECT id,'ci-question-quest','CI question quest',1,'published'
-FROM public.levels WHERE slug='purpose-of-patient-assessment';
+FROM public.levels WHERE slug='vital-signs-patient-assessment';
 
 INSERT INTO public.content_items(quest_id,item_type,slug,sort_order)
 SELECT id,'question','ci-mcq',1
