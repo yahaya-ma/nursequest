@@ -1,8 +1,8 @@
 # Project Status
 
 **Last updated:** 2026-12-08  
-**Current phase:** Phase 3 — Learning events and gamification (in progress)  
-**Status:** Phases 1 and 2 are merged. The Phase 3 progress dashboard and mission/achievement catalogue are merged in PR #10. A follow-up milestone is implementing server-evaluated question submissions, idempotent XP rewards, timezone-aware streaks and CI coverage. No clinical questions have been authored or published.
+**Current phase:** Phase 2 — Learning Engine (initial learner-player milestone submitted for verification); Phase 3 submission foundation is merged.  
+**Status:** PRs #8–#11 are merged. Main commit `bc56326fc41e099bfbd201045e816f69cf4562eb` passed CI. The first learner-facing player is implemented on branch `phase-2/lesson-question-player`; its CI and review are pending. No clinical lessons or questions have been authored or published.
 
 ## Completed and verified
 
@@ -12,13 +12,13 @@
 - Supabase browser/server clients use the publishable key and session cookies; no service-role key in browser.
 - Public landing page, signup, login, logout, email confirmation callback, session refresh and protected dashboard.
 - Learner onboarding for all four pathways, profile editing and responsive account navigation.
-- Phase 1 merged to main in PR #8.
-- Phase 2 merged to main in PR #9: database-driven worlds/regions map, region detail route, twelve draft level outlines and published-level route.
+- Phase 1 merged in PR #8.
+- Phase 2 map foundation merged in PR #9: database-driven worlds/regions map, region detail route, twelve draft level outlines and published-level route.
 - Foundations Realm map shell and four regions are published in catalogue; twelve curriculum level outlines remain draft.
-- Phase 3 progress foundation merged to main in PR #10. CI passed TypeScript, lint, production build, dependency audit and temporary PostgreSQL migration/RLS tests.
-- Phase 3 includes a progress page, five achievement definitions, three daily mission definitions, timezone-aware idempotent mission assignment and a read-only reward summary.
-- Migration 008 and the question content contract are under review on `phase-3/validated-learning-events`. The server function evaluates answers against private answer keys, persists attempts, prevents duplicate rewards using client submission IDs, awards server-calculated XP and updates local-day streaks.
-- A PostgreSQL CI fixture tests answer evaluation, retry idempotency, reward amount, streak creation and answer-key access denial. This follow-up branch has not yet passed CI or merged.
+- Phase 3 progress foundation merged in PR #10: progress dashboard, five achievement definitions, three daily mission definitions, timezone-aware idempotent mission assignment and read-only reward summary.
+- Phase 3 validated question submission merged in PR #11. The database function checks publication state, reads private answer keys server-side, stores attempts, prevents duplicate submissions/rewards, awards server-calculated XP, updates streaks and tracks the distinct-question recall mission.
+- Main commit `bc56326fc41e099bfbd201045e816f69cf4562eb` passed CI: TypeScript, lint, production build, dependency audit and temporary PostgreSQL migration/RLS/submission tests.
+- Initial learner player implemented on `phase-2/lesson-question-player`: published quest route, learner-safe content retrieval, lesson text sections, single-answer MCQ/true-false interaction and server action calling the submission RPC. Automated verification is pending.
 
 ## Phase 0 outstanding — not formally closed
 
@@ -37,18 +37,15 @@
 ## Phase 2 status
 
 - Implemented and merged: database-driven worlds/regions map, region route, dashboard entry point, responsive map styling, twelve draft level outlines and published-level route.
-- Foundations Realm has four published region shells; twelve levels remain draft until reviewed curriculum content exists.
-- No clinical lessons, quests or questions are published.
-- No unreviewed clinical content may be presented as approved teaching.
+- Initial learner player supports published lesson text and single-answer MCQ/true-false submissions through the server evaluator; awaiting PR CI verification.
+- Other question formats, learning sessions and full quest completion remain outstanding.
+- No clinical lessons, quests or questions are published. Do not create or imply approved clinical teaching content.
 
-## Phase 3 progress
+## Phase 3 status
 
-- Progress dashboard, achievement catalogue, daily mission catalogue and idempotent local-time mission assignment are merged.
-- Secure question submission service is in review: answer keys remain server-only; the database function verifies publication state, evaluates responses, stores attempts, awards XP and updates streaks.
-- Same submission UUID returns the original result and prevents duplicate attempt/reward creation.
-- CI fixture added to test correct answer scoring, XP amount, idempotency, streak creation and answer-key access denial.
-- Remaining: run CI, review/fix any failures, merge only after all checks pass; implement mastery, spaced repetition, full mission/achievement rules and quest completion before calling Phase 3 complete.
-- Strict JSONB answer comparison is the initial evaluator. Partial credit, numeric tolerance, unit conversion and unordered-set normalization are not enabled. Do not publish questions requiring those rules until implemented and tested.
+- Merged: progress dashboard, achievement catalogue, daily mission catalogue, idempotent mission assignment and validated question submission with server-side XP.
+- Remaining: complete quest/level progression, coins, all mission and achievement rules, mastery, spaced repetition and thorough timezone/idempotency edge-case tests.
+- Current evaluator uses strict JSONB equality. Partial credit, numeric tolerance, unit conversion and unordered-set normalization are not enabled. Do not publish questions requiring these rules.
 
 ## Known risks and limitations
 
@@ -66,13 +63,10 @@
 **Actual spend:** $0 / ₦0.  
 No paid services, upgrades, APIs, domains or packaging have been enabled.
 
-## Last verified commits
+## Last verified commit
 
-- Phase 1 merge: PR #8.
-- Phase 2 merge: PR #9.
-- Phase 3 progress foundation: PR #10, merge commit `53a7b7edd8a2eb4742bfa780d0cd1f4ee36acae3`.
-- Follow-up branch: `phase-3/validated-learning-events`; CI pending.
+`bc56326fc41e099bfbd201045e816f69cf4562eb` — PR #11 merge; CI passed. The learner-player branch is not yet verified.
 
 ## Next single action
 
-Pass CI for the validated question-submission branch, fix any failures, and merge only after the full workflow succeeds.
+Run the full CI workflow for the learner-player branch, fix all failures, and merge only after every check passes.
