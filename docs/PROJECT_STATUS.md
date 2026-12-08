@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-08  
 **Current phase:** Phase 0 — Project Initialization  
-**Status:** IN PROGRESS — repository, baseline documentation, dependency setup, Supabase client configuration and prior local application checks are verified. A detailed database/security design and expanded verification checklist have been prepared on an isolated branch. Initial Vercel deployment and real authentication/database flows remain outstanding.
+**Status:** IN PROGRESS — Phase 0 implementation has advanced on an isolated pull-request branch. Database migrations, initial authentication screens/actions, session-refresh middleware, learner dashboard shell and CI workflow are drafted. These new changes are not yet locally tested; migrations remain unapplied and deployment remains outstanding.
 
 ## Completed and verified
 
@@ -73,3 +73,28 @@ Pushed to `origin/main`. The database-design branch currently contains documenta
 ## Next single action
 
 Review the database/security design and confirm any genuine clinical-governance choices before SQL migration files are generated. Do not apply SQL until the implementation gate is cleared.
+
+
+## Additional Phase 0 implementation prepared on branch `phase-0/database-migrations` — PR #2, not merged
+
+- Added ordered SQL migrations for identity/catalogue, versioned clinical content/review metadata, learner activity/progression, rewards, procedural assessments and clinical error reports.
+- Added baseline RLS policies and protected role lookup; question answer keys have no authenticated grants or learner policy.
+- Seeded the four learner pathways, eight world records and four Foundations Realm regions.
+- Added an auth-user trigger and backfill to create learner profiles.
+- Added a migration runbook with preflight, post-apply and recovery guidance.
+- Added Supabase sign-up/sign-in/sign-out server actions, email-confirmation screen, session-refresh middleware and a server-protected dashboard shell.
+- Replaced the initial placeholder homepage with a responsive NurseQuest landing page and pathway introduction.
+- Added a GitHub Actions CI workflow for npm ci, typecheck, lint, production build and dependency audit.
+- None of these changes have been run locally or against a disposable Supabase database. GitHub Actions has not yet reported a run for this branch.
+- No migrations have been applied to the provisioned Supabase project; no credentials were changed.
+
+## Current outstanding items
+
+- Review and execute migrations against a disposable Supabase project; inspect actual RLS behavior with separate identities before live application.
+- Complete a local clean install, typecheck, lint, build and npm audit on the new branch.
+- Complete auth integration testing, including confirmation and session refresh.
+- Add the trusted server service layer for answer evaluation, reward issuance, progression, content authoring/review/publication and assessor verification.
+- Verify Vercel GitHub integration and deploy on free tier after owner authorization.
+- Complete app shell, onboarding and profile experience; current dashboard is a foundation only.
+
+**Latest verified main commit remains:** `99269a662e9baa330ae1e67a9b9a4769d3a05fb8`. The new branch head is tracked in PR #2 and is not yet merged or runtime-verified.
