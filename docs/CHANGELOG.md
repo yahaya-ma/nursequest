@@ -243,3 +243,14 @@
 - Added a recursive validator that rejects private answer/scoring fields and checks package structure, supported formats, references and review requirements.
 - PR #23 CI passed. Main commit `2333c44b8503de557a4ca79a13c409a8c099c902` passed main CI run `48168820650`, including TypeScript, lint, production build, dependency audit, ordered PostgreSQL migrations, RLS and content draft validation.
 - The package remains draft, unreviewed and unpublished. No private answer keys, live staff roles or live migrations were added.
+
+
+## 2026-12-08 — Complete migration runbook reconciled through migration 015
+
+- Reconciled the migration runbook against the actual repository migration inventory, 001–015.
+- Documented the purpose and exact application order of all fifteen migrations, including the later learning-session, rewards, mastery, spaced-review, clinical-governance and staff-role migrations.
+- Corrected the earlier incomplete instruction that listed only migrations 001–003.
+- Added a live-project preflight, CLI dry-run expectations, post-migration RLS/API verification, owner-controlled first-administrator sequence, content release gate and recovery/evidence requirements.
+- Explicitly recorded that CI uses a disposable PostgreSQL test schema and does not prove live Supabase migration or Auth behavior.
+- Documentation-only change. No live database, user roles, clinical content, private answer keys or production credentials were changed.
+- Pending PR review and CI; no claim of live migration completion.
