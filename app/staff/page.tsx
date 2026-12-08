@@ -116,6 +116,10 @@ export default async function StaffContentPage({
                 <label>Topic IDs (comma-separated)<input name="topicIds" placeholder="Optional topic UUIDs"/></label>
                 <button className="primary-button" type="submit">Create draft quest</button>
               </form>
+              <details className="staff-reference-list">
+                <summary>Available learning topics and IDs</summary>
+                {topics.map((topic)=><p key={topic.id}><strong>{topic.title}</strong><code>{topic.id}</code></p>)}
+              </details>
             </article>
             <article className="staff-card">
               <h3>Create content item</h3>
