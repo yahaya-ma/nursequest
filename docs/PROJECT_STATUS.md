@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-08  
 **Current phase:** Phase 2 — Learning Engine (expanded question player merged); Phase 3 submission/evaluator foundation is merged.  
-**Status:** PRs #8–#14 are merged. PR #14 passed TypeScript, lint, production build, dependency audit and PostgreSQL migration/RLS/submission CI. Main-branch CI for merge commit `cf246b7324b60baa0979683612e3d922744a225f` is still running. No clinical lessons or questions have been authored or published.
+**Status:** PRs #8–#14 are merged. Main commit `cf246b7324b60baa0979683612e3d922744a225f` passed main-branch CI: TypeScript, lint, production build, dependency audit and PostgreSQL migration/RLS/submission tests. No clinical lessons or questions have been authored or published.
 
 ## Completed and verified
 
@@ -68,8 +68,8 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Last verified commit
 
-`cf246b7324b60baa0979683612e3d922744a225f` — PR #14 merge; PR CI passed. Main-branch CI is still running.
+`cf246b7324b60baa0979683612e3d922744a225f` — PR #14 merge; main-branch CI passed.
 
 ## Next single action
 
-Confirm main-branch CI for PR #14 merge commit `cf246b7324b60baa0979683612e3d922744a225f` is green, then begin learning-session and quest-completion lifecycle.
+Implement authenticated learning-session creation/resumption and secure quest completion, with server-validated progression and idempotency tests.
