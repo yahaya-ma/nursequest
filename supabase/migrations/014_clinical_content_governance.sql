@@ -309,6 +309,12 @@ begin
     raise exception 'Only the author can submit their own draft';
   end if;
   if v_status<>'draft' then raise exception 'Only draft content can be submitted for review'; end if;
+  if exists(
+    select 1 from public.content_review_decisions d
+    where d.content_version_id=p_content_version_id
+  ) then
+    raise exception 'Create a new content version after review feedback';
+  end if;
   select count(*) into v_reference_count from public.content_version_references cvr
   where cvr.content_version_id=p_content_version_id;
   if v_reference_count=0 then raise exception 'A clinical reference is required before review'; end if;
