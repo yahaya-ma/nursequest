@@ -225,3 +225,12 @@
 - Added owner-controlled first-administrator bootstrap instructions.
 - PR CI passed TypeScript, lint, production build, dependency audit, ordered PostgreSQL migrations, RLS, clinical governance and staff role tests. Main-branch CI pending.
 - No clinical content or production staff roles created; no live Supabase migrations applied.
+
+
+## 2026-12-08 — First Foundations Realm content draft (PR #23)
+
+- Added the first Purpose of Patient Assessment lesson outline and seven draft questions across MCQ, matching, multiple-select, true/false and ordering.
+- Added NMCN, NCBI Bookshelf/StatPearls and NICE CG50 source metadata with jurisdiction caveats.
+- Kept private answer keys and scoring rules out of the public repository.
+- Added a structural validator and CI step for public draft packages.
+- Draft remains unreviewed and unpublished; qualified Nigerian clinical review is required before database submission and release.
