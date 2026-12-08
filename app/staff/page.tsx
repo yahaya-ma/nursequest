@@ -11,10 +11,19 @@ import {
 type LevelRow={id:string;slug:string;title:string;regions:{title:string}|{title:string}[]|null};
 type QuestRow={id:string;slug:string;title:string;levels:{title:string}|{title:string}[]|null};
 type ItemRow={id:string;slug:string;item_type:string;quests:{title:string}|{title:string}[]|null};
-type VersionRow={id:string;version_number:number;status:string;content_items:{slug:string;item_type:string;quests:{title:string}|{title:string}[]|null}|{slug:string;item_type:string;quests:{title:string}|{title:string}[]|null}[]|null};
+type VersionRow={id:string;version_number:number;status:string;created_by:string|null;content_json:Record<string,unknown>;rationale:string;content_items:{slug:string;item_type:string;quests:{title:string}|{title:string}[]|null}|{slug:string;item_type:string;quests:{title:string}|{title:string}[]|null}[]|null};
 type ReferenceRow={id:string;title:string;issuing_organization:string;jurisdiction:string;source_url:string};
 type TopicRow={id:string;slug:string;title:string};
 type StaffRow={user_id:string;email:string;display_name:string;role:string;granted_at:string};
+type ReviewPacket={
+  content_json:Record<string,unknown>;
+  answer_key:unknown;
+  scoring_rules:unknown;
+  evaluator_version:string|null;
+  rationale?:string;
+  references:{title:string;issuing_organization:string;jurisdiction:string;source_url:string;publication_date:string|null;updated_date:string|null;notes:string}[];
+  required_independent_reviews:number;
+};
 
 function relationTitle(value:{title:string}|{title:string}[]|null|undefined):string {
   if(Array.isArray(value)) return value[0]?.title??"";
@@ -41,7 +50,7 @@ export default async function StaffContentPage({
     supabase.from("levels").select("id,slug,title,regions(title)").eq("publication_status","draft").order("sort_order"),
     supabase.from("quests").select("id,slug,title,levels(title)").eq("publication_status","draft").order("sort_order"),
     supabase.from("content_items").select("id,slug,item_type,quests(title)").order("created_at",{ascending:false}).limit(100),
-    supabase.from("content_versions").select("id,version_number,status,content_items(slug,item_type,quests(title))").in("status",["draft","in_review","reviewed"]).order("created_at",{ascending:false}).limit(100),
+    supabase.from("content_versions").select("id,version_number,status,created_by,content_json,rationale,content_items(slug,item_type,quests(title))").in("status",["draft","in_review","reviewed"]).order("created_at",{ascending:false}).limit(100),
     supabase.from("clinical_references").select("id,title,issuing_organization,jurisdiction,source_url").order("created_at",{ascending:false}).limit(100),
     supabase.from("learning_topics").select("id,slug,title").order("title"),
     roleMap.administrator?supabase.rpc("list_staff_roles"):Promise.resolve({data:[] as StaffRow[],error:null}),
@@ -53,6 +62,16 @@ export default async function StaffContentPage({
   const references=(referencesResult.data??[]) as unknown as ReferenceRow[];
   const topics=(topicsResult.data??[]) as unknown as TopicRow[];
   const staff=(staffResult.data??[]) as unknown as StaffRow[];
+  const reviewableVersions=versions.filter((version)=>version.status==="in_review"&&
+    (!roleMap.clinical_reviewer||version.created_by!==user.id));
+  const reviewPacketResults=await Promise.all(reviewableVersions.map((version)=>
+    supabase.rpc("get_content_review_packet",{p_content_version_id:version.id})
+  ));
+  const reviewPacketMap=new Map<string,ReviewPacket>();
+  reviewableVersions.forEach((version,index)=>{
+    const packet=reviewPacketResults[index].data;
+    if(packet&&typeof packet==="object") reviewPacketMap.set(version.id,packet as unknown as ReviewPacket);
+  });
 
   return (
     <main className="dashboard-shell staff-shell">
@@ -160,10 +179,19 @@ export default async function StaffContentPage({
       {roleMap.clinical_reviewer?<section className="progress-section">
         <div className="section-heading"><div><p className="eyebrow">INDEPENDENT CLINICAL REVIEW</p><h2>Review queue</h2></div></div>
         <div className="staff-table">
-          {versions.filter((version)=>version.status==="in_review").map((version)=>{
+          {reviewableVersions.map((version)=>{
             const item=Array.isArray(version.content_items)?version.content_items[0]:version.content_items;
             return <article className="staff-review-card" key={version.id}>
-              <div><span className="mission-status">IN REVIEW</span><h3>{item?.slug??"Content item"} · v{version.version_number}</h3><p>{item?.item_type} · {relationTitle(item?.quests)}</p><code>{version.id}</code></div>
+              <div><span className="mission-status">IN REVIEW</span><h3>{item?.slug??"Content item"} · v{version.version_number}</h3><p>{item?.item_type} · {relationTitle(item?.quests)}</p><code>{version.id}</code>
+                {reviewPacketMap.has(version.id)?<details className="review-packet">
+                  <summary>Inspect clinical review packet</summary>
+                  <h4>Learner-visible content</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.content_json,null,2)}</pre>
+                  {reviewPacketMap.get(version.id)?.answer_key!==null&&reviewPacketMap.get(version.id)?.answer_key!==undefined?<><h4>Private answer key</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.answer_key,null,2)}</pre><h4>Scoring rules</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.scoring_rules,null,2)}</pre></>:null}
+                  <p>Independent approvals required: {reviewPacketMap.get(version.id)?.required_independent_reviews}</p>
+                  <h4>Clinical references</h4>
+                  {reviewPacketMap.get(version.id)?.references.map((reference,index)=><p key={index}><strong>{reference.title}</strong> · {reference.issuing_organization} · {reference.jurisdiction}<br/><a href={reference.source_url} target="_blank" rel="noreferrer">{reference.source_url}</a></p>)}
+                </details>:<p className="form-error">Review packet unavailable. Authors cannot review their own work.</p>}
+              </div>
               <form action={recordReviewAction} className="staff-form">
                 <input type="hidden" name="versionId" value={version.id}/>
                 <label>Decision<select name="decision" defaultValue="approved"><option value="approved">Approve</option><option value="changes_requested">Request changes</option><option value="rejected">Reject</option></select></label>
@@ -172,7 +200,7 @@ export default async function StaffContentPage({
               </form>
             </article>;
           })}
-          {!versions.some((version)=>version.status==="in_review")?<p className="muted">No versions are awaiting review.</p>:null}
+          {!reviewableVersions.length?<p className="muted">No versions are available for your independent review.</p>:null}
         </div>
       </section>:null}
 
