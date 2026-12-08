@@ -1,5 +1,8 @@
 begin;
 
+-- Every submitted question must belong to an authenticated learning session.
+alter table public.question_attempts alter column session_id set not null;
+
 -- One resumable in-progress session per learner and quest.
 create unique index learning_sessions_one_active_quest_idx
   on public.learning_sessions(user_id, quest_id)
