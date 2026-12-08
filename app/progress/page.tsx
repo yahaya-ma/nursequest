@@ -22,6 +22,9 @@ export default async function ProgressPage() {
     .eq("user_id",user.id).order("assigned_date",{ascending:false}).limit(3);
   const { data: achievements } = await supabase.from("achievement_definitions")
     .select("id,title,description").eq("is_active",true).order("title");
+  const { data: masteryRecords } = await supabase.from("topic_mastery")
+    .select("mastery_score,evidence_count,distinct_item_count,formats_represented,algorithm_version,learning_topics(title)")
+    .eq("user_id",user.id).order("mastery_score",{ascending:false});
   const { data: earnedAchievements } = await supabase.from("user_achievements")
     .select("achievement_id,awarded_at").eq("user_id",user.id);
   const earnedAchievementMap = new Map(
@@ -60,6 +63,19 @@ export default async function ProgressPage() {
             </article>;
           }) : <p className="muted">No missions are available today.</p>}
         </div>
+      </section>
+      <section className="progress-section">
+        <div className="section-heading"><div><p className="eyebrow">KNOWLEDGE RETENTION</p><h2>Topic mastery</h2></div></div>
+        {masteryRecords?.length ? <div className="mission-list">
+          {masteryRecords.map((record,index)=>{
+            const topic = Array.isArray(record.learning_topics) ? record.learning_topics[0] : record.learning_topics;
+            return <article className="mission-card" key={record.algorithm_version + "-" + index}>
+              <h3>{topic?.title ?? "Learning topic"}</h3>
+              <strong>{Math.round(Number(record.mastery_score))}%</strong>
+              <p className="muted">{record.distinct_item_count} distinct questions · {record.formats_represented} formats · {record.evidence_count} first-attempt evidence points</p>
+            </article>;
+          })}
+        </div> : <p className="muted">Topic mastery will appear as clinically reviewed learning content is mapped to topics and you build evidence across different questions and formats.</p>}
       </section>
       <section className="progress-section">
         <div className="section-heading"><div><p className="eyebrow">MILESTONES</p><h2>Achievements</h2></div></div>
