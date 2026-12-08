@@ -36,7 +36,22 @@ The exact fields vary by format. Do not send private answer keys or scoring rule
 }
 ```
 
-For multi-select, matching, ordering, calculation, clinical-case and image-identification formats, the answer shape and normalization rules must be specified and tested for that format before the format is enabled for published content. The current evaluator uses strict PostgreSQL JSONB equality; it does not yet implement partial credit, numeric tolerance, unit conversion, or unordered-set normalization.
+The server evaluator contract is versioned and format-specific:
+
+| Format | Learner response `answer` | Private answer key `answer` | Evaluation |
+| --- | --- | --- | --- |
+| `mcq` | One option ID string | One option ID string | Exact ID match |
+| `true_false` | `"true"` or `"false"` | Same string | Exact boolean-string match |
+| `multiple_select` | Array of option ID strings | Array of option ID strings | Exact set match; order ignored; duplicates rejected |
+| `matching` | Object mapping each left-item ID to a right-item ID | Same mapping | Exact JSON object match; object key order is irrelevant |
+| `ordering` | Array of item IDs in selected order | Array of item IDs in correct order | Exact sequence match; order matters |
+| `calculation` | `{"value": number, "unit": "unit-id"}` | Same shape | Same unit required; absolute numeric tolerance may be configured privately with `scoring_rules.absolute_tolerance` |
+| `clinical_case` | Not enabled | Not enabled | Must receive a separately designed case/sequence evaluator |
+| `image_identification` | Not enabled | Not enabled | Must receive a separately designed image-item evaluator |
+
+Calculation tolerance defaults to zero, must be non-negative and bounded, and is expressed in the same unit as the answer key. No automatic unit conversion is performed. Content authors must normalize the expected value and specify the exact unit. The evaluator currently awards all-or-nothing scores (100 or 0); partial credit is not implemented.
+
+The database submission function rejects malformed format responses and does not enable clinical-case or image-identification scoring merely because those format names exist in the catalogue. Do not publish content in a format until its learner interaction, evaluator, and automated tests are all implemented.
 
 ## Submission
 

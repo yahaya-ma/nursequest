@@ -1,0 +1,80 @@
+-- Runs after migrations and validated_question_submissions.sql.
+\set ON_ERROR_STOP on
+
+WITH q AS (SELECT id FROM public.quests WHERE slug='ci-question-quest'),
+items AS (
+  INSERT INTO public.content_items(quest_id,item_type,slug,sort_order)
+  SELECT q.id,'question',v.slug,v.sort_order
+  FROM q CROSS JOIN (VALUES
+    ('ci-multi-select',2),('ci-matching',3),('ci-ordering',4),('ci-calculation',5)
+  ) AS v(slug,sort_order)
+  RETURNING id,slug
+)
+INSERT INTO public.content_versions(content_item_id,version_number,status,content_json,published_at)
+SELECT id,1,'published',
+  CASE slug
+    WHEN 'ci-multi-select' THEN '{"schema_version":1,"question_format":"multiple_select","prompt":"Select both","options":[{"id":"a","text":"A"},{"id":"b","text":"B"}]}'::jsonb
+    WHEN 'ci-matching' THEN '{"schema_version":1,"question_format":"matching","prompt":"Match pairs"}'::jsonb
+    WHEN 'ci-ordering' THEN '{"schema_version":1,"question_format":"ordering","prompt":"Order steps"}'::jsonb
+    ELSE '{"schema_version":1,"question_format":"calculation","prompt":"Calculate"}'::jsonb
+  END,now()
+FROM items;
+
+INSERT INTO public.question_answer_keys(content_version_id,answer_key,scoring_rules,evaluator_version)
+SELECT cv.id,
+  CASE ci.slug
+    WHEN 'ci-multi-select' THEN '{"answer":["a","b"]}'::jsonb
+    WHEN 'ci-matching' THEN '{"answer":{"hand_hygiene":"before_contact","gloves":"when_indicated"}}'::jsonb
+    WHEN 'ci-ordering' THEN '{"answer":["prepare","perform","document"]}'::jsonb
+    ELSE '{"answer":{"value":2.0,"unit":"mL"}}'::jsonb
+  END,
+  CASE WHEN ci.slug='ci-calculation' THEN '{"absolute_tolerance":0.1}'::jsonb ELSE '{}'::jsonb END,
+  'format-evaluators-v1'
+FROM public.content_items ci
+JOIN public.content_versions cv ON cv.content_item_id=ci.id
+WHERE ci.slug IN ('ci-multi-select','ci-matching','ci-ordering','ci-calculation');
+
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
+
+-- Multiple-select is set-based: option order does not affect correctness.
+SELECT public.submit_question_attempt(
+  (SELECT cv.id FROM public.content_versions cv JOIN public.content_items ci ON ci.id=cv.content_item_id WHERE ci.slug='ci-multi-select'),
+  '{"answer":["b","a"]}'::jsonb,'00000000-0000-4000-8000-000000000201'
+);
+SELECT public.submit_question_attempt(
+  (SELECT cv.id FROM public.content_versions cv JOIN public.content_items ci ON ci.id=cv.content_item_id WHERE ci.slug='ci-matching'),
+  '{"answer":{"gloves":"when_indicated","hand_hygiene":"before_contact"}}'::jsonb,
+  '00000000-0000-4000-8000-000000000202'
+);
+SELECT public.submit_question_attempt(
+  (SELECT cv.id FROM public.content_versions cv JOIN public.content_items ci ON ci.id=cv.content_item_id WHERE ci.slug='ci-ordering'),
+  '{"answer":["prepare","perform","document"]}'::jsonb,'00000000-0000-4000-8000-000000000203'
+);
+SELECT public.submit_question_attempt(
+  (SELECT cv.id FROM public.content_versions cv JOIN public.content_items ci ON ci.id=cv.content_item_id WHERE ci.slug='ci-calculation'),
+  '{"answer":{"value":2.05,"unit":"mL"}}'::jsonb,'00000000-0000-4000-8000-000000000204'
+);
+-- Wrong units must not be silently converted or accepted.
+SELECT public.submit_question_attempt(
+  (SELECT cv.id FROM public.content_versions cv JOIN public.content_items ci ON ci.id=cv.content_item_id WHERE ci.slug='ci-calculation'),
+  '{"answer":{"value":2.0,"unit":"L"}}'::jsonb,'00000000-0000-4000-8000-000000000205'
+);
+RESET ROLE;
+
+DO $$
+DECLARE total_attempts integer; correct_attempts integer; xp_total integer;
+BEGIN
+  SELECT count(*),count(*) FILTER (WHERE is_correct)
+    INTO total_attempts,correct_attempts
+  FROM public.question_attempts
+  WHERE user_id='00000000-0000-4000-8000-000000000001';
+  SELECT coalesce(sum(amount),0) INTO xp_total
+  FROM public.reward_ledger
+  WHERE user_id='00000000-0000-4000-8000-000000000001' AND currency='xp';
+  IF total_attempts<>6 OR correct_attempts<>5 OR xp_total<>52 THEN
+    RAISE EXCEPTION 'Format evaluator tests failed: attempts %, correct %, XP %',
+      total_attempts,correct_attempts,xp_total;
+  END IF;
+END;
+$$;
