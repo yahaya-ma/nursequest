@@ -666,7 +666,9 @@ begin
     learner_id,'xp',5,'spaced_review_completed','spaced_review',v_review_item_id::text,
     'spaced-review-xp:'||p_session_id::text,
     jsonb_build_object('session_id',p_session_id,'correct',v_correct,'interval_days',v_next_interval)
-  ) on conflict(user_id,idempotency_key) do nothing;  select dm.id into v_mission_id
+  ) on conflict(user_id,idempotency_key) do nothing;
+
+  select dm.id into v_mission_id
   from public.daily_missions dm
   where dm.slug='daily-review-one' and dm.is_active;
 
