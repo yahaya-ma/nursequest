@@ -1,8 +1,8 @@
 # Project Status
 
 **Last updated:** 2026-12-08  
-**Current phase:** Phase 3 — Gamification (secure coin rewards, daily mission completion and achievement awarding implemented in PR #17). Phase 2 learner session and quest progression are merged.  
-**Status:** PRs #8–#16 are merged. PR #17 is open; its CI is pending. Main commit `f862253092f427511c97e0877816bbad8ad2a484` passed TypeScript, lint, production build, dependency audit and PostgreSQL migration/RLS/lifecycle tests. No clinical lessons or questions have been authored or published.
+**Current phase:** Phase 3 — Gamification (secure rewards and achievements merged; evidence-based topic mastery and initial review scheduling implemented in PR #18). Phase 2 learner session and quest progression are merged.  
+**Status:** PRs #8–#17 are merged. Main commit `327d6ba3669de37d13302c27426a121dcbeb9675` passed TypeScript, lint, production build, dependency audit and PostgreSQL migration/RLS/gamification tests. PR #18 is open; CI pending. No clinical lessons or questions have been authored or published.
 
 ## Completed and verified
 
@@ -48,8 +48,9 @@
 
 - Merged: progress dashboard, achievement catalogue, daily mission catalogue, idempotent mission assignment and validated question submission with server-side XP.
 - PR #16 merged server-validated quest/level progression and a 10 XP quest-completion bonus, protected by idempotency.
-- PR #17 adds server-side coin rewards for quest completion and supported daily missions, awards achievements from persisted learning events, disables the unsupported spaced-repetition mission until that engine exists, and displays earned/locked achievements plus mission progress. CI is pending.
-- Remaining: mastery and spaced repetition, review mission activation after review engine verification, streak/timezone edge-case tests, and expanded gamification QA.
+- PR #17 merged server-side coin rewards for quest completion and supported daily missions, achievement awards from persisted learning events, suppression of the unsupported review mission, and earned/locked achievement plus mission progress UI. Main CI passed.
+- PR #18 implements first-attempt/diversity-gated topic mastery and first-attempt review scheduling. It deliberately does not yet expose a review-completion flow or reactivate the due-review mission; CI is pending.
+- Remaining: learner-facing due-review sessions and rescheduling after a validated review, streak/timezone edge-case tests, and expanded gamification QA.
 - Format-specific evaluators are implemented for six formats. Multiple-select is order-insensitive with duplicates rejected; matching uses exact key/value mappings; ordering preserves sequence; calculation requires identical explicit units and supports a bounded private absolute tolerance. Partial credit and unit conversion are not implemented. Clinical-case and image-identification are disabled.
 
 ## Known risks and limitations
@@ -70,8 +71,8 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Last verified commit
 
-`f862253092f427511c97e0877816bbad8ad2a484` — PR #16 merge; main-branch CI passed. PR #17 is under CI verification.
+`327d6ba3669de37d13302c27426a121dcbeb9675` — PR #17 merge; main-branch CI passed. PR #18 is under CI verification.
 
 ## Next single action
 
-Verify and merge PR #17 after CI passes; then implement mastery and spaced repetition with evidence thresholds, retention-aware scheduling and anti-repeat safeguards.
+Verify and merge PR #18 after CI passes; then implement the learner-facing due-review session and validated review-rescheduling workflow before reactivating the review mission.
