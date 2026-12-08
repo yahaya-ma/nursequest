@@ -22,7 +22,7 @@ as $$
 declare
   learner_id uuid := (select auth.uid());
   item_id uuid;
-  quest_id uuid;
+  v_quest_id uuid;
   question_format text;
   expected_answer jsonb;
   actual_answer jsonb;
@@ -69,7 +69,7 @@ begin
 
   select ci.id, ci.quest_id, cv.content_json->>'question_format',
          qak.answer_key->'answer', qak.evaluator_version
-    into item_id, quest_id, question_format, expected_answer, evaluator
+    into item_id, v_quest_id, question_format, expected_answer, evaluator
   from public.content_versions cv
   join public.content_items ci on ci.id = cv.content_item_id
   join public.quests q on q.id = ci.quest_id
@@ -100,7 +100,7 @@ begin
     select 1 from public.learning_sessions s
     where s.id = p_session_id
       and s.user_id = learner_id
-      and s.quest_id = quest_id
+      and s.quest_id = v_quest_id
       and s.status = 'in_progress'
   ) then
     raise exception 'Learning session is invalid';
