@@ -228,7 +228,11 @@ create policy "level_progress_read_own" on public.user_level_progress for select
 create policy "topic_mastery_read_own" on public.topic_mastery for select to authenticated using (user_id=(select auth.uid()));
 create policy "spaced_repetition_read_own" on public.spaced_repetition_items for select to authenticated using (user_id=(select auth.uid()));
 create policy "streaks_read_own" on public.user_streaks for select to authenticated using (user_id=(select auth.uid()));
-create policy "missions_read_active" on public.daily_missions for select to authenticated using (is_active);
+create policy "missions_read_active" on public.daily_missions for select to authenticated using (
+  is_active
+  and (active_from is null or active_from <= current_date)
+  and (active_until is null or active_until >= current_date)
+);
 create policy "user_missions_read_own" on public.user_daily_missions for select to authenticated using (user_id=(select auth.uid()));
 create policy "achievements_read_active" on public.achievement_definitions for select to authenticated using (is_active);
 create policy "user_achievements_read_own" on public.user_achievements for select to authenticated using (user_id=(select auth.uid()));
