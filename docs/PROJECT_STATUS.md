@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-08  
 **Current phase:** Phase 0 — Project Initialization  
-**Status:** IN PROGRESS — separate repository, documentation baseline, dependency setup, Supabase client configuration and local application checks are verified. Database design is being prepared on a separate branch. Initial Vercel deployment and real authentication/database flows remain outstanding.
+**Status:** IN PROGRESS — repository, baseline documentation, dependency setup, Supabase client configuration and prior local application checks are verified. A detailed database/security design and expanded verification checklist have been prepared on an isolated branch. Initial Vercel deployment and real authentication/database flows remain outstanding.
 
 ## Completed and verified
 
@@ -30,15 +30,18 @@
 - Inspected the database and confirmed the `public` schema contains no application tables or application migrations.
 - Latest verified `main` commit: `99269a662e9baa330ae1e67a9b9a4769d3a05fb8` — `feat: configure Supabase clients and document setup`.
 
-## In progress
+## Prepared on branch `phase-0/database-design` — not yet merged or runtime-tested
 
-- Database schema and security design are being expanded on branch `phase-0/database-design`. The design is not yet approved and no SQL has been applied.
-- Documentation correction: the earlier Master Blueprint import-gate entry is retained as history and marked superseded by the later import decision.
-- Need to generate and review migration SQL after the schema/security design is approved.
+- Expanded `docs/DATABASE_SCHEMA.md` into a relational and security design covering identity, protected roles, learning catalogue, versioned clinical content, reviews, private answer keys, activity, mastery, rewards, procedural assessments and error reports.
+- Expanded `docs/ARCHITECTURE.md` with application, data and trust boundaries.
+- Expanded `docs/TESTING_CHECKLIST.md` with explicit RLS, cross-user isolation, answer-key protection, reward idempotency and clinical governance tests.
+- Marked the earlier Master Blueprint import-gate decision as superseded while preserving its history.
+- Corrected the stale Phase 0 status statements and recorded the actual Supabase setup.
+- No SQL migrations were generated or applied; no database objects were changed.
 
 ## Outstanding
 
-- Complete database schema/security review, then generate versioned migrations and apply them only after the review gate is cleared.
+- Review the proposed schema/security model, then generate versioned migrations and apply them only after the review gate is cleared.
 - Verify database connectivity through the application.
 - Implement and test real signup, login, logout, session persistence and protected-route behavior.
 - Configure and verify a free-tier Vercel deployment. No NurseQuest deployment has been verified.
@@ -65,8 +68,8 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 ## Last verified code commit
 
 `99269a662e9baa330ae1e67a9b9a4769d3a05fb8` — `feat: configure Supabase clients and document setup`.  
-Pushed to `origin/main`. Database-design branch changes are documentation-only work in progress and have not yet been merged or locally tested.
+Pushed to `origin/main`. The database-design branch currently contains documentation-only commits and has not been merged or locally tested.
 
 ## Next single action
 
-Complete and review the database schema/security design on the working branch. Do not apply SQL until the owner has reviewed the proposed access model and migration plan.
+Review the database/security design and confirm any genuine clinical-governance choices before SQL migration files are generated. Do not apply SQL until the implementation gate is cleared.
