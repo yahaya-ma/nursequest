@@ -112,3 +112,16 @@
 - Added a read-only reward summary view and explicitly retained server-only writes for rewards and progression.
 - Reward awards, streak calculation, mission completion and achievement awards remain unimplemented; zero states are honest and no fake rewards are generated.
 - No live Supabase migrations or paid services; no budget change.
+
+
+## 2026-12-08 — Phase 3 progress foundation merged; validated learning events in progress
+
+- Merged PR #10 after both CI jobs passed: TypeScript, lint, production build, dependency audit and temporary PostgreSQL migration/RLS assertions.
+- Added a server-only question submission function that verifies the question and its full learning path are published, retrieves the private answer key, evaluates the submitted answer and records the attempt.
+- Added a client submission UUID and unique constraint so retrying the same submission returns the original result without duplicate attempts or XP.
+- Added server-calculated XP awards (10 for correct, 2 for incorrect) and local-time streak updates. Clients cannot submit scores or reward amounts.
+- Added supported progress update for the three-distinct-question daily recall mission.
+- Added a draft question content contract separating learner-visible content from private answer keys.
+- Added PostgreSQL CI fixture coverage for evaluation, idempotency, reward totals, streak creation and answer-key access denial.
+- This follow-up branch is not yet CI-verified or merged. No clinical question content has been authored or published.
+- No live Supabase migrations, paid services or budget changes.

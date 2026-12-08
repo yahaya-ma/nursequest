@@ -138,3 +138,9 @@ jobs:
           END;
           $$;
           SQL
+
+      - name: Verify server-evaluated question submissions and idempotent rewards
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/validated_question_submissions.sql

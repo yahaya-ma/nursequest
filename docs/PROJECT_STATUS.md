@@ -1,8 +1,8 @@
 # Project Status
 
 **Last updated:** 2026-12-08  
-**Current phase:** Phase 3 — Gamification and learner progress (in progress)  
-**Status:** Phase 1 is merged. Phase 2 learning-map and curriculum-outline work is merged. Phase 3 introduces a learner progress page, achievement and daily mission catalogues, and timezone-aware daily mission assignment. CI for this branch is pending.
+**Current phase:** Phase 3 — Learning events and gamification (in progress)  
+**Status:** Phases 1 and 2 are merged. The Phase 3 progress dashboard and mission/achievement catalogue are merged in PR #10. A follow-up milestone is implementing server-evaluated question submissions, idempotent XP rewards, timezone-aware streaks and CI coverage. No clinical questions have been authored or published.
 
 ## Completed and verified
 
@@ -13,10 +13,12 @@
 - Public landing page, signup, login, logout, email confirmation callback, session refresh and protected dashboard.
 - Learner onboarding for all four pathways, profile editing and responsive account navigation.
 - Phase 1 merged to main in PR #8.
-- Phase 2 merged to main in PR #9: database-driven worlds/regions map, region detail route, draft level outline and published-level route.
+- Phase 2 merged to main in PR #9: database-driven worlds/regions map, region detail route, twelve draft level outlines and published-level route.
 - Foundations Realm map shell and four regions are published in catalogue; twelve curriculum level outlines remain draft.
-- CI has passed TypeScript, lint, production build, dependency audit and temporary PostgreSQL migration assertions on earlier verified commits.
-- Main includes migrations 001–005 for identity/catalogue, clinical content, progression tables, Foundations map publication and twelve draft level outlines.
+- Phase 3 progress foundation merged to main in PR #10. CI passed TypeScript, lint, production build, dependency audit and temporary PostgreSQL migration/RLS tests.
+- Phase 3 includes a progress page, five achievement definitions, three daily mission definitions, timezone-aware idempotent mission assignment and a read-only reward summary.
+- Migration 008 and the question content contract are under review on `phase-3/validated-learning-events`. The server function evaluates answers against private answer keys, persists attempts, prevents duplicate rewards using client submission IDs, awards server-calculated XP and updates local-day streaks.
+- A PostgreSQL CI fixture tests answer evaluation, retry idempotency, reward amount, streak creation and answer-key access denial. This follow-up branch has not yet passed CI or merged.
 
 ## Phase 0 outstanding — not formally closed
 
@@ -41,19 +43,19 @@
 
 ## Phase 3 progress
 
-- Added a learner progress page showing XP, coins, streak counters, daily missions and achievement catalogue.
-- Added five starter achievement definitions and three daily mission definitions.
-- Added authenticated timezone-aware daily mission assignment. Assignment is idempotent for each learner, mission and local date.
-- Added a read-only reward summary view. Direct client writes to rewards, attempts, progression, streaks and achievement-award tables remain revoked.
-- **Important limitation:** reward awarding, streak calculation, mission completion tracking and achievement awarding are not yet implemented. The page displays zero/empty states until secure learning-event services are built. No client-controlled XP is permitted.
-- CI verification pending for the current Phase 3 branch.
+- Progress dashboard, achievement catalogue, daily mission catalogue and idempotent local-time mission assignment are merged.
+- Secure question submission service is in review: answer keys remain server-only; the database function verifies publication state, evaluates responses, stores attempts, awards XP and updates streaks.
+- Same submission UUID returns the original result and prevents duplicate attempt/reward creation.
+- CI fixture added to test correct answer scoring, XP amount, idempotency, streak creation and answer-key access denial.
+- Remaining: run CI, review/fix any failures, merge only after all checks pass; implement mastery, spaced repetition, full mission/achievement rules and quest completion before calling Phase 3 complete.
+- Strict JSONB answer comparison is the initial evaluator. Partial credit, numeric tolerance, unit conversion and unordered-set normalization are not enabled. Do not publish questions requiring those rules until implemented and tested.
 
 ## Known risks and limitations
 
 - The uploaded master blueprint identifies itself as a consolidated reconstruction; reconcile against a more detailed original if supplied later.
 - Temporary PostgreSQL CI does not prove live Supabase behavior.
 - Clinical content has not yet been authored, clinically reviewed or published.
-- Mastery algorithm and spaced-repetition scheduling need explicit implementation and tests.
+- Mastery algorithm and spaced-repetition scheduling need implementation and tests.
 - Procedural assessments remain separate from gamification and require verified assessor permissions.
 - PWA installation/offline sync is not implemented.
 - No Vercel deployment is verified.
@@ -68,8 +70,9 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 - Phase 1 merge: PR #8.
 - Phase 2 merge: PR #9.
-- Phase 3 branch: `phase-3/progression-gamification`; CI pending.
+- Phase 3 progress foundation: PR #10, merge commit `53a7b7edd8a2eb4742bfa780d0cd1f4ee36acae3`.
+- Follow-up branch: `phase-3/validated-learning-events`; CI pending.
 
 ## Next single action
 
-Pass Phase 3 CI, then implement secure server-validated learning-event recording before enabling XP, streaks, mission completion or achievement awards.
+Pass CI for the validated question-submission branch, fix any failures, and merge only after the full workflow succeeds.
