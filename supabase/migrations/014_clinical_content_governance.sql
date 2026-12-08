@@ -595,8 +595,6 @@ grant execute on function public.record_content_review_decision(uuid,text,text) 
 grant execute on function public.publish_content_version(uuid) to authenticated;
 grant execute on function public.publish_level_bundle(uuid) to authenticated;
 
-commit;
-
 create or replace function public.create_content_item(
   p_quest_id uuid,
   p_slug text,
