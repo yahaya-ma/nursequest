@@ -170,7 +170,7 @@ export default function QuestPlayer({
     choose(item.id, next);
   }
 
-  if (sessionLoading) return <div className="map-preparing"><h2>Preparing your quest…</h2><p>Restoring your learning session.</p></div>;
+  if (sessionLoading) return <div className="map-preparing"><h2>{mode === "review" ? "Preparing your review…" : "Preparing your quest…"}</h2><p>Restoring your learning session.</p></div>;
   if (sessionError && !sessionId) return <div className="map-preparing"><h2>{mode === "review" ? "Review unavailable" : "Quest unavailable"}</h2><p role="alert">{sessionError}</p></div>;
   if (!items.length) {
     return <div className="map-preparing"><h2>Learning content is being prepared.</h2><p>This quest has no published lesson or question items yet.</p></div>;
@@ -178,7 +178,7 @@ export default function QuestPlayer({
 
   return (
     <div className="quest-player">
-      {completionMessage && <div className="answer-feedback correct" role="status"><strong>Quest progress</strong><p>{completionMessage}</p></div>}
+      {completionMessage && <div className="answer-feedback correct" role="status"><strong>{mode === "review" ? "Review complete" : "Quest progress"}</strong><p>{completionMessage}</p></div>}
       {sessionError && <p className="form-error" role="alert">{sessionError}</p>}
       {items.map((item, index) => {
         const content = item.content;
