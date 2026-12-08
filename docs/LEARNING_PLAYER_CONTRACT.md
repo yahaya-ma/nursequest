@@ -17,7 +17,8 @@
 - The learner submits an option ID. The server action validates identifiers and input bounds, confirms the authenticated session, and calls `submit_question_attempt`.
 - Correctness and XP are taken only from the server function response. The browser cannot set score, correctness or rewards.
 - The same question remains locked after a successful response in the current player view. A failed network submission can be retried with a new idempotency UUID.
-- Other formats remain unavailable until their evaluator and user interaction are separately implemented and tested.
+- The database now has tested server evaluators for multiple-select, matching, ordering and calculation. The current browser player still exposes only MCQ and true/false; these new formats remain unavailable in the UI until their input controls and end-to-end interactions are implemented and tested.
+- Clinical-case and image-identification formats remain disabled at the database evaluator level as well as in the player.
 
 ## Explicit limitations
 
