@@ -66,7 +66,26 @@ export default function QuestPlayer({ questId, items }: { questId: string; items
           if (saved) restored[item.id] = saved;
         }
         setResults(restored);
+        const requiredQuestions = items.filter((item) => item.itemType === "question" && item.isRequired);
+        if (requiredQuestions.length > 0 && requiredQuestions.every((item) => Boolean(result.results[item.versionId]))) {
+          completeQuestSession(result.sessionId).then((completion) => {
+            if (!active) return;
+            if (completion.ok) {
+              setCompletionMessage(completion.levelCompleted
+                ? "Quest completed. You have also completed this level."
+                : completion.nextLevelUnlocked
+                  ? "Quest completed. The next level is now unlocked."
+                  : "Quest completed. Your progress has been saved.");
+            } else {
+              setCompletionMessage(completion.error);
+            }
+          });
+        }
       }
+      setSessionLoading(false);
+    }).catch(() => {
+      if (!active) return;
+      setSessionError("We could not restore your learning session. Refresh and try again.");
       setSessionLoading(false);
     });
     return () => { active = false; };
