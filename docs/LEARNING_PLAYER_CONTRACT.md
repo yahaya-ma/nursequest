@@ -26,9 +26,24 @@
 
 ## Explicit limitations
 
-- This milestone does not create learning sessions; the submission RPC supports a null session.
-- It does not mark quests/levels complete, unlock progression, award coins, or complete all daily missions.
+- Authenticated learners create or resume one active session per quest. Every submitted question attempt must belong to that learner-owned, in-progress session.
+- Quest completion requires at least one submitted attempt for every required question's latest published version in the active session. Incorrect answers count as attempts; correctness is feedback, not a completion gate.
+- Completed quests award a fixed 10 XP bonus once per quest. Repeated completion cannot duplicate the reward, and completed quests cannot be replayed for repeat XP.
+- A level completes only when every published quest in that level is complete. The next published level in the same region is then unlocked.
+- The player restores submitted-question feedback when a learner resumes an active session.
 - It does not establish topic mastery or schedule spaced repetition.
 - Clinical cases are not rendered as questions in this initial player.
 - No clinical content is authored or published by this implementation.
 - Game results are learning feedback, not proof of procedural competence.
+
+
+## Session and completion lifecycle (PR #16)
+
+- The quest player starts or resumes a session through the authenticated `start_quest_session` function. A partial unique index allows only one active session per learner and quest.
+- Session creation verifies the published world → region → level → quest path and checks that the previous published level in the region is complete.
+- The question submission RPC now requires a non-null session ID; `question_attempts.session_id` is non-nullable. The database verifies session ownership, quest association and `in_progress` status.
+- The player reloads prior attempts for the resumed session and prevents already-submitted questions from being answered again in that session.
+- Completion is server-validated against all required questions' latest published versions. It does not require correct answers; the learner receives feedback and may review explanations.
+- Quest completion and the 10 XP completion bonus are idempotent. Level completion and the next-level unlock are calculated server-side.
+- Clinical-case and image-identification formats remain disabled. No clinical content is published by this milestone.
+- CI uses temporary PostgreSQL and does not constitute live Supabase verification.
