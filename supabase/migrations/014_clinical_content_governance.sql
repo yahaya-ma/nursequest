@@ -20,7 +20,7 @@ as $$
 declare
   actor_id uuid := (select auth.uid());
   level_status text;
-  quest_id uuid;
+  v_quest_id uuid;
   topic_count integer;
 begin
   if actor_id is null or not public.has_role('content_editor') then
@@ -40,19 +40,19 @@ begin
 
   insert into public.quests(level_id,slug,title,description,quest_type,sort_order,publication_status)
   values(p_level_id,p_slug,p_title,coalesce(p_description,''),p_quest_type,p_sort_order,'draft')
-  returning id into quest_id;
+  returning id into v_quest_id;
 
   if coalesce(cardinality(p_topic_ids),0)>0 then
     insert into public.quest_topics(quest_id,topic_id)
     select quest_id,t.id from public.learning_topics t
     where t.id=any(p_topic_ids)
     on conflict do nothing;
-    select count(*) into topic_count from public.quest_topics qt where qt.quest_id=quest_id;
+    select count(*) into topic_count from public.quest_topics qt where qt.quest_id=v_quest_id;
     if topic_count<>cardinality(p_topic_ids) then
       raise exception 'One or more learning topics are invalid or duplicated';
     end if;
   end if;
-  return quest_id;
+  return v_quest_id;
 end;
 $$;
 
