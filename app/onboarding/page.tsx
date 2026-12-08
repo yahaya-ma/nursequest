@@ -73,7 +73,7 @@ export default async function OnboardingPage({
                   type="radio"
                   name="pathway"
                   value={pathway.value}
-                  defaultChecked={profile?.pathway === pathway.value || (!profile?.pathway && pathway.value === "nursing_student")}
+                  defaultChecked={profile?.pathway === pathway.value}
                   required
                 />
                 <span className="pathway-option-number">{pathway.number}</span>
