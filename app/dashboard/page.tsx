@@ -14,7 +14,16 @@ export default async function DashboardPage() {
     .eq("id", user.id)
     .maybeSingle();
 
+  if (!profile?.onboarding_completed_at) redirect("/onboarding");
+
+  const pathwayTitles: Record<string, string> = {
+    nursing_student: "Nursing Student",
+    intern_nurse: "Intern Nurse",
+    newly_qualified_nurse: "Newly Qualified Nurse",
+    experienced_nurse: "Experienced Nurse",
+  };
   const name = profile?.display_name || user.email?.split("@")[0] || "Learner";
+  const pathwayTitle = profile?.pathway ? pathwayTitles[profile.pathway] ?? "Nursing Learner" : "Nursing Learner";
   return (
     <main className="dashboard-shell">
       <header className="dashboard-header">
@@ -24,7 +33,7 @@ export default async function DashboardPage() {
       <section className="welcome-panel">
         <p className="eyebrow">YOUR LEARNING JOURNEY</p>
         <h1>Welcome, {name}.</h1>
-        <p>Your next challenge starts with strong foundations.</p>
+        <p>{pathwayTitle} · Your next challenge starts with strong foundations.</p>
       </section>
       <section className="world-panel">
         <div>
