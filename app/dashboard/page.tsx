@@ -30,7 +30,7 @@ export default async function DashboardPage() {
     <main className="dashboard-shell">
       <header className="dashboard-header">
         <Link href="/" className="brand-mark">NQ <span>NurseQuest</span></Link>
-        <nav className="dashboard-nav" aria-label="Account navigation"><Link href="/dashboard" aria-current="page">Dashboard</Link><Link href="/profile">Profile</Link><form action={signOut}><button className="text-button" type="submit">Sign out</button></form></nav>
+        <nav className="dashboard-nav" aria-label="Account navigation"><Link href="/dashboard" aria-current="page">Dashboard</Link><Link href="/progress">Progress</Link><Link href="/profile">Profile</Link><form action={signOut}><button className="text-button" type="submit">Sign out</button></form></nav>
       </header>
       <section className="welcome-panel">
         <p className="eyebrow">YOUR LEARNING JOURNEY</p>
