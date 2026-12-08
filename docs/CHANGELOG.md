@@ -16,3 +16,4 @@
 - Added `DEFERRED_INTEGRATIONS.md` for zero-cost feature classifications and reconsideration gates.
 - Updated `PROJECT_STATUS.md` and recorded the source-of-truth import decision.
 - No application feature, paid integration, Supabase project or deployment was added in this documentation milestone.
+- Retained the uploaded original DOCX in `docs/source/` alongside the Markdown working copy.
