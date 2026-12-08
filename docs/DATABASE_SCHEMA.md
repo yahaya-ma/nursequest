@@ -244,3 +244,18 @@ Current reward schedule:
 | Achievement unlocked | 25 coins |
 
 Temporary PostgreSQL CI tests assert the mission state, achievement state, reward totals and idempotency. Migration 011 has not been applied to live Supabase. No coin redemption/store is implemented.
+
+
+## 16. Topic mastery and initial review scheduling (migration 012)
+
+- `refresh_topic_mastery(user_id, topic_id)` is an internal security-definer function. It selects the chronologically first submitted attempt per distinct content item mapped to the topic through `quest_topics`.
+- Mastery algorithm version: `first-attempt-diversity-v1`.
+- Score = first-attempt accuracy × `min(1, distinct_items / 5)` × `min(1, distinct_formats / 2)`. Five unique items and two formats are needed for full evidence weight.
+- Repeated attempts on the same content item cannot increase evidence count or change the first-attempt score.
+- Mastery refresh runs only from trusted server-created question-submission ledger events and only for mapped topics.
+- The first submitted attempt creates one spaced-repetition item per learner/content item: correct → 3-day initial interval; incorrect → 1-day initial interval. Later attempts do not reset the due date.
+- Topic mastery is read through existing own-row RLS. Internal refresh and trigger functions are not executable by authenticated clients.
+- The Progress page shows score and evidence counts when topic mappings and learning attempts exist.
+- This migration establishes initial scheduling only. Learner-facing due-review sessions, validated review attempts and interval rescheduling are still required. The due-review daily mission remains inactive.
+
+Migration 012 and the CI fixture tests are pending CI verification. No live Supabase migration has been applied.
