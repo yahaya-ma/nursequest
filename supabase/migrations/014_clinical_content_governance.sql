@@ -44,7 +44,7 @@ begin
 
   if coalesce(cardinality(p_topic_ids),0)>0 then
     insert into public.quest_topics(quest_id,topic_id)
-    select quest_id,t.id from public.learning_topics t
+    select v_quest_id,t.id from public.learning_topics t
     where t.id=any(p_topic_ids)
     on conflict do nothing;
     select count(*) into topic_count from public.quest_topics qt where qt.quest_id=v_quest_id;
