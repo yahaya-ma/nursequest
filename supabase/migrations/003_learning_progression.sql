@@ -17,6 +17,11 @@ create trigger on_auth_user_created
 after insert on auth.users
 for each row execute function public.handle_new_user();
 
+insert into public.profiles(id, display_name)
+select id, nullif(raw_user_meta_data ->> 'display_name','')
+from auth.users
+on conflict (id) do nothing;
+
 create table public.learning_sessions (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
