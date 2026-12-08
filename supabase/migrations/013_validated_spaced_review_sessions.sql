@@ -29,7 +29,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 begin
   if exists(
     select 1 from public.daily_missions dm
@@ -42,7 +42,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 
 drop trigger if exists user_daily_missions_require_due_review_trigger on public.user_daily_missions;
 create trigger user_daily_missions_require_due_review_trigger
