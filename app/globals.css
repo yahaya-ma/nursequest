@@ -4,15 +4,50 @@
 
 :root {
   color-scheme: light;
-  --background: #f8fafc;
+  --background: #f5f7fa;
   --foreground: #172033;
+  --navy: #17324d;
+  --teal: #2b7a78;
+  --muted: #667085;
 }
-
 * { box-sizing: border-box; }
 html, body { min-height: 100%; }
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: Arial, Helvetica, sans-serif; }
+a { color: inherit; }
+.auth-shell { min-height: 100vh; display: grid; place-items: center; padding: 28px 18px; background: radial-gradient(circle at top right, #e4efee, transparent 42%), var(--background); }
+.auth-card { width: 100%; max-width: 440px; background: white; border: 1px solid #e5eaf0; border-radius: 24px; padding: clamp(24px, 5vw, 42px); box-shadow: 0 18px 55px rgba(23,50,77,.08); }
+.brand-mark { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); font-weight: 800; text-decoration: none; letter-spacing: -.03em; }
+.brand-mark:first-letter { color: var(--teal); }
+.brand-mark span { font-size: 17px; }
+.eyebrow { margin: 34px 0 10px; color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+.auth-card h1, .welcome-panel h1 { margin: 0; color: var(--navy); font-size: clamp(30px, 7vw, 42px); line-height: 1.08; letter-spacing: -.045em; }
+.muted { color: var(--muted); line-height: 1.65; }
+.auth-form { display: grid; gap: 10px; margin-top: 26px; }
+.auth-form label { margin-top: 8px; color: #344054; font-size: 13px; font-weight: 700; }
+.auth-form input { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #d0d5dd; border-radius: 10px; background: white; color: #172033; font: inherit; }
+.auth-form input:focus { outline: 3px solid rgba(43,122,120,.16); border-color: var(--teal); }
+.primary-button { display: inline-flex; justify-content: center; align-items: center; min-height: 50px; margin-top: 14px; padding: 0 20px; border: 0; border-radius: 11px; background: var(--navy); color: white; font-weight: 700; text-decoration: none; cursor: pointer; }
+.primary-button:hover { background: #214766; }
+.button-link { margin-top: 24px; }
+.auth-foot { margin: 24px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
+.auth-foot a { color: var(--teal); font-weight: 700; }
+.form-error { margin: 20px 0 0; padding: 12px; border-radius: 10px; background: #fff1f0; color: #b42318; font-size: 13px; }
+.legal-note { margin: 24px 0 0; color: #98a2b3; font-size: 11px; line-height: 1.5; text-align: center; }
+.dashboard-shell { width: min(100% - 36px, 1080px); margin: 0 auto; padding: 26px 0 60px; }
+.dashboard-header { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 28px; border-bottom: 1px solid #e1e7ee; }
+.text-button { border: 0; background: transparent; color: var(--teal); font-weight: 700; cursor: pointer; }
+.welcome-panel { padding: 48px 0 34px; }
+.welcome-panel .eyebrow, .world-panel .eyebrow { margin-top: 0; }
+.welcome-panel > p:last-child { color: var(--muted); }
+.world-panel { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px; border-radius: 20px; background: var(--navy); color: white; }
+.world-panel h2 { margin: 0; font-size: clamp(23px, 4vw, 32px); }
+.world-panel .eyebrow { color: #9ed5cf; }
+.world-panel .muted { color: #d4e0e9; }
+.coming-pill { flex: 0 0 auto; padding: 9px 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; color: #e7f4f2; font-size: 11px; }
+.region-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 18px; }
+.region-card { padding: 22px; border: 1px solid #e3e9ef; border-radius: 16px; background: white; }
+.region-card span { color: var(--teal); font-size: 12px; font-weight: 800; }
+.region-card h3 { margin: 12px 0 8px; color: var(--navy); font-size: 17px; }
+.region-card p, .dashboard-note { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.dashboard-note { margin-top: 28px; }
+@media (max-width: 640px) { .world-panel { align-items: flex-start; flex-direction: column; } .region-grid { grid-template-columns: 1fr; } }
