@@ -24,6 +24,7 @@ FROM public.content_versions
 WHERE content_item_id=(SELECT id FROM public.content_items WHERE slug='ci-mcq');
 
 CREATE TEMP TABLE ci_session(id uuid);
+GRANT ALL ON ci_session TO authenticated;
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
 INSERT INTO ci_session
