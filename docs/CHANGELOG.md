@@ -125,3 +125,13 @@
 - Added PostgreSQL CI fixture coverage for evaluation, idempotency, reward totals, streak creation and answer-key access denial.
 - This follow-up branch is not yet CI-verified or merged. No clinical question content has been authored or published.
 - No live Supabase migrations, paid services or budget changes.
+
+
+## 2026-12-08 — Initial lesson and question player
+
+- Added authenticated quest route resolving published region, level, quest and content versions only.
+- Added learner-safe content selection from published `content_json`; the learner route never queries private answer keys.
+- Added lesson text rendering and single-answer MCQ/true-false interaction.
+- Added an authenticated server action that calls the server-side evaluator; correctness and XP remain server-derived.
+- Added a learning-player contract documenting supported formats and limitations.
+- No clinical content was authored or published.
