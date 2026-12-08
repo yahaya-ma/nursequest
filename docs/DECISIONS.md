@@ -103,3 +103,16 @@
 **After requested changes/rejection:** Create a new content version. Do not overwrite review history or reuse a version that already has a review decision.
 
 **Status:** Implemented in migration 014 and PR #20; awaiting CI. No clinical content has been authored or published and no live migration has been applied.
+
+
+## 2026-12-08 — Staff workbench and administrator bootstrap
+
+**Decision:** Content workflow actions are exposed through a role-aware staff workbench. The database remains the authority for role checks; UI visibility is convenience only.
+
+**Review packet:** Independent reviewers receive learner-visible content, rationale, private answer key, scoring rules and references through a dedicated security-definer RPC. The RPC rejects an author reviewing their own version. Learners and anonymous users cannot access this packet.
+
+**Role management:** Only administrators can list, grant or revoke staff roles. Active user/role pairs are unique. Role changes are serialized, and the final active administrator cannot be revoked.
+
+**Bootstrap:** The first administrator is inserted by the Supabase project owner in the SQL Editor after the account has signed up and confirmed its email. Subsequent role assignments use the administrator workbench. No role is silently granted by migrations.
+
+**Status:** Implemented in migration 015 and PR #21; awaiting CI. No live migration or role assignment has occurred.
