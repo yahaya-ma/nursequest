@@ -32,7 +32,7 @@ begin
     join public.quest_topics qt on qt.quest_id=ci.quest_id
     where a.user_id=p_user_id and qt.topic_id=p_topic_id
       and a.submitted_at is not null and a.is_correct is not null
-    order by ci.id,a.attempt_number,a.id
+    order by ci.id,a.submitted_at,a.started_at,a.id
   )
   select count(*)::integer,
     count(distinct content_item_id)::integer,
@@ -107,8 +107,8 @@ begin
     join public.content_versions cv on cv.id=a.content_version_id
     where a.user_id=new.user_id and cv.content_item_id=v_content_item_id
       and a.submitted_at is not null and a.id<>new.source_id::uuid
-      and (a.attempt_number,a.id) < (
-        select current_attempt.attempt_number,current_attempt.id
+      and (a.submitted_at,a.started_at,a.id) < (
+        select current_attempt.submitted_at,current_attempt.started_at,current_attempt.id
         from public.question_attempts current_attempt
         where current_attempt.id=new.source_id::uuid
       )
