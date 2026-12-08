@@ -34,23 +34,27 @@ async function runRpc(name:string,args:Record<string,unknown>,success:string) {
   const supabase=await createClient();
   const {data:{user},error:authError}=await supabase.auth.getUser();
   if(authError||!user) back("Sign in to continue.");
-  const {error}=await supabase.rpc(name,args as never);
+  const rpcClient=supabase as unknown as {
+    rpc:(rpcName:string,rpcArgs:Record<string,unknown>)=>Promise<{error:{message:string}|null}>
+  };
+  const {error}=await rpcClient.rpc(name,args);
   if(error) back(error.message);
   back(success,"success");
 }
 
 export async function createQuestAction(formData:FormData) {
-  try {
-    await runRpc("create_content_quest",{
-      p_level_id:field(formData,"levelId"),
-      p_slug:field(formData,"slug"),
-      p_title:field(formData,"title"),
-      p_description:field(formData,"description"),
-      p_quest_type:field(formData,"questType"),
-      p_sort_order:integer(formData,"sortOrder"),
-      p_topic_ids:uuidList(field(formData,"topicIds")),
-    },"Draft quest created.");
-  } catch(error) { back(error instanceof Error?error.message:"Quest could not be created."); }
+  let topics:string[];
+  try { topics=uuidList(field(formData,"topicIds")); }
+  catch(error) { back(error instanceof Error?error.message:"Topic IDs are invalid."); }
+  await runRpc("create_content_quest",{
+    p_level_id:field(formData,"levelId"),
+    p_slug:field(formData,"slug"),
+    p_title:field(formData,"title"),
+    p_description:field(formData,"description"),
+    p_quest_type:field(formData,"questType"),
+    p_sort_order:integer(formData,"sortOrder"),
+    p_topic_ids:topics!,
+  },"Draft quest created.");
 }
 
 export async function createItemAction(formData:FormData) {
@@ -76,20 +80,25 @@ export async function createReferenceAction(formData:FormData) {
 }
 
 export async function createVersionAction(formData:FormData) {
+  let contentJson:unknown;
+  let answerKey:unknown;
+  let scoringRules:unknown;
+  let references:string[];
   try {
-    const content=parseJson(field(formData,"contentJson"),"Learner content",true);
-    const answerKey=parseJson(field(formData,"answerKey"),"Private answer key",false);
-    const scoringRules=parseJson(field(formData,"scoringRules")||"{}","Scoring rules",true);
-    await runRpc("create_content_version",{
-      p_content_item_id:field(formData,"contentItemId"),
-      p_content_json:content,
-      p_rationale:field(formData,"rationale"),
-      p_answer_key:answerKey,
-      p_scoring_rules:scoringRules,
-      p_evaluator_version:field(formData,"evaluatorVersion")||null,
-      p_reference_ids:uuidList(field(formData,"referenceIds")),
-    },"Draft content version created. It still requires independent clinical review.");
-  } catch(error) { back(error instanceof Error?error.message:"Content version could not be created."); }
+    contentJson=parseJson(field(formData,"contentJson"),"Learner content",true);
+    answerKey=parseJson(field(formData,"answerKey"),"Private answer key",false);
+    scoringRules=parseJson(field(formData,"scoringRules")||"{}","Scoring rules",true);
+    references=uuidList(field(formData,"referenceIds"));
+  } catch(error) { back(error instanceof Error?error.message:"Content version details are invalid."); }
+  await runRpc("create_content_version",{
+    p_content_item_id:field(formData,"contentItemId"),
+    p_content_json:contentJson!,
+    p_rationale:field(formData,"rationale"),
+    p_answer_key:answerKey!,
+    p_scoring_rules:scoringRules!,
+    p_evaluator_version:field(formData,"evaluatorVersion")||null,
+    p_reference_ids:references!,
+  },"Draft content version created. It still requires independent clinical review.");
 }
 
 export async function submitForReviewAction(formData:FormData) {
