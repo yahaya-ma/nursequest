@@ -70,7 +70,7 @@ begin
   if actor_id is null or not public.has_role('administrator') then
     raise exception 'Administrator role required';
   end if;
-  if p_user_id is null or p_role not in (
+  if p_user_id is null or p_role is null or p_role not in (
     'content_editor','clinical_reviewer','publisher','assessor','administrator'
   ) then
     raise exception 'Staff role details are invalid';
