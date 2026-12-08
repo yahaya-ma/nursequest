@@ -149,3 +149,14 @@
 **Release gate:** The package is structurally validated but remains unreviewed and unpublished. Qualified independent Nigerian clinical reviewers must verify the lesson, options, rationales, answer keys and jurisdictional fit. AI and automated CI cannot approve or publish it.
 
 **Status:** PR #23 merged; PR and main CI passed. No live migrations, staff roles, answer keys or clinical publication have been applied.
+
+
+## 2026-12-08 — Live migration execution gate
+
+**Decision:** The live migration procedure must apply and verify the complete committed migration sequence 001–015. Applying only 001–003 is incomplete because later application functionality depends on migrations 004–015.
+
+**Safety boundary:** The disposable PostgreSQL CI run verifies migration syntax/order and automated assertions against its test Auth schema. It does not authorize production execution or prove live Supabase Auth/API behavior. Live migration requires project-owner preflight, backup/export, exact project-reference verification, migration-history reconciliation and reviewed CLI dry-run.
+
+**Administrator sequence:** The first administrator is bootstrapped only after all fifteen migrations have been applied and verified. Clinical reviewer/publisher roles are then granted only to appropriately qualified people. AI and CI cannot assign qualifications, approve content or publish clinical content.
+
+**Status:** Runbook reconciliation is documentation-only and pending PR CI. No live migration or role assignment has occurred.
