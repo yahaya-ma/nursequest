@@ -122,7 +122,7 @@ SELECT public.record_content_review_decision(
 RESET ROLE;
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000005',false);
-DO $
+DO $$
 BEGIN
   BEGIN
     PERFORM public.publish_content_version((SELECT id FROM ci_content_workflow_ids WHERE kind='calculation_version'));
