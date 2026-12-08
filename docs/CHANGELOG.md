@@ -28,3 +28,17 @@
 - Committed and pushed as `d020dbe fix: secure PostCSS dependencies and configure linting`.
 - Confirmed the user's local `main` branch tracks `origin/main` and the working tree was clean after the push.
 - No Supabase project, production deployment or learning features were configured or implemented in this milestone.
+
+## 2026-12-08 — Supabase client configuration and verification
+
+- Provisioned a Supabase free-tier project.
+- Installed `@supabase/supabase-js` 2.120.0 and `@supabase/ssr` 0.12.7.
+- Added browser and server Supabase client helpers under `lib/supabase/`.
+- Configured the publishable-key environment variable expected by both helpers.
+- Replaced project-specific credentials in `.env.example` with placeholders.
+- Confirmed `.env.local` is ignored by Git and is not tracked.
+- Verified the Supabase Auth health endpoint using the publishable key: HTTP 200.
+- Inspected the database and confirmed the public schema contains no application tables.
+- Verified TypeScript typecheck, lint and production build successfully.
+- Ran `npm audit`; zero vulnerabilities reported.
+- No application schema migrations, authentication flows or Vercel deployment have been completed.
