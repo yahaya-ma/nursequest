@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-08  
 **Current phase:** Phase 4 — Clinical content and governance. Clinical governance, staff workbench, gamification, mastery, spaced reviews and the first Foundations Realm draft package are implemented.  
-**Status:** PRs #8–#25 are merged. Runbook PR #25 merged as `280299c7e0b25d85c39ce17941cd393d97fd9361`; its PR CI run `48175594134` passed. The latest application main-branch CI recorded before the runbook-only merge was `48168820650`: TypeScript, lint, production build, dependency audit, ordered PostgreSQL migrations, RLS, question submission/evaluator, session lifecycle, gamification, mastery/review, clinical governance, staff roles and public content-draft validation. One seven-question Purpose of Patient Assessment package exists as an unreviewed draft. It has no public answer keys and is not clinically reviewed or published.
+**Status:** PRs #8–#25 are merged. The latest repository main commit `00972739fccc001bcafe9c7cb1985de03848a4af` passed GitHub Actions CI run `48176154790` (run #104): TypeScript, lint, production build, dependency audit, ordered PostgreSQL migrations, RLS/database assertions, staff-role tests and public content-draft validation. On 2026-12-08, all 15 migrations (001–015) were successfully applied to the live NurseQuest Supabase project `siuwpuftfvvsiwsyqzaf`; a subsequent `supabase migration list --remote` showed every version recorded locally and remotely. Live API/RLS and authentication verification remain pending. One seven-question Purpose of Patient Assessment package exists as an unreviewed draft, with no public answer keys; it is not clinically reviewed or published.
 
 ## Completed and verified
 
@@ -24,7 +24,7 @@
 
 ## Phase 0 outstanding — not formally closed
 
-- Live Supabase migrations have not been applied. The reconciled runbook now covers all migrations 001–015 and uses `supabase migration list --remote` plus `supabase db push --dry-run --remote` before any actual push.
+- Live Supabase migrations 001–015 have been applied and confirmed in remote migration history for project `siuwpuftfvvsiwsyqzaf`. The complete migration plan passed CLI dry-run first. Live API/RLS behavior and authentication flows still require verification.
 - Test real signup, email confirmation, login, logout, session persistence and profile operations against live Supabase.
 - Verify RLS using separate learner and staff identities through actual APIs.
 - Create and verify a Vercel free-tier deployment. GitHub integration authorization/repository access remains a user-controlled prerequisite.
@@ -59,7 +59,7 @@
 - The uploaded master blueprint identifies itself as a consolidated reconstruction; reconcile against a more detailed original if supplied later.
 - Temporary PostgreSQL CI does not prove live Supabase behavior.
 - PR #23 adds one seven-question learner-visible draft package for Purpose of Patient Assessment and a structural validator. It is not clinically reviewed or published. PR #20 establishes the database governance workflow; PR #21 adds the staff workbench. Qualified independent Nigerian clinical reviewers are still required.
-- The first administrator role must be bootstrapped by the project owner in the live Supabase SQL Editor after signup. No live roles or migrations have been applied.
+- No live staff roles have been granted. The first administrator must still be bootstrapped by the project owner in the live Supabase SQL Editor after creating and confirming the intended owner account. No clinical reviewer, publisher or assessor roles should be assigned until qualifications and responsibilities are verified.
 - Mastery and spaced-repetition review are implemented; broader retention QA remains.
 - Procedural assessments remain separate from gamification and require verified assessor permissions.
 - PWA installation/offline sync is not implemented.
@@ -73,8 +73,8 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Last verified commit
 
-`280299c7e0b25d85c39ce17941cd393d97fd9361` — PR #25 documentation-only merge; PR CI run `48175594134` passed. Application code is unchanged from main commit `2333c44b8503de557a4ca79a13c409a8c099c902`, whose main-branch CI run `48168820650` passed.
+`00972739fccc001bcafe9c7cb1985de03848a4af` — latest main commit at the time of live migration; GitHub Actions CI run `48176154790` (run #104) passed. Live Supabase migration versions 001–015 were subsequently applied and confirmed remotely on 2026-12-08. The migration operation itself is evidenced by the user's CLI output; live API/RLS checks are not yet verified.
 
 ## Next single action
 
-Run the owner-controlled live Supabase preflight: verify the project reference, inspect remote migration history, and review the dry-run output for all pending migrations. Do not apply migrations until the project target and complete 001–015 plan are confirmed. After successful migration and API/RLS verification, complete the owner-controlled first-administrator bootstrap and assign only appropriately qualified independent clinical reviewers. This is a genuine owner/clinical-governance gate: CI cannot create production roles or perform clinical approval. After that, enter private answer keys through the staff workbench, submit the draft for review, resolve reviewer feedback and publish only after the required human approvals.
+Run read-only live Supabase schema/RLS/seed verification and test signup, email confirmation, login, profile persistence and cross-user isolation through the actual API. Record that no pre-migration backup/export evidence was captured and check available free-tier recovery/export options. Only after those checks, create and confirm the intended owner account, then perform the owner-controlled first-administrator bootstrap. Assign clinical roles only to verified qualified people. This is a genuine owner/clinical-governance gate: CI cannot create production roles or perform clinical approval. Afterward, enter private answer keys through the staff workbench, submit the draft for independent review, resolve reviewer feedback and publish only after required human approvals.
