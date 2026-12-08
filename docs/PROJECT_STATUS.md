@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-08  
 **Current phase:** Phase 4 — Clinical content and governance. Clinical governance, staff workbench, gamification, mastery, spaced reviews and the first Foundations Realm draft package are implemented.  
-**Status:** PRs #8–#23 are merged. Main commit `2333c44b8503de557a4ca79a13c409a8c099c902` passed main-branch CI run `48168820650`: TypeScript, lint, production build, dependency audit, ordered PostgreSQL migrations, RLS, question submission/evaluator, session lifecycle, gamification, mastery/review, clinical governance, staff roles and public content-draft validation. One seven-question Purpose of Patient Assessment package exists as an unreviewed draft. It has no public answer keys and is not clinically reviewed or published.
+**Status:** PRs #8–#25 are merged. Runbook PR #25 merged as `280299c7e0b25d85c39ce17941cd393d97fd9361`; its PR CI run `48175594134` passed. The latest application main-branch CI recorded before the runbook-only merge was `48168820650`: TypeScript, lint, production build, dependency audit, ordered PostgreSQL migrations, RLS, question submission/evaluator, session lifecycle, gamification, mastery/review, clinical governance, staff roles and public content-draft validation. One seven-question Purpose of Patient Assessment package exists as an unreviewed draft. It has no public answer keys and is not clinically reviewed or published.
 
 ## Completed and verified
 
@@ -24,7 +24,7 @@
 
 ## Phase 0 outstanding — not formally closed
 
-- Live Supabase migrations have not been applied.
+- Live Supabase migrations have not been applied. The reconciled runbook now covers all migrations 001–015 and uses `supabase migration list --remote` plus `supabase db push --dry-run --remote` before any actual push.
 - Test real signup, email confirmation, login, logout, session persistence and profile operations against live Supabase.
 - Verify RLS using separate learner and staff identities through actual APIs.
 - Create and verify a Vercel free-tier deployment. GitHub integration authorization/repository access remains a user-controlled prerequisite.
@@ -73,8 +73,8 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Last verified commit
 
-`2333c44b8503de557a4ca79a13c409a8c099c902` — PR #23 merge; main-branch CI run `48168820650` passed.
+`280299c7e0b25d85c39ce17941cd393d97fd9361` — PR #25 documentation-only merge; PR CI run `48175594134` passed. Application code is unchanged from main commit `2333c44b8503de557a4ca79a13c409a8c099c902`, whose main-branch CI run `48168820650` passed.
 
 ## Next single action
 
-Complete the owner-controlled first-administrator bootstrap in the live Supabase project, then assign only appropriately qualified independent clinical reviewers. This is a genuine owner/clinical-governance gate: CI cannot create production roles or perform clinical approval. After that, enter private answer keys through the staff workbench, submit the draft for review, resolve reviewer feedback and publish only after the required human approvals.
+Run the owner-controlled live Supabase preflight: verify the project reference, inspect remote migration history, and review the dry-run output for all pending migrations. Do not apply migrations until the project target and complete 001–015 plan are confirmed. After successful migration and API/RLS verification, complete the owner-controlled first-administrator bootstrap and assign only appropriately qualified independent clinical reviewers. This is a genuine owner/clinical-governance gate: CI cannot create production roles or perform clinical approval. After that, enter private answer keys through the staff workbench, submit the draft for review, resolve reviewer feedback and publish only after the required human approvals.
