@@ -23,6 +23,34 @@ update public.daily_missions
 set mission_definition=mission_definition || '{"rewards":{"coins":5}}'::jsonb
 where slug='daily-review-one';
 
+
+create or replace function public.require_due_review_mission()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+begin
+  if exists(
+    select 1 from public.daily_missions dm
+    where dm.id=new.mission_id and dm.slug='daily-review-one'
+  ) and not exists(
+    select 1 from public.spaced_repetition_items sri
+    where sri.user_id=new.user_id and sri.due_at<=now()
+  ) then
+    return null;
+  end if;
+  return new;
+end;
+$;
+
+drop trigger if exists user_daily_missions_require_due_review_trigger on public.user_daily_missions;
+create trigger user_daily_missions_require_due_review_trigger
+before insert on public.user_daily_missions
+for each row execute function public.require_due_review_mission();
+
+revoke all on function public.require_due_review_mission() from public,anon,authenticated;
+
 create or replace function public.start_quest_session(p_quest_id uuid)
 returns jsonb
 language plpgsql
@@ -591,6 +619,26 @@ begin
 
   if v_correct is null then raise exception 'Submit the review question before completing this review'; end if;
 
+
+  select coalesce(timezone,'Africa/Lagos') into v_timezone
+  from public.profiles where id=learner_id;
+  v_timezone:=coalesce(v_timezone,'Africa/Lagos');
+  begin
+    v_local_date:=(now() at time zone v_timezone)::date;
+  exception when invalid_parameter_value then
+    v_timezone:='Africa/Lagos';
+    v_local_date:=(now() at time zone v_timezone)::date;
+  end;
+
+  -- Assign the review mission while the item is still due.
+  insert into public.user_daily_missions(user_id,mission_id,assigned_date)
+  select learner_id,dm.id,v_local_date
+  from public.daily_missions dm
+  where dm.slug='daily-review-one' and dm.is_active
+    and (dm.active_from is null or dm.active_from<=v_local_date)
+    and (dm.active_until is null or dm.active_until>=v_local_date)
+  on conflict(user_id,mission_id,assigned_date) do nothing;
+
   if v_correct then
     update public.spaced_repetition_items
     set interval_days=least(greatest(interval_days,3)*2,60),
@@ -618,27 +666,7 @@ begin
     learner_id,'xp',5,'spaced_review_completed','spaced_review',v_review_item_id::text,
     'spaced-review-xp:'||p_session_id::text,
     jsonb_build_object('session_id',p_session_id,'correct',v_correct,'interval_days',v_next_interval)
-  ) on conflict(user_id,idempotency_key) do nothing;
-
-  select coalesce(timezone,'Africa/Lagos') into v_timezone
-  from public.profiles where id=learner_id;
-  v_timezone:=coalesce(v_timezone,'Africa/Lagos');
-  begin
-    v_local_date:=(now() at time zone v_timezone)::date;
-  exception when invalid_parameter_value then
-    v_timezone:='Africa/Lagos';
-    v_local_date:=(now() at time zone v_timezone)::date;
-  end;
-
-  insert into public.user_daily_missions(user_id,mission_id,assigned_date)
-  select learner_id,dm.id,v_local_date
-  from public.daily_missions dm
-  where dm.slug='daily-review-one' and dm.is_active
-    and (dm.active_from is null or dm.active_from<=v_local_date)
-    and (dm.active_until is null or dm.active_until>=v_local_date)
-  on conflict(user_id,mission_id,assigned_date) do nothing;
-
-  select dm.id into v_mission_id
+  ) on conflict(user_id,idempotency_key) do nothing;  select dm.id into v_mission_id
   from public.daily_missions dm
   where dm.slug='daily-review-one' and dm.is_active;
 
