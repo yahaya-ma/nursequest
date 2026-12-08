@@ -306,3 +306,11 @@ Migration 014 and governance tests are pending CI verification. No live Supabase
 - Migration 015 does not seed a production administrator or assign any live roles.
 
 Migration 015 and staff-role CI tests are pending verification. No live Supabase migration has been applied.
+
+
+## 20. Staff workbench integration
+
+- The staff workbench reads draft catalogue/content records through staff-only RLS policies.
+- `get_content_review_packet(uuid)` exposes private answer keys and scoring rules only to authorized clinical reviewers, publishers and administrators; it rejects an author reviewing their own version.
+- Staff workbench server actions invoke the role-checked migration 014 and 015 functions. The browser cannot directly write protected content or staff role tables.
+- The first administrator is not seeded. The owner bootstrap process is documented in `STAFF_ROLE_BOOTSTRAP.md`.
