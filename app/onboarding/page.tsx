@@ -58,7 +58,7 @@ export default async function OnboardingPage({
     <main className="auth-shell onboarding-shell">
       <section className="onboarding-card">
         <Link href="/" className="brand-mark">NQ <span>NurseQuest</span></Link>
-        <p className="eyebrow">LET'S SET UP YOUR JOURNEY</p>
+        <p className="eyebrow">LET&apos;S SET UP YOUR JOURNEY</p>
         <h1>Where are you in your nursing journey?</h1>
         <p className="muted">Choose the pathway that best describes your current stage. You can continue learning across the academy as your experience grows.</p>
         {error ? <p className="form-error" role="alert">{error}</p> : null}
