@@ -10,14 +10,21 @@ export type QuestionSubmissionResult =
 
 export async function submitQuestion(
   contentVersionId: string,
-  answer: string,
+  answer: unknown,
   clientSubmissionId: string,
 ): Promise<QuestionSubmissionResult> {
   if (!UUID_PATTERN.test(contentVersionId) || !UUID_PATTERN.test(clientSubmissionId)) {
     return { ok: false, error: "This question could not be submitted. Refresh and try again." };
   }
-  if (typeof answer !== "string" || answer.length < 1 || answer.length > 500) {
-    return { ok: false, error: "Choose an answer before submitting." };
+
+  let serialized: string;
+  try {
+    serialized = JSON.stringify(answer);
+  } catch {
+    return { ok: false, error: "Your answer could not be read. Please try again." };
+  }
+  if (!serialized || serialized.length > 4000 || answer === null || answer === undefined) {
+    return { ok: false, error: "Enter a valid answer before submitting." };
   }
 
   const supabase = await createClient();
