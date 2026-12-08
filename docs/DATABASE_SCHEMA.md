@@ -292,3 +292,17 @@ Migration 013 and review lifecycle tests are pending CI verification. No live Su
 - CI uses synthetic staff identities and fixture content only. No real clinical content is published.
 
 Migration 014 and governance tests are pending CI verification. No live Supabase migration has been applied.
+
+
+## 19. Staff role management (migration 015)
+
+- `list_staff_roles()` is administrator-only and returns active staff role assignments with account email and display name.
+- `grant_staff_role(user_id, role)` is administrator-only and validates the user and allowed role set.
+- `revoke_staff_role(user_id, role)` is administrator-only and preserves history by setting `revoked_at`.
+- A partial unique index enforces one active assignment per user/role. An advisory transaction lock serializes grant/revoke operations.
+- The final active administrator cannot be revoked.
+- Authenticated users cannot directly select or mutate `user_roles`; role management occurs through guarded functions.
+- First-administrator bootstrap is a one-time project-owner SQL Editor operation documented in `STAFF_ROLE_BOOTSTRAP.md`.
+- Migration 015 does not seed a production administrator or assign any live roles.
+
+Migration 015 and staff-role CI tests are pending verification. No live Supabase migration has been applied.
