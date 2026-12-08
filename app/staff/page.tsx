@@ -170,14 +170,14 @@ export default async function StaffContentPage({
         <section className="progress-section">
           <div className="section-heading"><div><p className="eyebrow">DRAFT VERSIONS</p><h2>Submit for review</h2></div></div>
           <div className="staff-table">
-            {versions.filter((version)=>version.status==="draft").map((version)=>{
+            {versions.filter((version)=>version.status==="draft"&&version.created_by===user.id).map((version)=>{
               const item=Array.isArray(version.content_items)?version.content_items[0]:version.content_items;
               return <div className="staff-table-row" key={version.id}>
                 <div><strong>{item?.slug??"Content item"} · v{version.version_number}</strong><p>{item?.item_type} · {relationTitle(item?.quests)}</p><code>{version.id}</code></div>
                 <form action={submitForReviewAction}><input type="hidden" name="versionId" value={version.id}/><button className="secondary-button" type="submit">Submit for clinical review</button></form>
               </div>;
             })}
-            {!versions.some((version)=>version.status==="draft")?<p className="muted">No draft versions waiting for submission.</p>:null}
+            {!versions.some((version)=>version.status==="draft"&&version.created_by===user.id)?<p className="muted">No draft versions waiting for submission.</p>:null}
           </div>
         </section>
       </>:null}
