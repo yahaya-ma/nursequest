@@ -1,6 +1,6 @@
 # Database Migration Runbook
 
-**Status:** Migration set 001–015 is committed and passes the repository's disposable PostgreSQL CI migration suite. **It has not been applied to the live Supabase project.** A passing CI run is not evidence that the production project is migrated or that its existing data is safe to change.
+**Status:** Migrations 001–015 were applied successfully to the live NurseQuest Supabase project `siuwpuftfvvsiwsyqzaf` on 2026-12-08. The subsequent CLI migration list showed all fifteen versions recorded locally and remotely. Live API/RLS and authentication verification remain pending. A pre-migration backup/export is not evidenced in the operation record. The disposable PostgreSQL CI suite is additional evidence, not a substitute for live integration checks.
 
 ## Complete migration inventory
 
@@ -61,6 +61,18 @@ supabase migration list --remote
 ```
 
 Do not run these commands until the local Supabase CLI project configuration has been initialized and `supabase link` has been verified against the exact project reference. The CLI's current target-selection guidance recommends explicit `--remote` when operating on hosted databases; do not rely on an implicit default or deprecated `--linked` flag. Do not put database passwords or service-role keys in source files, shell history, screenshots or chat.
+
+## Live migration execution record — 2026-12-08
+
+- Target: NurseQuest production project `siuwpuftfvvsiwsyqzaf` (Central EU / Frankfurt).
+- Local migration inventory: all fifteen files, 001–015.
+- Remote history before push: no versions recorded.
+- CLI dry-run: listed exactly migrations 001–015 in order; no errors reported.
+- Execution: owner approved the live push; Supabase CLI reported each migration applied and finished successfully.
+- Verification: the subsequent `supabase migration list --remote` showed versions 001–015 in both Local and Remote columns.
+- Backup/export: no pre-migration backup/export evidence was captured in the operation record. Verify available free-tier recovery/export options and document any limitation; do not claim a backup exists.
+- Not yet verified: live schema object inventory, live RLS/API access boundaries, Auth signup/profile trigger behavior, cross-user isolation, and first-administrator bootstrap. No live staff roles were granted; no clinical content was approved or published.
+- CI evidence: GitHub Actions run #104 (`48176154790`) passed before the live push, including disposable PostgreSQL migration/RLS/staff-role tests. CI does not prove live Supabase API behavior.
 
 ## Post-migration verification
 
