@@ -63,7 +63,7 @@ export default function QuestPlayer({ items }: { items: PlayerItem[] }) {
       {items.map((item, index) => {
         const content = item.content;
         const result = results[item.id];
-        const options = content.options ?? [];
+        const options = content.options ?? (content.question_format === "true_false" ? [{ id: "true", text: "True" }, { id: "false", text: "False" }] : []);
         const format = content.question_format;
         return (
           <article className="player-item" key={item.id}>
