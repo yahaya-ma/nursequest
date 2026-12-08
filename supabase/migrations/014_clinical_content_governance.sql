@@ -529,6 +529,79 @@ end;
 $$;
 
 
+create or replace function public.get_content_review_packet(p_content_version_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  actor_id uuid := (select auth.uid());
+  author_id uuid;
+  v_status text;
+  v_item_type text;
+  learner_content jsonb;
+  v_rationale text;
+  private_answer_key jsonb;
+  private_scoring_rules jsonb;
+  evaluator_version text;
+  references_json jsonb;
+begin
+  if actor_id is null or not (
+    public.has_role('clinical_reviewer') or public.has_role('publisher')
+    or public.has_role('administrator')
+  ) then
+    raise exception 'Clinical reviewer or publisher role required';
+  end if;
+
+  select cv.created_by,cv.status,ci.item_type,cv.content_json,cv.rationale
+  into author_id,v_status,v_item_type,learner_content,v_rationale
+  from public.content_versions cv
+  join public.content_items ci on ci.id=cv.content_item_id
+  where cv.id=p_content_version_id;
+
+  if author_id is null then raise exception 'Content version not found'; end if;
+  if public.has_role('clinical_reviewer') and author_id=actor_id then
+    raise exception 'Authors cannot review their own content';
+  end if;
+  if v_status not in ('in_review','reviewed') then
+    raise exception 'Content version is not available for review';
+  end if;
+
+  select qak.answer_key,qak.scoring_rules,qak.evaluator_version
+  into private_answer_key,private_scoring_rules,evaluator_version
+  from public.question_answer_keys qak
+  where qak.content_version_id=p_content_version_id;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'title',cr.title,
+    'issuing_organization',cr.issuing_organization,
+    'jurisdiction',cr.jurisdiction,
+    'source_url',cr.source_url,
+    'publication_date',cr.publication_date,
+    'updated_date',cr.updated_date,
+    'notes',cr.notes
+  ) order by cr.title),'[]'::jsonb)
+  into references_json
+  from public.content_version_references cvr
+  join public.clinical_references cr on cr.id=cvr.clinical_reference_id
+  where cvr.content_version_id=p_content_version_id;
+
+  return jsonb_build_object(
+    'content_version_id',p_content_version_id,
+    'status',v_status,
+    'item_type',v_item_type,
+    'content_json',learner_content,
+    'rationale',v_rationale,
+    'answer_key',private_answer_key,
+    'scoring_rules',private_scoring_rules,
+    'evaluator_version',evaluator_version,
+    'references',references_json,
+    'required_independent_reviews',public.content_required_review_count(p_content_version_id)
+  );
+end;
+$;
+
 -- Staff need to inspect draft catalogue records while learners see published paths only.
 drop policy if exists worlds_staff_read on public.worlds;
 create policy worlds_staff_read on public.worlds
@@ -577,6 +650,7 @@ for select to authenticated using (
   )
 );
 
+revoke all on function public.get_content_review_packet(uuid) from public,anon;
 revoke all on function public.create_content_quest(uuid,text,text,text,text,integer,uuid[]) from public,anon;
 revoke all on function public.create_content_item(uuid,text,text,integer,boolean) from public,anon;
 revoke all on function public.create_clinical_reference(text,text,text,text,date,date,text) from public,anon;
@@ -586,6 +660,7 @@ revoke all on function public.record_content_review_decision(uuid,text,text) fro
 revoke all on function public.publish_content_version(uuid) from public,anon;
 revoke all on function public.publish_level_bundle(uuid) from public,anon;
 
+grant execute on function public.get_content_review_packet(uuid) to authenticated;
 grant execute on function public.create_content_quest(uuid,text,text,text,text,integer,uuid[]) to authenticated;
 grant execute on function public.create_content_item(uuid,text,text,integer,boolean) to authenticated;
 grant execute on function public.create_clinical_reference(text,text,text,text,date,date,text) to authenticated;
