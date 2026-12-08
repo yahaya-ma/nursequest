@@ -1,0 +1,223 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { signOut } from "@/app/auth/actions";
+import {
+  createQuestAction,createItemAction,createReferenceAction,createVersionAction,
+  submitForReviewAction,recordReviewAction,publishVersionAction,publishLevelAction,
+  grantRoleAction,revokeRoleAction,
+} from "./actions";
+
+type LevelRow={id:string;slug:string;title:string;regions:{title:string}|{title:string}[]|null};
+type QuestRow={id:string;slug:string;title:string;levels:{title:string}|{title:string}[]|null};
+type ItemRow={id:string;slug:string;item_type:string;quests:{title:string}|{title:string}[]|null};
+type VersionRow={id:string;version_number:number;status:string;content_items:{slug:string;item_type:string;quests:{title:string}|{title:string}[]|null}|{slug:string;item_type:string;quests:{title:string}|{title:string}[]|null}[]|null};
+type ReferenceRow={id:string;title:string;issuing_organization:string;jurisdiction:string;source_url:string};
+type TopicRow={id:string;slug:string;title:string};
+type StaffRow={user_id:string;email:string;display_name:string;role:string;granted_at:string};
+
+function relationTitle(value:{title:string}|{title:string}[]|null|undefined):string {
+  if(Array.isArray(value)) return value[0]?.title??"";
+  return value?.title??"";
+}
+
+export default async function StaffContentPage({
+  searchParams,
+}:{
+  searchParams:Promise<{success?:string;error?:string}>
+}) {
+  const {success,error}=await searchParams;
+  const supabase=await createClient();
+  const {data:{user}}=await supabase.auth.getUser();
+  if(!user) redirect("/login");
+
+  const roles=["content_editor","clinical_reviewer","publisher","administrator"] as const;
+  const roleResults=await Promise.all(roles.map((role)=>supabase.rpc("has_role",{required_role:role})));
+  const roleMap=Object.fromEntries(roles.map((role,index)=>[role,roleResults[index].data===true]));
+  const isStaff=Object.values(roleMap).some(Boolean);
+  if(!isStaff) redirect("/dashboard");
+
+  const [levelsResult,questsResult,itemsResult,versionsResult,referencesResult,topicsResult,staffResult]=await Promise.all([
+    supabase.from("levels").select("id,slug,title,regions(title)").eq("publication_status","draft").order("sort_order"),
+    supabase.from("quests").select("id,slug,title,levels(title)").eq("publication_status","draft").order("sort_order"),
+    supabase.from("content_items").select("id,slug,item_type,quests(title)").order("created_at",{ascending:false}).limit(100),
+    supabase.from("content_versions").select("id,version_number,status,content_items(slug,item_type,quests(title))").in("status",["draft","in_review","reviewed"]).order("created_at",{ascending:false}).limit(100),
+    supabase.from("clinical_references").select("id,title,issuing_organization,jurisdiction,source_url").order("created_at",{ascending:false}).limit(100),
+    supabase.from("learning_topics").select("id,slug,title").order("title"),
+    roleMap.administrator?supabase.rpc("list_staff_roles"):Promise.resolve({data:[] as StaffRow[],error:null}),
+  ]);
+  const levels=(levelsResult.data??[]) as unknown as LevelRow[];
+  const quests=(questsResult.data??[]) as unknown as QuestRow[];
+  const items=(itemsResult.data??[]) as unknown as ItemRow[];
+  const versions=(versionsResult.data??[]) as unknown as VersionRow[];
+  const references=(referencesResult.data??[]) as unknown as ReferenceRow[];
+  const topics=(topicsResult.data??[]) as unknown as TopicRow[];
+  const staff=(staffResult.data??[]) as unknown as StaffRow[];
+
+  return (
+    <main className="dashboard-shell staff-shell">
+      <header className="dashboard-header">
+        <Link href="/" className="brand-mark">NQ <span>NurseQuest</span></Link>
+        <nav className="dashboard-nav" aria-label="Staff navigation">
+          <Link href="/dashboard">Learner dashboard</Link><Link href="/staff" aria-current="page">Content workbench</Link>
+          <form action={signOut}><button className="text-button" type="submit">Sign out</button></form>
+        </nav>
+      </header>
+      <section className="map-intro">
+        <p className="eyebrow">CONTROLLED CONTENT PIPELINE</p>
+        <h1>Clinical content workbench</h1>
+        <p className="muted">Draft, review and publish nursing education through separate permissions. Automated checks do not replace clinical judgment.</p>
+      </section>
+      {success?<p className="form-success" role="status">{success}</p>:null}
+      {error?<p className="form-error" role="alert">{error}</p>:null}
+
+      <section className="staff-role-strip" aria-label="Your active staff roles">
+        {roles.filter((role)=>roleMap[role]).map((role)=><span className="staff-role-pill" key={role}>{role.replaceAll("_"," ")}</span>)}
+      </section>
+
+      {roleMap.content_editor?<>
+        <section className="progress-section">
+          <div className="section-heading"><div><p className="eyebrow">CONTENT EDITOR</p><h2>Build a draft quest</h2></div></div>
+          <div className="staff-grid">
+            <article className="staff-card">
+              <h3>Create quest</h3>
+              <form action={createQuestAction} className="staff-form">
+                <label>Draft level<select name="levelId" required defaultValue=""><option value="" disabled>Select a level</option>{levels.map((level)=><option value={level.id} key={level.id}>{level.title} · {relationTitle(level.regions)}</option>)}</select></label>
+                <label>Quest slug<input name="slug" placeholder="patient-assessment-intro" pattern="[a-z0-9]+(-[a-z0-9]+)*" required/></label>
+                <label>Quest title<input name="title" minLength={3} maxLength={160} required/></label>
+                <label>Description<textarea name="description" rows={2}/></label>
+                <label>Quest type<select name="questType" defaultValue="lesson"><option value="lesson">Lesson</option><option value="practice">Practice</option><option value="case">Case</option><option value="boss_battle">Boss battle</option><option value="review">Review</option></select></label>
+                <label>Sort order<input name="sortOrder" type="number" min={1} required/></label>
+                <label>Topic IDs (comma-separated)<input name="topicIds" placeholder="Optional topic UUIDs"/></label>
+                <button className="primary-button" type="submit">Create draft quest</button>
+              </form>
+            </article>
+            <article className="staff-card">
+              <h3>Create content item</h3>
+              <form action={createItemAction} className="staff-form">
+                <label>Draft quest<select name="questId" required defaultValue=""><option value="" disabled>Select a quest</option>{quests.map((quest)=><option value={quest.id} key={quest.id}>{quest.title} · {relationTitle(quest.levels)}</option>)}</select></label>
+                <label>Item slug<input name="slug" placeholder="assessment-purpose-lesson" pattern="[a-z0-9]+(-[a-z0-9]+)*" required/></label>
+                <label>Item type<select name="itemType" defaultValue="question"><option value="lesson">Lesson</option><option value="question">Question</option></select></label>
+                <label>Sort order<input name="sortOrder" type="number" min={1} required/></label>
+                <label className="staff-checkbox"><input name="isRequired" type="checkbox" defaultChecked/> Required for quest completion</label>
+                <button className="primary-button" type="submit">Create content item</button>
+              </form>
+            </article>
+            <article className="staff-card">
+              <h3>Register clinical reference</h3>
+              <form action={createReferenceAction} className="staff-form">
+                <label>Reference title<input name="title" minLength={5} required/></label>
+                <label>Issuing organization<input name="organization" required/></label>
+                <label>Jurisdiction<input name="jurisdiction" placeholder="Nigeria / International" required/></label>
+                <label>HTTPS source URL<input name="sourceUrl" type="url" placeholder="https://" required/></label>
+                <label>Publication date<input name="publicationDate" type="date"/></label>
+                <label>Last updated<input name="updatedDate" type="date"/></label>
+                <label>Notes<textarea name="notes" rows={2}/></label>
+                <button className="primary-button" type="submit">Register reference</button>
+              </form>
+            </article>
+            <article className="staff-card staff-card-wide">
+              <h3>Create versioned lesson or question</h3>
+              <p className="muted">Question answer keys are stored privately. Use the current supported question formats and include a rationale.</p>
+              <form action={createVersionAction} className="staff-form staff-form-two">
+                <label>Content item<select name="contentItemId" required defaultValue=""><option value="" disabled>Select an item</option>{items.map((item)=><option value={item.id} key={item.id}>{item.slug} · {item.item_type} · {relationTitle(item.quests)}</option>)}</select></label>
+                <label>Evaluator version<input name="evaluatorVersion" placeholder="format-evaluators-v1 (questions only)"/></label>
+                <label className="staff-full">Learner-visible content JSON<textarea name="contentJson" rows={9} required placeholder={'{"schema_version":1,"question_format":"mcq","prompt":"...","options":[{"id":"a","text":"..."},{"id":"b","text":"..."}],"explanation":"..."}'}/></label>
+                <label>Private answer key JSON<textarea name="answerKey" rows={4} placeholder={'{"answer":"a"}'}/></label>
+                <label>Private scoring rules JSON<textarea name="scoringRules" rows={4} defaultValue="{}"/></label>
+                <label className="staff-full">Clinical rationale<textarea name="rationale" rows={3} minLength={10} required/></label>
+                <label className="staff-full">Clinical reference UUIDs (comma-separated)<input name="referenceIds" placeholder="Reference IDs from the list below" required/></label>
+                <button className="primary-button staff-full" type="submit">Save draft version</button>
+              </form>
+            </article>
+          </div>
+        </section>
+        <section className="progress-section">
+          <div className="section-heading"><div><p className="eyebrow">REGISTERED SOURCES</p><h2>Clinical references</h2></div></div>
+          <div className="staff-table">
+            {references.map((reference)=><div className="staff-table-row" key={reference.id}>
+              <div><strong>{reference.title}</strong><p>{reference.issuing_organization} · {reference.jurisdiction}</p><a href={reference.source_url} target="_blank" rel="noreferrer">{reference.source_url}</a></div>
+              <code>{reference.id}</code>
+            </div>)}
+            {!references.length?<p className="muted">No clinical references registered yet.</p>:null}
+          </div>
+        </section>
+        <section className="progress-section">
+          <div className="section-heading"><div><p className="eyebrow">DRAFT VERSIONS</p><h2>Submit for review</h2></div></div>
+          <div className="staff-table">
+            {versions.filter((version)=>version.status==="draft").map((version)=>{
+              const item=Array.isArray(version.content_items)?version.content_items[0]:version.content_items;
+              return <div className="staff-table-row" key={version.id}>
+                <div><strong>{item?.slug??"Content item"} · v{version.version_number}</strong><p>{item?.item_type} · {relationTitle(item?.quests)}</p><code>{version.id}</code></div>
+                <form action={submitForReviewAction}><input type="hidden" name="versionId" value={version.id}/><button className="secondary-button" type="submit">Submit for clinical review</button></form>
+              </div>;
+            })}
+            {!versions.some((version)=>version.status==="draft")?<p className="muted">No draft versions waiting for submission.</p>:null}
+          </div>
+        </section>
+      </>:null}
+
+      {roleMap.clinical_reviewer?<section className="progress-section">
+        <div className="section-heading"><div><p className="eyebrow">INDEPENDENT CLINICAL REVIEW</p><h2>Review queue</h2></div></div>
+        <div className="staff-table">
+          {versions.filter((version)=>version.status==="in_review").map((version)=>{
+            const item=Array.isArray(version.content_items)?version.content_items[0]:version.content_items;
+            return <article className="staff-review-card" key={version.id}>
+              <div><span className="mission-status">IN REVIEW</span><h3>{item?.slug??"Content item"} · v{version.version_number}</h3><p>{item?.item_type} · {relationTitle(item?.quests)}</p><code>{version.id}</code></div>
+              <form action={recordReviewAction} className="staff-form">
+                <input type="hidden" name="versionId" value={version.id}/>
+                <label>Decision<select name="decision" defaultValue="approved"><option value="approved">Approve</option><option value="changes_requested">Request changes</option><option value="rejected">Reject</option></select></label>
+                <label>Review notes<textarea name="reviewNotes" rows={3} required minLength={5}/></label>
+                <button className="primary-button" type="submit">Record independent decision</button>
+              </form>
+            </article>;
+          })}
+          {!versions.some((version)=>version.status==="in_review")?<p className="muted">No versions are awaiting review.</p>:null}
+        </div>
+      </section>:null}
+
+      {roleMap.publisher||roleMap.administrator?<section className="progress-section">
+        <div className="section-heading"><div><p className="eyebrow">PUBLISHER</p><h2>Reviewed versions</h2></div></div>
+        <div className="staff-table">
+          {versions.filter((version)=>version.status==="reviewed").map((version)=>{
+            const item=Array.isArray(version.content_items)?version.content_items[0]:version.content_items;
+            return <div className="staff-table-row" key={version.id}>
+              <div><strong>{item?.slug??"Content item"} · v{version.version_number}</strong><p>{item?.item_type} · {relationTitle(item?.quests)}</p><code>{version.id}</code></div>
+              <form action={publishVersionAction}><input type="hidden" name="versionId" value={version.id}/><button className="primary-button" type="submit">Publish version</button></form>
+            </div>;
+          })}
+          {!versions.some((version)=>version.status==="reviewed")?<p className="muted">No versions have completed independent review.</p>:null}
+        </div>
+        <article className="staff-card staff-card-wide">
+          <h3>Publish a level bundle</h3>
+          <p className="muted">The database checks that every quest has content, a required question, a published latest version and a private answer key before release.</p>
+          <form action={publishLevelAction} className="staff-form">
+            <label>Draft level<select name="levelId" required defaultValue=""><option value="" disabled>Select a level</option>{levels.map((level)=><option value={level.id} key={level.id}>{level.title} · {relationTitle(level.regions)}</option>)}</select></label>
+            <button className="primary-button" type="submit">Publish complete level bundle</button>
+          </form>
+        </article>
+      </section>:null}
+
+      {roleMap.administrator?<section className="progress-section">
+        <div className="section-heading"><div><p className="eyebrow">ADMINISTRATOR</p><h2>Staff access</h2></div></div>
+        <article className="staff-card">
+          <h3>Grant a staff role</h3>
+          <form action={grantRoleAction} className="staff-form">
+            <label>User UUID<input name="userId" required placeholder="Supabase auth user UUID"/></label>
+            <label>Role<select name="role" defaultValue="content_editor"><option value="content_editor">Content editor</option><option value="clinical_reviewer">Clinical reviewer</option><option value="publisher">Publisher</option><option value="assessor">Assessor</option><option value="administrator">Administrator</option></select></label>
+            <button className="primary-button" type="submit">Grant role</button>
+          </form>
+        </article>
+        <div className="staff-table">
+          {staff.map((member,index)=><div className="staff-table-row" key={member.user_id+member.role+index}>
+            <div><strong>{member.display_name||member.email}</strong><p>{member.email} · {member.role.replaceAll("_"," ")}</p><code>{member.user_id}</code></div>
+            <form action={revokeRoleAction}><input type="hidden" name="userId" value={member.user_id}/><input type="hidden" name="role" value={member.role}/><button className="secondary-button" type="submit">Revoke role</button></form>
+          </div>)}
+          {!staff.length?<p className="muted">No staff roles have been granted.</p>:null}
+        </div>
+      </section>:null}
+
+      <p className="legal-note">Clinical publication requires qualified independent human review. Automated checks and AI assistance do not establish clinical correctness or authorize publication.</p>
+    </main>
+  );
+}
