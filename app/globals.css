@@ -189,3 +189,27 @@ a { color: inherit; }
 .achievement-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
 .achievement-card > span { color:var(--teal); font-size:20px; }
 @media(max-width:760px) { .progress-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .mission-list,.achievement-grid { grid-template-columns:1fr; } }
+
+
+/* Phase 2: learner lesson and question player */
+.quest-list { display:grid; gap:12px; }
+.quest-list > h2 { color:var(--navy); font-size:22px; }
+.quest-player { display:grid; gap:16px; }
+.player-item { padding:clamp(20px,4vw,30px); border:1px solid #e1e7ee; border-radius:16px; background:#fff; }
+.player-item h2 { margin:12px 0; color:var(--navy); font-size:clamp(19px,3vw,25px); line-height:1.35; }
+.player-body,.lesson-section p { color:#475467; font-size:14px; line-height:1.8; white-space:pre-line; }
+.lesson-section { margin-top:22px; }
+.lesson-section h3 { margin:0 0 8px; color:var(--navy); font-size:17px; }
+.question-options { display:grid; gap:10px; margin:22px 0 8px; padding:0; border:0; }
+.question-option { display:flex; align-items:flex-start; gap:12px; padding:15px; border:1px solid #dfe6ed; border-radius:12px; cursor:pointer; color:#344054; font-size:14px; line-height:1.5; }
+.question-option.selected { border-color:var(--teal); background:#f0f7f6; }
+.question-option input { margin-top:3px; accent-color:var(--teal); }
+.answer-feedback { margin-top:18px; padding:16px; border-radius:12px; }
+.answer-feedback.correct { background:#ecfdf3; color:#027a48; }
+.answer-feedback.incorrect { background:#fff7ed; color:#9a3412; }
+.answer-feedback p { font-size:13px; line-height:1.65; }
+.answer-feedback span { font-size:12px; font-weight:800; }
+.player-limitation { padding:14px; border-radius:10px; background:#f2f4f7; color:#475467; font-size:13px; line-height:1.6; }
+.player-safety-note { color:#667085; font-size:11px; line-height:1.6; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media(max-width:640px) { .dashboard-header { align-items:flex-start; flex-direction:column; gap:16px; } .dashboard-nav { flex-wrap:wrap; } }
