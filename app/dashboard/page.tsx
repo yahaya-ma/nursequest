@@ -24,6 +24,8 @@ export default async function DashboardPage() {
   };
   const name = profile?.display_name || user.email?.split("@")[0] || "Learner";
   const pathwayTitle = profile?.pathway ? pathwayTitles[profile.pathway] ?? "Nursing Learner" : "Nursing Learner";
+  const { data: featuredWorld } = await supabase.from("worlds").select("id,title,description").eq("slug","foundations-realm").eq("publication_status","published").maybeSingle();
+  const { data: featuredRegions } = featuredWorld ? await supabase.from("regions").select("id,title,slug").eq("world_id",featuredWorld.id).eq("publication_status","published").order("sort_order") : { data: [] };
   return (
     <main className="dashboard-shell">
       <header className="dashboard-header">
@@ -37,24 +39,22 @@ export default async function DashboardPage() {
       </section>
       <section className="world-panel">
         <div>
-          <p className="eyebrow">WORLD 01 · BEGIN HERE</p>
-          <h2>The Foundations Realm</h2>
-          <p className="muted">Build the knowledge behind safe, confident nursing practice.</p>
+          <p className="eyebrow">YOUR FIRST WORLD</p>
+          <h2>{featuredWorld?.title ?? "The Foundations Realm"}</h2>
+          <p className="muted">{featuredWorld?.description || "Build the knowledge behind safe, confident nursing practice."}</p>
         </div>
-        <span className="coming-pill">Learning content in preparation</span>
+        <Link className="world-action" href="/worlds">Open learning map <span aria-hidden="true">→</span></Link>
       </section>
-      <div className="region-grid">
-        {[
-          ["01","Vital Signs and Patient Assessment"],
-          ["02","Infection Prevention and Control"],
-          ["03","Basic Nursing Procedures"],
-          ["04","Medication Safety Fundamentals"],
-        ].map(([number,title]) => (
-          <article className="region-card" key={number}>
-            <span>{number}</span><h3>{title}</h3><p>Content is being clinically prepared.</p>
-          </article>
-        ))}
-      </div>
+      <section className="dashboard-regions" aria-labelledby="regions-heading">
+        <div className="section-heading"><div><p className="eyebrow">YOUR STARTING POINT</p><h2 id="regions-heading">Foundations regions</h2></div><Link href="/worlds">View learning map</Link></div>
+        <div className="region-grid">
+          {featuredRegions?.length ? featuredRegions.map((region, index) => (
+            <Link className="region-card region-card-link" href={`/regions/${region.slug}`} key={region.id}>
+              <span>{String(index + 1).padStart(2,"0")}</span><h3>{region.title}</h3><p>Open region overview</p>
+            </Link>
+          )) : <article className="region-card"><h3>Learning map is being prepared</h3><p>Published regions will appear here when available.</p></article>}
+        </div>
+      </section>
       <p className="dashboard-note">Your learning scores will never be presented as proof of clinical competence.</p>
     </main>
   );

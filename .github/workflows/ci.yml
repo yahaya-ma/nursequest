@@ -100,6 +100,15 @@ jobs:
             IF (SELECT count(*) FROM public.regions) <> 4 THEN
               RAISE EXCEPTION 'Expected four Foundations Realm regions';
             END IF;
+            IF (SELECT count(*) FROM public.levels) <> 12 THEN
+              RAISE EXCEPTION 'Expected twelve draft Foundations Realm levels';
+            END IF;
+            IF EXISTS (SELECT 1 FROM public.levels WHERE publication_status <> 'draft') THEN
+              RAISE EXCEPTION 'Curriculum outline levels must remain draft until clinically reviewed';
+            END IF;
+            IF (SELECT publication_status FROM public.worlds WHERE slug='foundations-realm') <> 'published' THEN
+              RAISE EXCEPTION 'Foundations Realm map shell should be published';
+            END IF;
             IF EXISTS (
               SELECT 1 FROM pg_class c
               JOIN pg_namespace n ON n.oid = c.relnamespace
