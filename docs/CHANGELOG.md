@@ -215,3 +215,13 @@
 - Added an owner-controlled first-administrator bootstrap guide. Live roles are not assigned by CI or by migration.
 - Added CI tests for role grant/revoke permissions and final-administrator protection. CI pending.
 - No real clinical content authored or published; no live Supabase migration applied.
+
+
+## 2026-12-08 — Staff content workbench and role administration merged (PR #21)
+
+- Merged role-aware staff workbench for draft quest/item/version authoring, clinical reference registration, review submission, reviewer decisions and publisher release.
+- Reviewers can inspect a private packet with learner content, rationale, answer key, scoring rules and references. Authors and reviewers who already decided are excluded from the review queue.
+- Added administrator-only role listing/grant/revoke, unique active role constraints, serialized changes and final-administrator protection.
+- Added owner-controlled first-administrator bootstrap instructions.
+- PR CI passed TypeScript, lint, production build, dependency audit, ordered PostgreSQL migrations, RLS, clinical governance and staff role tests. Main-branch CI pending.
+- No clinical content or production staff roles created; no live Supabase migrations applied.
