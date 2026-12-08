@@ -40,3 +40,14 @@
 **Decision:** Separate learner-editable profile data from protected authorization roles; separate learner-readable question content from private answer keys; preserve immutable reviewed/published clinical content versions; use append-only reward events and server-validated progression; keep formal procedural assessments distinct from game progress.  
 **Status:** Design baseline documented in `DATABASE_SCHEMA.md`; SQL generation and application remain gated on review.  
 **Reason:** Minimize privilege escalation, answer leakage, reward manipulation and loss of clinical review history.
+
+
+## 2026-12-08 — Quest completion criteria and progression rewards
+
+**Decision:** A quest completes when the learner has submitted at least one attempt for every required question's latest published version within their authenticated quest session. An incorrect response still counts as an attempt; correctness is learning feedback, not a progression gate. A completed quest awards 10 XP once, and a level completes only after all published quests in that level are complete. The next published level in the same region is then unlocked.
+
+**Security:** Every question attempt must belong to an authenticated learner-owned in-progress session. The database enforces session ownership, quest association, valid status and idempotent completion rewards. Completed quests cannot be replayed for repeat completion XP.
+
+**Reason:** Progression should reward engagement with the required learning material without confusing game correctness with clinical competence. Server-side enforcement prevents client-controlled completion and reward manipulation.
+
+**Status:** Implemented in migration 010 and learner player PR #16; temporary PostgreSQL CI passed. Not yet applied to live Supabase.
