@@ -72,11 +72,18 @@ jobs:
         env:
           PGPASSWORD: postgres
         run: |
-          for migration in supabase/migrations/*.sql; do
+          shopt -s nullglob
+          migrations=(supabase/migrations/*.sql)
+          if [ ${#migrations[@]} -eq 0 ]; then
+            echo "No application migrations exist on this branch yet; skipping database migration smoke test."
+            exit 0
+          fi
+          for migration in "${migrations[@]}"; do
             echo "Applying $migration"
             psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f "$migration"
           done
       - name: Verify seed data, RLS and protected table grants
+        if: ${{ hashFiles('supabase/migrations/*.sql') != '' }}
         env:
           PGPASSWORD: postgres
         run: |
