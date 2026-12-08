@@ -25,11 +25,16 @@ export async function updateProfile(formData: FormData) {
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) redirect("/login");
 
-  const { error } = await supabase
+  const { data: updatedProfile, error } = await supabase
     .from("profiles")
     .update({ display_name: displayName, pathway })
-    .eq("id", user.id);
+    .eq("id", user.id)
+    .select("id")
+    .single();
 
-  if (error) redirect("/profile?error=Your%20profile%20could%20not%20be%20saved.%20Please%20try%20again");
+  if (error || !updatedProfile) {
+    redirect("/profile?error=Your%20profile%20could%20not%20be%20saved.%20Please%20try%20again");
+  }
+
   redirect("/profile?saved=1");
 }
