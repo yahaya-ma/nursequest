@@ -56,7 +56,19 @@ export default async function QuestPage({
         : item.content_versions ? [item.content_versions] : [];
       const version = [...versions].sort((a, b) => b.version_number - a.version_number)[0];
       if (!version || !version.content_json || typeof version.content_json !== "object") return null;
+      if (item.item_type !== "lesson" && item.item_type !== "question") return null;
       const content = version.content_json;
+      const sections = Array.isArray(content.sections)
+        ? content.sections.filter((section): section is { heading?: string; body?: string } =>
+            Boolean(section) && typeof section === "object" &&
+            (typeof (section as { heading?: unknown }).heading === "string" || typeof (section as { body?: unknown }).body === "string"))
+        : undefined;
+      const options = Array.isArray(content.options)
+        ? content.options.filter((option): option is { id: string; text: string } =>
+            Boolean(option) && typeof option === "object" &&
+            typeof (option as { id?: unknown }).id === "string" &&
+            typeof (option as { text?: unknown }).text === "string")
+        : undefined;
       return {
         id: item.id,
         slug: item.slug,
@@ -66,10 +78,10 @@ export default async function QuestPage({
           title: typeof content.title === "string" ? content.title : undefined,
           heading: typeof content.heading === "string" ? content.heading : undefined,
           body: typeof content.body === "string" ? content.body : undefined,
-          sections: Array.isArray(content.sections) ? content.sections : undefined,
+          sections,
           question_format: typeof content.question_format === "string" ? content.question_format : undefined,
           prompt: typeof content.prompt === "string" ? content.prompt : undefined,
-          options: Array.isArray(content.options) ? content.options : undefined,
+          options,
           explanation: typeof content.explanation === "string" ? content.explanation : undefined,
         },
       };
