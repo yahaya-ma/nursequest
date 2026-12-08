@@ -82,6 +82,27 @@ export default async function QuestPage({
           question_format: typeof content.question_format === "string" ? content.question_format : undefined,
           prompt: typeof content.prompt === "string" ? content.prompt : undefined,
           options,
+          left_items: Array.isArray(content.left_items)
+            ? content.left_items.filter((entry): entry is { id: string; text: string } =>
+                Boolean(entry) && typeof entry === "object" &&
+                typeof (entry as { id?: unknown }).id === "string" &&
+                typeof (entry as { text?: unknown }).text === "string")
+            : undefined,
+          right_options: Array.isArray(content.right_options)
+            ? content.right_options.filter((entry): entry is { id: string; text: string } =>
+                Boolean(entry) && typeof entry === "object" &&
+                typeof (entry as { id?: unknown }).id === "string" &&
+                typeof (entry as { text?: unknown }).text === "string")
+            : undefined,
+          items: Array.isArray(content.items)
+            ? content.items.filter((entry): entry is { id: string; text: string } =>
+                Boolean(entry) && typeof entry === "object" &&
+                typeof (entry as { id?: unknown }).id === "string" &&
+                typeof (entry as { text?: unknown }).text === "string")
+            : undefined,
+          unit: typeof content.unit === "string" ? content.unit : undefined,
+          unit_label: typeof content.unit_label === "string" ? content.unit_label : undefined,
+          answer_placeholder: typeof content.answer_placeholder === "string" ? content.answer_placeholder : undefined,
           explanation: typeof content.explanation === "string" ? content.explanation : undefined,
         },
       };
