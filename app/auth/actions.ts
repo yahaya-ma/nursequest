@@ -35,7 +35,7 @@ export async function signUp(formData: FormData) {
   });
 
   if (error) redirect(`/signup?error=${encodeURIComponent("Account creation failed. Check your details or try signing in.")}`);
-  if (data.session) redirect("/dashboard");
+  if (data.session) redirect("/onboarding");
   redirect("/check-email");
 }
 
