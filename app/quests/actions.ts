@@ -27,13 +27,20 @@ export async function submitQuestion(
     return { ok: false, error: "Enter a valid answer before submitting." };
   }
 
+  let safeAnswer: import("@/lib/supabase/types").Json;
+  try {
+    safeAnswer = JSON.parse(serialized) as import("@/lib/supabase/types").Json;
+  } catch {
+    return { ok: false, error: "Your answer could not be processed. Please try again." };
+  }
+
   const supabase = await createClient();
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) return { ok: false, error: "Your session has expired. Sign in again." };
 
   const { data, error } = await supabase.rpc("submit_question_attempt", {
     p_content_version_id: contentVersionId,
-    p_response: { answer },
+    p_response: { answer: safeAnswer },
     p_client_submission_id: clientSubmissionId,
     p_session_id: null,
   });
