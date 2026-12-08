@@ -10,6 +10,7 @@ type ContentItem = {
   slug: string;
   item_type: "lesson" | "question" | "clinical_case";
   sort_order: number;
+  is_required: boolean;
   content_versions: ContentVersion[] | ContentVersion | null;
 };
 
@@ -43,7 +44,7 @@ export default async function QuestPage({
   if (!quest) notFound();
 
   const { data: rawItems } = await supabase.from("content_items")
-    .select("id,slug,item_type,sort_order,content_versions!inner(id,content_json,version_number)")
+    .select("id,slug,item_type,sort_order,is_required,content_versions!inner(id,content_json,version_number)")
     .eq("quest_id", quest.id)
     .in("item_type", ["lesson", "question"])
     .eq("content_versions.status", "published")
@@ -74,6 +75,7 @@ export default async function QuestPage({
         slug: item.slug,
         itemType: item.item_type,
         versionId: version.id,
+        isRequired: item.is_required,
         content: {
           title: typeof content.title === "string" ? content.title : undefined,
           heading: typeof content.heading === "string" ? content.heading : undefined,
@@ -124,7 +126,7 @@ export default async function QuestPage({
         <h1>{quest.title}</h1>
         <p className="muted">{quest.description}</p>
       </section>
-      <QuestPlayer items={items} />
+      <QuestPlayer questId={quest.id} items={items} />
     </main>
   );
 }
