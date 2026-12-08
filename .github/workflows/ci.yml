@@ -30,3 +30,94 @@ jobs:
         run: npm run build
       - name: Dependency audit
         run: npm audit --audit-level=high
+
+  database-migrations:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: nursequest
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d nursequest"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Prepare minimal Supabase Auth test schema
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE anon NOLOGIN;
+          CREATE ROLE authenticated NOLOGIN;
+          CREATE ROLE service_role NOLOGIN BYPASSRLS;
+          CREATE SCHEMA auth;
+          CREATE TABLE auth.users (
+            id uuid PRIMARY KEY,
+            raw_user_meta_data jsonb NOT NULL DEFAULT '{}'::jsonb
+          );
+          CREATE FUNCTION auth.uid()
+          RETURNS uuid LANGUAGE sql STABLE
+          AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+          GRANT USAGE ON SCHEMA auth TO anon, authenticated, service_role;
+          GRANT SELECT ON auth.users TO anon, authenticated, service_role;
+          SQL
+      - name: Apply migrations in order
+        env:
+          PGPASSWORD: postgres
+        run: |
+          for migration in supabase/migrations/*.sql; do
+            echo "Applying $migration"
+            psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f "$migration"
+          done
+      - name: Verify seed data, RLS and protected table grants
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          BEGIN
+            IF (SELECT count(*) FROM public.pathways) <> 4 THEN
+              RAISE EXCEPTION 'Expected four learner pathways';
+            END IF;
+            IF (SELECT count(*) FROM public.worlds) <> 8 THEN
+              RAISE EXCEPTION 'Expected eight worlds';
+            END IF;
+            IF (SELECT count(*) FROM public.regions) <> 4 THEN
+              RAISE EXCEPTION 'Expected four Foundations Realm regions';
+            END IF;
+            IF EXISTS (
+              SELECT 1 FROM pg_class c
+              JOIN pg_namespace n ON n.oid = c.relnamespace
+              WHERE n.nspname = 'public' AND c.relkind = 'r' AND NOT c.relrowsecurity
+            ) THEN
+              RAISE EXCEPTION 'RLS is not enabled on every public table';
+            END IF;
+            IF has_table_privilege('authenticated', 'public.question_answer_keys', 'SELECT') THEN
+              RAISE EXCEPTION 'Authenticated role must not read question answer keys';
+            END IF;
+            IF has_table_privilege('authenticated', 'public.user_roles', 'SELECT') THEN
+              RAISE EXCEPTION 'Authenticated role must not read role grants directly';
+            END IF;
+          END;
+          $$;
+          INSERT INTO auth.users(id, raw_user_meta_data)
+          VALUES ('00000000-0000-4000-8000-000000000001', '{"display_name":"CI Learner"}');
+          DO $$
+          BEGIN
+            IF NOT EXISTS (
+              SELECT 1 FROM public.profiles
+              WHERE id = '00000000-0000-4000-8000-000000000001'
+                AND display_name = 'CI Learner'
+            ) THEN
+              RAISE EXCEPTION 'Auth signup trigger did not create the learner profile';
+            END IF;
+          END;
+          $$;
+          SQL
