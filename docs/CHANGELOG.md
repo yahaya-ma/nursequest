@@ -253,4 +253,6 @@
 - Added a live-project preflight, CLI dry-run expectations, post-migration RLS/API verification, owner-controlled first-administrator sequence, content release gate and recovery/evidence requirements.
 - Explicitly recorded that CI uses a disposable PostgreSQL test schema and does not prove live Supabase migration or Auth behavior.
 - Documentation-only change. No live database, user roles, clinical content, private answer keys or production credentials were changed.
-- Pending PR review and CI; no claim of live migration completion.
+- Merged through PR #25 after GitHub Actions CI run `48175594134` passed.
+- The runbook initializes CLI configuration when absent, links only the verified project reference, uses `supabase migration list --remote` and `supabase db push --dry-run --remote`, and reserves the actual remote push for explicit owner confirmation after reviewing the dry run.
+- No live migration was run; the milestone verifies documentation and CI only.
