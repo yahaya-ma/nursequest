@@ -97,3 +97,7 @@
 - Added migration 004 to publish the Foundations Realm and its four region shells only; clinical lessons and quests remain unpublished until reviewed.
 - Added responsive styling for the map and region views.
 - No live Supabase migrations have been applied; no paid services or budget changes.
+
+
+- Added twelve Foundations Realm level outlines as draft catalogue records (three per region); CI asserts the outlines remain unpublished.
+- Added a published-level detail route and links from region pages; draft levels remain hidden by learner-facing RLS.
