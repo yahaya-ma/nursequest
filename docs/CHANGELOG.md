@@ -47,7 +47,9 @@
 - Inspected the live repository tree and confirmed there is no existing `supabase/` migration directory to preserve or reconcile.
 - Created isolated branch `phase-0/database-design`; existing `main` was not modified.
 - Expanded `docs/DATABASE_SCHEMA.md` into a detailed proposal covering identity, protected roles, learning catalogue, immutable clinical content versions, review decisions, private answer keys, learner activity, mastery, spaced repetition, rewards, procedural assessment, error reporting, RLS and verification cases.
+- Expanded `docs/ARCHITECTURE.md` with application, data and trust boundaries.
+- Expanded `docs/TESTING_CHECKLIST.md` with database migration, RLS, cross-user isolation, answer-key protection, reward idempotency, clinical governance and privileged-function tests.
 - Clarified that the earlier Master Blueprint import-gate decision is superseded by the later successful import decision while retaining its history.
-- Corrected `PROJECT_STATUS.md` to reflect the actual Supabase provisioning/client setup and current verified commit; earlier status text incorrectly said no Supabase project was connected.
+- Corrected `PROJECT_STATUS.md` to reflect the actual Supabase provisioning/client setup and latest verified `main` commit.
 - No SQL migrations were generated or applied. No database objects were changed.
-- No tests were run for these documentation-only changes yet; branch review and verification remain outstanding.
+- No runtime tests were run for these documentation-only changes; branch review and verification remain outstanding.
