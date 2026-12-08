@@ -534,7 +534,7 @@ returns jsonb
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 declare
   actor_id uuid := (select auth.uid());
   author_id uuid;
@@ -600,8 +600,7 @@ begin
     'required_independent_reviews',public.content_required_review_count(p_content_version_id)
   );
 end;
-$;
-
+$$;
 -- Staff need to inspect draft catalogue records while learners see published paths only.
 drop policy if exists worlds_staff_read on public.worlds;
 create policy worlds_staff_read on public.worlds
