@@ -90,3 +90,16 @@
 **Mission:** Reactivate the due-review daily mission only alongside the validated review completion workflow. It is completed by a server-validated review session, not by merely opening or attempting a question.
 
 **Status:** Implemented in migration 013 and PR #19; awaiting CI. No live Supabase migration applied.
+
+
+## 2026-12-08 — Clinical content authoring, independent review and publication
+
+**Decision:** Clinical content must move through draft creation, submission for review, independent clinical review, and explicit publisher release. Authors cannot approve their own content. Review decisions are append-only.
+
+**Review threshold:** Routine content requires one independent clinical reviewer. Medication Safety Fundamentals content, calculation questions, and content explicitly classified high/critical risk require two distinct clinical reviewers. Risk classification may increase review requirements but cannot lower the medication/calculation safeguards.
+
+**Publication gates:** Every version needs at least one recorded clinical reference. Question versions require a private answer key and a supported evaluator format. Only the latest reviewed version can be published. A publisher/admin must explicitly publish each version, then publish the level bundle; AI cannot approve or publish.
+
+**After requested changes/rejection:** Create a new content version. Do not overwrite review history or reuse a version that already has a review decision.
+
+**Status:** Implemented in migration 014 and PR #20; awaiting CI. No clinical content has been authored or published and no live migration has been applied.
