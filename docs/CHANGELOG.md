@@ -53,3 +53,15 @@
 - Corrected `PROJECT_STATUS.md` to reflect the actual Supabase provisioning/client setup and latest verified `main` commit.
 - No SQL migrations were generated or applied. No database objects were changed.
 - No runtime tests were run for these documentation-only changes; branch review and verification remain outstanding.
+
+
+## 2026-12-08 — Phase 0 database and application foundation drafted (PR #2)
+- Added three ordered Supabase SQL migrations for identity/catalogue, clinical content versioning/review metadata, and learner progression/rewards/assessments/error reporting.
+- Added profile creation on Auth signup, with a backfill for existing Auth users.
+- Added baseline RLS policies; learner answer-key access is intentionally absent and reward/progression mutations are reserved for trusted server operations.
+- Added a database migration runbook covering preflight, verification and recovery.
+- Added Supabase authentication server actions, session-refresh middleware, sign-up/sign-in/email-confirmation pages and a protected dashboard shell.
+- Replaced the initial landing placeholder with a responsive product introduction and four pathway overview.
+- Added a GitHub Actions CI workflow.
+- Changes are on `phase-0/database-migrations` and proposed in PR #2; they have not been locally tested or applied to Supabase.
+- No paid services, database objects or secrets were changed.
