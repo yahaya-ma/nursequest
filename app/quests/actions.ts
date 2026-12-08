@@ -2,6 +2,8 @@
 
 import { createClient } from "@/lib/supabase/server";
 
+type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
+
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export type QuestionSubmissionResult =
@@ -10,14 +12,28 @@ export type QuestionSubmissionResult =
 
 export async function submitQuestion(
   contentVersionId: string,
-  answer: string,
+  answer: unknown,
   clientSubmissionId: string,
 ): Promise<QuestionSubmissionResult> {
   if (!UUID_PATTERN.test(contentVersionId) || !UUID_PATTERN.test(clientSubmissionId)) {
     return { ok: false, error: "This question could not be submitted. Refresh and try again." };
   }
-  if (typeof answer !== "string" || answer.length < 1 || answer.length > 500) {
-    return { ok: false, error: "Choose an answer before submitting." };
+
+  let serialized: string;
+  try {
+    serialized = JSON.stringify(answer);
+  } catch {
+    return { ok: false, error: "Your answer could not be read. Please try again." };
+  }
+  if (!serialized || serialized.length > 4000 || answer === null || answer === undefined) {
+    return { ok: false, error: "Enter a valid answer before submitting." };
+  }
+
+  let safeAnswer: JsonValue;
+  try {
+    safeAnswer = JSON.parse(serialized) as JsonValue;
+  } catch {
+    return { ok: false, error: "Your answer could not be processed. Please try again." };
   }
 
   const supabase = await createClient();
@@ -26,7 +42,7 @@ export async function submitQuestion(
 
   const { data, error } = await supabase.rpc("submit_question_attempt", {
     p_content_version_id: contentVersionId,
-    p_response: { answer },
+    p_response: { answer: safeAnswer },
     p_client_submission_id: clientSubmissionId,
     p_session_id: null,
   });
