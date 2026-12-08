@@ -105,6 +105,32 @@ $$;
 create trigger review_decisions_append_only before update or delete on public.content_review_decisions
 for each row execute function public.prevent_review_decision_mutation();
 
+create or replace function public.is_published_learning_item(item_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select exists (
+    select 1
+    from public.content_items ci
+    join public.content_versions cv on cv.content_item_id = ci.id
+    join public.quests q on q.id = ci.quest_id
+    join public.levels l on l.id = q.level_id
+    join public.regions r on r.id = l.region_id
+    join public.worlds w on w.id = r.world_id
+    where ci.id = item_id
+      and cv.status = 'published'
+      and q.publication_status = 'published'
+      and l.publication_status = 'published'
+      and r.publication_status = 'published'
+      and w.publication_status = 'published'
+  );
+$;
+revoke all on function public.is_published_learning_item(uuid) from public;
+grant execute on function public.is_published_learning_item(uuid) to authenticated;
+
 alter table public.content_items enable row level security;
 alter table public.content_versions enable row level security;
 alter table public.content_review_decisions enable row level security;
@@ -113,20 +139,7 @@ alter table public.content_version_references enable row level security;
 alter table public.question_answer_keys enable row level security;
 
 create policy "content_items_read_published" on public.content_items
-for select to authenticated using (
-  exists (
-    select 1 from public.content_versions cv
-    where cv.content_item_id = content_items.id and cv.status = 'published'
-  ) and exists (
-    select 1 from public.quests q
-    join public.levels l on l.id=q.level_id
-    join public.regions r on r.id=l.region_id
-    join public.worlds w on w.id=r.world_id
-    where q.id=content_items.quest_id and q.publication_status='published'
-      and l.publication_status='published' and r.publication_status='published'
-      and w.publication_status='published'
-  )
-);
+for select to authenticated using (public.is_published_learning_item(id));
 create policy "content_items_staff_read" on public.content_items
 for select to authenticated using (
   public.has_role('content_editor') or public.has_role('clinical_reviewer')
@@ -134,16 +147,7 @@ for select to authenticated using (
 );
 create policy "content_versions_read_published" on public.content_versions
 for select to authenticated using (
-  status = 'published' and exists (
-    select 1 from public.content_items ci
-    join public.quests q on q.id=ci.quest_id
-    join public.levels l on l.id=q.level_id
-    join public.regions r on r.id=l.region_id
-    join public.worlds w on w.id=r.world_id
-    where ci.id=content_item_id and q.publication_status='published'
-      and l.publication_status='published' and r.publication_status='published'
-      and w.publication_status='published'
-  )
+  status = 'published' and public.is_published_learning_item(content_item_id)
 );
 create policy "content_versions_staff_read" on public.content_versions
 for select to authenticated using (
@@ -171,7 +175,9 @@ create policy "content_version_references_read_published" on public.content_vers
 for select to authenticated using (
   exists (select 1 from public.content_versions cv where cv.id=content_version_id and cv.status='published')
 );
--- Deliberately no learner-facing policy on question_answer_keys.
+-- Deliberately revoke all direct client access to protected authorization and answer-key data.
+revoke all on public.user_roles from anon, authenticated;
+revoke all on public.question_answer_keys from anon, authenticated;
 
 grant select on public.content_items, public.content_versions, public.content_review_decisions,
   public.clinical_references, public.content_version_references to authenticated;
