@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { submitQuestion } from "./actions";
+import { useEffect, useState, useTransition } from "react";
+import { completeQuestSession, startQuestSession, submitQuestion } from "./actions";
 
 type LessonSection = { heading?: string; body?: string };
 type QuestionOption = { id: string; text: string };
@@ -27,6 +27,7 @@ type PlayerItem = {
   slug: string;
   itemType: "lesson" | "question";
   versionId: string;
+  isRequired: boolean;
   content: PlayerContent;
 };
 type AnswerValue = string | string[] | Record<string, string> | { value: number; unit: string };
@@ -40,12 +41,55 @@ function hasAnswer(value: AnswerValue | undefined): boolean {
   return false;
 }
 
-export default function QuestPlayer({ items }: { items: PlayerItem[] }) {
+export default function QuestPlayer({ questId, items }: { questId: string; items: PlayerItem[] }) {
   const [answers, setAnswers] = useState<Record<string, AnswerValue>>({});
   const [calculationInputs, setCalculationInputs] = useState<Record<string, string>>({});
   const [results, setResults] = useState<Record<string, { isCorrect: boolean; xpAwarded: number }>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [pending, startTransition] = useTransition();
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [sessionError, setSessionError] = useState("");
+  const [completionMessage, setCompletionMessage] = useState("");
+  const [sessionLoading, setSessionLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    startQuestSession(questId).then((result) => {
+      if (!active) return;
+      if (!result.ok) {
+        setSessionError(result.error);
+      } else {
+        setSessionId(result.sessionId);
+        const restored: Record<string, { isCorrect: boolean; xpAwarded: number }> = {};
+        for (const item of items) {
+          const saved = result.results[item.versionId];
+          if (saved) restored[item.id] = saved;
+        }
+        setResults(restored);
+        const requiredQuestions = items.filter((item) => item.itemType === "question" && item.isRequired);
+        if (requiredQuestions.length > 0 && requiredQuestions.every((item) => Boolean(result.results[item.versionId]))) {
+          completeQuestSession(result.sessionId).then((completion) => {
+            if (!active) return;
+            if (completion.ok) {
+              setCompletionMessage(completion.levelCompleted
+                ? "Quest completed. You have also completed this level."
+                : completion.nextLevelUnlocked
+                  ? "Quest completed. The next level is now unlocked."
+                  : "Quest completed. Your progress has been saved.");
+            } else {
+              setCompletionMessage(completion.error);
+            }
+          });
+        }
+      }
+      setSessionLoading(false);
+    }).catch(() => {
+      if (!active) return;
+      setSessionError("We could not restore your learning session. Refresh and try again.");
+      setSessionLoading(false);
+    });
+    return () => { active = false; };
+  }, [questId, items]);
 
   function choose(itemId: string, value: AnswerValue) {
     if (results[itemId]) return;
@@ -59,17 +103,35 @@ export default function QuestPlayer({ items }: { items: PlayerItem[] }) {
       setErrors((current) => ({ ...current, [item.id]: "Enter or select an answer first." }));
       return;
     }
+    if (!sessionId) {
+      setSessionError("Your learning session is not ready. Refresh and try again.");
+      return;
+    }
     const submissionId = crypto.randomUUID();
     startTransition(async () => {
-      const result = await submitQuestion(item.versionId, answer, submissionId);
+      const result = await submitQuestion(item.versionId, answer, submissionId, sessionId);
       if (!result.ok) {
         setErrors((current) => ({ ...current, [item.id]: result.error }));
         return;
       }
-      setResults((current) => ({
-        ...current,
+      const nextResults = {
+        ...results,
         [item.id]: { isCorrect: result.isCorrect, xpAwarded: result.xpAwarded },
-      }));
+      };
+      setResults(nextResults);
+      const requiredQuestions = items.filter((candidate) => candidate.itemType === "question" && candidate.isRequired);
+      if (requiredQuestions.length > 0 && requiredQuestions.every((candidate) => Boolean(nextResults[candidate.id]))) {
+        const completion = await completeQuestSession(sessionId);
+        if (completion.ok) {
+          setCompletionMessage(completion.levelCompleted
+            ? "Quest completed. You have also completed this level."
+            : completion.nextLevelUnlocked
+              ? "Quest completed. The next level is now unlocked."
+              : "Quest completed. Your progress has been saved.");
+        } else {
+          setCompletionMessage(completion.error);
+        }
+      }
     });
   }
 
@@ -83,12 +145,16 @@ export default function QuestPlayer({ items }: { items: PlayerItem[] }) {
     choose(item.id, next);
   }
 
+  if (sessionLoading) return <div className="map-preparing"><h2>Preparing your quest…</h2><p>Restoring your learning session.</p></div>;
+  if (sessionError && !sessionId) return <div className="map-preparing"><h2>Quest unavailable</h2><p role="alert">{sessionError}</p></div>;
   if (!items.length) {
     return <div className="map-preparing"><h2>Learning content is being prepared.</h2><p>This quest has no published lesson or question items yet.</p></div>;
   }
 
   return (
     <div className="quest-player">
+      {completionMessage && <div className="answer-feedback correct" role="status"><strong>Quest progress</strong><p>{completionMessage}</p></div>}
+      {sessionError && <p className="form-error" role="alert">{sessionError}</p>}
       {items.map((item, index) => {
         const content = item.content;
         const result = results[item.id];
@@ -215,13 +281,13 @@ export default function QuestPlayer({ items }: { items: PlayerItem[] }) {
                       </div>
                     ) : null}
 
-                    {!result && <button className="primary-button" type="button" onClick={() => submit(item)} disabled={pending || !hasAnswer(selected) || !matchingComplete}>{pending ? "Checking…" : "Check answer"}</button>}
+                    {!result && <button className="primary-button" type="button" onClick={() => submit(item)} disabled={pending || !sessionId || !hasAnswer(selected) || !matchingComplete}>{pending ? "Checking…" : "Check answer"}</button>}
                     {errors[item.id] && <p className="form-error" role="alert">{errors[item.id]}</p>}
                     {result && (
                       <div className={result.isCorrect ? "answer-feedback correct" : "answer-feedback incorrect"} role="status">
                         <strong>{result.isCorrect ? "Correct!" : "Not quite."}</strong>
                         <p>{content.explanation ?? "Review the lesson and try another question."}</p>
-                        <span>+{result.xpAwarded} XP awarded</span>
+                        <span>{result.xpAwarded > 0 ? `+${result.xpAwarded} XP awarded` : "This question was already completed in your resumed session."}</span>
                       </div>
                     )}
                   </>
