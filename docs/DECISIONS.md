@@ -64,3 +64,16 @@
 **Reason:** Rewards must reflect persisted learning activity and be idempotent. A mission should never claim completion for a workflow the product cannot yet validate. Game rewards do not establish clinical competence.
 
 **Status:** Implemented in migration 011 and PR #17; awaiting CI verification. No live Supabase migration applied.
+
+
+## 2026-12-08 — Mastery evidence and initial review intervals
+
+**Decision:** Topic mastery uses the first submitted attempt for each distinct content item. Repeated attempts do not increase evidence count or alter the first-attempt result. The initial algorithm is versioned as `first-attempt-diversity-v1`.
+
+**Evidence gate:** The raw first-attempt accuracy is weighted by `min(1, distinct_items / 5) × min(1, formats_represented / 2)`. Five distinct questions and at least two formats are required to reach the full raw score. Only quest-topic mappings contribute to a topic record; unmapped questions do not create misleading mastery data.
+
+**Initial review scheduling:** The first submitted attempt schedules a correct item for review in 3 days and an incorrect item in 1 day. Further attempts on the same content item do not reset or accelerate its schedule. This is an initial scheduler only; no learner-facing review-completion flow or rescheduling is claimed yet.
+
+**Reason:** The system must reward durable, varied evidence rather than repeated exposure to a single question. Review scheduling must not be manipulated by resubmitting the same item.
+
+**Status:** Implemented in migration 012 and PR #18; awaiting CI verification. The due-review mission remains inactive until validated review sessions can complete and reschedule items.
