@@ -135,3 +135,16 @@
 - Added an authenticated server action that calls the server-side evaluator; correctness and XP remain server-derived.
 - Added a learning-player contract documenting supported formats and limitations.
 - No clinical content was authored or published.
+
+
+## 2026-12-08 — Question evaluators and expanded learner player
+
+- Merged PR #13 with server-side evaluators for multiple-select, matching, ordering and calculation questions.
+- Multiple-select uses order-insensitive set comparison and rejects duplicate selections; matching uses exact mappings; ordering preserves sequence; calculations require the exact configured unit and support a bounded private absolute tolerance.
+- Kept clinical-case and image-identification evaluation disabled pending dedicated contracts and tests.
+- Merged PR #14 with learner-facing checkbox, matching, ordering and numeric calculation controls.
+- Generalized the authenticated submission action to accept bounded structured JSON; answer keys, correctness and XP remain server-controlled.
+- Extended the learner content loader with an explicit allowlist of fields needed by each interaction.
+- PR #14 CI passed TypeScript, lint, production build, dependency audit, migrations, RLS and server-side submission/evaluator tests.
+- Main-branch CI for merge commit `cf246b7324b60baa0979683612e3d922744a225f` passed TypeScript, lint, production build, dependency audit, ordered migrations, RLS and server-side submission/evaluator tests.
+- No clinical content was authored or published; no live Supabase migrations or paid services were used.
