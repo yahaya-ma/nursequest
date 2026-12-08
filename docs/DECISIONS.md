@@ -63,7 +63,7 @@
 
 **Reason:** Rewards must reflect persisted learning activity and be idempotent. A mission should never claim completion for a workflow the product cannot yet validate. Game rewards do not establish clinical competence.
 
-**Status:** Implemented in migration 011 and PR #17; awaiting CI verification. No live Supabase migration applied.
+**Status:** Implemented in migration 011 and PR #17; PR and main CI passed. No live Supabase migration applied.
 
 
 ## 2026-12-08 — Mastery evidence and initial review intervals
@@ -76,7 +76,7 @@
 
 **Reason:** The system must reward durable, varied evidence rather than repeated exposure to a single question. Review scheduling must not be manipulated by resubmitting the same item.
 
-**Status:** Implemented in migration 012 and PR #18; awaiting CI verification. The due-review mission remains inactive until validated review sessions can complete and reschedule items.
+**Status:** Implemented in migration 012 and PR #18; CI passed. The due-review mission was subsequently enabled by PR #19 after validated review sessions were implemented.
 
 
 ## 2026-12-08 — Validated spaced-review workflow
@@ -115,7 +115,7 @@
 
 **Bootstrap:** The first administrator is inserted by the Supabase project owner in the SQL Editor after the account has signed up and confirmed its email. Subsequent role assignments use the administrator workbench. No role is silently granted by migrations.
 
-**Status:** Implemented in migration 015 and PR #21; awaiting CI. No live migration or role assignment has occurred.
+**Status:** Implemented in migration 015 and PR #21; PR and main CI passed. No live migration or role assignment has occurred.
 
 
 ## 2026-12-08 — Staff workbench delivery
@@ -136,3 +136,16 @@
 **First content package:** Purpose of Patient Assessment has seven questions across five supported formats. NICE CG50 is clearly identified as UK adult acute-hospital guidance and is not represented as Nigerian national policy. NMCN Code of Professional Conduct is the primary Nigerian professional reference for consent, autonomy and confidentiality.
 
 **Status:** PR #23 draft package is unreviewed and unpublished. Structural validation is not clinical approval.
+
+
+## 2026-12-08 — First Foundations Realm draft package
+
+**Decision:** The first content package is Purpose of Patient Assessment, consisting of one introductory lesson and seven required questions across MCQ, matching, multiple-select, true/false and ordering.
+
+**Source handling:** Use the NMCN Code of Professional Conduct as the primary Nigerian professional reference for ethical duties. Use NCBI Bookshelf/StatPearls for general nursing-process education. NICE CG50 is explicitly labelled as UK adult acute-hospital guidance and must not be represented as Nigerian national policy.
+
+**Repository boundary:** The public repository contains learner-visible draft content, rationale and reference metadata only. Private answer keys and scoring rules are entered through the authenticated staff workbench and stored in protected Supabase tables.
+
+**Release gate:** The package is structurally validated but remains unreviewed and unpublished. Qualified independent Nigerian clinical reviewers must verify the lesson, options, rationales, answer keys and jurisdictional fit. AI and automated CI cannot approve or publish it.
+
+**Status:** PR #23 merged; PR and main CI passed. No live migrations, staff roles, answer keys or clinical publication have been applied.
