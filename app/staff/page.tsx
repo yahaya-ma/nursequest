@@ -63,8 +63,13 @@ export default async function StaffContentPage({
   const references=(referencesResult.data??[]) as unknown as ReferenceRow[];
   const topics=(topicsResult.data??[]) as unknown as TopicRow[];
   const staff=(staffResult.data??[]) as unknown as StaffRow[];
+  const {data:myReviewDecisions}=roleMap.clinical_reviewer
+    ? await supabase.from("content_review_decisions").select("content_version_id").eq("reviewer_id",user.id)
+    : {data:[] as {content_version_id:string}[]};
+  const reviewedVersionIds=new Set((myReviewDecisions??[]).map((decision)=>decision.content_version_id));
   const reviewableVersions=versions.filter((version)=>version.status==="in_review"&&
-    (!roleMap.clinical_reviewer||version.created_by!==user.id));
+    (!roleMap.clinical_reviewer||version.created_by!==user.id)&&
+    !reviewedVersionIds.has(version.id));
   const reviewPacketResults=await Promise.all(reviewableVersions.map((version)=>
     supabase.rpc("get_content_review_packet",{p_content_version_id:version.id})
   ));
