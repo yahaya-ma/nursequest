@@ -17,6 +17,7 @@ type TopicRow={id:string;slug:string;title:string};
 type StaffRow={user_id:string;email:string;display_name:string;role:string;granted_at:string};
 type ReviewPacket={
   content_json:Record<string,unknown>;
+  rationale:string;
   answer_key:unknown;
   scoring_rules:unknown;
   evaluator_version:string|null;
@@ -185,7 +186,7 @@ export default async function StaffContentPage({
               <div><span className="mission-status">IN REVIEW</span><h3>{item?.slug??"Content item"} · v{version.version_number}</h3><p>{item?.item_type} · {relationTitle(item?.quests)}</p><code>{version.id}</code>
                 {reviewPacketMap.has(version.id)?<details className="review-packet">
                   <summary>Inspect clinical review packet</summary>
-                  <h4>Learner-visible content</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.content_json,null,2)}</pre>
+                  <h4>Learner-visible content</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.content_json,null,2)}</pre><h4>Clinical rationale</h4><p>{reviewPacketMap.get(version.id)?.rationale}</p>
                   {reviewPacketMap.get(version.id)?.answer_key!==null&&reviewPacketMap.get(version.id)?.answer_key!==undefined?<><h4>Private answer key</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.answer_key,null,2)}</pre><h4>Scoring rules</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.scoring_rules,null,2)}</pre></>:null}
                   <p>Independent approvals required: {reviewPacketMap.get(version.id)?.required_independent_reviews}</p>
                   <h4>Clinical references</h4>
