@@ -185,5 +185,5 @@ create policy "quest_topics_read_authenticated" on public.quest_topics for selec
 
 grant select on public.pathways, public.worlds, public.regions, public.levels, public.quests, public.learning_topics, public.quest_topics to authenticated;
 grant select, insert, update on public.profiles to authenticated;
-grant select on public.user_roles to authenticated;
+revoke all on public.user_roles from anon, authenticated;
 commit;
