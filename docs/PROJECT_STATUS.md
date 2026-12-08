@@ -18,7 +18,7 @@
 
 ## In progress / outstanding
 - Create the remote GitHub repository `nursequest` under the owner's account and push the local repository. The available GitHub toolset in the inspected session did not expose repository creation.
-- Install npm dependencies. Previous attempt failed resolving `registry.npmjs.org` with `EAI_AGAIN`; retry when network/package registry access is available.
+- Install npm dependencies. The earlier attempt failed resolving `registry.npmjs.org` with `EAI_AGAIN`; a fresh retry stalled and was interrupted after 60 seconds. `node_modules` is absent. Retry when package registry access is stable.
 - Run TypeScript typecheck, lint and production build after dependencies install. These have not passed and must not be represented as verified.
 - Inspect/provision Supabase free-tier project, configure environment variables safely, create schema/RLS and verify database connectivity. No Supabase project has been connected or inspected yet.
 - Configure and verify a free-tier Vercel deployment. No deployment exists yet.

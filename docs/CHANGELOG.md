@@ -17,3 +17,4 @@
 - Updated `PROJECT_STATUS.md` and recorded the source-of-truth import decision.
 - No application feature, paid integration, Supabase project or deployment was added in this documentation milestone.
 - Retained the uploaded original DOCX in `docs/source/` alongside the Markdown working copy.
+- Retried dependency installation after blueprint import; npm stalled for 60 seconds and was interrupted. No `node_modules` directory or build verification resulted.
