@@ -1,0 +1,133 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function field(formData:FormData,key:string):string {
+  return String(formData.get(key)??"").trim();
+}
+function integer(formData:FormData,key:string):number {
+  const value=Number(field(formData,key));
+  return Number.isInteger(value)&&value>0?value:0;
+}
+function uuidList(value:string):string[] {
+  if(!value) return [];
+  const values=value.split(",").map((item)=>item.trim()).filter(Boolean);
+  if(values.some((item)=>!UUID.test(item))) throw new Error("One or more IDs are invalid.");
+  return [...new Set(values)];
+}
+function parseJson(value:string,label:string,required:boolean):unknown {
+  if(!value&& !required) return null;
+  try {
+    return JSON.parse(value);
+  } catch {
+    throw new Error(label+" must be valid JSON.");
+  }
+}
+function back(message:string,kind:"error"|"success"="error"):never {
+  redirect("/staff?"+kind+"="+encodeURIComponent(message));
+}
+
+async function runRpc(name:string,args:Record<string,unknown>,success:string) {
+  const supabase=await createClient();
+  const {data:{user},error:authError}=await supabase.auth.getUser();
+  if(authError||!user) back("Sign in to continue.");
+  const {error}=await supabase.rpc(name,args as never);
+  if(error) back(error.message);
+  back(success,"success");
+}
+
+export async function createQuestAction(formData:FormData) {
+  try {
+    await runRpc("create_content_quest",{
+      p_level_id:field(formData,"levelId"),
+      p_slug:field(formData,"slug"),
+      p_title:field(formData,"title"),
+      p_description:field(formData,"description"),
+      p_quest_type:field(formData,"questType"),
+      p_sort_order:integer(formData,"sortOrder"),
+      p_topic_ids:uuidList(field(formData,"topicIds")),
+    },"Draft quest created.");
+  } catch(error) { back(error instanceof Error?error.message:"Quest could not be created."); }
+}
+
+export async function createItemAction(formData:FormData) {
+  await runRpc("create_content_item",{
+    p_quest_id:field(formData,"questId"),
+    p_slug:field(formData,"slug"),
+    p_item_type:field(formData,"itemType"),
+    p_sort_order:integer(formData,"sortOrder"),
+    p_is_required:field(formData,"isRequired")==="on",
+  },"Draft content item created.");
+}
+
+export async function createReferenceAction(formData:FormData) {
+  await runRpc("create_clinical_reference",{
+    p_title:field(formData,"title"),
+    p_issuing_organization:field(formData,"organization"),
+    p_jurisdiction:field(formData,"jurisdiction"),
+    p_source_url:field(formData,"sourceUrl"),
+    p_publication_date:field(formData,"publicationDate")||null,
+    p_updated_date:field(formData,"updatedDate")||null,
+    p_notes:field(formData,"notes"),
+  },"Clinical reference registered.");
+}
+
+export async function createVersionAction(formData:FormData) {
+  try {
+    const content=parseJson(field(formData,"contentJson"),"Learner content",true);
+    const answerKey=parseJson(field(formData,"answerKey"),"Private answer key",false);
+    const scoringRules=parseJson(field(formData,"scoringRules")||"{}","Scoring rules",true);
+    await runRpc("create_content_version",{
+      p_content_item_id:field(formData,"contentItemId"),
+      p_content_json:content,
+      p_rationale:field(formData,"rationale"),
+      p_answer_key:answerKey,
+      p_scoring_rules:scoringRules,
+      p_evaluator_version:field(formData,"evaluatorVersion")||null,
+      p_reference_ids:uuidList(field(formData,"referenceIds")),
+    },"Draft content version created. It still requires independent clinical review.");
+  } catch(error) { back(error instanceof Error?error.message:"Content version could not be created."); }
+}
+
+export async function submitForReviewAction(formData:FormData) {
+  await runRpc("submit_content_for_review",{
+    p_content_version_id:field(formData,"versionId"),
+  },"Content submitted for independent clinical review.");
+}
+
+export async function recordReviewAction(formData:FormData) {
+  await runRpc("record_content_review_decision",{
+    p_content_version_id:field(formData,"versionId"),
+    p_decision:field(formData,"decision"),
+    p_review_notes:field(formData,"reviewNotes"),
+  },"Clinical review decision recorded.");
+}
+
+export async function publishVersionAction(formData:FormData) {
+  await runRpc("publish_content_version",{
+    p_content_version_id:field(formData,"versionId"),
+  },"Reviewed content version published.");
+}
+
+export async function publishLevelAction(formData:FormData) {
+  await runRpc("publish_level_bundle",{
+    p_level_id:field(formData,"levelId"),
+  },"Level bundle published.");
+}
+
+export async function grantRoleAction(formData:FormData) {
+  await runRpc("grant_staff_role",{
+    p_user_id:field(formData,"userId"),
+    p_role:field(formData,"role"),
+  },"Staff role granted.");
+}
+
+export async function revokeRoleAction(formData:FormData) {
+  await runRpc("revoke_staff_role",{
+    p_user_id:field(formData,"userId"),
+    p_role:field(formData,"role"),
+  },"Staff role revoked.");
+}
