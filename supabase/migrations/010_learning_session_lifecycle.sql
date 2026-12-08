@@ -63,6 +63,13 @@ begin
     raise exception 'This level is still locked';
   end if;
 
+  if exists (
+    select 1 from public.user_quest_progress p
+    where p.user_id=learner_id and p.quest_id=p_quest_id and p.status='completed'
+  ) then
+    raise exception 'Quest already completed';
+  end if;
+
   insert into public.user_quest_progress(user_id,quest_id,status,started_at)
   values (learner_id,p_quest_id,'in_progress',now())
   on conflict(user_id,quest_id) do update
