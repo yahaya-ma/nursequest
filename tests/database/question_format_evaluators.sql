@@ -207,7 +207,7 @@ SELECT public.submit_question_attempt(
 SELECT public.complete_spaced_repetition_review((SELECT id FROM ci_review_session_two));
 SELECT public.complete_spaced_repetition_review((SELECT id FROM ci_review_session_two));
 
-DO $
+DO $$
 BEGIN
   BEGIN
     PERFORM public.start_spaced_repetition_session(
