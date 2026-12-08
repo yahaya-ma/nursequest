@@ -10,7 +10,7 @@ export default async function DashboardPage() {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("display_name,pathway")
+    .select("display_name,pathway,onboarding_completed_at")
     .eq("id", user.id)
     .maybeSingle();
 
