@@ -15,7 +15,7 @@ The application is still a minimal scaffold. Learning, authentication, rewards, 
 
 - Next.js 15 / React 19 / TypeScript
 - Tailwind CSS
-- Supabase (to be configured after account/project access is confirmed)
+- Supabase Auth and PostgreSQL (free-tier project provisioned; schema migrations are drafted but not applied)
 - GitHub for source control
 - Vercel free tier for hosting, subject to free-tier limits
 
