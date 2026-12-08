@@ -371,6 +371,15 @@ begin
     where sri.id=v_review_item_id and sri.user_id=learner_id
       and sri.content_item_id=item_id
   ) then raise exception 'Question does not belong to this review session'; end if;
+  if v_session_type='review' and not exists (
+    select 1 from public.content_versions latest
+    where latest.id=p_content_version_id and latest.content_item_id=item_id
+      and latest.status='published'
+      and latest.version_number=(
+        select max(cv.version_number) from public.content_versions cv
+        where cv.content_item_id=item_id and cv.status='published'
+      )
+  ) then raise exception 'Review must use the latest published question version'; end if;
   if v_session_type='quest' and v_review_item_id is not null then
     raise exception 'Quest session has an invalid review item';
   end if;
