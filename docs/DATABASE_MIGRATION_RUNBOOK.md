@@ -42,13 +42,13 @@ Do not run a live migration until all checks below are completed:
 
 ## Applying migrations
 
-Use the Supabase CLI migration workflow from the repository root only after preflight and backup. The repository currently stores the migration SQL under `supabase/migrations/`; verify the local CLI configuration and linked project before executing a push.
+Use the Supabase CLI migration workflow from the repository root only after preflight and backup. The repository stores migration SQL under `supabase/migrations/` but currently has no committed `supabase/config.toml`. Initialize the local Supabase CLI configuration first with `supabase init` if it is still absent, inspect the generated configuration, and commit only non-secret project configuration. Then authenticate with `supabase login` and link the exact NurseQuest project with `supabase link --project-ref <verified-project-ref>`. The project reference is not a password, but do not paste access tokens or database passwords into chat.
 
-Typical workflow after the project has been safely linked:
+The CLI distinguishes local and hosted targets. Always specify `--remote` for the hosted project so there is no ambiguity. Typical workflow after the project has been safely linked:
 
 ```sh
-supabase migration list
-supabase db push --dry-run
+supabase migration list --remote
+supabase db push --dry-run --remote
 ```
 
 Review the dry-run output line by line. It must identify only the expected NurseQuest migrations, in order, with no unexpected remote changes. If the CLI version in use does not support the displayed dry-run option, stop and check that version's official help rather than substituting an unreviewed command.
@@ -56,11 +56,11 @@ Review the dry-run output line by line. It must identify only the expected Nurse
 Only after the dry run is understood and approved:
 
 ```sh
-supabase db push
-supabase migration list
+supabase db push --remote
+supabase migration list --remote
 ```
 
-Do not run these commands until the local Supabase CLI project configuration has been initialized and `supabase link` has been verified against the exact project reference. Do not put database passwords or service-role keys in source files, shell history, screenshots or chat.
+Do not run these commands until the local Supabase CLI project configuration has been initialized and `supabase link` has been verified against the exact project reference. The CLI's current target-selection guidance recommends explicit `--remote` when operating on hosted databases; do not rely on an implicit default or deprecated `--linked` flag. Do not put database passwords or service-role keys in source files, shell history, screenshots or chat.
 
 ## Post-migration verification
 
