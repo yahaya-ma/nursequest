@@ -528,6 +528,45 @@ begin
 end;
 $$;
 
+
+-- Staff need to inspect draft catalogue records while learners see published paths only.
+drop policy if exists worlds_staff_read on public.worlds;
+create policy worlds_staff_read on public.worlds
+for select to authenticated using (
+  public.has_role('content_editor') or public.has_role('clinical_reviewer')
+  or public.has_role('publisher') or public.has_role('administrator')
+);
+drop policy if exists regions_staff_read on public.regions;
+create policy regions_staff_read on public.regions
+for select to authenticated using (
+  public.has_role('content_editor') or public.has_role('clinical_reviewer')
+  or public.has_role('publisher') or public.has_role('administrator')
+);
+drop policy if exists levels_staff_read on public.levels;
+create policy levels_staff_read on public.levels
+for select to authenticated using (
+  public.has_role('content_editor') or public.has_role('clinical_reviewer')
+  or public.has_role('publisher') or public.has_role('administrator')
+);
+drop policy if exists quests_staff_read on public.quests;
+create policy quests_staff_read on public.quests
+for select to authenticated using (
+  public.has_role('content_editor') or public.has_role('clinical_reviewer')
+  or public.has_role('publisher') or public.has_role('administrator')
+);
+drop policy if exists learning_topics_staff_read on public.learning_topics;
+create policy learning_topics_staff_read on public.learning_topics
+for select to authenticated using (
+  public.has_role('content_editor') or public.has_role('clinical_reviewer')
+  or public.has_role('publisher') or public.has_role('administrator')
+);
+drop policy if exists quest_topics_staff_read on public.quest_topics;
+create policy quest_topics_staff_read on public.quest_topics
+for select to authenticated using (
+  public.has_role('content_editor') or public.has_role('clinical_reviewer')
+  or public.has_role('publisher') or public.has_role('administrator')
+);
+
 -- Authors may see review outcomes for their own versions, but never other authors' notes.
 drop policy if exists content_review_decisions_author_read on public.content_review_decisions;
 create policy content_review_decisions_author_read on public.content_review_decisions
