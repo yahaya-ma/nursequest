@@ -158,3 +158,15 @@
 - Extended PostgreSQL CI tests for session resumption, session-bound evaluator coverage, quest completion and reward idempotency.
 - CI passed TypeScript, lint, production build, dependency audit, ordered migrations, RLS and question evaluator/session lifecycle tests on commit `5ba9c32aa4e20479f75dd7e09a1e9a5007ad86e7`.
 - No clinical content was authored or published; no live Supabase migrations or paid services were used.
+
+
+## 2026-12-08 — Secure coin rewards, daily missions and achievements (PR #17)
+
+- Added migration 011 with a trusted reward-ledger event trigger. Clients cannot choose reward amounts, achievement eligibility or completion state.
+- Quest completion awards 5 coins once per quest; completing the daily quest mission awards 5 coins; completing the three-distinct-question recall mission awards 3 coins; each earned achievement awards 25 coins once.
+- Daily missions are assigned on qualifying server-side events even if the learner has not opened the Progress page.
+- Disabled the due-review daily mission until spaced repetition can produce and validate due reviews.
+- Achievement eligibility is calculated from persisted quest completions, distinct learning days and Foundations Realm region progress.
+- Updated Progress to distinguish locked from earned achievements and show daily mission progress.
+- Added PostgreSQL assertions for mission completion, achievement awards, coin totals and unsupported mission suppression. CI pending.
+- No clinical content or live Supabase changes.
