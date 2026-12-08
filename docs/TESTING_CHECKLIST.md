@@ -1,6 +1,6 @@
 # Testing Checklist
 
-## Phase 0
+## Phase 0 — Initialization
 - [ ] Repository is separate from MedSurg Mentor.
 - [ ] No secrets committed; `.env.example` contains placeholders only.
 - [ ] Dependencies install from the lockfile in a clean environment.
@@ -8,15 +8,38 @@
 - [ ] Lint passes.
 - [ ] Production build passes.
 - [ ] App loads at mobile and desktop breakpoints.
+- [ ] Supabase Auth endpoint is reachable (does not substitute for flow testing).
+- [ ] Signup, login, logout, session persistence and refresh are tested through the application.
+- [ ] Database connection is tested through the application using the publishable key.
 - [ ] Free-tier deployment succeeds without enabling paid services.
+- [ ] Deployed environment variables are configured without exposing secrets.
+
+## Database and authorization
+- [ ] Migrations apply to a clean Supabase project in order.
+- [ ] Migration state is recorded and a documented recovery/rollback approach exists.
+- [ ] RLS is enabled on every table exposed through the Supabase API.
+- [ ] Learner A cannot read or modify Learner B's profile, attempts, progress, rewards or assessment records.
+- [ ] Learners cannot read draft, in-review or retired clinical content.
+- [ ] Learners cannot read private answer keys, scoring secrets or staff review notes.
+- [ ] Learners cannot grant roles, publish content, alter review decisions or create formal assessor records.
+- [ ] Content editors cannot approve their own submissions.
+- [ ] Reviewers cannot grant themselves publisher or administrator roles.
+- [ ] Published content versions and review history cannot be silently overwritten.
+- [ ] Duplicate completion/retry requests cannot award duplicate XP or coins.
+- [ ] Client requests cannot choose arbitrary reward amounts, event types, mastery values or unlock states.
+- [ ] Privileged database functions validate caller identity, role, ownership, input and state transitions.
+- [ ] RLS is tested through the actual Supabase API with separate test identities, not only SQL Editor queries.
+- [ ] Account deletion and audit-record retention behavior is tested against the approved retention policy.
 
 ## Learning and progression (later phases)
 - [ ] Each supported question format has correct answer validation and feedback.
+- [ ] Correct answers are evaluated on a trusted server-side path.
 - [ ] Attempts persist correctly and are isolated by user.
 - [ ] Repeating a question does not falsely establish mastery.
+- [ ] Mastery evidence includes varied items, formats, application and retention.
 - [ ] XP, coins, streaks, unlocks and mastery are validated server-side.
-- [ ] Cross-user access attempts are denied.
 - [ ] Clinical content cannot be published without qualified review.
+- [ ] Medication calculations, emergency/resuscitation content and invasive-procedure content receive heightened review.
 - [ ] Error reporting is usable and traceable.
 - [ ] Procedural assessment is not conflated with quiz scores.
 
