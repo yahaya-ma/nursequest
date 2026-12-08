@@ -148,3 +148,13 @@
 - PR #14 CI passed TypeScript, lint, production build, dependency audit, migrations, RLS and server-side submission/evaluator tests.
 - Main-branch CI for merge commit `cf246b7324b60baa0979683612e3d922744a225f` passed TypeScript, lint, production build, dependency audit, ordered migrations, RLS and server-side submission/evaluator tests.
 - No clinical content was authored or published; no live Supabase migrations or paid services were used.
+
+
+## 2026-12-08 — Authenticated learning sessions and quest progression (PR #16)
+
+- Added migration 010 with one active session per learner/quest, authenticated session creation/resumption, required session ownership for every question attempt, attempt-based quest completion and sequential level unlocking.
+- Quest completion awards a fixed 10 XP once per quest; repeated completion cannot duplicate the reward and completed quests cannot be replayed for repeat XP.
+- Connected the learner player to session creation/resumption, session-bound question submission, restored attempt feedback and automatic completion after all required questions are attempted.
+- Extended PostgreSQL CI tests for session resumption, session-bound evaluator coverage, quest completion and reward idempotency.
+- CI passed TypeScript, lint, production build, dependency audit, ordered migrations, RLS and question evaluator/session lifecycle tests on commit `5ba9c32aa4e20479f75dd7e09a1e9a5007ad86e7`.
+- No clinical content was authored or published; no live Supabase migrations or paid services were used.
