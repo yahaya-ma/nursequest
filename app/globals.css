@@ -172,3 +172,20 @@ a { color: inherit; }
 .region-card-link:hover { border-color: var(--teal); }
 .world-action { flex: 0 0 auto; padding: 13px 16px; border-radius: 10px; background: white; color: var(--navy); font-size: 12px; font-weight: 800; text-decoration: none; }
 @media (max-width: 640px) { .map-region-grid { grid-template-columns: 1fr; } .section-heading { align-items: flex-start; flex-direction: column; } .world-action { white-space: nowrap; } }
+
+/* Phase 3: learner progress and gamification */
+.progress-stat-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:10px 0 34px; }
+.progress-stat { padding:20px; border:1px solid #e1e7ee; border-radius:15px; background:#fff; }
+.progress-stat .eyebrow { margin:0 0 12px; font-size:9px; }
+.progress-stat strong { display:block; color:var(--navy); font-size:32px; letter-spacing:-.04em; }
+.progress-stat p,.mission-card p,.achievement-card p { color:var(--muted); font-size:12px; line-height:1.6; }
+.progress-section { margin:30px 0; }
+.progress-section .section-heading h2 { color:var(--navy); }
+.mission-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.mission-card,.achievement-card { padding:20px; border:1px solid #e1e7ee; border-radius:14px; background:#fff; }
+.mission-status { color:var(--teal); font-size:9px; font-weight:800; letter-spacing:.12em; }
+.mission-card h3,.achievement-card h3 { margin:10px 0 6px; color:var(--navy); font-size:16px; }
+.mission-card p,.achievement-card p { margin:0; }
+.achievement-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.achievement-card > span { color:var(--teal); font-size:20px; }
+@media(max-width:760px) { .progress-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .mission-list,.achievement-grid { grid-template-columns:1fr; } }
