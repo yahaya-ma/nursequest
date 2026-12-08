@@ -100,7 +100,7 @@ BEGIN
     WHERE udm.user_id='00000000-0000-4000-8000-000000000001'
       AND dm.slug='daily-recall-three' AND udm.completed_at IS NOT NULL
   ) INTO recall_completed;
-  SELECT v_mastery_score,v_evidence_count,distinct_item_count,formats_represented
+  SELECT mastery_score,evidence_count,distinct_item_count,formats_represented
   INTO v_mastery_score,v_evidence_count,v_distinct_items,v_formats_count
   FROM public.topic_mastery
   WHERE user_id='00000000-0000-4000-8000-000000000001'
