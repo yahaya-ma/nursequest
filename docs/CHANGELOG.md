@@ -87,3 +87,13 @@
 - Added responsive account navigation between dashboard and profile.
 - CI passed TypeScript, lint, production build, dependency audit and all temporary PostgreSQL migration assertions for the latest verified application commit.
 - No live Supabase migrations or live authentication tests were performed; no Vercel deployment was created; no budget was spent.
+
+
+## 2026-12-08 — Phase 1 merged; Phase 2 learning map started
+
+- Squash-merged the verified onboarding/profile pull request to main.
+- Added authenticated worlds map backed by published Supabase catalogue records.
+- Added region detail route and dashboard links into the learning map.
+- Added migration 004 to publish the Foundations Realm and its four region shells only; clinical lessons and quests remain unpublished until reviewed.
+- Added responsive styling for the map and region views.
+- No live Supabase migrations have been applied; no paid services or budget changes.
