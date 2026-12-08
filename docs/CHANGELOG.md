@@ -234,3 +234,12 @@
 - Kept private answer keys and scoring rules out of the public repository.
 - Added a structural validator and CI step for public draft packages.
 - Draft remains unreviewed and unpublished; qualified Nigerian clinical review is required before database submission and release.
+
+
+## 2026-12-08 — First Foundations Realm content draft merged and verified (PR #23)
+
+- Merged the public draft package for Purpose of Patient Assessment: one introductory lesson and seven required questions across five supported formats.
+- Added source metadata for the NMCN Code of Professional Conduct, NCBI Bookshelf/StatPearls Nursing Process and NICE CG50, with explicit UK/Nigeria jurisdiction cautions.
+- Added a recursive validator that rejects private answer/scoring fields and checks package structure, supported formats, references and review requirements.
+- PR #23 CI passed. Main commit `2333c44b8503de557a4ca79a13c409a8c099c902` passed main CI run `48168820650`, including TypeScript, lint, production build, dependency audit, ordered PostgreSQL migrations, RLS and content draft validation.
+- The package remains draft, unreviewed and unpublished. No private answer keys, live staff roles or live migrations were added.
