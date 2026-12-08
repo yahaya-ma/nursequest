@@ -25,7 +25,8 @@
 ## Phase 0 outstanding — not formally closed
 
 - Live Supabase migrations 001–015 have been applied and confirmed in remote migration history for project `siuwpuftfvvsiwsyqzaf`. The complete migration plan passed CLI dry-run first. Live API/RLS behavior and authentication flows still require verification.
-- Test real signup, email confirmation, login, logout, session persistence and profile operations against live Supabase.
+- User completed a real local-browser signup/login flow, opened the dashboard and learning map, saved profile changes, saw the success confirmation, refreshed the profile, and confirmed the changed display name remained visible on both profile and dashboard. This verifies the tested learner-facing profile flow against the configured Supabase project; cross-user RLS isolation and broader Auth lifecycle checks remain outstanding.
+- A follow-up hardening change is proposed to require the updated profile row to be returned before redirecting with `saved=1`, rather than treating a no-error update response as sufficient.
 - Verify RLS using separate learner and staff identities through actual APIs.
 - Create and verify a Vercel free-tier deployment. GitHub integration authorization/repository access remains a user-controlled prerequisite.
 - Configure production environment variables without exposing secrets and test deployed desktop/mobile behavior.
@@ -77,4 +78,4 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Next single action
 
-Run read-only live Supabase schema/RLS/seed verification and test signup, email confirmation, login, profile persistence and cross-user isolation through the actual API. Record that no pre-migration backup/export evidence was captured and check available free-tier recovery/export options. Only after those checks, create and confirm the intended owner account, then perform the owner-controlled first-administrator bootstrap. Assign clinical roles only to verified qualified people. This is a genuine owner/clinical-governance gate: CI cannot create production roles or perform clinical approval. Afterward, enter private answer keys through the staff workbench, submit the draft for independent review, resolve reviewer feedback and publish only after required human approvals.
+Complete live Auth lifecycle and cross-user RLS isolation checks through separate learner identities and actual APIs. Review and merge the profile-update row-verification hardening PR after CI. Record that no pre-migration backup/export evidence was captured and check available free-tier recovery/export options. Only after those checks, create and confirm the intended owner account, then perform the owner-controlled first-administrator bootstrap. Assign clinical roles only to verified qualified people. This is a genuine owner/clinical-governance gate: CI cannot create production roles or perform clinical approval. Afterward, enter private answer keys through the staff workbench, submit the draft for independent review, resolve reviewer feedback and publish only after required human approvals.
