@@ -41,7 +41,7 @@
 
 - Implemented on `phase-2/learning-engine-foundation`: database-driven worlds and regions map, region detail route, dashboard learning-map entry point and responsive map styling.
 - Migration 004 publishes the Foundations Realm world and four region catalogue records only. It does not publish unfinished lessons, levels or quests.
-- Next: add level catalogue records and detail routes, then lesson/quest data contracts and a safe question player with server-side answer evaluation.
+- Next: define lesson/quest content contracts and a safe question player with server-side answer evaluation; connect published levels to learner navigation after content review.
 - Do not seed fake questions or label unreviewed clinical material as published.
 
 ## Known risks and limitations
