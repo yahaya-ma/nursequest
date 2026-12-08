@@ -111,7 +111,7 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $$
   select exists (
     select 1
     from public.content_items ci
@@ -127,7 +127,7 @@ as $
       and r.publication_status = 'published'
       and w.publication_status = 'published'
   );
-$;
+$$;
 revoke all on function public.is_published_learning_item(uuid) from public;
 grant execute on function public.is_published_learning_item(uuid) to authenticated;
 
