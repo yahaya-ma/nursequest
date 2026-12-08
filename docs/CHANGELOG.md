@@ -101,3 +101,14 @@
 
 - Added twelve Foundations Realm level outlines as draft catalogue records (three per region); CI asserts the outlines remain unpublished.
 - Added a published-level detail route and links from region pages; draft levels remain hidden by learner-facing RLS.
+
+
+## 2026-12-08 — Phase 2 merged; Phase 3 progress foundation
+
+- Phase 2 learning map and draft Foundations level outline merged to main in PR #9.
+- Added learner progress page with XP/coin summary, streak counters, daily missions and achievement catalogue.
+- Added starter achievement and daily mission definitions.
+- Added idempotent daily mission assignment based on each learner's profile timezone.
+- Added a read-only reward summary view and explicitly retained server-only writes for rewards and progression.
+- Reward awards, streak calculation, mission completion and achievement awards remain unimplemented; zero states are honest and no fake rewards are generated.
+- No live Supabase migrations or paid services; no budget change.
