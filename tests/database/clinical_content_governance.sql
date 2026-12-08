@@ -119,7 +119,10 @@ SELECT public.record_content_review_decision(
 );
 
 -- One approval is insufficient for a medication/high-risk calculation.
-DO $$
+RESET ROLE;
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000005',false);
+DO $
 BEGIN
   BEGIN
     PERFORM public.publish_content_version((SELECT id FROM ci_content_workflow_ids WHERE kind='calculation_version'));
