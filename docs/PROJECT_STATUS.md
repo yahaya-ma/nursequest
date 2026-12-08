@@ -1,8 +1,8 @@
 # Project Status
 
 **Last updated:** 2026-12-08  
-**Current phase:** Phase 4 — Clinical content and governance. PRs #20 and #21 have merged the clinical authoring/review workflow, staff workbench and administrator-managed staff access.  
-**Status:** PRs #8–#21 are merged. PR #21 head `92bef43864a493448b63618f1fb367566414d677` passed TypeScript, lint, production build, dependency audit, ordered PostgreSQL migrations, RLS, clinical governance and staff role management tests. Main merge commit `6335886d8eca3026079d277856d3a046501fe2a1` is undergoing main-branch CI. One seven-question Vital Signs and Patient Assessment draft package has been authored in the public repository without private answer keys. It has not been clinically reviewed or published.
+**Current phase:** Phase 4 — Clinical content and governance. Clinical governance, staff workbench, gamification, mastery, spaced reviews and the first Foundations Realm draft package are implemented.  
+**Status:** PRs #8–#23 are merged. Main commit `2333c44b8503de557a4ca79a13c409a8c099c902` passed main-branch CI run `48168820650`: TypeScript, lint, production build, dependency audit, ordered PostgreSQL migrations, RLS, question submission/evaluator, session lifecycle, gamification, mastery/review, clinical governance, staff roles and public content-draft validation. One seven-question Purpose of Patient Assessment package exists as an unreviewed draft. It has no public answer keys and is not clinically reviewed or published.
 
 ## Completed and verified
 
@@ -50,7 +50,7 @@
 - PR #16 merged server-validated quest/level progression and a 10 XP quest-completion bonus, protected by idempotency.
 - PR #17 merged server-side coin rewards for quest completion and supported daily missions, achievement awards from persisted learning events, suppression of the unsupported review mission, and earned/locked achievement plus mission progress UI. Main CI passed.
 - PR #18 merged first-attempt/diversity-gated topic mastery and first-attempt review scheduling. Main CI passed.
-- PR #19 adds isolated authenticated review sessions, a due-review queue/player, review-only completion, XP protection against repeat-review farming, interval rescheduling, and the daily review mission. CI is pending.
+- PR #19 merged isolated authenticated review sessions, a due-review queue/player, review-only completion, XP protection against repeat-review farming, interval rescheduling and the daily review mission. CI passed.
 - Remaining: broader retention QA, streak/timezone edge-case tests, live Supabase validation and content/topic mapping.
 - Format-specific evaluators are implemented for six formats. Multiple-select is order-insensitive with duplicates rejected; matching uses exact key/value mappings; ordering preserves sequence; calculation requires identical explicit units and supports a bounded private absolute tolerance. Partial credit and unit conversion are not implemented. Clinical-case and image-identification are disabled.
 
@@ -58,7 +58,7 @@
 
 - The uploaded master blueprint identifies itself as a consolidated reconstruction; reconcile against a more detailed original if supplied later.
 - Temporary PostgreSQL CI does not prove live Supabase behavior.
-- Clinical content has not yet been authored, clinically reviewed or published. PR #20 establishes the database workflow; PR #21 adds a staff workbench. Qualified independent human reviewers are still required.
+- PR #23 adds one seven-question learner-visible draft package for Purpose of Patient Assessment and a structural validator. It is not clinically reviewed or published. PR #20 establishes the database governance workflow; PR #21 adds the staff workbench. Qualified independent Nigerian clinical reviewers are still required.
 - The first administrator role must be bootstrapped by the project owner in the live Supabase SQL Editor after signup. No live roles or migrations have been applied.
 - Mastery and spaced-repetition review are implemented; broader retention QA remains.
 - Procedural assessments remain separate from gamification and require verified assessor permissions.
@@ -73,8 +73,8 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Last verified commit
 
-`bd62c497ee51da2476d07ed81819e6a5602e808c` — PR #20 merge; main-branch CI passed. PR #21 is under CI verification.
+`2333c44b8503de557a4ca79a13c409a8c099c902` — PR #23 merge; main-branch CI run `48168820650` passed.
 
 ## Next single action
 
-PR #23 prepares the first Vital Signs and Patient Assessment level as a public learner-content draft package with seven questions, five formats, source mapping and a structural/private-data validator. It remains unreviewed and unpublished. Next: verify/merge PR #23, then bootstrap the first administrator and assign qualified reviewers before importing private answer keys and submitting content for clinical review.
+Complete the owner-controlled first-administrator bootstrap in the live Supabase project, then assign only appropriately qualified independent clinical reviewers. This is a genuine owner/clinical-governance gate: CI cannot create production roles or perform clinical approval. After that, enter private answer keys through the staff workbench, submit the draft for review, resolve reviewer feedback and publish only after the required human approvals.
