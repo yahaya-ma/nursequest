@@ -5,6 +5,15 @@ INSERT INTO public.quests(level_id,slug,title,sort_order,publication_status)
 SELECT level_id,'ci-format-quest','CI format quest',2,'published'
 FROM public.quests WHERE slug='ci-question-quest';
 
+INSERT INTO public.learning_topics(slug,title)
+VALUES ('ci-foundations-topic','CI Foundations Topic');
+
+INSERT INTO public.quest_topics(quest_id,topic_id)
+SELECT q.id,t.id
+FROM public.quests q CROSS JOIN public.learning_topics t
+WHERE q.slug IN ('ci-question-quest','ci-format-quest')
+  AND t.slug='ci-foundations-topic';
+
 WITH q AS (SELECT id FROM public.quests WHERE slug='ci-format-quest'),
 items AS (
   INSERT INTO public.content_items(quest_id,item_type,slug,sort_order)
@@ -72,6 +81,8 @@ RESET ROLE;
 
 DO $$
 DECLARE total_attempts integer; correct_attempts integer; xp_total integer; coin_total integer; recall_completed boolean;
+  mastery_score numeric; evidence_count integer; distinct_items integer; formats_count integer;
+  review_item_count integer; calculation_interval numeric;
 BEGIN
   SELECT count(*),count(*) FILTER (WHERE is_correct)
     INTO total_attempts,correct_attempts
@@ -89,9 +100,28 @@ BEGIN
     WHERE udm.user_id='00000000-0000-4000-8000-000000000001'
       AND dm.slug='daily-recall-three' AND udm.completed_at IS NOT NULL
   ) INTO recall_completed;
-  IF total_attempts<>6 OR correct_attempts<>5 OR xp_total<>62 OR coin_total<>38 OR recall_completed IS DISTINCT FROM true THEN
-    RAISE EXCEPTION 'Format evaluator/gamification tests failed: attempts %, correct %, XP %, coins %, recall mission %',
-      total_attempts,correct_attempts,xp_total,coin_total,recall_completed;
+  SELECT mastery_score,evidence_count,distinct_item_count,formats_represented
+  INTO mastery_score,evidence_count,distinct_items,formats_count
+  FROM public.topic_mastery
+  WHERE user_id='00000000-0000-4000-8000-000000000001'
+    AND topic_id=(SELECT id FROM public.learning_topics WHERE slug='ci-foundations-topic');
+  SELECT count(*) INTO review_item_count
+  FROM public.spaced_repetition_items
+  WHERE user_id='00000000-0000-4000-8000-000000000001';
+  SELECT interval_days INTO calculation_interval
+  FROM public.spaced_repetition_items sri
+  JOIN public.content_items ci ON ci.id=sri.content_item_id
+  WHERE sri.user_id='00000000-0000-4000-8000-000000000001' AND ci.slug='ci-calculation';
+
+  IF total_attempts<>6 OR correct_attempts<>5 OR xp_total<>62 OR coin_total<>38 OR recall_completed IS DISTINCT FROM true
+     OR mastery_score<>100 OR evidence_count<>5 OR distinct_items<>5 OR formats_count<>5
+     OR review_item_count<>5 OR calculation_interval<>3 THEN
+    RAISE EXCEPTION 'Mastery/review/evaluator tests failed: attempts %, correct %, XP %, coins %, recall %, mastery %, evidence %, distinct %, formats %, scheduled %, calc interval %',
+      total_attempts,correct_attempts,xp_total,coin_total,recall_completed,
+      mastery_score,evidence_count,distinct_items,formats_count,review_item_count,calculation_interval;
+  END IF;
+  IF has_function_privilege('authenticated','public.refresh_topic_mastery(uuid,uuid)','EXECUTE') THEN
+    RAISE EXCEPTION 'Learners must not execute internal mastery refresh functions';
   END IF;
 END;
 $$;
