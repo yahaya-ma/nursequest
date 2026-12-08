@@ -362,13 +362,13 @@ security definer
 set search_path = ''
 as $$
 declare
-  reviewer_id uuid := (select auth.uid());
+  v_reviewer_id uuid := (select auth.uid());
   author_id uuid;
   v_status text;
   required_reviews integer;
   approval_count integer;
 begin
-  if reviewer_id is null or not public.has_role('clinical_reviewer') then
+  if v_reviewer_id is null or not public.has_role('clinical_reviewer') then
     raise exception 'Clinical reviewer role required';
   end if;
   if p_decision not in ('approved','changes_requested','rejected') then
@@ -377,15 +377,15 @@ begin
   select cv.created_by,cv.status into author_id,v_status
   from public.content_versions cv where cv.id=p_content_version_id for update;
   if author_id is null then raise exception 'Content version not found'; end if;
-  if author_id=reviewer_id then raise exception 'Authors cannot review their own content'; end if;
+  if author_id=v_reviewer_id then raise exception 'Authors cannot review their own content'; end if;
   if v_status<>'in_review' then raise exception 'Only submitted content can be reviewed'; end if;
   if exists(
     select 1 from public.content_review_decisions d
-    where d.content_version_id=p_content_version_id and d.reviewer_id=reviewer_id
+    where d.content_version_id=p_content_version_id and d.reviewer_id=v_reviewer_id
   ) then raise exception 'A reviewer may submit only one decision per content version'; end if;
 
   insert into public.content_review_decisions(content_version_id,reviewer_id,decision,review_notes)
-  values(p_content_version_id,reviewer_id,p_decision,coalesce(p_review_notes,''));
+  values(p_content_version_id,v_reviewer_id,p_decision,coalesce(p_review_notes,''));
 
   if p_decision<>'approved' then
     update public.content_versions set status='draft' where id=p_content_version_id;
