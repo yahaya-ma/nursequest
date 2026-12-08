@@ -535,7 +535,7 @@ returns jsonb
 language plpgsql
 security definer
 set search_path = ''
-as $ 
+as $$
 declare
   actor_id uuid := (select auth.uid());
   author_id uuid;
@@ -599,7 +599,7 @@ begin
     'required_independent_reviews',public.content_required_review_count(p_content_version_id)
   );
 end;
-$;
+$$;
 
 drop policy if exists content_version_references_staff_read on public.content_version_references;
 create policy content_version_references_staff_read on public.content_version_references
