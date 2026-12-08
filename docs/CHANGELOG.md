@@ -183,3 +183,15 @@
 - Added PostgreSQL assertions for five unique items, five formats, first-attempt-only scoring and non-duplicated review scheduling. CI pending.
 - The due-review mission remains disabled: a learner-facing review session and validated rescheduling flow are not yet implemented.
 - No clinical content or live Supabase changes.
+
+
+## 2026-12-08 — Validated spaced-review sessions (PR #19)
+
+- Added migration 013 with a distinct review session type tied to one learner-owned due review item.
+- Quest sessions and review sessions have separate active-session uniqueness rules. Quest completion rejects review sessions.
+- Review submissions are restricted to the scheduled content item and do not award per-attempt XP, preventing repeat-review XP farming.
+- Review completion is server-validated, idempotent and reschedules the item: correct reviews double the interval up to 60 days; incorrect reviews reset to one day and increment lapse count.
+- Review completion awards 5 XP once per session and completes the daily review mission for 5 coins once per day.
+- Added authenticated due-review queue and review route using the existing question player.
+- Added PostgreSQL tests for review-item isolation, session-type isolation, XP protection, interval updates, daily mission reward and duplicate completion.
+- CI pending. No clinical content or live Supabase changes.
