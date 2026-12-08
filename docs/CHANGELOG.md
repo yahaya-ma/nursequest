@@ -170,3 +170,16 @@
 - Updated Progress to distinguish locked from earned achievements and show daily mission progress.
 - Added PostgreSQL assertions for mission completion, achievement awards, coin totals and unsupported mission suppression. CI pending.
 - No clinical content or live Supabase changes.
+
+
+## 2026-12-08 — Evidence-based mastery and initial review scheduling (PR #18)
+
+- Added migration 012 with versioned `first-attempt-diversity-v1` topic mastery.
+- Mastery uses only the first submitted attempt per distinct content item. Repeated attempts do not add evidence or increase the score.
+- The score is weighted by evidence diversity: five distinct questions and two question formats are required to reach the full raw score.
+- Topic mastery refreshes from trusted question-submission events and only for topics mapped to the question's quest.
+- First attempts schedule a review: correct answers are due in 3 days; incorrect answers are due in 1 day. Later attempts on the same item do not reset the schedule.
+- Progress displays topic mastery evidence and scores.
+- Added PostgreSQL assertions for five unique items, five formats, first-attempt-only scoring and non-duplicated review scheduling. CI pending.
+- The due-review mission remains disabled: a learner-facing review session and validated rescheduling flow are not yet implemented.
+- No clinical content or live Supabase changes.
