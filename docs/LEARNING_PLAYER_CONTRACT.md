@@ -14,10 +14,14 @@
 
 - Lesson text: title/heading, body and ordered sections with heading/body.
 - Single-answer MCQ and true/false: options with stable IDs and visible labels.
+- Multiple-select: checkbox selection submits an array of stable option IDs.
+- Matching: each left item is paired with one right-option ID; submission is blocked until every left item has a selection.
+- Ordering: learners reorder stable item IDs using accessible up/down controls; the displayed sequence is submitted.
+- Calculation: numeric input submits a finite number and the exact configured unit ID. No client-side conversion or tolerance is applied.
 - The learner submits an option ID. The server action validates identifiers and input bounds, confirms the authenticated session, and calls `submit_question_attempt`.
 - Correctness and XP are taken only from the server function response. The browser cannot set score, correctness or rewards.
 - The same question remains locked after a successful response in the current player view. A failed network submission can be retried with a new idempotency UUID.
-- The database now has tested server evaluators for multiple-select, matching, ordering and calculation. The current browser player still exposes only MCQ and true/false; these new formats remain unavailable in the UI until their input controls and end-to-end interactions are implemented and tested.
+- The database has tested server evaluators for all six formats exposed by the player. Browser interactions submit structured JSON responses through the same authenticated server action; correctness and XP remain server-derived.
 - Clinical-case and image-identification formats remain disabled at the database evaluator level as well as in the player.
 
 ## Explicit limitations
