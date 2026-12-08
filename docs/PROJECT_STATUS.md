@@ -1,8 +1,8 @@
 # Project Status
 
 **Last updated:** 2026-12-08  
-**Current phase:** Phase 2 — Learning Engine (initial learner-player milestone submitted for verification); Phase 3 submission foundation is merged.  
-**Status:** PRs #8–#11 are merged. Main commit `bc56326fc41e099bfbd201045e816f69cf4562eb` passed CI. The first learner-facing player is implemented on branch `phase-2/lesson-question-player`; its CI and review are pending. No clinical lessons or questions have been authored or published.
+**Current phase:** Phase 2 — Learning Engine (expanded question player merged); Phase 3 submission/evaluator foundation is merged.  
+**Status:** PRs #8–#14 are merged. PR #14 passed TypeScript, lint, production build, dependency audit and PostgreSQL migration/RLS/submission CI. Main-branch CI for merge commit `cf246b7324b60baa0979683612e3d922744a225f` is still running. No clinical lessons or questions have been authored or published.
 
 ## Completed and verified
 
@@ -18,7 +18,9 @@
 - Phase 3 progress foundation merged in PR #10: progress dashboard, five achievement definitions, three daily mission definitions, timezone-aware idempotent mission assignment and read-only reward summary.
 - Phase 3 validated question submission merged in PR #11. The database function checks publication state, reads private answer keys server-side, stores attempts, prevents duplicate submissions/rewards, awards server-calculated XP, updates streaks and tracks the distinct-question recall mission.
 - Main commit `bc56326fc41e099bfbd201045e816f69cf4562eb` passed CI: TypeScript, lint, production build, dependency audit and temporary PostgreSQL migration/RLS/submission tests.
-- Initial learner player implemented on `phase-2/lesson-question-player`: published quest route, learner-safe content retrieval, lesson text sections, single-answer MCQ/true-false interaction and server action calling the submission RPC. Automated verification is pending.
+- Initial learner player merged in PR #12: published quest route, learner-safe content retrieval, lesson text sections, single-answer MCQ/true-false interaction and authenticated server submission.
+- Question evaluators merged in PR #13: multiple-select set comparison, matching maps, ordering sequences and numeric calculations with explicit same-unit bounded tolerance; clinical-case and image-identification remain disabled.
+- Expanded learner player merged in PR #14: multiple-select, matching, ordering and calculation interactions; bounded structured JSON responses; learner-safe content field allowlist; server-only correctness and XP. PR CI passed all checks.
 
 ## Phase 0 outstanding — not formally closed
 
@@ -37,15 +39,16 @@
 ## Phase 2 status
 
 - Implemented and merged: database-driven worlds/regions map, region route, dashboard entry point, responsive map styling, twelve draft level outlines and published-level route.
-- Initial learner player supports published lesson text and single-answer MCQ/true-false submissions through the server evaluator; awaiting PR CI verification.
-- Other question formats, learning sessions and full quest completion remain outstanding.
+- Learner player supports published lesson text, MCQ, true/false, multiple-select, matching, ordering and calculation submissions through the server evaluator.
+- Clinical-case and image-identification remain disabled pending dedicated interaction/evaluator design and tests.
+- Learning sessions, quest completion, level unlocking and full progression remain outstanding.
 - No clinical lessons, quests or questions are published. Do not create or imply approved clinical teaching content.
 
 ## Phase 3 status
 
 - Merged: progress dashboard, achievement catalogue, daily mission catalogue, idempotent mission assignment and validated question submission with server-side XP.
 - Remaining: complete quest/level progression, coins, all mission and achievement rules, mastery, spaced repetition and thorough timezone/idempotency edge-case tests.
-- Current evaluator uses strict JSONB equality. Partial credit, numeric tolerance, unit conversion and unordered-set normalization are not enabled. Do not publish questions requiring these rules.
+- Format-specific evaluators are implemented for six formats. Multiple-select is order-insensitive with duplicates rejected; matching uses exact key/value mappings; ordering preserves sequence; calculation requires identical explicit units and supports a bounded private absolute tolerance. Partial credit and unit conversion are not implemented. Clinical-case and image-identification are disabled.
 
 ## Known risks and limitations
 
@@ -65,8 +68,8 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Last verified commit
 
-`bc56326fc41e099bfbd201045e816f69cf4562eb` — PR #11 merge; CI passed. The learner-player branch is not yet verified.
+`cf246b7324b60baa0979683612e3d922744a225f` — PR #14 merge; PR CI passed. Main-branch CI is still running.
 
 ## Next single action
 
-Run the full CI workflow for the learner-player branch, fix all failures, and merge only after every check passes.
+Confirm main-branch CI for PR #14 merge commit `cf246b7324b60baa0979683612e3d922744a225f` is green, then begin learning-session and quest-completion lifecycle.
