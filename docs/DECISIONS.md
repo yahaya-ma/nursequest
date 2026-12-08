@@ -116,3 +116,14 @@
 **Bootstrap:** The first administrator is inserted by the Supabase project owner in the SQL Editor after the account has signed up and confirmed its email. Subsequent role assignments use the administrator workbench. No role is silently granted by migrations.
 
 **Status:** Implemented in migration 015 and PR #21; awaiting CI. No live migration or role assignment has occurred.
+
+
+## 2026-12-08 — Staff workbench delivery
+
+**Decision:** The staff workbench is the supported UI for content-editor, clinical-reviewer, publisher and administrator tasks. UI role visibility is not a security boundary; database functions re-check roles.
+
+**Review workflow usability:** Review packets include source references, clinical rationale, learner-facing content, private answer key and scoring rules. A reviewer who authored a version or already submitted a decision cannot review it again.
+
+**Role bootstrap:** The first administrator is provisioned manually by the Supabase project owner after confirmed signup. Thereafter role assignments are managed through the administrator workbench. Migrations never silently grant production staff roles.
+
+**Status:** PR #21 merged. PR CI passed; main CI pending. Live roles and migrations remain unapplied.
