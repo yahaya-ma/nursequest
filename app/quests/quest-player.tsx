@@ -74,7 +74,7 @@ export default function QuestPlayer({ items }: { items: PlayerItem[] }) {
   }
 
   function moveOrder(item: PlayerItem, index: number, direction: -1 | 1) {
-    const current = answers[item.id];
+    const current = answers[item.id] ?? item.content.items?.map((entry) => entry.id);
     if (!Array.isArray(current)) return;
     const target = index + direction;
     if (target < 0 || target >= current.length) return;
