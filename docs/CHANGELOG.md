@@ -195,3 +195,13 @@
 - Added authenticated due-review queue and review route using the existing question player.
 - Added PostgreSQL tests for review-item isolation, session-type isolation, XP protection, interval updates, daily mission reward and duplicate completion.
 - CI pending. No clinical content or live Supabase changes.
+
+
+## 2026-12-08 — Clinical content governance workflow (PR #20)
+
+- Added migration 014 with role-checked draft quest/item/version creation, clinical reference registration, review submission, append-only reviewer decisions, publisher release and level-bundle publication.
+- Authors cannot review their own content. Routine content requires one independent approval; medication-safety region content, calculations and explicitly high/critical-risk items require two distinct clinical reviewers.
+- Publication requires references, a private answer key for questions, current-version approval thresholds and publisher permission.
+- Question authoring validates the supported question formats and key structure. Unsupported clinical-case and image-identification formats cannot be authored through this workflow.
+- Added CI fixtures for author/reviewer/publisher role separation, high-risk two-reviewer approval, answer-key privacy and level release.
+- No clinical content authored or published; no live Supabase changes. CI pending.
