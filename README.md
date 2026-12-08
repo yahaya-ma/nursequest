@@ -7,7 +7,9 @@ NurseQuest is a mobile-first nursing education platform. This repository is inte
 
 ## Current state
 
-Phase 0 initialization scaffold. The first page is a minimal application shell; it is not the MVP and does not claim that learning, authentication, rewards, database persistence, or PWA installation are implemented.
+Phase 0 initialization is in progress. The repository is hosted on GitHub, the approved updated blueprint has been imported into `docs/MASTER_BLUEPRINT.md`, and the local starter application has passed dependency, typecheck, lint and production-build verification.
+
+The application is still a minimal scaffold. Learning, authentication, rewards, database persistence, and PWA installation are not yet implemented.
 
 ## Stack
 
@@ -20,15 +22,17 @@ Phase 0 initialization scaffold. The first page is a minimal application shell; 
 ## Local setup
 
 1. Install Node.js 22 LTS or a compatible supported release.
-2. Run `npm install`.
+2. Run `npm ci` to install the exact dependency tree recorded in `package-lock.json`.
 3. Copy `.env.example` to `.env.local` when a Supabase project has been provisioned.
 4. Run `npm run dev`.
-5. Run `npm run typecheck` and `npm run build` before treating a change as verified.
+5. Before treating a change as verified, run `npm run typecheck`, `npm run lint`, `npm run build` and `npm audit`.
 
-No paid services are required or approved. Never commit `.env.local`, service-role keys, passwords, or other secrets.
+## Security and budget
+
+No paid services are required or approved. The approved budget is $0 / ₦0. Never commit `.env.local`, service-role keys, passwords, or other secrets. Review dependency audit results before accepting dependency changes.
 
 ## Project documentation
 
-See `docs/` for the project source-of-truth handoff, requirements, roadmap, architecture, schema plan, content standards, testing checklist, changelog, status and decisions.
+See `docs/` for the product source of truth, requirements, roadmap, architecture, schema plan, content standards, testing checklist, changelog, status and decisions.
 
-`docs/MASTER_BLUEPRINT.md` is currently a controlled placeholder because the full blueprint attachment was not discoverable in the available Project files. Do not replace it with assumptions; import the approved document before marking source-of-truth verification complete.
+`docs/MASTER_BLUEPRINT.md` was imported from the owner's uploaded `NurseQuest_Master_Product_Blueprint_Updated.docx`. The source document describes itself as a consolidated reconstruction of prior approved decisions; reconcile it against any more detailed original if one is later supplied.
