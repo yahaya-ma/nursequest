@@ -1,8 +1,8 @@
 # Project Status
 
 **Last updated:** 2026-12-08  
-**Current phase:** Phase 3 — Gamification (secure rewards and achievements merged; evidence-based topic mastery and initial review scheduling implemented in PR #18). Phase 2 learner session and quest progression are merged.  
-**Status:** PRs #8–#17 are merged. Main commit `327d6ba3669de37d13302c27426a121dcbeb9675` passed TypeScript, lint, production build, dependency audit and PostgreSQL migration/RLS/gamification tests. PR #18 is open; CI pending. No clinical lessons or questions have been authored or published.
+**Current phase:** Phase 3 — Gamification and retention (secure rewards, achievements, evidence-based mastery and initial review scheduling are merged; validated review sessions are implemented in PR #19). Phase 2 learner session and quest progression are merged.  
+**Status:** PRs #8–#18 are merged. Main commit `38779a2ec185a756cbaed883a145ea0159275d1d` passed TypeScript, lint, production build, dependency audit and PostgreSQL migration/RLS/mastery/review-scheduling tests. PR #19 is open; CI pending. No clinical lessons or questions have been authored or published.
 
 ## Completed and verified
 
@@ -49,8 +49,9 @@
 - Merged: progress dashboard, achievement catalogue, daily mission catalogue, idempotent mission assignment and validated question submission with server-side XP.
 - PR #16 merged server-validated quest/level progression and a 10 XP quest-completion bonus, protected by idempotency.
 - PR #17 merged server-side coin rewards for quest completion and supported daily missions, achievement awards from persisted learning events, suppression of the unsupported review mission, and earned/locked achievement plus mission progress UI. Main CI passed.
-- PR #18 implements first-attempt/diversity-gated topic mastery and first-attempt review scheduling. It deliberately does not yet expose a review-completion flow or reactivate the due-review mission; CI is pending.
-- Remaining: learner-facing due-review sessions and rescheduling after a validated review, streak/timezone edge-case tests, and expanded gamification QA.
+- PR #18 merged first-attempt/diversity-gated topic mastery and first-attempt review scheduling. Main CI passed.
+- PR #19 adds isolated authenticated review sessions, a due-review queue/player, review-only completion, XP protection against repeat-review farming, interval rescheduling, and the daily review mission. CI is pending.
+- Remaining: broader retention QA, streak/timezone edge-case tests, live Supabase validation and content/topic mapping.
 - Format-specific evaluators are implemented for six formats. Multiple-select is order-insensitive with duplicates rejected; matching uses exact key/value mappings; ordering preserves sequence; calculation requires identical explicit units and supports a bounded private absolute tolerance. Partial credit and unit conversion are not implemented. Clinical-case and image-identification are disabled.
 
 ## Known risks and limitations
@@ -71,8 +72,8 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Last verified commit
 
-`327d6ba3669de37d13302c27426a121dcbeb9675` — PR #17 merge; main-branch CI passed. PR #18 is under CI verification.
+`38779a2ec185a756cbaed883a145ea0159275d1d` — PR #18 merge; main-branch CI passed. PR #19 is under CI verification.
 
 ## Next single action
 
-Verify and merge PR #18 after CI passes; then implement the learner-facing due-review session and validated review-rescheduling workflow before reactivating the review mission.
+Verify and merge PR #19 after CI passes; then begin Foundations Realm content production with topic mapping, references and clinical review workflow.
