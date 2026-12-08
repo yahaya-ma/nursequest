@@ -256,3 +256,17 @@
 - Merged through PR #25 after GitHub Actions CI run `48175594134` passed.
 - The runbook initializes CLI configuration when absent, links only the verified project reference, uses `supabase migration list --remote` and `supabase db push --dry-run --remote`, and reserves the actual remote push for explicit owner confirmation after reviewing the dry run.
 - No live migration was run; the milestone verifies documentation and CI only.
+
+
+## 2026-12-08 — Live NurseQuest database migrations applied (001–015)
+
+- Authenticated the Supabase CLI and linked the local repository to the verified NurseQuest project reference `siuwpuftfvvsiwsyqzaf` (Central EU / Frankfurt). No access token or database password was committed.
+- Confirmed all fifteen local migration files were present and the CLI configuration validated.
+- Inspected remote migration history: no migration versions were recorded before the push; all fifteen local migrations were pending.
+- Ran `supabase db push --dry-run --remote`; it proposed exactly migrations 001–015 in order and reported no error.
+- With explicit project-owner approval, applied all fifteen migrations to the NurseQuest production project. The CLI reported each migration applied and finished successfully.
+- Re-ran `supabase migration list --remote`; all versions 001–015 were recorded in both Local and Remote columns.
+- Latest repository CI run #104 (`48176154790`) completed successfully before the live migration, including the disposable PostgreSQL migration/RLS/staff-role test suite, TypeScript, lint, content-draft validation, production build and dependency audit.
+- Live API/RLS integration checks, learner signup/session/profile checks and first-administrator bootstrap remain outstanding. No live staff roles were granted and no clinical content was reviewed or published.
+- A pre-migration backup/export was not evidenced in the operation record. Verify available free-tier recovery/export options and record the limitation; do not claim a backup exists.
+- No paid services or upgrades were enabled; approved budget remains $0 / ₦0.
