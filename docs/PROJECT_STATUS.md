@@ -28,7 +28,7 @@
 - User completed a real local-browser signup/login flow, opened the dashboard and learning map, saved profile changes, saw the success confirmation, refreshed the profile, and confirmed the changed display name remained visible on both profile and dashboard. This verifies the tested learner-facing profile flow against the configured Supabase project; cross-user RLS isolation and broader Auth lifecycle checks remain outstanding.
 - A follow-up hardening change is proposed to require the updated profile row to be returned before redirecting with `saved=1`, rather than treating a no-error update response as sufficient.
 - Verify RLS using separate learner and staff identities through actual APIs.
-- Create and verify a Vercel free-tier deployment. GitHub integration authorization/repository access remains a user-controlled prerequisite.
+- Create and verify a Vercel free-tier deployment. The Vercel Hobby team is available, but project creation for `yahaya-ma/nursequest` was blocked because the Vercel GitHub integration is not installed/authorized for this repository. Do not reconnect or alter the existing MedSurg Mentor project. Owner must install/authorize the Vercel GitHub App for the NurseQuest repository, then retry a separate `nursequest` project.
 - Configure production environment variables without exposing secrets and test deployed desktop/mobile behavior.
 
 ## Phase 1 status
