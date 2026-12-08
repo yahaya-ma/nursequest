@@ -2,35 +2,43 @@
 
 **Last updated:** 2026-12-08  
 **Current phase:** Phase 0 — Project Initialization  
-**Status:** IN PROGRESS — remote repository, source blueprint and dependency verification are blocked.
+**Status:** IN PROGRESS — source blueprint imported; remote repository, dependency installation, Supabase and deployment remain unverified.
 
-## Completed
-- Read-only inspection of available Project files, Library and GitHub repositories.
-- Confirmed GitHub connection is available.
-- Confirmed accessible repositories include `focus-guard-android` and `medsurg-mentor`; no NurseQuest repository was listed.
-- Confirmed the development container has Node.js 22.16.0, npm 10.9.2 and Git 2.47.3.
-- Created a local starter scaffold and the required documentation set.
-- Kept the Master Blueprint file as an explicit import placeholder rather than fabricating the missing canonical document.
+## Completed and verified
+- Inspected the initial scaffold archive, project files, local Git metadata, and accessible GitHub account/repository context before modifying project files.
+- Confirmed the scaffold is a separate local `nursequest` Git repository, not a MedSurg Mentor checkout.
+- Confirmed initial local commit: `5977cc2 chore: initialize NurseQuest Phase 0 scaffold`.
+- Imported the uploaded `NurseQuest_Master_Product_Blueprint_Updated.docx` into `docs/MASTER_BLUEPRINT.md`, preserving its full extracted text and tables as Markdown.
+- Recorded the source's own caveat: it is a consolidated reconstruction of prior decisions and should be reconciled if a more detailed original source is later supplied.
+- Reconciled `PRODUCT_REQUIREMENTS.md` with the imported blueprint.
+- Added `DEFERRED_INTEGRATIONS.md` to record zero-cost classifications and reconsideration conditions.
+- Maintained the required documentation set and updated this status/changelog/decisions.
+- Node.js 22.16.0, npm 10.9.2 and Git 2.47.3 were detected in the initial environment inspection.
+- Basic package/config/documentation checks passed in the initial scaffold milestone.
 
-## Not yet verified / outstanding
-- Exact approved NurseQuest Master Product Blueprint has not been discoverable in the Project file or Library search results available to this session.
-- No NurseQuest GitHub repository exists in the accessible repository listing. The available GitHub integration exposes repository listing and file operations but no repository-creation operation in this session.
-- The current container has no existing NurseQuest checkout; the scaffold is local to this session's `/mnt/data` workspace.
-- Dependency installation attempted but blocked: npm could not resolve `registry.npmjs.org` (`EAI_AGAIN`). No `node_modules` or package lockfile was produced.
-- Typecheck, lint and production build have not been run.
-- Supabase project, database, Auth, Storage and RLS have not been provisioned or inspected.
-- Vercel project and deployment have not been created or tested.
+## In progress / outstanding
+- Create the remote GitHub repository `nursequest` under the owner's account and push the local repository. The available GitHub toolset in the inspected session did not expose repository creation.
+- Install npm dependencies. Previous attempt failed resolving `registry.npmjs.org` with `EAI_AGAIN`; retry when network/package registry access is available.
+- Run TypeScript typecheck, lint and production build after dependencies install. These have not passed and must not be represented as verified.
+- Inspect/provision Supabase free-tier project, configure environment variables safely, create schema/RLS and verify database connectivity. No Supabase project has been connected or inspected yet.
+- Configure and verify a free-tier Vercel deployment. No deployment exists yet.
+- Verify the current package scripts against installed Next.js/ESLint CLI once dependencies are available.
 
 ## Known issues / risks
-- The `lint` script in the initial package scaffold may need adjustment to the current Next.js ESLint CLI; verify after dependency installation.
-- A full production-ready architecture and schema must not be inferred from this scaffold alone.
-- No paid services have been introduced or authorized.
+- The supplied blueprint explicitly describes itself as a consolidated reconstruction; reconcile against any more detailed original source if later supplied.
+- The initial scaffold is intentionally only an application shell; no learning engine, auth, gamification, content or database features are implemented.
+- Dependency installation is blocked by package-registry DNS/network access in the prior attempt.
+- GitHub remote repository creation and push are not complete.
+- Supabase and Vercel configuration/deployment are not complete.
+- No clinical learning content has been authored, reviewed or published.
 
 ## Budget
-$0 / ₦0 approved. No spend incurred by this scaffold. Do not enable billing or paid upgrades.
+**Approved:** $0 / ₦0.  
+**Actual spend:** $0 / ₦0.  
+No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Last verified commit
-Local commit: `e5ddfc8` (clean working tree). Not pushed; no remote repository exists yet.
+Previous local commit: `5977cc2`. The documentation reconciliation is being committed as a separate milestone. No remote has been configured or pushed.
 
-## Next single actionable task
-Make the exact approved NurseQuest Master Product Blueprint accessible in this Project session (attach it or provide its exact Project file name). In parallel, create a new `nursequest` GitHub repository under the connected account, then add it as this local repository remote. Do not use or modify MedSurg Mentor.
+## Next single action
+Create the empty private GitHub repository `nursequest` under `yahaya-ma`, then add it as the `origin` remote and push the existing local `main` branch. Do not create a new project or overwrite the local history.
