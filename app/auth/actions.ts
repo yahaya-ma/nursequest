@@ -31,11 +31,14 @@ export async function signUp(formData: FormData) {
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { display_name: displayName } },
+    options: {
+      data: { display_name: displayName },
+      emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")}/auth/callback`,
+    },
   });
 
   if (error) redirect(`/signup?error=${encodeURIComponent("Account creation failed. Check your details or try signing in.")}`);
-  if (data.session) redirect("/dashboard");
+  if (data.session) redirect("/onboarding");
   redirect("/check-email");
 }
 

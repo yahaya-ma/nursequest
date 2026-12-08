@@ -65,3 +65,25 @@
 - Added a GitHub Actions CI workflow.
 - Changes are on `phase-0/database-migrations` and proposed in PR #2; they have not been locally tested or applied to Supabase.
 - No paid services, database objects or secrets were changed.
+
+## 2026-12-08 — Phase 0 foundation merged; Phase 1 onboarding started
+
+- Merged the Phase 0 database and authentication foundation to `main`.
+- Added three ordered Supabase migrations for identity/catalogue, clinical content/review controls and learning/progression records.
+- Added temporary PostgreSQL CI migration application and assertions for seed data, RLS coverage and protected grants.
+- Latest main CI passed TypeScript, lint, production build, dependency audit and database migration tests.
+- Started Phase 1 onboarding: authenticated learners choose one of the four approved pathways, save their display name and complete their profile before dashboard access.
+- Added pathway-aware dashboard greeting and responsive onboarding styling.
+- No live Supabase migrations were applied; no Vercel deployment was created; no budget was spent.
+
+
+## 2026-12-08 — Phase 1 onboarding and profile milestone
+
+- Added authenticated learner onboarding with required explicit selection of one of the four approved pathways.
+- Persisted display name, pathway and onboarding completion timestamp using the signed-in learner's Supabase session and profile RLS.
+- Added a dashboard guard so incomplete profiles are directed to onboarding.
+- Added pathway-aware dashboard greeting.
+- Added profile settings to update display name and pathway with server-side validation.
+- Added responsive account navigation between dashboard and profile.
+- CI passed TypeScript, lint, production build, dependency audit and all temporary PostgreSQL migration assertions for the latest verified application commit.
+- No live Supabase migrations or live authentication tests were performed; no Vercel deployment was created; no budget was spent.
