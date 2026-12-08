@@ -85,13 +85,13 @@ Review the database/security design and confirm any genuine clinical-governance 
 - Added Supabase sign-up/sign-in/sign-out server actions, email-confirmation screen, session-refresh middleware and a server-protected dashboard shell.
 - Replaced the initial placeholder homepage with a responsive NurseQuest landing page and pathway introduction.
 - Added a GitHub Actions CI workflow for npm ci, typecheck, lint, production build and dependency audit.
-- None of these changes have been run locally or against a disposable Supabase database. GitHub Actions has not yet reported a run for this branch.
+- None of these changes have been run locally or against a disposable Supabase database. The initial CI run passed typecheck, lint, build, dependency installation and npm audit. A PostgreSQL migration smoke-test job has now been added to the main-branch CI workflow; the migration branch still needs a fresh run against that updated workflow.
 - No migrations have been applied to the provisioned Supabase project; no credentials were changed.
 
 ## Current outstanding items
 
 - Review and execute migrations against a disposable Supabase project; inspect actual RLS behavior with separate identities before live application.
-- Complete a local clean install, typecheck, lint, build and npm audit on the new branch.
+- Confirm the updated CI workflow executes the PostgreSQL migration smoke test against this branch; then complete a disposable Supabase RLS/API test.
 - Complete auth integration testing, including confirmation and session refresh.
 - Add the trusted server service layer for answer evaluation, reward issuance, progression, content authoring/review/publication and assessor verification.
 - Verify Vercel GitHub integration and deploy on free tier after owner authorization.
