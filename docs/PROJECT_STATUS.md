@@ -21,7 +21,7 @@
 - CI runs application checks and applies all three migrations to a temporary PostgreSQL/Supabase-compatible test environment, then verifies seed data, RLS coverage and protected grants.
 - Latest verified main commit: `8c95d41bdb67d6db2f135f126c7833d50efcb46e` — merged Phase 0 foundation.
 - Latest main CI run: **passed** — TypeScript, lint, production build, dependency audit, temporary database migration application and database assertions all succeeded.
-- Phase 1 branch adds an authenticated onboarding flow that collects learner display name and one of the four approved pathways; dashboard access now requires onboarding completion. This work is under review and not yet merged.
+- Phase 1 branch adds an authenticated onboarding flow that collects learner display name and one of the four approved pathways; dashboard access now requires onboarding completion. A profile settings page allows learners to update their display name and pathway. Dashboard/profile navigation is responsive. The branch's latest CI run passed TypeScript, lint, production build, dependency audit and database migration tests. This work is under review and not yet merged.
 
 ## Phase 0 outstanding — do not mark complete yet
 
@@ -35,8 +35,8 @@
 ## Phase 1 progress
 
 - Completed in merged Phase 0 baseline: initial visual identity, landing page, responsive shell, authentication screens/actions, session refresh and protected dashboard shell.
-- In progress on branch `phase-1/foundation-onboarding`: pathway onboarding form, profile persistence through the authenticated Supabase client, onboarding guard and pathway-aware dashboard greeting.
-- Remaining: test onboarding end-to-end against live Supabase; refine shared navigation and dashboard layout; profile editing; accessible responsive checks; real Nori artwork/asset selection if available without paid services.
+- Implemented on branch `phase-1/foundation-onboarding`: pathway onboarding form, profile persistence through the authenticated Supabase client, onboarding guard, pathway-aware dashboard greeting, profile settings form, server-side profile update validation, and responsive account navigation. CI passed all application and temporary database checks for the latest verified commit.
+- Remaining: test signup, email confirmation, onboarding and profile updates end-to-end against live Supabase; refine dashboard layout and navigation; add a profile avatar only if a safe free storage workflow is approved; accessible responsive checks; real Nori artwork/asset selection if available without paid services.
 - Do not treat the visual Nori placeholder as a final mascot asset.
 
 ## Known issues / risks
@@ -62,4 +62,4 @@ The latest Phase 1 onboarding branch is awaiting CI and review; it is not yet me
 
 ## Next single action
 
-Run CI on the Phase 1 onboarding branch. Fix any failures before proceeding to profile editing and dashboard refinement.
+Merge the verified Phase 1 onboarding/profile milestone after review, then complete live Supabase auth verification and Vercel deployment before expanding the learning dashboard.
