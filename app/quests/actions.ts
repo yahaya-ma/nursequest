@@ -2,6 +2,8 @@
 
 import { createClient } from "@/lib/supabase/server";
 
+type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
+
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export type QuestionSubmissionResult =
@@ -27,9 +29,9 @@ export async function submitQuestion(
     return { ok: false, error: "Enter a valid answer before submitting." };
   }
 
-  let safeAnswer: import("@/lib/supabase/types").Json;
+  let safeAnswer: JsonValue;
   try {
-    safeAnswer = JSON.parse(serialized) as import("@/lib/supabase/types").Json;
+    safeAnswer = JSON.parse(serialized) as JsonValue;
   } catch {
     return { ok: false, error: "Your answer could not be processed. Please try again." };
   }
