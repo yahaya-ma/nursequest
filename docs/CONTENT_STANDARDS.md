@@ -48,3 +48,10 @@ The `/staff` workbench exposes functions according to the signed-in user's activ
 - Administrators manage staff roles; the first administrator must be bootstrapped by the project owner using `STAFF_ROLE_BOOTSTRAP.md`.
 - A reviewer must not review content they authored, even if they hold multiple roles.
 - Role assignment is not proof of qualification. Only appropriately qualified and delegated clinicians should receive clinical reviewer authority.
+
+
+## Public repository and private scoring separation
+
+The repository is public. Commit only learner-visible draft content, rationales, source metadata and review checklists. Never commit `answer_key`, `scoring_rules`, correct-answer maps, private reviewer credentials or learner data. Private answer keys and scoring rules belong only in the protected Supabase `question_answer_keys` table, accessed through the role-checked workbench/reviewer packet functions.
+
+The first Foundations Realm draft package is at `content/drafts/foundations-realm/vital-signs-patient-assessment/level-01-purpose-of-patient-assessment.json`. It contains seven draft questions in five implemented formats. Its source notes distinguish NMCN Nigerian professional guidance, general nursing education references and NICE UK adult acute-care guidance. This package is not clinically reviewed or published.
