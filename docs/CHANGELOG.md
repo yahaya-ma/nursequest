@@ -205,3 +205,13 @@
 - Question authoring validates the supported question formats and key structure. Unsupported clinical-case and image-identification formats cannot be authored through this workflow.
 - Added CI fixtures for author/reviewer/publisher role separation, high-risk two-reviewer approval, answer-key privacy and level release.
 - No clinical content authored or published; no live Supabase changes. CI pending.
+
+
+## 2026-12-08 — Staff content workbench and role administration (PR #21)
+
+- Added a role-aware staff workbench for draft quest/item/version creation, clinical reference registration, review submission, reviewer decisions, publisher release and level-bundle release.
+- Reviewers can inspect a private review packet containing learner-visible content, rationale, answer key, scoring rules and source references. Authors are excluded from reviewing their own work.
+- Added administrator-only staff role listing, grants and revocations. The database prevents duplicate active roles and protects the final administrator.
+- Added an owner-controlled first-administrator bootstrap guide. Live roles are not assigned by CI or by migration.
+- Added CI tests for role grant/revoke permissions and final-administrator protection. CI pending.
+- No real clinical content authored or published; no live Supabase migration applied.

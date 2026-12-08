@@ -1,11 +1,11 @@
 \set ON_ERROR_STOP on
 
 -- CI-only staff identities. Production role grants are owner-controlled.
-INSERT INTO auth.users(id,raw_user_meta_data) VALUES
-('00000000-0000-4000-8000-000000000002','{"display_name":"CI Content Editor"}'),
-('00000000-0000-4000-8000-000000000003','{"display_name":"CI Reviewer One"}'),
-('00000000-0000-4000-8000-000000000004','{"display_name":"CI Reviewer Two"}'),
-('00000000-0000-4000-8000-000000000005','{"display_name":"CI Publisher"}');
+INSERT INTO auth.users(id,email,email_confirmed_at,raw_user_meta_data) VALUES
+('00000000-0000-4000-8000-000000000002','editor@nursequest.test',now(),'{"display_name":"CI Content Editor"}'),
+('00000000-0000-4000-8000-000000000003','reviewer-one@nursequest.test',now(),'{"display_name":"CI Reviewer One"}'),
+('00000000-0000-4000-8000-000000000004','reviewer-two@nursequest.test',now(),'{"display_name":"CI Reviewer Two"}'),
+('00000000-0000-4000-8000-000000000005','publisher@nursequest.test',now(),'{"display_name":"CI Publisher"}');
 
 INSERT INTO public.user_roles(user_id,role) VALUES
 ('00000000-0000-4000-8000-000000000002','content_editor'),
@@ -102,6 +102,14 @@ BEGIN
   EXCEPTION WHEN raise_exception THEN
     IF SQLERRM<>'Authors cannot review their own content' THEN RAISE; END IF;
   END;
+  BEGIN
+    PERFORM public.get_content_review_packet(
+      (SELECT id FROM ci_content_workflow_ids WHERE kind='mcq_version')
+    );
+    RAISE EXCEPTION 'Expected author review packet access to be rejected';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM<>'Authors cannot review their own content' THEN RAISE; END IF;
+  END;
 END;
 $$;
 RESET ROLE;
@@ -117,6 +125,21 @@ SELECT public.record_content_review_decision(
 SELECT public.record_content_review_decision(
   (SELECT id FROM ci_content_workflow_ids WHERE kind='lesson_version'),'approved','Lesson approved.'
 );
+
+DO $$
+DECLARE packet jsonb;
+BEGIN
+  packet:=public.get_content_review_packet(
+    (SELECT id FROM ci_content_workflow_ids WHERE kind='mcq_version')
+  );
+  IF packet->'answer_key' IS DISTINCT FROM '{"answer":"a"}'::jsonb
+     OR jsonb_array_length(packet->'references')<>1
+     OR packet->>'rationale' IS NULL
+     OR (packet->>'required_independent_reviews')::integer<>1 THEN
+    RAISE EXCEPTION 'Clinical review packet is incomplete or private answer key unavailable';
+  END IF;
+END;
+$$;
 
 -- One approval is insufficient for a medication/high-risk calculation.
 RESET ROLE;

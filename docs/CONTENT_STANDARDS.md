@@ -36,3 +36,15 @@ The database workflow implements the lifecycle as:
 Reviewers must independently verify clinical correctness, scope, rationale, answer key, distractors, terminology, reference currency, jurisdictional fit and patient-safety implications. Medication doses, calculations, emergency care, resuscitation and invasive procedures require additional scrutiny and two independent reviewers under the implemented rules.
 
 A passing automated schema or database test is not a clinical review. No content should be published until qualified human reviewers have approved it.
+
+
+## Staff operations
+
+The `/staff` workbench exposes functions according to the signed-in user's active roles. Database functions independently re-check permissions, so hiding a form is not treated as a security boundary.
+
+- Editors create draft quests, items, references and content versions, then submit their own drafts.
+- Reviewers inspect the complete review packet, including private answer key and scoring rules, and record one independent decision per version.
+- Publishers publish reviewed versions and complete level bundles.
+- Administrators manage staff roles; the first administrator must be bootstrapped by the project owner using `STAFF_ROLE_BOOTSTRAP.md`.
+- A reviewer must not review content they authored, even if they hold multiple roles.
+- Role assignment is not proof of qualification. Only appropriately qualified and delegated clinicians should receive clinical reviewer authority.

@@ -1,8 +1,8 @@
 # Project Status
 
 **Last updated:** 2026-12-08  
-**Current phase:** Phase 4 — Clinical content and governance. Phase 2 learning engine and Phase 3 gamification/retention foundations are merged.  
-**Status:** PRs #8–#19 are merged. Main commit `2d211ad5a6ffd7464434b802bd5136d736408fff` passed TypeScript, lint, production build, dependency audit and PostgreSQL migration/RLS/review workflow tests. PR #20 adds role-checked clinical content authoring, independent review and publisher-controlled release; CI pending. No clinical lessons or questions have been authored, reviewed or published.
+**Current phase:** Phase 4 — Clinical content and governance. PR #20 merged the role-checked authoring, independent review and publisher release workflow. PR #21 adds the staff workbench and administrator-managed staff access.  
+**Status:** PRs #8–#20 are merged. Main commit `bd62c497ee51da2476d07ed81819e6a5602e808c` passed TypeScript, lint, production build, dependency audit and PostgreSQL migration/RLS/clinical governance tests. PR #21 is open; CI pending. No clinical lessons or questions have been authored, reviewed or published.
 
 ## Completed and verified
 
@@ -58,8 +58,9 @@
 
 - The uploaded master blueprint identifies itself as a consolidated reconstruction; reconcile against a more detailed original if supplied later.
 - Temporary PostgreSQL CI does not prove live Supabase behavior.
-- Clinical content has not yet been authored, clinically reviewed or published. PR #20 establishes the database workflow but does not replace the need for qualified independent reviewers.
-- Mastery and initial spaced-repetition scheduling are implemented. Review sessions and interval rescheduling are implemented; broader retention QA remains.
+- Clinical content has not yet been authored, clinically reviewed or published. PR #20 establishes the database workflow; PR #21 adds a staff workbench. Qualified independent human reviewers are still required.
+- The first administrator role must be bootstrapped by the project owner in the live Supabase SQL Editor after signup. No live roles or migrations have been applied.
+- Mastery and spaced-repetition review are implemented; broader retention QA remains.
 - Procedural assessments remain separate from gamification and require verified assessor permissions.
 - PWA installation/offline sync is not implemented.
 - No Vercel deployment is verified.
@@ -72,8 +73,8 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Last verified commit
 
-`2d211ad5a6ffd7464434b802bd5136d736408fff` — PR #19 merge; main-branch CI passed. PR #20 is under CI verification.
+`bd62c497ee51da2476d07ed81819e6a5602e808c` — PR #20 merge; main-branch CI passed. PR #21 is under CI verification.
 
 ## Next single action
 
-Verify and merge PR #20 after CI passes; then begin drafting Foundations Realm content with authoritative references, topic mappings and independent clinical review.
+Verify and merge PR #21 after CI passes; then, after the owner bootstraps the first administrator and qualified reviewers are assigned, begin Foundations Realm draft authoring and independent review.
