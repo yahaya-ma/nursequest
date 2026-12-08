@@ -125,3 +125,126 @@ BEGIN
   END IF;
 END;
 $$;
+
+
+-- Validate the real review workflow, including XP farming and quest isolation.
+UPDATE public.spaced_repetition_items sri
+SET due_at=now()-interval '1 minute'
+FROM public.content_items ci
+WHERE sri.content_item_id=ci.id AND ci.slug='ci-calculation'
+  AND sri.user_id='00000000-0000-4000-8000-000000000001';
+
+CREATE TEMP TABLE ci_review_session(id uuid);
+GRANT ALL ON ci_review_session TO authenticated;
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
+INSERT INTO ci_review_session
+SELECT (public.start_spaced_repetition_session(
+  (SELECT id FROM public.spaced_repetition_items sri
+   JOIN public.content_items ci ON ci.id=sri.content_item_id
+   WHERE ci.slug='ci-calculation' AND sri.user_id='00000000-0000-4000-8000-000000000001')
+)->>'session_id')::uuid;
+
+DO $$
+BEGIN
+  BEGIN
+    PERFORM public.submit_question_attempt(
+      (SELECT cv.id FROM public.content_versions cv
+       JOIN public.content_items ci ON ci.id=cv.content_item_id
+       WHERE ci.slug='ci-multi-select' AND cv.status='published'),
+      '{"answer":["a","b"]}'::jsonb,
+      '00000000-0000-4000-8000-000000000206',
+      (SELECT id FROM ci_review_session)
+    );
+    RAISE EXCEPTION 'Expected review item isolation to reject a different question';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM<>'Question does not belong to this review session' THEN RAISE; END IF;
+  END;
+
+  BEGIN
+    PERFORM public.complete_quest_session((SELECT id FROM ci_review_session));
+    RAISE EXCEPTION 'Expected quest completion to reject a review session';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM<>'This is not a quest learning session' THEN RAISE; END IF;
+  END;
+END;
+$$;
+
+SELECT public.submit_question_attempt(
+  (SELECT cv.id FROM public.content_versions cv
+   JOIN public.content_items ci ON ci.id=cv.content_item_id
+   WHERE ci.slug='ci-calculation' AND cv.status='published'),
+  '{"answer":{"value":0,"unit":"mL"}}'::jsonb,
+  '00000000-0000-4000-8000-000000000207',
+  (SELECT id FROM ci_review_session)
+);
+SELECT public.complete_spaced_repetition_review((SELECT id FROM ci_review_session));
+SELECT public.complete_spaced_repetition_review((SELECT id FROM ci_review_session));
+
+DO $$
+BEGIN
+  BEGIN
+    PERFORM public.start_spaced_repetition_session(
+      (SELECT id FROM public.spaced_repetition_items sri
+       JOIN public.content_items ci ON ci.id=sri.content_item_id
+       WHERE ci.slug='ci-calculation' AND sri.user_id='00000000-0000-4000-8000-000000000001')
+    );
+    RAISE EXCEPTION 'Expected a future-due review to be unavailable';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM<>'This review is not due yet' THEN RAISE; END IF;
+  END;
+END;
+$$;
+RESET ROLE;
+
+DO $$
+DECLARE
+  v_review_attempts integer;
+  v_review_xp integer;
+  v_question_xp_count integer;
+  v_coin_total integer;
+  v_mission_completed boolean;
+  v_mission_reward_count integer;
+  v_interval numeric;
+  v_lapses integer;
+  v_session_status text;
+BEGIN
+  SELECT count(*) INTO v_review_attempts
+  FROM public.question_attempts a
+  WHERE a.session_id=(SELECT id FROM ci_review_session);
+  SELECT coalesce(sum(amount),0) INTO v_review_xp
+  FROM public.reward_ledger
+  WHERE user_id='00000000-0000-4000-8000-000000000001'
+    AND source_type='spaced_review' AND currency='xp';
+  SELECT count(*) INTO v_question_xp_count
+  FROM public.reward_ledger
+  WHERE user_id='00000000-0000-4000-8000-000000000001'
+    AND source_type='question_attempt' AND currency='xp';
+  SELECT coalesce(sum(amount),0) INTO v_coin_total
+  FROM public.reward_ledger
+  WHERE user_id='00000000-0000-4000-8000-000000000001' AND currency='coins';
+  SELECT completed_at IS NOT NULL INTO v_mission_completed
+  FROM public.user_daily_missions udm
+  JOIN public.daily_missions dm ON dm.id=udm.mission_id
+  WHERE udm.user_id='00000000-0000-4000-8000-000000000001' AND dm.slug='daily-review-one';
+  SELECT count(*) INTO v_mission_reward_count
+  FROM public.reward_ledger
+  WHERE user_id='00000000-0000-4000-8000-000000000001'
+    AND idempotency_key like 'daily-mission-coins:%'
+    AND metadata->>'mission_slug'='daily-review-one';
+  SELECT sri.interval_days,sri.lapse_count INTO v_interval,v_lapses
+  FROM public.spaced_repetition_items sri
+  JOIN public.content_items ci ON ci.id=sri.content_item_id
+  WHERE sri.user_id='00000000-0000-4000-8000-000000000001' AND ci.slug='ci-calculation';
+  SELECT status INTO v_session_status FROM public.learning_sessions WHERE id=(SELECT id FROM ci_review_session);
+
+  IF v_review_attempts<>1 OR v_review_xp<>5 OR v_question_xp_count<>6
+     OR v_coin_total<>43 OR v_mission_completed IS DISTINCT FROM true
+     OR v_mission_reward_count<>1 OR v_interval<>1 OR v_lapses<>1
+     OR v_session_status<>'completed' THEN
+    RAISE EXCEPTION 'Review workflow failed: attempts %, review XP %, question XP events %, coins %, mission %, mission rewards %, interval %, lapses %, session %',
+      v_review_attempts,v_review_xp,v_question_xp_count,v_coin_total,v_mission_completed,
+      v_mission_reward_count,v_interval,v_lapses,v_session_status;
+  END IF;
+END;
+$$;
