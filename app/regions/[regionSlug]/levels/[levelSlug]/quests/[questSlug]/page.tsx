@@ -1,0 +1,97 @@
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { signOut } from "@/app/auth/actions";
+import QuestPlayer from "@/app/quests/quest-player";
+
+type ContentVersion = { id: string; content_json: Record<string, unknown>; version_number: number };
+type ContentItem = {
+  id: string;
+  slug: string;
+  item_type: "lesson" | "question" | "clinical_case";
+  sort_order: number;
+  content_versions: ContentVersion[] | ContentVersion | null;
+};
+
+export default async function QuestPage({
+  params,
+}: {
+  params: Promise<{ regionSlug: string; levelSlug: string; questSlug: string }>;
+}) {
+  const { regionSlug, levelSlug, questSlug } = await params;
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+
+  const { data: profile } = await supabase.from("profiles")
+    .select("onboarding_completed_at").eq("id", user.id).maybeSingle();
+  if (!profile?.onboarding_completed_at) redirect("/onboarding");
+
+  const { data: region } = await supabase.from("regions")
+    .select("id,title").eq("slug", regionSlug).eq("publication_status", "published").maybeSingle();
+  if (!region) notFound();
+
+  const { data: level } = await supabase.from("levels")
+    .select("id,title").eq("region_id", region.id).eq("slug", levelSlug)
+    .eq("publication_status", "published").maybeSingle();
+  if (!level) notFound();
+
+  const { data: quest } = await supabase.from("quests")
+    .select("id,title,description,quest_type")
+    .eq("level_id", level.id).eq("slug", questSlug)
+    .eq("publication_status", "published").maybeSingle();
+  if (!quest) notFound();
+
+  const { data: rawItems } = await supabase.from("content_items")
+    .select("id,slug,item_type,sort_order,content_versions!inner(id,content_json,version_number)")
+    .eq("quest_id", quest.id)
+    .in("item_type", ["lesson", "question"])
+    .eq("content_versions.status", "published")
+    .order("sort_order", { ascending: true });
+
+  const items = ((rawItems ?? []) as unknown as ContentItem[])
+    .map((item) => {
+      const versions = Array.isArray(item.content_versions)
+        ? item.content_versions
+        : item.content_versions ? [item.content_versions] : [];
+      const version = [...versions].sort((a, b) => b.version_number - a.version_number)[0];
+      if (!version || !version.content_json || typeof version.content_json !== "object") return null;
+      const content = version.content_json;
+      return {
+        id: item.id,
+        slug: item.slug,
+        itemType: item.item_type,
+        versionId: version.id,
+        content: {
+          title: typeof content.title === "string" ? content.title : undefined,
+          heading: typeof content.heading === "string" ? content.heading : undefined,
+          body: typeof content.body === "string" ? content.body : undefined,
+          sections: Array.isArray(content.sections) ? content.sections : undefined,
+          question_format: typeof content.question_format === "string" ? content.question_format : undefined,
+          prompt: typeof content.prompt === "string" ? content.prompt : undefined,
+          options: Array.isArray(content.options) ? content.options : undefined,
+          explanation: typeof content.explanation === "string" ? content.explanation : undefined,
+        },
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null);
+
+  return (
+    <main className="dashboard-shell">
+      <header className="dashboard-header">
+        <Link href="/" className="brand-mark">NQ <span>NurseQuest</span></Link>
+        <nav className="dashboard-nav" aria-label="Main navigation">
+          <Link href="/dashboard">Dashboard</Link><Link href="/worlds">Learning map</Link>
+          <Link href="/profile">Profile</Link><form action={signOut}><button className="text-button" type="submit">Sign out</button></form>
+        </nav>
+      </header>
+      <p className="map-breadcrumb"><Link href="/worlds">Learning map</Link> / <Link href={`/regions/${regionSlug}`}>{region.title}</Link> / <Link href={`/regions/${regionSlug}/levels/${levelSlug}`}>{level.title}</Link> / {quest.title}</p>
+      <section className="map-intro">
+        <p className="eyebrow">QUEST · {quest.quest_type.replace("_", " ").toUpperCase()}</p>
+        <h1>{quest.title}</h1>
+        <p className="muted">{quest.description}</p>
+      </section>
+      <QuestPlayer items={items} />
+    </main>
+  );
+}
