@@ -28,13 +28,14 @@ export async function signUp(formData: FormData) {
   if (password.length < 8) redirect("/signup?error=Use%20a%20password%20with%20at%20least%208%20characters");
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: { data: { display_name: displayName } },
   });
 
   if (error) redirect(`/signup?error=${encodeURIComponent("Account creation failed. Check your details or try signing in.")}`);
+  if (data.session) redirect("/dashboard");
   redirect("/check-email");
 }
 
