@@ -2,8 +2,8 @@
 
 | Phase | Scope | Exit evidence |
 |---|---|---|
-| 0 — Initialization | Separate repository, docs, Next.js setup, Tailwind, Supabase configuration, environment, initial deployment | Repository isolated; docs present; app builds; free-tier deployment verified |
-| 1 — Foundation | Design system, branding, Nori, responsive layout, navigation, authentication, onboarding, profiles, dashboard | Responsive flows and auth tested |
+| 0 — Initialization | Separate repository, docs, Next.js setup, Tailwind, Supabase configuration, environment, initial deployment | Repository isolated; docs present; migrations pass temporary PostgreSQL CI; live Supabase auth/RLS and free-tier deployment verified (outstanding) |
+| 1 — Foundation | Design system, branding, Nori, responsive layout, navigation, authentication, onboarding, profiles, dashboard | Responsive flows and real auth/onboarding/profile persistence tested |
 | 2 — Learning Engine | Worlds, regions, levels, learning map, lesson player, question engine, feedback, explanations, persistence | Learning journeys and question formats tested |
 | 3 — Gamification | XP, coins, achievements, unlocking, missions, streaks, mastery | Server-validated rewards and progression tests pass |
 | 4 — Content | Foundations Realm lessons, questions, cases, visuals, references, clinical review and publishing workflow | Content reviewed and publication controls tested |
