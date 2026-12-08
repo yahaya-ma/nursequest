@@ -92,7 +92,7 @@ SELECT public.submit_content_for_review((SELECT id FROM ci_content_workflow_ids 
 SELECT public.submit_content_for_review((SELECT id FROM ci_content_workflow_ids WHERE kind='lesson_version'));
 
 -- Even an account with both roles cannot review content it authored.
-DO $
+DO $$
 BEGIN
   BEGIN
     PERFORM public.record_content_review_decision(
@@ -126,7 +126,7 @@ SELECT public.record_content_review_decision(
   (SELECT id FROM ci_content_workflow_ids WHERE kind='lesson_version'),'approved','Lesson approved.'
 );
 
-DO $
+DO $$
 DECLARE packet jsonb;
 BEGIN
   packet:=public.get_content_review_packet(
