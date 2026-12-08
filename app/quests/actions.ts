@@ -6,16 +6,58 @@ type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+export type SessionStartResult =
+  | { ok: true; sessionId: string; completedVersionIds: string[]; results: Record<string, { isCorrect: boolean; xpAwarded: number }> }
+  | { ok: false; error: string };
+
 export type QuestionSubmissionResult =
   | { ok: true; isCorrect: boolean; score: number; xpAwarded: number }
   | { ok: false; error: string };
+
+export type QuestCompletionResult =
+  | { ok: true; completed: boolean; levelCompleted: boolean; nextLevelUnlocked: boolean; xpAwarded: number }
+  | { ok: false; error: string };
+
+export async function startQuestSession(questId: string): Promise<SessionStartResult> {
+  if (!UUID_PATTERN.test(questId)) return { ok: false, error: "This quest could not be opened. Refresh and try again." };
+
+  const supabase = await createClient();
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError || !user) return { ok: false, error: "Your session has expired. Sign in again." };
+
+  const { data, error } = await supabase.rpc("start_quest_session", { p_quest_id: questId });
+  const sessionId = data && typeof data === "object" && "session_id" in data
+    ? (data as { session_id?: unknown }).session_id : null;
+  if (error || typeof sessionId !== "string" || !UUID_PATTERN.test(sessionId)) {
+    return { ok: false, error: error?.message === "This level is still locked"
+      ? "Complete the previous level to unlock this one."
+      : "We could not start this learning session. Please try again." };
+  }
+
+  const { data: attempts } = await supabase.from("question_attempts")
+    .select("content_version_id,is_correct")
+    .eq("session_id", sessionId)
+    .eq("user_id", user.id)
+    .not("submitted_at", "is", null);
+
+  const completedVersionIds = (attempts ?? []).map((attempt) => attempt.content_version_id);
+  const results: Record<string, { isCorrect: boolean; xpAwarded: number }> = {};
+  for (const attempt of attempts ?? []) {
+    if (typeof attempt.is_correct === "boolean") {
+      results[attempt.content_version_id] = { isCorrect: attempt.is_correct, xpAwarded: 0 };
+    }
+  }
+
+  return { ok: true, sessionId, completedVersionIds, results };
+}
 
 export async function submitQuestion(
   contentVersionId: string,
   answer: unknown,
   clientSubmissionId: string,
+  sessionId: string,
 ): Promise<QuestionSubmissionResult> {
-  if (!UUID_PATTERN.test(contentVersionId) || !UUID_PATTERN.test(clientSubmissionId)) {
+  if (!UUID_PATTERN.test(contentVersionId) || !UUID_PATTERN.test(clientSubmissionId) || !UUID_PATTERN.test(sessionId)) {
     return { ok: false, error: "This question could not be submitted. Refresh and try again." };
   }
 
@@ -44,7 +86,7 @@ export async function submitQuestion(
     p_content_version_id: contentVersionId,
     p_response: { answer: safeAnswer },
     p_client_submission_id: clientSubmissionId,
-    p_session_id: null,
+    p_session_id: sessionId,
   });
 
   if (error || !data || typeof data !== "object") {
@@ -60,6 +102,37 @@ export async function submitQuestion(
     ok: true,
     isCorrect: result.is_correct,
     score: typeof result.score === "number" ? result.score : 0,
+    xpAwarded: typeof result.xp_awarded === "number" ? result.xp_awarded : 0,
+  };
+}
+
+export async function completeQuestSession(sessionId: string): Promise<QuestCompletionResult> {
+  if (!UUID_PATTERN.test(sessionId)) return { ok: false, error: "This learning session is invalid. Refresh the quest." };
+
+  const supabase = await createClient();
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError || !user) return { ok: false, error: "Your session has expired. Sign in again." };
+
+  const { data, error } = await supabase.rpc("complete_quest_session", { p_session_id: sessionId });
+  if (error || !data || typeof data !== "object") {
+    return { ok: false, error: error?.message?.includes("Complete every required question")
+      ? "Answer every required question before completing this quest."
+      : "We could not complete this quest yet. Please try again." };
+  }
+
+  const result = data as {
+    completed?: unknown;
+    level_completed?: unknown;
+    next_level_unlocked?: unknown;
+    xp_awarded?: unknown;
+  };
+  if (result.completed !== true) return { ok: false, error: "The server could not verify quest completion." };
+
+  return {
+    ok: true,
+    completed: true,
+    levelCompleted: result.level_completed === true,
+    nextLevelUnlocked: result.next_level_unlocked === true,
     xpAwarded: typeof result.xp_awarded === "number" ? result.xp_awarded : 0,
   };
 }
