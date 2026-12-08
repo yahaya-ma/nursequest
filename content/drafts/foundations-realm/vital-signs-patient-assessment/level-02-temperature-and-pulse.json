@@ -1,0 +1,255 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "vital-signs-patient-assessment",
+  "level_slug": "temperature-and-pulse",
+  "level_title": "Temperature and Pulse",
+  "audience": ["Nursing Students", "Intern Nurses", "Newly Qualified Nurses", "Experienced Nurses"],
+  "jurisdiction": "Nigeria",
+  "content_scope": "Foundational adult temperature and peripheral pulse measurement, route documentation, pulse characteristics and interpretation in context.",
+  "clinical_safety_note": "Educational draft only. It does not replace device instructions, infection-prevention procedures, institutional policy or clinical supervision. Do not use the adult resting pulse reference range as a stand-alone diagnosis or escalation rule.",
+  "references": [
+    {
+      "key": "OPENRN_GENERAL_SURVEY",
+      "title": "Nursing Skills, Chapter 1: General Survey",
+      "issuing_organization": "Open Resources for Nursing / Chippewa Valley Technical College, hosted by NCBI Bookshelf",
+      "jurisdiction": "United States / general nursing education reference",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK593193/",
+      "publication_date": "2021",
+      "accessed_on": "2026-12-08",
+      "supports": ["temperature routes and route documentation", "oral and axillary temperature technique", "pulse rate, rhythm, force and equality", "radial pulse technique", "60-second pulse count when irregular", "adult resting pulse reference range"]
+    },
+    {
+      "key": "NHS_TEMPERATURE_ADULTS",
+      "title": "High temperature (fever) in adults",
+      "issuing_organization": "National Health Service",
+      "jurisdiction": "England, United Kingdom",
+      "source_url": "https://www.nhs.uk/symptoms/fever-in-adults/",
+      "publication_date": "2026-10-19",
+      "accessed_on": "2026-12-08",
+      "supports": ["digital thermometer use", "oral and axillary measurement instructions", "following manufacturer instructions"],
+      "localisation_caution": "This is UK public health guidance. Use it only as a technique reference; local Nigerian institutional procedures and device instructions take precedence."
+    },
+    {
+      "key": "STATPEARLS_VITAL_SIGN_ASSESSMENT",
+      "title": "Vital Sign Assessment",
+      "issuing_organization": "StatPearls Publishing / National Center for Biotechnology Information",
+      "jurisdiction": "United States / general clinical education reference",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK553213/",
+      "publication_date": "2026-07-05",
+      "accessed_on": "2026-12-08",
+      "supports": ["vital signs as objective measurements", "standardised measurement", "interpretation of trends", "timely communication of abnormal findings"]
+    }
+  ],
+  "lesson": {
+    "slug": "accurate-temperature-and-pulse-measurement",
+    "item_type": "lesson",
+    "title": "Accurate Temperature and Pulse Measurement",
+    "rationale": "Accurate measurement and documentation help establish trends and prevent misleading clinical interpretation.",
+    "reference_keys": ["OPENRN_GENERAL_SURVEY", "NHS_TEMPERATURE_ADULTS", "STATPEARLS_VITAL_SIGN_ASSESSMENT"],
+    "content_json": {
+      "schema_version": 1,
+      "title": "Accurate Temperature and Pulse Measurement",
+      "body": "Temperature and pulse are objective assessment findings. Their value depends on accurate technique, appropriate equipment, clear documentation and interpretation in the context of the individual patient. A single reading should not be interpreted in isolation.",
+      "sections": [
+        {
+          "heading": "Temperature routes",
+          "body": "Temperature may be measured using different routes, including oral, axillary, tympanic, rectal and temporal methods, depending on the patient, device and facility policy. Readings vary by route. Always document the route used so that later readings can be interpreted appropriately. Do not apply a fixed conversion or correction unless an approved local protocol explicitly instructs you to do so."
+        },
+        {
+          "heading": "Oral temperature",
+          "body": "For the oral method described in Open RN, use the appropriate oral probe and cover, place the probe in the posterior sublingual pocket slightly off-centre, and ask the patient to keep the mouth closed without biting the thermometer. Leave it in place for the time specified by the device manufacturer, read the display and dispose of the probe cover safely. Recent hot or cold food or drink, chewing gum and smoking may affect an oral reading; follow the applicable clinical guidance before measuring."
+        },
+        {
+          "heading": "Axillary temperature",
+          "body": "For an axillary measurement, place the probe against bare skin high in the axilla and position the arm close against the body until the device signals completion. Follow the specific device instructions and facility policy. Do not assume an axillary reading is directly interchangeable with an oral reading."
+        },
+        {
+          "heading": "Pulse characteristics",
+          "body": "Assess and document pulse rate, rhythm, force and equality. Rate is recorded in beats per minute. Rhythm describes the regularity of the intervals. Force describes the strength of the pulsation. Equality compares the pulse force on corresponding sides. The radial pulse is commonly assessed using the pads of the first three fingers on the thumb side of the wrist. Apply enough pressure to feel the pulse without obliterating it."
+        },
+        {
+          "heading": "Counting and interpreting pulse",
+          "body": "The Open RN nursing skills reference recommends assessing a pulse for a full 60 seconds, especially when the rhythm is irregular. When possible, assess the patient while resting and comfortable. If this is not possible, document the circumstances and reassess as appropriate. The reference lists an adult resting pulse range of 60–100 beats per minute, but age, baseline, symptoms, medications, activity and clinical context must be considered. A reference range is not a diagnosis or an escalation protocol."
+        },
+        {
+          "heading": "Documentation and safety",
+          "body": "Record the actual measurement, route or site, relevant circumstances, pulse characteristics and time in the approved clinical record. Do not round or estimate a measurement to make it appear normal. Report concerning findings using the facility's approved escalation pathway and seek supervision when unsure."
+        }
+      ],
+      "safety_note": "This level does not provide treatment thresholds. Use current local Nigerian institutional protocols, device instructions and senior clinical direction. The NHS source is a UK technique reference, not Nigerian policy."
+    }
+  },
+  "questions": [
+    {
+      "slug": "oral-temperature-probe-position-mcq",
+      "item_type": "question",
+      "sort_order": 1,
+      "is_required": true,
+      "reference_keys": ["OPENRN_GENERAL_SURVEY"],
+      "rationale": "The oral probe must be placed in the posterior sublingual pocket to obtain the measurement described in the reference.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "When using the oral method described in the Open RN nursing skills reference, where should the thermometer probe be placed?",
+        "options": [
+          {"id": "a", "text": "In the posterior sublingual pocket, slightly off-centre"},
+          {"id": "b", "text": "Between the teeth and cheek"},
+          {"id": "c", "text": "On the front surface of the tongue"},
+          {"id": "d", "text": "Against the hard palate"}
+        ],
+        "explanation": "The described oral technique places the probe in the posterior sublingual pocket, slightly off-centre. The patient should keep the mouth closed without biting the thermometer and follow the device instructions."
+      }
+    },
+    {
+      "slug": "temperature-route-documentation-true-false",
+      "item_type": "question",
+      "sort_order": 2,
+      "is_required": true,
+      "reference_keys": ["OPENRN_GENERAL_SURVEY"],
+      "rationale": "Temperature varies by measurement route, so the route must be documented for meaningful comparison.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "The route used to measure a patient's temperature should be documented because readings from different body sites can vary.",
+        "explanation": "The Open RN reference specifically advises documenting the route because normal temperature readings vary by body location. Do not treat measurements from different routes as directly interchangeable."
+      }
+    },
+    {
+      "slug": "oral-temperature-inaccuracy-multiselect",
+      "item_type": "question",
+      "sort_order": 3,
+      "is_required": true,
+      "reference_keys": ["OPENRN_GENERAL_SURVEY"],
+      "rationale": "Recent oral intake and smoking can affect the accuracy of an oral temperature measurement.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which recent activities may affect an oral temperature reading according to the Open RN reference? Select all that apply.",
+        "options": [
+          {"id": "a", "text": "Consuming a hot drink"},
+          {"id": "b", "text": "Consuming a cold drink"},
+          {"id": "c", "text": "Chewing gum"},
+          {"id": "d", "text": "Smoking"},
+          {"id": "e", "text": "Wearing clean clothing"}
+        ],
+        "explanation": "The reference notes that hot or cold food and drinks, chewing gum and smoking can affect oral readings. Follow the facility's current guidance on the appropriate waiting period before measurement."
+      }
+    },
+    {
+      "slug": "pulse-characteristics-matching",
+      "item_type": "question",
+      "sort_order": 4,
+      "is_required": true,
+      "reference_keys": ["OPENRN_GENERAL_SURVEY"],
+      "rationale": "Pulse assessment includes four characteristics that should be distinguished and documented.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each pulse characteristic with what it describes.",
+        "left_items": [
+          {"id": "rate", "text": "Rate"},
+          {"id": "rhythm", "text": "Rhythm"},
+          {"id": "force", "text": "Force"},
+          {"id": "equality", "text": "Equality"}
+        ],
+        "right_options": [
+          {"id": "beats", "text": "Number of beats per minute"},
+          {"id": "regularity", "text": "Regularity of the intervals between beats"},
+          {"id": "strength", "text": "Strength of the pulsation"},
+          {"id": "comparison", "text": "Comparison of pulse force on corresponding sides"}
+        ],
+        "explanation": "Rate, rhythm, force and equality are distinct pulse characteristics. Documenting all four gives a more complete assessment than recording the rate alone."
+      }
+    },
+    {
+      "slug": "oral-temperature-sequence-ordering",
+      "item_type": "question",
+      "sort_order": 5,
+      "is_required": true,
+      "reference_keys": ["OPENRN_GENERAL_SURVEY", "NHS_TEMPERATURE_ADULTS"],
+      "rationale": "Following a consistent measurement sequence reduces avoidable technique errors and supports safe handling of the device.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "ordering",
+        "prompt": "Arrange these steps for an oral digital temperature measurement in the correct sequence.",
+        "items": [
+          {"id": "read", "text": "Read the temperature displayed"},
+          {"id": "place", "text": "Place the covered probe in the posterior sublingual pocket"},
+          {"id": "prepare", "text": "Prepare the appropriate oral probe and probe cover without contaminating the probe"},
+          {"id": "wait", "text": "Ask the patient to keep the mouth closed without biting and wait for the device signal"},
+          {"id": "discard", "text": "Discard the probe cover safely and return or clean the device according to policy"}
+        ],
+        "explanation": "Prepare the device and probe cover, position the probe correctly, ask the patient to keep the mouth closed without biting, wait for the device signal, read the display and dispose of the cover safely. Always follow the manufacturer's instructions and local policy."
+      }
+    },
+    {
+      "slug": "irregular-pulse-count-true-false",
+      "item_type": "question",
+      "sort_order": 6,
+      "is_required": true,
+      "reference_keys": ["OPENRN_GENERAL_SURVEY"],
+      "rationale": "A full 60-second count is recommended by the cited nursing skills reference, especially when the rhythm is irregular.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "When a patient's pulse rhythm is irregular, the Open RN reference recommends counting the pulse for a full 60 seconds.",
+        "explanation": "The reference recommends a full 60-second pulse assessment, especially when the rhythm is irregular. Follow current local policy and document the rhythm as well as the rate."
+      }
+    },
+    {
+      "slug": "radial-pulse-technique-mcq",
+      "item_type": "question",
+      "sort_order": 7,
+      "is_required": true,
+      "reference_keys": ["OPENRN_GENERAL_SURVEY"],
+      "rationale": "The radial pulse is palpated with the pads of the first three fingers on the thumb side of the wrist, using gentle pressure.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "Which technique is appropriate when palpating an adult patient's radial pulse?",
+        "options": [
+          {"id": "a", "text": "Use the pads of the first three fingers on the thumb side of the wrist and apply gentle pressure"},
+          {"id": "b", "text": "Use the thumb and press firmly until the pulse is prominent"},
+          {"id": "c", "text": "Use the little finger over the centre of the palm"},
+          {"id": "d", "text": "Compress the wrist until the pulsation disappears"}
+        ],
+        "explanation": "The Open RN technique uses the pads of the first three fingers over the radial artery on the thumb side of the wrist. Pressure should be sufficient to feel the pulse but not so forceful that the pulse wave is obliterated."
+      }
+    },
+    {
+      "slug": "adult-resting-pulse-range-context-mcq",
+      "item_type": "question",
+      "sort_order": 8,
+      "is_required": true,
+      "reference_keys": ["OPENRN_GENERAL_SURVEY", "STATPEARLS_VITAL_SIGN_ASSESSMENT"],
+      "rationale": "The adult resting pulse reference range must be interpreted with the patient's age, baseline and clinical circumstances.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "The Open RN reference lists 60–100 beats per minute as the usual resting pulse range for adults. Which approach is most appropriate when interpreting a patient's recorded pulse?",
+        "options": [
+          {"id": "a", "text": "Consider the patient's baseline, age, symptoms, activity and clinical context rather than relying on the range alone"},
+          {"id": "b", "text": "Treat every reading outside the range as a confirmed diagnosis"},
+          {"id": "c", "text": "Ignore the patient's symptoms if the reading is within the range"},
+          {"id": "d", "text": "Change the recorded value to fit the reference range"}
+        ],
+        "explanation": "Reference ranges support interpretation but do not replace clinical judgement. Compare with the patient's baseline, assess symptoms and circumstances, record the actual value and follow local escalation policy when findings are concerning."
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "review_checks": [
+      "Verify oral and axillary measurement steps against the specific thermometer models and the local facility policy.",
+      "Check that the temperature route is always recorded and that no fixed route conversion is implied.",
+      "Verify the pulse assessment characteristics and the full 60-second count recommendation against the cited nursing skills source.",
+      "Confirm the 60–100 beats/minute adult resting reference is taught as a reference range, not a diagnosis or escalation rule.",
+      "Review the applicability of the UK NHS public guidance and ensure it is not presented as Nigerian policy.",
+      "Check all distractors and private answer keys independently."
+    ]
+  }
+}
