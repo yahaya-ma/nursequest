@@ -77,3 +77,16 @@
 **Reason:** The system must reward durable, varied evidence rather than repeated exposure to a single question. Review scheduling must not be manipulated by resubmitting the same item.
 
 **Status:** Implemented in migration 012 and PR #18; awaiting CI verification. The due-review mission remains inactive until validated review sessions can complete and reschedule items.
+
+
+## 2026-12-08 — Validated spaced-review workflow
+
+**Decision:** A review session is a separate learning-session type tied to one learner-owned, due spaced-repetition item. It may submit only the scheduled content item. It cannot complete or replay a quest.
+
+**Review interval:** On a correct review, double the current interval with a minimum of 3 days and a maximum of 60 days. On an incorrect review, reset the interval to 1 day and increment lapse count. The first-attempt schedule remains 3 days for correct and 1 day for incorrect.
+
+**Review rewards:** Review question attempts award no XP. A successfully completed review session awards 5 XP once; completing the daily review mission awards 5 coins once per learner-local day. This prevents repeated attempts from becoming an XP farming route.
+
+**Mission:** Reactivate the due-review daily mission only alongside the validated review completion workflow. It is completed by a server-validated review session, not by merely opening or attempting a question.
+
+**Status:** Implemented in migration 013 and PR #19; awaiting CI. No live Supabase migration applied.
