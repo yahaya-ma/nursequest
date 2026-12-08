@@ -96,7 +96,7 @@ export default function QuestPlayer({ items }: { items: PlayerItem[] }) {
         const options = content.options ?? (format === "true_false" ? [{ id: "true", text: "True" }, { id: "false", text: "False" }] : []);
         const selected = answers[item.id] ?? (format === "ordering" ? (content.items ?? []).map((entry) => entry.id) : undefined);
         const locked = Boolean(result) || pending;
-        const matchingComplete = format !== "matching" || Boolean(content.left_items?.length) && content.left_items.every((entry) => {
+        const matchingComplete = format !== "matching" || Boolean(content.left_items?.length) && (content.left_items ?? []).every((entry) => {
           const mapping = selected && !Array.isArray(selected) && typeof selected === "object" ? selected as Record<string, string> : {};
           return Boolean(mapping[entry.id]);
         });
