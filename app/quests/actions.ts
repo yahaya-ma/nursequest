@@ -38,7 +38,8 @@ export async function startQuestSession(questId: string): Promise<SessionStartRe
     .select("content_version_id,is_correct")
     .eq("session_id", sessionId)
     .eq("user_id", user.id)
-    .not("submitted_at", "is", null);
+    .not("submitted_at", "is", null)
+    .order("submitted_at", { ascending: true });
 
   const completedVersionIds = (attempts ?? []).map((attempt) => attempt.content_version_id);
   const results: Record<string, { isCorrect: boolean; xpAwarded: number }> = {};
