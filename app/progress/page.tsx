@@ -22,6 +22,11 @@ export default async function ProgressPage() {
     .eq("user_id",user.id).order("assigned_date",{ascending:false}).limit(3);
   const { data: achievements } = await supabase.from("achievement_definitions")
     .select("id,title,description").eq("is_active",true).order("title");
+  const { data: earnedAchievements } = await supabase.from("user_achievements")
+    .select("achievement_id,awarded_at").eq("user_id",user.id);
+  const earnedAchievementMap = new Map(
+    (earnedAchievements ?? []).map((achievement) => [achievement.achievement_id, achievement.awarded_at])
+  );
 
   return (
     <main className="dashboard-shell">
@@ -51,6 +56,7 @@ export default async function ProgressPage() {
             return <article className="mission-card" key={`${mission.assigned_date}-${index}`}>
               <span className="mission-status">{mission.completed_at ? "COMPLETED" : "IN PROGRESS"}</span>
               <h3>{details?.title ?? "Daily learning mission"}</h3><p>{details?.description ?? "Build a consistent learning habit."}</p>
+              <p className="muted">Progress: {Number((mission.progress as { count?: number } | null)?.count ?? 0)} / {Number((mission.progress as { target?: number } | null)?.target ?? 1)}</p>
             </article>;
           }) : <p className="muted">No missions are available today.</p>}
         </div>
@@ -59,7 +65,10 @@ export default async function ProgressPage() {
         <div className="section-heading"><div><p className="eyebrow">MILESTONES</p><h2>Achievements</h2></div></div>
         <div className="achievement-grid">
           {achievements?.map((achievement)=><article className="achievement-card" key={achievement.id}>
-            <span aria-hidden="true">✦</span><h3>{achievement.title}</h3><p>{achievement.description}</p>
+            <span aria-hidden="true">✦</span>
+            <span className="mission-status">{earnedAchievementMap.has(achievement.id) ? "UNLOCKED" : "LOCKED"}</span>
+            <h3>{achievement.title}</h3><p>{achievement.description}</p>
+            {earnedAchievementMap.has(achievement.id) ? <p className="muted">Awarded {new Date(earnedAchievementMap.get(achievement.id) as string).toLocaleDateString()}</p> : <p className="muted">Keep learning to unlock this achievement.</p>}
           </article>)}
         </div>
       </section>
