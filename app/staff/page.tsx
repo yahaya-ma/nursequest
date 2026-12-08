@@ -21,7 +21,6 @@ type ReviewPacket={
   answer_key:unknown;
   scoring_rules:unknown;
   evaluator_version:string|null;
-  rationale?:string;
   references:{title:string;issuing_organization:string;jurisdiction:string;source_url:string;publication_date:string|null;updated_date:string|null;notes:string}[];
   required_independent_reviews:number;
 };
