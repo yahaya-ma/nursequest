@@ -418,3 +418,13 @@
 - Explicitly excludes questions, answer keys, attempts, learner progress, account data and synchronization.
 - Extended PWA source validation to check the local lesson store and its data boundaries.
 - Real browser and Android airplane-mode verification is still required; the offline library route should be opened online once so its client assets can be cached before offline use.
+
+
+## 2026-12-09 — Boss battle challenge mode (PR pending)
+
+- Added a dedicated boss battle learner banner and correct-answer progress meter.
+- Incorrect answers remain retryable; only correct answers clear required questions.
+- Server-side quest completion now requires a correct attempt for every required latest published question in a boss battle.
+- Incorrect boss battle attempts award zero XP; correct attempts use the existing server-side reward and idempotency rules.
+- Added disposable PostgreSQL tests for wrong-answer blocking, correct retry, reward handling and session completion.
+- No boss battle clinical content has been created or published; the final challenge still requires reviewed Foundations content.
