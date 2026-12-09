@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-09  
 **Current phase:** Phase 4 — Clinical content and governance. Clinical governance, staff workbench, gamification, mastery, spaced reviews, three Foundations Realm draft packages and the installable PWA shell are implemented.  
-**Status:** PRs #8–#34 are merged. PR #30 records the separate Vercel production deployment; PR #31 adds learner-facing clinical issue reporting. Main-branch CI run #116 (`48275200024`) passed on commit `0f6064b592964109d9474d60aa503eb974ee6720`. The separate Vercel Hobby project `nursequest` is linked to `yahaya-ma/nursequest`; its production build is `READY` at `nursequest-yahaya-ma.vercel.app`. Vercel still has zero environment variables, so production Supabase-backed runtime functionality is not configured. All 15 migrations (001–015) are applied to live Supabase project `siuwpuftfvvsiwsyqzaf`; live API/RLS isolation and production Auth verification remain pending. Three draft packages now exist: seven questions for Purpose of Patient Assessment, eight for Principles of Infection Prevention and twelve for Hand Hygiene and PPE. All remain unreviewed and unpublished.
+**Status:** PRs #8–#35 are merged. PR #30 records the separate Vercel production deployment; PR #31 adds learner-facing clinical issue reporting. Main-branch CI run #116 (`48275200024`) passed on commit `0f6064b592964109d9474d60aa503eb974ee6720`. The separate Vercel Hobby project `nursequest` is linked to `yahaya-ma/nursequest`; its production build is `READY` at `nursequest-yahaya-ma.vercel.app`. Vercel still has zero environment variables, so production Supabase-backed runtime functionality is not configured. All 15 migrations (001–015) are applied to live Supabase project `siuwpuftfvvsiwsyqzaf`; live API/RLS isolation and production Auth verification remain pending. Three draft packages now exist: seven questions for Purpose of Patient Assessment, eight for Principles of Infection Prevention and twelve for Hand Hygiene and PPE. All remain unreviewed and unpublished.
 
 ## Completed and verified
 
@@ -19,7 +19,7 @@
 - Phase 3 validated question submission merged in PR #11. The database function checks publication state, reads private answer keys server-side, stores attempts, prevents duplicate submissions/rewards, awards server-calculated XP, updates streaks and tracks the distinct-question recall mission.
 - Main commit `bc56326fc41e099bfbd201045e816f69cf4562eb` passed CI: TypeScript, lint, production build, dependency audit and temporary PostgreSQL migration/RLS/submission tests.
 - Initial learner player merged in PR #12: published quest route, learner-safe content retrieval, lesson text sections, single-answer MCQ/true-false interaction and authenticated server submission.
-- Question evaluators merged in PR #13: multiple-select set comparison, matching maps, ordering sequences and numeric calculations with explicit same-unit bounded tolerance; clinical-case and image-identification remain disabled.
+- Question evaluators merged in PR #13: multiple-select set comparison, matching maps, ordering sequences and numeric calculations with explicit same-unit bounded tolerance; adaptive clinical-case scoring and image-identification remain disabled.
 - Expanded learner player merged in PR #14: multiple-select, matching, ordering and calculation interactions; bounded structured JSON responses; learner-safe content field allowlist; server-only correctness and XP. PR CI passed all checks.
 
 ## Phase 0 outstanding — not formally closed
@@ -59,7 +59,7 @@
 
 - Implemented and merged: database-driven worlds/regions map, region route, dashboard entry point, responsive map styling, twelve draft level outlines and published-level route.
 - Learner player supports published lesson text, MCQ, true/false, multiple-select, matching, ordering and calculation submissions through the server evaluator.
-- Clinical-case and image-identification remain disabled pending dedicated interaction/evaluator design and tests.
+- Structured non-scored clinical case briefs are now supported. Case decision points use separate required questions with existing evaluators; branching/adaptive clinical-case scoring and image-identification remain disabled.
 - PR #16 merged authenticated session creation/resumption, session-bound submissions, attempt-based quest completion, idempotent quest XP, level completion and next-level unlocking. Main-branch CI passed.
 - No clinical lessons, quests or questions are published. Do not create or imply approved clinical teaching content.
 
@@ -92,7 +92,7 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Last verified commit
 
-Main CI runs #129–#132 passed for the expanded Hand Hygiene draft and documentation. PR #33 merged as commit `2e204f0fea7846f8ac10d4e4d2a4da768a8a0082`; PR CI passed TypeScript, lint, production build, dependency audit and disposable PostgreSQL migration/RLS checks. PR #34 merged as commit `b3b1b46f9b8089aa92ef7646dacb99f4878181cd`; CI run #136 passed the new PWA validator, TypeScript, lint, production build, dependency audit and disposable PostgreSQL migration/RLS checks. Vercel production deployment `dpl_CNwvrgVoiTjt8WLFhVRUN1nDGbvm` is `READY`. Supabase environment variables are not yet configured in Vercel; deployed runtime/Auth checks remain outstanding. Live Supabase migration versions 001–015 are confirmed remotely; live API/RLS isolation is not yet verified.
+Main CI runs #129–#132 passed for the expanded Hand Hygiene draft and documentation. PR #35 merged as commit `41a179ef8adbc0a431e42b73d8b58525a7f85c8e` after CI run #138 passed. PR #33 merged as commit `2e204f0fea7846f8ac10d4e4d2a4da768a8a0082`; PR CI passed TypeScript, lint, production build, dependency audit and disposable PostgreSQL migration/RLS checks. PR #34 merged as commit `b3b1b46f9b8089aa92ef7646dacb99f4878181cd`; CI run #136 passed the new PWA validator, TypeScript, lint, production build, dependency audit and disposable PostgreSQL migration/RLS checks. PR #35 merged as commit `41a179ef8adbc0a431e42b73d8b58525a7f85c8e`; its documentation CI passed. Vercel production deployment `dpl_CNwvrgVoiTjt8WLFhVRUN1nDGbvm` is `READY`. Supabase environment variables are not yet configured in Vercel; deployed runtime/Auth checks remain outstanding. Live Supabase migration versions 001–015 are confirmed remotely; live API/RLS isolation is not yet verified.
 
 ## Next single action
 
