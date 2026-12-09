@@ -8,11 +8,15 @@ const manifestPath=join(root,"public","manifest.webmanifest");
 const workerPath=join(root,"public","sw.js");
 const layoutPath=join(root,"app","layout.tsx");
 const offlinePath=join(root,"app","offline","page.tsx");
+const libraryPath=join(root,"app","offline-library","page.tsx");
+const storagePath=join(root,"lib","offline-lessons.ts");
 
 let manifest;
 let worker="";
 let layout="";
 let offline="";
+let libraryPage="";
+let storage="";
 try { manifest=JSON.parse(await readFile(manifestPath,"utf8")); }
 catch { errors.push("PWA manifest is missing or invalid JSON"); }
 try { worker=await readFile(workerPath,"utf8"); }
@@ -21,6 +25,10 @@ try { layout=await readFile(layoutPath,"utf8"); }
 catch { errors.push("Root layout is missing"); }
 try { offline=await readFile(offlinePath,"utf8"); }
 catch { errors.push("Offline fallback route is missing"); }
+try { libraryPage=await readFile(libraryPath,"utf8"); }
+catch { errors.push("Offline lesson library route is missing"); }
+try { storage=await readFile(storagePath,"utf8"); }
+catch { errors.push("Local offline lesson storage module is missing"); }
 
 if(manifest) {
   if(manifest.name!=="NurseQuest — The Nursing Skills Academy") errors.push("Manifest name is incorrect");
@@ -41,7 +49,11 @@ if(!worker.includes('url.pathname.startsWith("/api/")')||!worker.includes('url.p
 if(!worker.includes('caches.match(OFFLINE_URL)')) errors.push("Navigation fallback does not use the offline route");
 if(!worker.includes('url.pathname.startsWith("/_next/static/")')) errors.push("Service worker static asset allowlist is missing");
 if(worker.includes('url.pathname.startsWith("/dashboard")')||worker.includes('url.pathname.startsWith("/profile")')) errors.push("Authenticated account routes must not be explicitly cached");
-if(!offline.includes("not yet available offline")||!offline.includes("has been saved")) errors.push("Offline page must disclose that learning content/progress are not offline-enabled");
+if(!offline.includes("explicitly saved on this device")||!offline.includes("progress still require a connection")) errors.push("Offline page must distinguish saved lessons from online-only questions/progress");
+if(!worker.includes("OFFLINE_LIBRARY_URL")||!worker.includes("cache.addAll([OFFLINE_URL, OFFLINE_LIBRARY_URL])")) errors.push("Service worker must precache the offline library application shell");
+if(!libraryPage.includes("OfflineLessonLibrary")) errors.push("Offline library route must render the saved lesson library");
+if(!storage.includes("published-lessons")||!storage.includes("indexedDB.open")) errors.push("Offline storage must use a dedicated local IndexedDB lesson store");
+if(storage.includes("answer_key")||storage.includes("question_attempt")||storage.includes("progress")) errors.push("Offline lesson storage must not persist answers, attempts or progress");
 
 if(errors.length) {
   for(const error of errors) console.error("✖ "+error);
