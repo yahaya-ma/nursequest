@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-09  
 **Current phase:** Phase 4 — Clinical content and governance. Clinical governance, staff workbench, gamification, mastery, spaced reviews and the first Foundations Realm draft package are implemented.  
-**Status:** PRs #8–#31 are merged. PR #30 records the separate Vercel production deployment; PR #31 adds learner-facing clinical issue reporting. Main-branch CI run #116 (`48275200024`) passed on commit `0f6064b592964109d9474d60aa503eb974ee6720`. The separate Vercel Hobby project `nursequest` is linked to `yahaya-ma/nursequest`; its production build is `READY` at `nursequest-yahaya-ma.vercel.app`. Vercel still has zero environment variables, so production Supabase-backed runtime functionality is not configured. All 15 migrations (001–015) are applied to live Supabase project `siuwpuftfvvsiwsyqzaf`; live API/RLS isolation and production Auth verification remain pending. One seven-question Purpose of Patient Assessment package remains an unreviewed draft and is not published.
+**Status:** PRs #8–#31 are merged. PR #30 records the separate Vercel production deployment; PR #31 adds learner-facing clinical issue reporting. Main-branch CI run #116 (`48275200024`) passed on commit `0f6064b592964109d9474d60aa503eb974ee6720`. The separate Vercel Hobby project `nursequest` is linked to `yahaya-ma/nursequest`; its production build is `READY` at `nursequest-yahaya-ma.vercel.app`. Vercel still has zero environment variables, so production Supabase-backed runtime functionality is not configured. All 15 migrations (001–015) are applied to live Supabase project `siuwpuftfvvsiwsyqzaf`; live API/RLS isolation and production Auth verification remain pending. Two draft packages now exist: seven questions for Purpose of Patient Assessment and eight questions for Hand Hygiene and Personal Protective Equipment. Both remain unreviewed and unpublished.
 
 ## Completed and verified
 
@@ -35,6 +35,12 @@
 ## Clinical draft validation
 
 - Strengthened the draft validator to reject missing/duplicate item IDs, empty labels, malformed matching/ordering structures and incomplete calculation unit metadata. CI verification pending; structural checks do not constitute clinical review.
+
+## Foundations Realm draft content
+
+- Added a second draft package for the Infection Prevention and Control region: one lesson and eight questions on foundational hand hygiene, using the Nigerian NCDC/Federal Ministry of Health IPC Manual (2021) and WHO references (2021, 2022).
+- Package is draft only, contains no public answer keys/scoring rules, and is not clinically reviewed or published. PPE-specific learning content for the combined level outline remains outstanding.
+- CI run #121 is pending at the time of this update.
 
 ## Learner clinical-content reporting
 
@@ -85,7 +91,7 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Last verified commit
 
-`06c2ef3b83605b64b0d4237dbd1a9412479d4131` — PR #29 merge commit; main CI run #112 (`48271404519`) passed both jobs. Vercel production deployment `dpl_CNwvrgVoiTjt8WLFhVRUN1nDGbvm` is `READY`. Supabase environment variables are not yet configured in Vercel; deployed runtime/Auth checks remain outstanding. Live Supabase migration versions 001–015 are confirmed remotely; live API/RLS isolation is not yet verified.
+`bdf2ca79215c631edcdf6647fb4bf5327d7b4227` — PR #32 merge commit; PR CI run #119 and main CI run #120 passed. New Hand Hygiene draft package commit `bb5cf31007ba3a67e52adb2eb3393e9946fbd742` is awaiting main CI run #121. Vercel production deployment `dpl_CNwvrgVoiTjt8WLFhVRUN1nDGbvm` is `READY`. Supabase environment variables are not yet configured in Vercel; deployed runtime/Auth checks remain outstanding. Live Supabase migration versions 001–015 are confirmed remotely; live API/RLS isolation is not yet verified.
 
 ## Next single action
 
