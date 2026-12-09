@@ -2,8 +2,8 @@
 
 | Phase | Scope | Exit evidence |
 |---|---|---|
-| 0 — Initialization | Separate repository, docs, Next.js setup, Tailwind, Supabase configuration, environment, initial deployment | Repository isolated; docs present; migrations pass temporary PostgreSQL CI; live Supabase auth/RLS and free-tier deployment verified (outstanding) |
-| 1 — Foundation | Design system, branding, Nori, responsive layout, navigation, authentication, onboarding, profiles, dashboard | Responsive flows and real auth/onboarding/profile persistence tested |
+| 0 — Initialization | Separate repository, docs, Next.js setup, Tailwind, Supabase configuration, environment, initial deployment | Repository isolated; docs present; migrations pass temporary PostgreSQL CI; free-tier deployment READY; live Supabase Auth/RLS verification outstanding |
+| 1 — Foundation | Design system, branding, Nori, responsive layout, navigation, authentication, onboarding, profiles, dashboard | Responsive flows and production Auth/onboarding/profile persistence tested (local profile flow verified; production flow outstanding) |
 | 2 — Learning Engine | Worlds, regions, levels, learning map, lesson player, seven scored question formats, feedback, explanations, persistence; clinical-case and image-identification extensions | Seven scored formats implemented; structured non-scored case briefs supported with separately scored decision questions; adaptive case evaluator remains disabled; image-identification support merged and CI-verified; boss battle challenge mode is implemented and CI-verified; licensed clinical image content and review remain outstanding |
 | 3 — Gamification | XP, coins, achievements, unlocking, missions, streaks, mastery | Server-validated rewards and progression tests pass |
 | 4 — Content | Foundations Realm lessons, questions, cases, visuals, references, clinical review and publishing workflow | Content reviewed and publication controls tested |
