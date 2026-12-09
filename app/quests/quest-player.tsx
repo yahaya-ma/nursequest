@@ -4,6 +4,7 @@ import { useEffect, useState, useTransition } from "react";
 import Image from "next/image";
 import { completeQuestSession, completeSpacedRepetitionReview, startQuestSession, startSpacedRepetitionSession, submitQuestion } from "./actions";
 import ReportContentForm from "./report-content-form";
+import OfflineSaveButton from "./offline-save-button";
 
 type LessonSection = { heading?: string; body?: string };
 type QuestionOption = { id: string; text: string };
@@ -224,6 +225,13 @@ export default function QuestPlayer({
                     {section.body && <p>{section.body}</p>}
                   </section>
                 ))}
+                {mode === "quest" && <OfflineSaveButton lesson={{
+                  id: item.versionId,
+                  slug: item.slug,
+                  title: content.title ?? content.heading ?? "Nursing lesson",
+                  body: content.body,
+                  sections: content.sections,
+                }} />}
               </>
             ) : (
               <>
