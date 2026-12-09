@@ -5,6 +5,15 @@ import { signOut } from "@/app/auth/actions";
 import QuestPlayer from "@/app/quests/quest-player";
 
 type ContentVersion = { id: string; content_json: Record<string, unknown>; version_number: number };
+function isSafeImageUrl(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
 type ContentItem = {
   id: string;
   slug: string;
@@ -79,7 +88,7 @@ export default async function QuestPage({
         content: {
           title: typeof content.title === "string" ? content.title : undefined,
           image: content.image && typeof content.image === "object" &&
-            typeof (content.image as { url?: unknown }).url === "string" &&
+            isSafeImageUrl((content.image as { url?: unknown }).url) &&
             typeof (content.image as { alt_text?: unknown }).alt_text === "string" &&
             typeof (content.image as { source?: unknown }).source === "string" &&
             typeof (content.image as { license?: unknown }).license === "string"
