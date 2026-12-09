@@ -515,6 +515,113 @@
         ],
         "explanation": "The manual lists sterile gloves for surgical or invasive procedures; heavy-duty gloves for mortuary tasks and contaminated waste; household utility gloves for cleaning and decontamination; and heat-resistant gloves for autoclaves and other heat equipment. The exact glove choice must follow task and facility policy."
       }
+    },
+    {
+      "slug": "hand-hygiene-before-aseptic-matching",
+      "sort_order": 13,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021",
+        "WHO_FIVE_MOMENTS_2021"
+      ],
+      "rationale": "An aseptic procedure is a specific indication for hand hygiene before the procedure.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "Immediately before performing a clean or aseptic procedure, which WHO hand hygiene moment applies?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Moment 2: before a clean/aseptic procedure"
+          },
+          {
+            "id": "b",
+            "text": "Moment 4: after touching a patient"
+          },
+          {
+            "id": "c",
+            "text": "Moment 5: after touching patient surroundings"
+          },
+          {
+            "id": "d",
+            "text": "Moment 3: after body fluid exposure risk"
+          }
+        ],
+        "explanation": "Moment 2 is before a clean or aseptic procedure. Perform hand hygiene at the indicated moment and follow the facility's current aseptic technique policy."
+      },
+      "item_type": "question",
+      "is_required": true
+    },
+    {
+      "slug": "hand-hygiene-visible-soiling-mcq",
+      "sort_order": 14,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "The Nigerian manual differentiates routine alcohol-based hand rub from handwashing when hands are visibly soiled.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "According to the Nigerian Manual of Infection Prevention and Control, which routine method is indicated when a healthcare worker's hands are visibly soiled?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wash with soap and water"
+          },
+          {
+            "id": "b",
+            "text": "Put on gloves without cleaning the hands"
+          },
+          {
+            "id": "c",
+            "text": "Wipe hands on a uniform"
+          },
+          {
+            "id": "d",
+            "text": "Use alcohol-based hand rub only, regardless of visible soil"
+          }
+        ],
+        "explanation": "The manual directs handwashing with soap and water when hands are visibly soiled. Follow current facility policy for organism-specific precautions."
+      },
+      "item_type": "question",
+      "is_required": true
+    },
+    {
+      "slug": "ppe-risk-assessment-multiselect",
+      "sort_order": 15,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "PPE selection should be informed by the anticipated exposure rather than habit alone.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which factors does the Nigerian manual identify as relevant when selecting a gown for an anticipated exposure? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The probable type of infectious agent"
+          },
+          {
+            "id": "b",
+            "text": "The volume of body substances likely to be encountered"
+          },
+          {
+            "id": "c",
+            "text": "The extent and type of exposure to blood and body substances"
+          },
+          {
+            "id": "d",
+            "text": "The colour of the staff member's uniform"
+          },
+          {
+            "id": "e",
+            "text": "The staff member's personal preference alone"
+          }
+        ],
+        "explanation": "The manual identifies the probable infectious agent, likely volume of body substances and extent/type of exposure as relevant factors. Use the facility's current risk-assessment and PPE policy."
+      },
+      "item_type": "question",
+      "is_required": true
     }
   ],
   "review_requirements": {

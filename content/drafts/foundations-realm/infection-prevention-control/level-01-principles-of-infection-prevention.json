@@ -355,6 +355,115 @@
         ],
         "explanation": "The manual identifies infection prevention and control as the responsibility of every healthcare worker. IPC teams and facility leadership provide oversight, training, support and resources."
       }
+    },
+    {
+      "slug": "chain-infection-susceptible-host-mcq",
+      "sort_order": 9,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Recognising the susceptible host as a link helps learners understand that infection prevention has multiple intervention points.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "In the chain of infection, which term describes a person who can acquire an infection because they are susceptible to the infectious agent?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Susceptible host"
+          },
+          {
+            "id": "b",
+            "text": "Portal of exit"
+          },
+          {
+            "id": "c",
+            "text": "Reservoir"
+          },
+          {
+            "id": "d",
+            "text": "Mode of transmission"
+          }
+        ],
+        "explanation": "The susceptible host is the person or host who can acquire infection. Infection prevention measures can interrupt the chain at one or more links."
+      },
+      "item_type": "question",
+      "is_required": true
+    },
+    {
+      "slug": "standard-vs-transmission-precautions-matching",
+      "sort_order": 10,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021",
+        "WHO_STANDARD_PRECAUTIONS_2022"
+      ],
+      "rationale": "Distinguishing the baseline precautions from additional transmission-specific measures prevents treating them as alternatives.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each description with the correct precaution category.",
+        "left_items": [
+          {
+            "id": "all-patients",
+            "text": "Minimum infection-prevention practices applied to every patient"
+          },
+          {
+            "id": "additional-risk",
+            "text": "Extra measures for known or suspected pathogens requiring additional transmission controls"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "standard",
+            "text": "Standard Precautions"
+          },
+          {
+            "id": "transmission",
+            "text": "Transmission-based Precautions"
+          }
+        ],
+        "explanation": "Standard Precautions are the minimum practices for all patients. Transmission-based Precautions add contact, droplet or airborne measures when indicated; they do not replace Standard Precautions."
+      },
+      "item_type": "question",
+      "is_required": true
+    },
+    {
+      "slug": "ipc-control-selection-multiselect",
+      "sort_order": 11,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Different infection-prevention measures interrupt different points in transmission.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which actions are identified in the Nigerian IPC manual as examples of measures that help interrupt infection transmission? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Hand hygiene"
+          },
+          {
+            "id": "b",
+            "text": "Appropriate personal protective equipment"
+          },
+          {
+            "id": "c",
+            "text": "Environmental cleaning and disinfection"
+          },
+          {
+            "id": "d",
+            "text": "Safe handling of blood and body fluids"
+          },
+          {
+            "id": "e",
+            "text": "Reusing contaminated equipment without decontamination"
+          }
+        ],
+        "explanation": "Hand hygiene, appropriate PPE, environmental cleaning and safe handling of blood and body fluids are among the measures described. Reusing contaminated equipment without appropriate decontamination is unsafe."
+      },
+      "item_type": "question",
+      "is_required": true
     }
   ],
   "review_requirements": {
