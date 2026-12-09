@@ -376,3 +376,13 @@
 - CI now verifies the PWA manifest, local icon files, root metadata registration, offline fallback disclosure and service-worker API/auth exclusions.
 - PR #34 CI run #136 passed TypeScript, lint, clinical draft validation, PWA shell validation, production build, dependency audit and disposable PostgreSQL migration/RLS checks.
 - Real Android installation and airplane-mode tests remain outstanding; offline learning content and progress synchronization are not implemented.
+
+
+## 2026-12-09 — Structured clinical case brief support (PR pending)
+
+- Extended the published quest route to retrieve the existing `clinical_case` content item type and map only explicitly learner-visible case fields.
+- Added a separate case-brief presentation for summary, patient context, presenting concern, relevant history, assessment findings and a case safety note.
+- Case briefs are not scored and do not award XP. Decision points must be separate required question items evaluated through the existing six tested formats.
+- Kept the dedicated `clinical_case` question evaluator disabled; branching/adaptive case state and partial credit remain future work.
+- Added a CI contract check for learner-safe field mapping and the evaluator boundary.
+- No clinical case content, answer keys, database migrations or publication changes were made.
