@@ -47,7 +47,7 @@ The server evaluator contract is versioned and format-specific:
 | `ordering` | Array of item IDs in selected order | Array of item IDs in correct order | Exact sequence match; order matters |
 | `calculation` | `{"value": number, "unit": "unit-id"}` | Same shape | Same unit required; absolute numeric tolerance may be configured privately with `scoring_rules.absolute_tolerance` |
 | `clinical_case` | Not enabled | Not enabled | Must receive a separately designed case/sequence evaluator |
-| `image_identification` | Not enabled | Not enabled | Must receive a separately designed image-item evaluator |
+| `image_identification` | One option ID string | One option ID string | Exact option ID match; server verifies HTTPS image URL, alt text, source, licence and that the submitted ID exists in the public options |
 
 Calculation tolerance defaults to zero, must be non-negative and bounded, and is expressed in the same unit as the answer key. No automatic unit conversion is performed. Content authors must normalize the expected value and specify the exact unit. The evaluator currently awards all-or-nothing scores (100 or 0); partial credit is not implemented.
 
@@ -89,3 +89,34 @@ Learner-visible case brief shape:
 Case decision points must be authored as separate required `question` items in the same quest and use one of the six enabled formats (MCQ, true/false, multiple-select, matching, ordering or calculation). Each decision point receives its own private answer key and is evaluated by the existing server-side evaluator. Do not set `question_format = clinical_case`; that evaluator remains disabled. A future multi-stage adaptive case requiring branching, partial credit or sequential state needs a separately specified server-side evaluator and migration before use.
 
 Never include real patient identifiers, dates that could identify a patient, facility identifiers, photographs of real patients, or rare combinations of details that could permit re-identification. Use fictional/composite cases and label them as educational simulations. A case brief alone does not award XP or count as a required scored question; its linked required decision questions determine quest completion.
+
+
+## Image-identification question contract
+
+Learner-visible JSON uses a distinct `question_format: "image_identification"` and must include:
+
+```json
+{
+  "schema_version": 1,
+  "question_format": "image_identification",
+  "prompt": "Identify the structure shown.",
+  "image": {
+    "url": "https://approved-source.example/image.jpg",
+    "alt_text": "Concise educational description of the image",
+    "source": "Issuing organization or repository",
+    "license": "CC BY 4.0",
+    "attribution": "Creator or required attribution"
+  },
+  "options": [
+    { "id": "a", "text": "Option A" },
+    { "id": "b", "text": "Option B" }
+  ],
+  "explanation": "Reviewed explanation."
+}
+```
+
+The correct option ID exists only in the private answer key. The server evaluator checks that the response is a string option ID, that the image metadata is present and uses HTTPS, and that the submitted ID exists in the learner-visible option list before comparing it with the private answer key. Invalid option IDs are rejected rather than recorded as incorrect attempts.
+
+Draft validation requires a valid HTTPS URL, descriptive alternative text, source, licence and at least two labelled options. The learner route rejects non-HTTPS URLs and URLs containing embedded credentials. The player displays source/licence attribution and accessible alternative text.
+
+Use only images with explicit reuse permission suitable for the intended distribution. Record exact creator, source URL and licence terms in the content references/attribution. Do not use patient photographs, identifiable clinical records, copyrighted textbook images without permission, or images whose provenance/licence cannot be verified. Do not treat an automated image label as clinical review. Clinical image-identification content must be reviewed by qualified clinicians before publication.

@@ -14,7 +14,7 @@ const checks=[
   [player.includes('itemType: "lesson" | "question" | "clinical_case"'),"Player item type must include clinical_case"],
   [player.includes('item.itemType === "clinical_case"'),"Player must render clinical_case items separately from scored questions"],
   [player.includes("case_safety_note")&&player.includes("assessment_findings"),"Player must render the case safety note and assessment findings"],
-  [player.includes('["mcq", "true_false", "multiple_select", "matching", "ordering", "calculation"]'),"Clinical-case must not be added to the enabled scored question formats"],
+  [player.includes('["mcq", "true_false", "multiple_select", "matching", "ordering", "calculation", "image_identification"]'),"Clinical-case must not be added to the enabled scored question formats"],
   [contract.includes("Case decision points must be authored as separate required")&&contract.includes("branching, partial credit or sequential state"),"Contract must define case bundles and evaluator limitations"]
 ];
 for(const [ok,message] of checks) if(!ok) errors.push(message);

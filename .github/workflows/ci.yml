@@ -33,6 +33,8 @@ jobs:
         run: npm run validate:pwa-shell
       - name: Validate clinical case contract
         run: npm run validate:clinical-case
+      - name: Validate image identification contract
+        run: npm run validate:image-identification
       - name: Production build
         run: npm run build
       - name: Dependency audit
@@ -153,5 +155,6 @@ jobs:
         run: |
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/validated_question_submissions.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/question_format_evaluators.sql
+          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/image_identification.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/clinical_content_governance.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/staff_role_management.sql
