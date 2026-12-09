@@ -81,7 +81,7 @@
 - No live staff roles have been granted. The first administrator must still be bootstrapped by the project owner in the live Supabase SQL Editor after creating and confirming the intended owner account. No clinical reviewer, publisher or assessor roles should be assigned until qualifications and responsibilities are verified.
 - Mastery and spaced-repetition review are implemented; broader retention QA remains.
 - Procedural assessments remain separate from gamification and require verified assessor permissions.
-- PWA manifest, branded icons, service-worker registration, static asset caching and an offline fallback page merged in PR #33. PR #34 added automated PWA source validation to CI; all PR checks passed. Offline lessons and progress synchronization are not implemented. Real Android installation and airplane-mode testing remain outstanding.
+- PWA manifest, branded icons, service-worker registration, static asset caching and an offline fallback page merged in PR #33. PR #34 added automated PWA source validation to CI; all PR checks passed. Selected published lesson text can now be saved locally in IndexedDB and read in the offline lesson library (feature branch pending CI/merge). Offline question access, answer submission and progress synchronization remain unimplemented. Real Android installation and airplane-mode testing remain outstanding.
 - First Vercel production build is verified `READY`; production Supabase environment variables and runtime behavior are not yet verified.
 
 ## Budget
