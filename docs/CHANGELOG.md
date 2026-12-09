@@ -427,3 +427,13 @@
 - PWA validation now checks the offline route, local lesson store and exclusions for answers, attempts and progress.
 - PR #40 CI run #153 passed TypeScript, lint, content draft validation, PWA/offline boundary validation, clinical-case and image contract validation, production build, dependency audit and disposable PostgreSQL migration/RLS tests.
 - Offline assessment, progress synchronization and real Android airplane-mode verification remain outstanding.
+
+
+## 2026-12-09 — Boss battle challenge mode (PR pending)
+
+- Added a dedicated boss battle learner banner and correct-answer progress meter.
+- Incorrect answers remain retryable; only correct answers clear required questions.
+- Server-side quest completion requires a correct attempt for every required latest published question in a boss battle.
+- Incorrect boss battle attempts award zero XP; correct attempts use existing server-side rewards and idempotency rules.
+- Added disposable PostgreSQL tests for wrong-answer blocking, correct retry, reward handling and session completion.
+- No boss battle clinical content has been created or published; final challenge questions still require qualified review.
