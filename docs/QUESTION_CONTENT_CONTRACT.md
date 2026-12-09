@@ -63,3 +63,29 @@ The browser sends only the content version ID, learner response, a fresh client 
 - Never put patient-identifying information in cases or learner submissions.
 - Dosage calculations, emergency care, resuscitation, invasive procedures and other high-risk material require specialist review and independently verified calculations.
 - Game results measure learning activity, not procedural competence.
+
+
+## Structured clinical case bundles (initial player support)
+
+The database already supports `content_items.item_type = 'clinical_case'`. The learner route and player now support a structured, learner-visible case brief as a distinct content item. A case brief is a context-setting item, not a scored question.
+
+Learner-visible case brief shape:
+
+```json
+{
+  "schema_version": 1,
+  "title": "Case title",
+  "case_summary": "Short de-identified scenario summary.",
+  "patient_context": "Relevant age band and non-identifying context only.",
+  "presenting_concern": "The reason for presentation, using de-identified wording.",
+  "history": ["Relevant history item"],
+  "assessment_findings": [
+    { "label": "Finding", "value": "Observed or reported value" }
+  ],
+  "case_safety_note": "Use local policy and supervision; this case is educational."
+}
+```
+
+Case decision points must be authored as separate required `question` items in the same quest and use one of the six enabled formats (MCQ, true/false, multiple-select, matching, ordering or calculation). Each decision point receives its own private answer key and is evaluated by the existing server-side evaluator. Do not set `question_format = clinical_case`; that evaluator remains disabled. A future multi-stage adaptive case requiring branching, partial credit or sequential state needs a separately specified server-side evaluator and migration before use.
+
+Never include real patient identifiers, dates that could identify a patient, facility identifiers, photographs of real patients, or rare combinations of details that could permit re-identification. Use fictional/composite cases and label them as educational simulations. A case brief alone does not award XP or count as a required scored question; its linked required decision questions determine quest completion.
