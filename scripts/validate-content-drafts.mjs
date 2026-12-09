@@ -2,7 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 
 const root=join(process.cwd(),"content","drafts");
-const supported=new Set(["mcq","true_false","multiple_select","matching","ordering","calculation"]);
+const supported=new Set(["mcq","true_false","multiple_select","matching","ordering","calculation","image_identification"]);
 const forbiddenKeys=new Set(["answer_key","answerKey","correct_answer","correctAnswer","scoring_rules","scoringRules"]);
 const errors=[];
 const packages=[];
@@ -96,6 +96,20 @@ function validatePackage(data,file) {
         const ids=validateIds(content.options,"option");
         if(ids.length<2) break;
         if(content.options.some((option)=>typeof option.text!=="string"||!option.text.trim())) errors.push(file+": "+question.slug+" has an empty option label");
+        break;
+      }
+      case "image_identification": {
+        const ids=validateIds(content.options,"image-identification option");
+        if(ids.length<2) break;
+        if(content.options.some((option)=>typeof option.text!=="string"||!option.text.trim())) errors.push(file+": "+question.slug+" has an empty image-identification option label");
+        const image=content.image;
+        try {
+          const url=new URL(image?.url);
+          if(url.protocol!=="https:") errors.push(file+": "+question.slug+" image URL must use HTTPS");
+        } catch { errors.push(file+": "+question.slug+" requires a valid HTTPS image URL"); }
+        requireText(image?.alt_text,"image alternative text",file,8);
+        requireText(image?.source,"image source",file,3);
+        requireText(image?.license,"image licence",file,2);
         break;
       }
       case "multiple_select": {
