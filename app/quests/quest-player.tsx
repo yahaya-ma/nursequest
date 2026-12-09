@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
+import Image from "next/image";
 import { completeQuestSession, completeSpacedRepetitionReview, startQuestSession, startSpacedRepetitionSession, submitQuestion } from "./actions";
 import ReportContentForm from "./report-content-form";
 
@@ -8,6 +9,7 @@ type LessonSection = { heading?: string; body?: string };
 type QuestionOption = { id: string; text: string };
 type MatchItem = { id: string; text: string };
 type PlayerContent = {
+  image?: { url: string; alt_text: string; source: string; license: string; attribution?: string };
   title?: string;
   heading?: string;
   body?: string;
@@ -198,7 +200,7 @@ export default function QuestPlayer({
           const mapping = selected && !Array.isArray(selected) && typeof selected === "object" ? selected as Record<string, string> : {};
           return Boolean(mapping[entry.id]);
         });
-        const supported = ["mcq", "true_false", "multiple_select", "matching", "ordering", "calculation"].includes(format ?? "");
+        const supported = ["mcq", "true_false", "multiple_select", "matching", "ordering", "calculation", "image_identification"].includes(format ?? "");
         return (
           <article className="player-item" key={item.id}>
             <span className="map-index">{mode === "review" ? "SPACED REVIEW" : item.itemType === "lesson" ? "LEARN" : `CHECK YOUR KNOWLEDGE · ${index + 1}`}</span>
@@ -226,11 +228,20 @@ export default function QuestPlayer({
             ) : (
               <>
                 <h2>{content.prompt ?? "Question"}</h2>
+                {format === "image_identification" && content.image && (
+                  <figure className="identification-image">
+                    <Image src={content.image.url} alt={content.image.alt_text} width={1200} height={800} unoptimized sizes="(max-width: 700px) 100vw, 700px" />
+                    <figcaption>
+                      Source: {content.image.source} · Licence: {content.image.license}
+                      {content.image.attribution ? " · " + content.image.attribution : ""}
+                    </figcaption>
+                  </figure>
+                )}
                 {!supported ? (
                   <p className="player-limitation">This question format is not enabled yet. It will become available after its dedicated interaction and evaluator have been implemented and tested.</p>
                 ) : (
                   <>
-                    {format === "mcq" || format === "true_false" ? (
+                    {format === "mcq" || format === "true_false" || format === "image_identification" ? (
                       <fieldset className="question-options" disabled={locked}>
                         <legend className="sr-only">Select one answer</legend>
                         {options.map((option) => (
