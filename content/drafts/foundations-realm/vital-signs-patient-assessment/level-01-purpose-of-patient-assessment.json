@@ -7,7 +7,12 @@
   "region_slug": "vital-signs-patient-assessment",
   "level_slug": "purpose-of-patient-assessment",
   "level_title": "Purpose of Patient Assessment",
-  "audience": ["Nursing Students", "Intern Nurses", "Newly Qualified Nurses", "Experienced Nurses"],
+  "audience": [
+    "Nursing Students",
+    "Intern Nurses",
+    "Newly Qualified Nurses",
+    "Experienced Nurses"
+  ],
   "jurisdiction": "Nigeria",
   "content_scope": "Foundational principles of nursing assessment, assessment data, patient-centred practice, consent, and adult acute-care observation planning.",
   "clinical_safety_note": "Educational draft only. It is not a clinical protocol, does not define normal vital-sign ranges or escalation thresholds, and must be reviewed by qualified Nigerian clinical reviewers before publication. Follow the patient's condition, local institutional policy and the responsible clinical team's instructions.",
@@ -20,7 +25,14 @@
       "source_url": "https://www.nmcn.gov.ng/codec.html",
       "publication_date": null,
       "accessed_on": "2026-12-08",
-      "supports": ["patient-centred care", "informed consent", "confidentiality", "autonomy", "evidence-based practice", "nursing process"]
+      "supports": [
+        "patient-centred care",
+        "informed consent",
+        "confidentiality",
+        "autonomy",
+        "evidence-based practice",
+        "nursing process"
+      ]
     },
     {
       "key": "STATPEARLS_NURSING_PROCESS",
@@ -30,7 +42,11 @@
       "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK499937/",
       "publication_date": "2023-04-10",
       "accessed_on": "2026-12-08",
-      "supports": ["assessment as the first nursing-process step", "subjective and objective data", "systematic assessment"]
+      "supports": [
+        "assessment as the first nursing-process step",
+        "subjective and objective data",
+        "systematic assessment"
+      ]
     },
     {
       "key": "NICE_CG50",
@@ -40,7 +56,11 @@
       "source_url": "https://www.nice.org.uk/guidance/cg50/chapter/recommendations",
       "publication_date": "2007-07-25",
       "accessed_on": "2026-12-08",
-      "supports": ["initial adult acute-care physiological observations", "individualised written monitoring plans", "monitoring frequency and escalation principles"],
+      "supports": [
+        "initial adult acute-care physiological observations",
+        "individualised written monitoring plans",
+        "monitoring frequency and escalation principles"
+      ],
       "localisation_caution": "This is UK guidance. It is used as an international evidence reference only. Do not present NEWS2 thresholds or UK response pathways as Nigerian national policy; local Nigerian institutional protocols take precedence."
     }
   ],
@@ -49,7 +69,10 @@
     "item_type": "lesson",
     "title": "Why Nurses Assess Patients",
     "rationale": "A clear assessment establishes a baseline, identifies patient needs and informs safe, individualised nursing care.",
-    "reference_keys": ["NMCN_CODE_OF_CONDUCT", "STATPEARLS_NURSING_PROCESS"],
+    "reference_keys": [
+      "NMCN_CODE_OF_CONDUCT",
+      "STATPEARLS_NURSING_PROCESS"
+    ],
     "content_json": {
       "schema_version": 1,
       "title": "Why Nurses Assess Patients",
@@ -89,17 +112,32 @@
       "item_type": "question",
       "sort_order": 1,
       "is_required": true,
-      "reference_keys": ["STATPEARLS_NURSING_PROCESS", "NMCN_CODE_OF_CONDUCT"],
+      "reference_keys": [
+        "STATPEARLS_NURSING_PROCESS",
+        "NMCN_CODE_OF_CONDUCT"
+      ],
       "rationale": "Assessment systematically collects information about the person's health and responses so nursing care can be planned and evaluated.",
       "content_json": {
         "schema_version": 1,
         "question_format": "mcq",
         "prompt": "What is the primary purpose of nursing assessment?",
         "options": [
-          {"id": "a", "text": "To collect and analyse relevant information about the person's health and needs to guide nursing care"},
-          {"id": "b", "text": "To independently confirm a medical diagnosis"},
-          {"id": "c", "text": "To replace ongoing observation once admission is completed"},
-          {"id": "d", "text": "To record vital signs without considering the patient's concerns"}
+          {
+            "id": "a",
+            "text": "To collect and analyse relevant information about the person's health and needs to guide nursing care"
+          },
+          {
+            "id": "b",
+            "text": "To independently confirm a medical diagnosis"
+          },
+          {
+            "id": "c",
+            "text": "To replace ongoing observation once admission is completed"
+          },
+          {
+            "id": "d",
+            "text": "To record vital signs without considering the patient's concerns"
+          }
         ],
         "explanation": "Assessment is the first step of the nursing process. It provides subjective and objective information that supports nursing judgement, care planning, implementation and evaluation. It does not replace medical diagnosis or ongoing reassessment."
       }
@@ -109,20 +147,37 @@
       "item_type": "question",
       "sort_order": 2,
       "is_required": true,
-      "reference_keys": ["STATPEARLS_NURSING_PROCESS"],
+      "reference_keys": [
+        "STATPEARLS_NURSING_PROCESS"
+      ],
       "rationale": "Correctly distinguishing reported information from observed or measured findings improves assessment accuracy and documentation.",
       "content_json": {
         "schema_version": 1,
         "question_format": "matching",
         "prompt": "Match each assessment finding with the correct type of data.",
         "left_items": [
-          {"id": "finding-1", "text": "The patient says, “I feel dizzy.”"},
-          {"id": "finding-2", "text": "The recorded blood pressure is 88/54 mmHg."},
-          {"id": "finding-3", "text": "The nurse observes increased work of breathing."}
+          {
+            "id": "finding-1",
+            "text": "The patient says, “I feel dizzy.”"
+          },
+          {
+            "id": "finding-2",
+            "text": "The recorded blood pressure is 88/54 mmHg."
+          },
+          {
+            "id": "finding-3",
+            "text": "The nurse observes increased work of breathing."
+          }
         ],
         "right_options": [
-          {"id": "subjective", "text": "Subjective data"},
-          {"id": "objective", "text": "Objective data"}
+          {
+            "id": "subjective",
+            "text": "Subjective data"
+          },
+          {
+            "id": "objective",
+            "text": "Objective data"
+          }
         ],
         "explanation": "Subjective data are reported experiences or symptoms. Objective data are findings that can be observed or measured. Document the source of information clearly."
       }
@@ -132,18 +187,35 @@
       "item_type": "question",
       "sort_order": 3,
       "is_required": true,
-      "reference_keys": ["STATPEARLS_NURSING_PROCESS"],
+      "reference_keys": [
+        "STATPEARLS_NURSING_PROCESS"
+      ],
       "rationale": "Assessment draws on more than one source; the nurse must collect and validate relevant information.",
       "content_json": {
         "schema_version": 1,
         "question_format": "multiple_select",
         "prompt": "Which are appropriate sources of nursing assessment information? Select all that apply.",
         "options": [
-          {"id": "a", "text": "Interviewing the patient"},
-          {"id": "b", "text": "Physical examination and observation"},
-          {"id": "c", "text": "Reviewing relevant laboratory or diagnostic results"},
-          {"id": "d", "text": "Assuming a finding based only on the patient's age"},
-          {"id": "e", "text": "Treating an unverified opinion from an unrelated visitor as an established fact"}
+          {
+            "id": "a",
+            "text": "Interviewing the patient"
+          },
+          {
+            "id": "b",
+            "text": "Physical examination and observation"
+          },
+          {
+            "id": "c",
+            "text": "Reviewing relevant laboratory or diagnostic results"
+          },
+          {
+            "id": "d",
+            "text": "Assuming a finding based only on the patient's age"
+          },
+          {
+            "id": "e",
+            "text": "Treating an unverified opinion from an unrelated visitor as an established fact"
+          }
         ],
         "explanation": "Assessment information can be obtained through interview, physical examination and observation, and review of relevant records or diagnostic results. Information should be validated and its source identified; assumptions are not assessment findings."
       }
@@ -153,7 +225,9 @@
       "item_type": "question",
       "sort_order": 4,
       "is_required": true,
-      "reference_keys": ["NMCN_CODE_OF_CONDUCT"],
+      "reference_keys": [
+        "NMCN_CODE_OF_CONDUCT"
+      ],
       "rationale": "Consent, autonomy and confidentiality are central professional duties in Nigerian nursing practice.",
       "content_json": {
         "schema_version": 1,
@@ -167,18 +241,36 @@
       "item_type": "question",
       "sort_order": 5,
       "is_required": true,
-      "reference_keys": ["STATPEARLS_NURSING_PROCESS", "NMCN_CODE_OF_CONDUCT"],
+      "reference_keys": [
+        "STATPEARLS_NURSING_PROCESS",
+        "NMCN_CODE_OF_CONDUCT"
+      ],
       "rationale": "The nursing process provides a systematic framework for planning, delivering and evaluating nursing care.",
       "content_json": {
         "schema_version": 1,
         "question_format": "ordering",
         "prompt": "Arrange the five steps of the nursing process in their usual sequence.",
         "items": [
-          {"id": "planning", "text": "Planning"},
-          {"id": "evaluation", "text": "Evaluation"},
-          {"id": "assessment", "text": "Assessment"},
-          {"id": "implementation", "text": "Implementation"},
-          {"id": "diagnosis", "text": "Nursing diagnosis"}
+          {
+            "id": "planning",
+            "text": "Planning"
+          },
+          {
+            "id": "evaluation",
+            "text": "Evaluation"
+          },
+          {
+            "id": "assessment",
+            "text": "Assessment"
+          },
+          {
+            "id": "implementation",
+            "text": "Implementation"
+          },
+          {
+            "id": "diagnosis",
+            "text": "Nursing diagnosis"
+          }
         ],
         "explanation": "The usual sequence is assessment, nursing diagnosis, planning, implementation and evaluation. Evaluation may lead to reassessment and revision of the care plan, so the process is continuous."
       }
@@ -188,21 +280,47 @@
       "item_type": "question",
       "sort_order": 6,
       "is_required": true,
-      "reference_keys": ["NICE_CG50"],
+      "reference_keys": [
+        "NICE_CG50"
+      ],
       "rationale": "The question checks recognition of the minimum physiological observations listed by NICE for adult acute hospital initial assessment, while distinguishing that guidance from local Nigerian policy.",
       "content_json": {
         "schema_version": 1,
         "question_format": "multiple_select",
         "prompt": "According to NICE CG50 for adults in acute hospital settings, which observations form the minimum set at initial assessment? Select all that apply.",
         "options": [
-          {"id": "a", "text": "Heart rate"},
-          {"id": "b", "text": "Respiratory rate"},
-          {"id": "c", "text": "Systolic blood pressure"},
-          {"id": "d", "text": "Level of consciousness"},
-          {"id": "e", "text": "Oxygen saturation"},
-          {"id": "f", "text": "Temperature"},
-          {"id": "g", "text": "Daily body weight for every adult"},
-          {"id": "h", "text": "Routine capillary blood glucose for every adult"}
+          {
+            "id": "a",
+            "text": "Heart rate"
+          },
+          {
+            "id": "b",
+            "text": "Respiratory rate"
+          },
+          {
+            "id": "c",
+            "text": "Systolic blood pressure"
+          },
+          {
+            "id": "d",
+            "text": "Level of consciousness"
+          },
+          {
+            "id": "e",
+            "text": "Oxygen saturation"
+          },
+          {
+            "id": "f",
+            "text": "Temperature"
+          },
+          {
+            "id": "g",
+            "text": "Daily body weight for every adult"
+          },
+          {
+            "id": "h",
+            "text": "Routine capillary blood glucose for every adult"
+          }
         ],
         "explanation": "NICE CG50 lists heart rate, respiratory rate, systolic blood pressure, level of consciousness, oxygen saturation and temperature. This is a UK adult acute-hospital guideline, not a Nigerian national protocol. Follow the local facility's observation chart and monitoring plan."
       }
@@ -212,25 +330,130 @@
       "item_type": "question",
       "sort_order": 7,
       "is_required": true,
-      "reference_keys": ["NICE_CG50"],
+      "reference_keys": [
+        "NICE_CG50"
+      ],
       "rationale": "Monitoring frequency and observations should be individualised rather than applied as a fixed schedule to every patient.",
       "content_json": {
         "schema_version": 1,
         "question_format": "mcq",
         "prompt": "When planning how often to repeat physiological observations for an adult in an acute hospital, which factors should be considered according to NICE CG50?",
         "options": [
-          {"id": "a", "text": "The patient's diagnosis, comorbidities and agreed treatment plan"},
-          {"id": "b", "text": "A fixed interval that is identical for every patient"},
-          {"id": "c", "text": "Only the time of day"},
-          {"id": "d", "text": "The nurse's convenience rather than the patient's condition"}
+          {
+            "id": "a",
+            "text": "The patient's diagnosis, comorbidities and agreed treatment plan"
+          },
+          {
+            "id": "b",
+            "text": "A fixed interval that is identical for every patient"
+          },
+          {
+            "id": "c",
+            "text": "Only the time of day"
+          },
+          {
+            "id": "d",
+            "text": "The nurse's convenience rather than the patient's condition"
+          }
         ],
         "explanation": "NICE CG50 recommends a clear written monitoring plan that considers the patient's diagnosis, comorbidities and agreed treatment plan. Frequency should be adjusted to the patient's needs and local clinical policy."
       }
+    },
+    {
+      "slug": "assessment-validation-mcq",
+      "sort_order": 8,
+      "reference_keys": [
+        "STATPEARLS_NURSING_PROCESS"
+      ],
+      "rationale": "Unexpected or inconsistent assessment data should be checked before they are used to guide care.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "A patient reports severe dizziness, but the initial observation chart contains no corresponding note. What is the most appropriate nursing assessment action?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Clarify the patient's report, assess the patient and verify relevant findings"
+          },
+          {
+            "id": "b",
+            "text": "Ignore the report because it is not already on the chart"
+          },
+          {
+            "id": "c",
+            "text": "Document that the patient has no symptoms"
+          },
+          {
+            "id": "d",
+            "text": "Assume the patient is exaggerating"
+          }
+        ],
+        "explanation": "Assessment information should be validated. Clarify the report, perform an appropriate assessment, review relevant records and document findings accurately."
+      },
+      "item_type": "question",
+      "is_required": true
+    },
+    {
+      "slug": "assessment-source-ordering",
+      "sort_order": 9,
+      "reference_keys": [
+        "STATPEARLS_NURSING_PROCESS"
+      ],
+      "rationale": "Organising assessment data supports a systematic nursing process.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "ordering",
+        "prompt": "Arrange these broad nursing-process stages in their usual sequence.",
+        "items": [
+          {
+            "id": "assessment",
+            "text": "Assessment"
+          },
+          {
+            "id": "diagnosis",
+            "text": "Nursing diagnosis/analysis"
+          },
+          {
+            "id": "planning",
+            "text": "Planning"
+          },
+          {
+            "id": "implementation",
+            "text": "Implementation"
+          },
+          {
+            "id": "evaluation",
+            "text": "Evaluation"
+          }
+        ],
+        "explanation": "The nursing process is commonly organised as assessment, nursing diagnosis or analysis, planning, implementation and evaluation. It is iterative; reassessment may be needed throughout care."
+      },
+      "item_type": "question",
+      "is_required": true
+    },
+    {
+      "slug": "assessment-confidentiality-tf",
+      "sort_order": 10,
+      "reference_keys": [
+        "NMCN_CODE_OF_CONDUCT"
+      ],
+      "rationale": "Confidentiality is a professional obligation when collecting, documenting and communicating patient information.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "Patient assessment information should only be shared with people who have a legitimate care-related or other lawful need to know, in accordance with applicable policy and law.",
+        "explanation": "Patient information must be handled confidentially. Share it only through appropriate lawful and professional channels, while following applicable requirements and institutional policy."
+      },
+      "item_type": "question",
+      "is_required": true
     }
   ],
   "review_requirements": {
     "required_reviewers": 1,
-    "additional_review_required_if": ["The reviewer identifies a high-risk clinical interpretation", "The content is adapted into medication, emergency or invasive-procedure guidance"],
+    "additional_review_required_if": [
+      "The reviewer identifies a high-risk clinical interpretation",
+      "The content is adapted into medication, emergency or invasive-procedure guidance"
+    ],
     "review_checks": [
       "Verify that NMCN ethical statements accurately reflect the current official Code.",
       "Confirm that the nursing-process terminology aligns with the current NMCN-approved curriculum and local teaching standards.",
