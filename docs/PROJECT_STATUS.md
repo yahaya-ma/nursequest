@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-09  
 **Current phase:** Phase 4 — Clinical content and governance. Clinical governance, staff workbench, gamification, mastery, spaced reviews and the first Foundations Realm draft package are implemented.  
-**Status:** PRs #8–#31 are merged. PR #30 records the separate Vercel production deployment; PR #31 adds learner-facing clinical issue reporting. Main-branch CI run #116 (`48275200024`) passed on commit `0f6064b592964109d9474d60aa503eb974ee6720`. The separate Vercel Hobby project `nursequest` is linked to `yahaya-ma/nursequest`; its production build is `READY` at `nursequest-yahaya-ma.vercel.app`. Vercel still has zero environment variables, so production Supabase-backed runtime functionality is not configured. All 15 migrations (001–015) are applied to live Supabase project `siuwpuftfvvsiwsyqzaf`; live API/RLS isolation and production Auth verification remain pending. Two draft packages now exist: seven questions for Purpose of Patient Assessment and eight questions for Hand Hygiene and Personal Protective Equipment. Both remain unreviewed and unpublished.
+**Status:** PRs #8–#31 are merged. PR #30 records the separate Vercel production deployment; PR #31 adds learner-facing clinical issue reporting. Main-branch CI run #116 (`48275200024`) passed on commit `0f6064b592964109d9474d60aa503eb974ee6720`. The separate Vercel Hobby project `nursequest` is linked to `yahaya-ma/nursequest`; its production build is `READY` at `nursequest-yahaya-ma.vercel.app`. Vercel still has zero environment variables, so production Supabase-backed runtime functionality is not configured. All 15 migrations (001–015) are applied to live Supabase project `siuwpuftfvvsiwsyqzaf`; live API/RLS isolation and production Auth verification remain pending. Three draft packages now exist: seven questions for Purpose of Patient Assessment, eight for Principles of Infection Prevention and eight for Hand Hygiene. All remain unreviewed and unpublished.
 
 ## Completed and verified
 
@@ -38,9 +38,10 @@
 
 ## Foundations Realm draft content
 
-- Added a second draft package for the Infection Prevention and Control region: one lesson and eight questions on foundational hand hygiene, using the Nigerian NCDC/Federal Ministry of Health IPC Manual (2021) and WHO references (2021, 2022).
-- Package is draft only, contains no public answer keys/scoring rules, and is not clinically reviewed or published. PPE-specific learning content for the combined level outline remains outstanding.
-- CI run #121 is pending at the time of this update.
+- Added a Principles of Infection Prevention package: one lesson and eight questions on the chain of infection and standard/transmission-based precautions, grounded in the Nigerian NCDC/Federal Ministry of Health IPC Manual (2021) and WHO Standard Precautions aide-memoire (2022).
+- Added a Hand Hygiene package: one lesson and eight questions, grounded in the Nigerian IPC Manual (2021) and WHO references (2021, 2022).
+- Both packages are draft only, contain no public answer keys/scoring rules, and are not clinically reviewed or published. PPE-specific learning content for the combined level outline remains outstanding.
+- The Hand Hygiene package passed CI run #121; the Principles package CI is pending.
 
 ## Learner clinical-content reporting
 
