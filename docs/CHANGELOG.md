@@ -418,3 +418,12 @@
 - Explicitly excludes questions, answer keys, attempts, learner progress, account data and synchronization.
 - Extended PWA source validation to check the local lesson store and its data boundaries.
 - Real browser and Android airplane-mode verification is still required; the offline library route should be opened online once so its client assets can be cached before offline use.
+
+
+## 2026-12-09 — Offline lesson library merged (PR #40)
+
+- Added local IndexedDB storage for selected published lesson text and a save-for-offline control.
+- Added an offline lesson library with read/remove controls and a precached route shell.
+- PWA validation now checks the offline route, local lesson store and exclusions for answers, attempts and progress.
+- PR #40 CI run #153 passed TypeScript, lint, content draft validation, PWA/offline boundary validation, clinical-case and image contract validation, production build, dependency audit and disposable PostgreSQL migration/RLS tests.
+- Offline assessment, progress synchronization and real Android airplane-mode verification remain outstanding.
