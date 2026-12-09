@@ -61,7 +61,7 @@
 ## Phase 0 additions — pending execution
 - [ ] Run clean `npm ci` on the migration branch.
 - [ ] Run typecheck, lint, production build and npm audit on the migration branch.
-- [ ] Confirm GitHub Actions CI workflow executes and passes.
+- [x] Confirm GitHub Actions CI workflow executes and passes (main CI run #175 passed for commit `86142d91e6ecd66db4d1595971f2740ddbf2c05b`).
 - [ ] Test sign-up with email confirmation enabled and disabled.
 - [ ] Test sign-in, sign-out, session refresh and expired-session behavior.
 - [ ] Confirm unauthenticated users cannot access the dashboard.
@@ -80,3 +80,9 @@
 - [ ] Test learner A/B isolation and denial of draft content and answer-key reads through the live Supabase API.
 - [ ] Apply reviewed migrations 016–017 to live Supabase after confirming a recoverable database export; verify remote migration history and live evaluator/boss-battle behavior.
 - [ ] Test production learning sessions and all seven scored formats with published test fixtures; no clinical content is currently published.
+
+
+## Latest production checkpoint — 2026-12-09
+- [x] Latest main commit `86142d91e6ecd66db4d1595971f2740ddbf2c05b` passed GitHub Actions CI run #175.
+- [x] Vercel Production deployment `dpl_CZoybY5EdRM57Z8iBrB2xBnQT5Gv` reached `READY` and carries the stable production alias.
+- [ ] This does not replace signed-out browser visual review, live Auth/RLS tests, Android install/offline tests, clinical review or pilot acceptance.
