@@ -408,3 +408,13 @@
 - Added CI contract validation and disposable PostgreSQL tests for correct, incorrect and invalid option submissions.
 - PR #38 CI run #149 passed TypeScript, lint, draft validation, PWA validation, clinical-case contract validation, image-identification contract validation, production build, dependency audit and disposable PostgreSQL migration/RLS/evaluator tests.
 - No image assets were added; image rights and clinical correctness remain subject to per-image verification and qualified review before publication.
+
+
+## 2026-12-09 — Selected offline lesson library (PR pending)
+
+- Added a device-local IndexedDB store for explicitly saved published lesson text only.
+- Added a “Save lesson for offline” control to published lesson items and an offline library route to read/remove saved lessons.
+- Updated the service worker to precache the offline library shell and route offline navigation to it.
+- Explicitly excludes questions, answer keys, attempts, learner progress, account data and synchronization.
+- Extended PWA source validation to check the local lesson store and its data boundaries.
+- Real browser and Android airplane-mode verification is still required; the offline library route should be opened online once so its client assets can be cached before offline use.
