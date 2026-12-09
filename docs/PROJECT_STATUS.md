@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-09  
 **Current phase:** Phase 4 — Clinical content and governance. Clinical governance, staff workbench, gamification, mastery, spaced reviews and the first Foundations Realm draft package are implemented.  
-**Status:** PRs #8–#28 are merged. PR #27 hardens profile updates by requiring a returned updated row before success; PR #28 records the Vercel GitHub integration blocker. PR #28 CI run #109 passed both jobs. Main-branch CI run #110 on merge commit 92a365ed8fd382d98707a81327358efb480cb880 was in progress at last check. The latest repository main commit `00972739fccc001bcafe9c7cb1985de03848a4af` passed GitHub Actions CI run `48176154790` (run #104): TypeScript, lint, production build, dependency audit, ordered PostgreSQL migrations, RLS/database assertions, staff-role tests and public content-draft validation. On 2026-12-08, all 15 migrations (001–015) were successfully applied to the live NurseQuest Supabase project `siuwpuftfvvsiwsyqzaf`; a subsequent `supabase migration list --remote` showed every version recorded locally and remotely. Live API/RLS and authentication verification remain pending. One seven-question Purpose of Patient Assessment package exists as an unreviewed draft, with no public answer keys; it is not clinically reviewed or published.
+**Status:** PRs #8–#29 are merged. PR #27 hardens profile updates; PR #28 records the initial Vercel GitHub integration blocker; PR #29 refreshes verified project status. Main-branch CI run #112 (`48271404519`) passed on commit `06c2ef3b83605b64b0d4237dbd1a9412479d4131`. A separate Vercel Hobby project `nursequest` is now linked to `yahaya-ma/nursequest`; its first production deployment from `main` reached `READY` at `nursequest-yahaya-ma.vercel.app`. The deployment currently has zero environment variables, so Supabase-backed runtime functionality is not yet configured. On 2026-12-08, all 15 migrations (001–015) were successfully applied to live Supabase project `siuwpuftfvvsiwsyqzaf`; remote migration history confirms all versions. Live API/RLS and production Auth verification remain pending. One seven-question Purpose of Patient Assessment package exists as an unreviewed draft and is not published.
 
 ## Completed and verified
 
@@ -28,8 +28,9 @@
 - User completed a real local-browser signup/login flow, opened the dashboard and learning map, saved profile changes, saw the success confirmation, refreshed the profile, and confirmed the changed display name remained visible on both profile and dashboard. This verifies the tested learner-facing profile flow against the configured Supabase project; cross-user RLS isolation and broader Auth lifecycle checks remain outstanding.
 - Profile-update hardening is merged in PR #27: the action requires the updated learner row to be returned before redirecting with `saved=1`. The user's successful local-browser profile save/persistence test remains valid; cross-user isolation is still unverified.
 - Verify RLS using separate learner and staff identities through actual APIs.
-- Create and verify a Vercel free-tier deployment. The Vercel Hobby team is available, but project creation for `yahaya-ma/nursequest` was blocked because the Vercel GitHub integration is not installed/authorized for this repository. Do not reconnect or alter the existing MedSurg Mentor project. Owner must install/authorize the Vercel GitHub App for the NurseQuest repository, then retry a separate `nursequest` project.
-- Configure production environment variables without exposing secrets and test deployed desktop/mobile behavior.
+- A separate Vercel Hobby project is created and linked to `yahaya-ma/nursequest`. The first production deployment is `READY`, built from main commit `06c2ef3b83605b64b0d4237dbd1a9412479d4131`; aliases include `nursequest-yahaya-ma.vercel.app` and `nursequest-git-main-yahaya-ma.vercel.app`.
+- Vercel project inspection found no environment variables. Owner must add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the existing local `.env.local` / Supabase project settings; optionally set `NEXT_PUBLIC_SITE_URL` to `https://nursequest-yahaya-ma.vercel.app`. Never copy service-role keys or expose secrets. Then redeploy and test deployed Auth/database flows.
+- Vercel project reports SSO deployment protection enabled for all deployments except custom domains; inspect access behavior before sharing the preview/production URL publicly. Do not purchase a custom domain or upgrade.
 
 ## Phase 1 status
 
@@ -64,7 +65,7 @@
 - Mastery and spaced-repetition review are implemented; broader retention QA remains.
 - Procedural assessments remain separate from gamification and require verified assessor permissions.
 - PWA installation/offline sync is not implemented.
-- No Vercel deployment is verified.
+- First Vercel production build is verified `READY`; production Supabase environment variables and runtime behavior are not yet verified.
 
 ## Budget
 
@@ -74,7 +75,7 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Last verified commit
 
-`70a9226af164076cf7567bb75b187a7fa74c83e0` — PR #27 merge commit; main CI run `48184398965` passed both jobs. PR #28 was subsequently merged as `92a365ed8fd382d98707a81327358efb480cb880`; PR CI run #109 passed and main CI run #110 was in progress at last check. Live Supabase migration versions 001–015 were subsequently applied and confirmed remotely on 2026-12-08. The migration operation itself is evidenced by the user's CLI output; live API/RLS checks are not yet verified.
+`06c2ef3b83605b64b0d4237dbd1a9412479d4131` — PR #29 merge commit; main CI run #112 (`48271404519`) passed both jobs. Vercel production deployment `dpl_CNwvrgVoiTjt8WLFhVRUN1nDGbvm` is `READY`. Supabase environment variables are not yet configured in Vercel; deployed runtime/Auth checks remain outstanding. Live Supabase migration versions 001–015 are confirmed remotely; live API/RLS isolation is not yet verified.
 
 ## Next single action
 

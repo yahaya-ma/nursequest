@@ -296,3 +296,13 @@
 - PR #28 documented the Vercel GitHub integration prerequisite and was merged as `92a365ed8fd382d98707a81327358efb480cb880` after PR CI run #109 (`48184522836`) passed both jobs.
 - Main-branch CI run #110 (`48270992406`) for the PR #28 merge was still in progress at the last check.
 - No Vercel project was created; the existing MedSurg Mentor project remains untouched. No paid services or budget changes.
+
+
+## 2026-12-09 — First NurseQuest Vercel production deployment created
+
+- Owner authorized the Vercel GitHub App for `yahaya-ma/nursequest`; created a separate `nursequest` project under the existing Hobby team. The MedSurg Mentor project was not modified.
+- Vercel cloned `main` commit `06c2ef3b83605b64b0d4237dbd1a9412479d4131`, installed locked dependencies, compiled Next.js 15.5.29 and reported the production deployment `READY` (`dpl_CNwvrgVoiTjt8WLFhVRUN1nDGbvm`).
+- Production aliases: `nursequest-yahaya-ma.vercel.app` and `nursequest-git-main-yahaya-ma.vercel.app`.
+- Inspected project environment configuration: zero environment variables are currently present. Supabase-backed production routes will not function until the owner adds `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the existing Supabase project. `NEXT_PUBLIC_SITE_URL=https://nursequest-yahaya-ma.vercel.app` is recommended for canonical URL handling. Never add service-role credentials to client-exposed variables.
+- Vercel project currently reports SSO deployment protection enabled for deployments except custom domains; access should be checked before public sharing. No custom domain or paid upgrade was purchased.
+- GitHub main CI run #112 (`48271404519`) passed. No database changes, staff-role changes, clinical publication, MedSurg Mentor changes or budget changes.
