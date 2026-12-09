@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function OfflinePage() {
   return (
     <main className="auth-page">
@@ -5,7 +7,7 @@ export default function OfflinePage() {
         <p className="eyebrow">NURSEQUEST · OFFLINE</p>
         <h1>You are offline.</h1>
         <p className="muted">NurseQuest could not reach the network. The installation shell is available, but lessons, questions, account data and progress are not yet available offline.</p>
-        <a className="primary-button" href="/">Try again</a>
+        <Link className="primary-button" href="/">Try again</Link>
         <p className="muted">Your progress is stored through the secure online learning service. Do not assume an answer or reward has been saved until the app confirms it.</p>
       </section>
     </main>
