@@ -458,3 +458,11 @@
 - Recorded that migrations 016–017 remain unapplied pending a verified recoverable backup and explicit owner approval. The attempted CLI dump failed because Docker/Podman is unavailable; no backup artifact or live database change was confirmed.
 - Recorded remaining clinical content, reviewer, live RLS, real-browser visual, Android PWA and pilot release gates.
 - Budget remains $0 / ₦0.
+
+
+## 2026-12-09 — Latest CI and production deployment verified
+
+- Confirmed GitHub Actions main CI run #175 passed for commit `86142d91e6ecd66db4d1595971f2740ddbf2c05b`.
+- Confirmed Vercel Production deployment `dpl_CZoybY5EdRM57Z8iBrB2xBnQT5Gv` reached `READY` for the same commit and the stable alias is `https://nursequest-yahaya-ma.vercel.app`.
+- Updated release-readiness records to distinguish completed repository/deployment checks from outstanding live database, RLS, clinical review, browser/device and pilot gates.
+- No application code, live database, clinical publication, access roles, paid services or budget changes were made.
