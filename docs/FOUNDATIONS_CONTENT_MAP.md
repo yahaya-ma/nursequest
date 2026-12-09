@@ -72,3 +72,24 @@ Sources accessed 8 December 2026. The draft package stores source metadata and l
 3. Confirm the scope does not imply that hand hygiene alone replaces risk assessment, PPE selection or transmission-based precautions.
 4. Review every answer, distractor and explanation independently.
 5. Practical hand hygiene performance must be assessed by a qualified clinical assessor; quiz completion is not procedural competence.
+
+
+## First draft package: Principles of Infection Prevention
+
+- World: The Foundations Realm
+- Region: Infection Prevention and Control
+- Level: Principles of Infection Prevention
+- Draft package: `content/drafts/foundations-realm/infection-prevention-control/level-01-principles-of-infection-prevention.json`
+- Content: one introductory lesson and eight required questions.
+- Formats represented: MCQ, multiple-select, matching, ordering and true/false across this package and the Hand Hygiene package.
+- Primary source: The Nigerian Manual of Infection Prevention and Control (Federal Ministry of Health / NCDC, September 2021).
+- Supporting source: WHO Standard Precautions aide-memoire (2022).
+- Scope: chain of infection, six links, interruption of transmission, Standard Precautions, and how Transmission-based Precautions supplement Standard Precautions.
+- Draft only. No pathogen-specific isolation protocols, medication guidance or clinical procedures are taught.
+
+### Clinical review notes
+
+1. Confirm that the 2021 Nigerian Manual remains current or identify a superseding national policy.
+2. Verify the six links and sequence, examples of control measures, and the distinction between Standard and Transmission-based Precautions.
+3. Review all question answer keys, distractors, matching pairs and rationales independently.
+4. Ensure that examples are not interpreted as a complete infection-control protocol.
