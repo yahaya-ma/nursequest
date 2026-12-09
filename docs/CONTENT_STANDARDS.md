@@ -55,3 +55,13 @@ The `/staff` workbench exposes functions according to the signed-in user's activ
 The repository is public. Commit only learner-visible draft content, rationales, source metadata and review checklists. Never commit `answer_key`, `scoring_rules`, correct-answer maps, private reviewer credentials or learner data. Private answer keys and scoring rules belong only in the protected Supabase `question_answer_keys` table, accessed through the role-checked workbench/reviewer packet functions.
 
 The first Foundations Realm draft package is at `content/drafts/foundations-realm/vital-signs-patient-assessment/level-01-purpose-of-patient-assessment.json`. It contains seven draft questions in five implemented formats. Its source notes distinguish NMCN Nigerian professional guidance, general nursing education references and NICE UK adult acute-care guidance. This package is not clinically reviewed or published.
+
+
+## Structured educational case briefs
+
+- Use fictional or composite adult/pediatric cases, clearly labelled as educational simulations.
+- A case brief is context only: concise summary, non-identifying context, presenting concern, relevant history, available assessment findings and an explicit safety note.
+- Never use actual patient records, names, initials, exact dates, facility names, photographs or combinations of rare details that could identify a person.
+- Each decision point must be a separate question item with its own references, private answer key and existing server-side evaluator. A case brief itself is not scored.
+- Do not author adaptive branching, diagnosis claims outside nursing scope, medication doses, emergency algorithms or procedural steps without a separate approved design and qualified specialist review.
+- Case content remains draft until the required independent clinical review and publisher approval are recorded.

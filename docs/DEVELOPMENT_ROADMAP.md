@@ -4,7 +4,7 @@
 |---|---|---|
 | 0 — Initialization | Separate repository, docs, Next.js setup, Tailwind, Supabase configuration, environment, initial deployment | Repository isolated; docs present; migrations pass temporary PostgreSQL CI; live Supabase auth/RLS and free-tier deployment verified (outstanding) |
 | 1 — Foundation | Design system, branding, Nori, responsive layout, navigation, authentication, onboarding, profiles, dashboard | Responsive flows and real auth/onboarding/profile persistence tested |
-| 2 — Learning Engine | Worlds, regions, levels, learning map, lesson player, six question formats, feedback, explanations, persistence; clinical-case and image-identification extensions | Six formats implemented; case and image formats still disabled pending dedicated design/evaluators/tests |
+| 2 — Learning Engine | Worlds, regions, levels, learning map, lesson player, six question formats, feedback, explanations, persistence; clinical-case and image-identification extensions | Six scored formats implemented; structured non-scored case briefs now supported with separately scored decision questions; adaptive case evaluator and image-identification remain disabled |
 | 3 — Gamification | XP, coins, achievements, unlocking, missions, streaks, mastery | Server-validated rewards and progression tests pass |
 | 4 — Content | Foundations Realm lessons, questions, cases, visuals, references, clinical review and publishing workflow | Content reviewed and publication controls tested |
 | 5 — Progress | Performance dashboard, topic mastery, spaced repetition, weakness identification, recommendations | Progress calculations and retention behaviour tested |

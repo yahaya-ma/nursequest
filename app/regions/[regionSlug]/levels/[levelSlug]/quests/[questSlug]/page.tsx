@@ -46,7 +46,7 @@ export default async function QuestPage({
   const { data: rawItems } = await supabase.from("content_items")
     .select("id,slug,item_type,sort_order,is_required,content_versions!inner(id,content_json,version_number)")
     .eq("quest_id", quest.id)
-    .in("item_type", ["lesson", "question"])
+    .in("item_type", ["lesson", "question", "clinical_case"])
     .eq("content_versions.status", "published")
     .order("sort_order", { ascending: true });
 
@@ -57,7 +57,7 @@ export default async function QuestPage({
         : item.content_versions ? [item.content_versions] : [];
       const version = [...versions].sort((a, b) => b.version_number - a.version_number)[0];
       if (!version || !version.content_json || typeof version.content_json !== "object") return null;
-      if (item.item_type !== "lesson" && item.item_type !== "question") return null;
+      if (item.item_type !== "lesson" && item.item_type !== "question" && item.item_type !== "clinical_case") return null;
       const content = version.content_json;
       const sections = Array.isArray(content.sections)
         ? content.sections.filter((section): section is { heading?: string; body?: string } =>
@@ -106,6 +106,19 @@ export default async function QuestPage({
           unit_label: typeof content.unit_label === "string" ? content.unit_label : undefined,
           answer_placeholder: typeof content.answer_placeholder === "string" ? content.answer_placeholder : undefined,
           explanation: typeof content.explanation === "string" ? content.explanation : undefined,
+          case_summary: typeof content.case_summary === "string" ? content.case_summary : undefined,
+          patient_context: typeof content.patient_context === "string" ? content.patient_context : undefined,
+          presenting_concern: typeof content.presenting_concern === "string" ? content.presenting_concern : undefined,
+          history: Array.isArray(content.history)
+            ? content.history.filter((entry): entry is string => typeof entry === "string")
+            : undefined,
+          assessment_findings: Array.isArray(content.assessment_findings)
+            ? content.assessment_findings.filter((entry): entry is { label: string; value: string } =>
+                Boolean(entry) && typeof entry === "object" &&
+                typeof (entry as { label?: unknown }).label === "string" &&
+                typeof (entry as { value?: unknown }).value === "string")
+            : undefined,
+          case_safety_note: typeof content.case_safety_note === "string" ? content.case_safety_note : undefined,
         },
       };
     })
