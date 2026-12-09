@@ -56,16 +56,22 @@ export default function QuestPlayer({
   items,
   mode = "quest",
   reviewItemId,
+  questType = "practice",
 }: {
   questId: string;
   items: PlayerItem[];
   mode?: "quest" | "review";
   reviewItemId?: string;
+  questType?: string;
 }) {
   const [answers, setAnswers] = useState<Record<string, AnswerValue>>({});
   const [calculationInputs, setCalculationInputs] = useState<Record<string, string>>({});
   const [results, setResults] = useState<Record<string, { isCorrect: boolean; xpAwarded: number }>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [attemptFeedback, setAttemptFeedback] = useState<Record<string, string>>({});
+  const bossBattle = questType === "boss_battle";
+  const requiredQuestionCount = items.filter((item) => item.itemType === "question" && item.isRequired).length;
+  const bossCompletedCount = items.filter((item) => item.itemType === "question" && item.isRequired && results[item.id]?.isCorrect).length;
   const [pending, startTransition] = useTransition();
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [sessionError, setSessionError] = useState("");
@@ -86,7 +92,7 @@ export default function QuestPlayer({
         const restored: Record<string, { isCorrect: boolean; xpAwarded: number }> = {};
         for (const item of items) {
           const saved = result.results[item.versionId];
-          if (saved) restored[item.id] = saved;
+          if (saved && (!bossBattle || saved.isCorrect)) restored[item.id] = saved;
         }
         setResults(restored);
         const requiredQuestions = items.filter((item) => item.itemType === "question" && item.isRequired);
@@ -119,12 +125,13 @@ export default function QuestPlayer({
       setSessionLoading(false);
     });
     return () => { active = false; };
-  }, [questId, items, mode, reviewItemId]);
+  }, [questId, items, mode, reviewItemId, bossBattle]);
 
   function choose(itemId: string, value: AnswerValue) {
     if (results[itemId]) return;
     setAnswers((current) => ({ ...current, [itemId]: value }));
     setErrors((current) => ({ ...current, [itemId]: "" }));
+    setAttemptFeedback((current) => ({ ...current, [itemId]: "" }));
   }
 
   function submit(item: PlayerItem) {
@@ -144,6 +151,11 @@ export default function QuestPlayer({
         setErrors((current) => ({ ...current, [item.id]: result.error }));
         return;
       }
+      if (bossBattle && !result.isCorrect) {
+        setAttemptFeedback((current) => ({ ...current, [item.id]: "Not quite. Review the question and try again. Incorrect boss battle attempts do not award XP." }));
+        return;
+      }
+      setAttemptFeedback((current) => ({ ...current, [item.id]: "" }));
       const nextResults = {
         ...results,
         [item.id]: { isCorrect: result.isCorrect, xpAwarded: result.xpAwarded },
