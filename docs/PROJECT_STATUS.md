@@ -39,8 +39,8 @@
 ## Foundations Realm draft content
 
 - Added a Principles of Infection Prevention package: one lesson and eight questions on the chain of infection and standard/transmission-based precautions, grounded in the Nigerian NCDC/Federal Ministry of Health IPC Manual (2021) and WHO Standard Precautions aide-memoire (2022).
-- Added a Hand Hygiene package: one lesson and eight questions, grounded in the Nigerian IPC Manual (2021) and WHO references (2021, 2022).
-- Both packages are draft only, contain no public answer keys/scoring rules, and are not clinically reviewed or published. PPE-specific learning content for the combined level outline remains outstanding.
+- Added a Hand Hygiene and PPE package: one lesson and twelve questions, grounded in the Nigerian IPC Manual (2021) and WHO references (2021, 2022).
+- Both packages are draft only, contain no public answer keys/scoring rules, and are not clinically reviewed or published. Advanced PPE selection and transmission-based precautions remain outstanding.
 - The Hand Hygiene package passed CI run #121; the Principles package CI is pending.
 
 ## Learner clinical-content reporting
