@@ -40,6 +40,18 @@ export default function Home() {
           <div className="floating-tag tag-bottom">PRACTISE · GROW</div>
         </div>
       </section>
+      <section className="academy-promise" aria-label="How NurseQuest supports learning">
+        <div className="promise-intro">
+          <p className="eyebrow">LEARN WITH PURPOSE</p>
+          <h2>More than questions. A journey towards stronger nursing practice.</h2>
+          <p>Build knowledge step by step, practise clinical reasoning and revisit what you need to strengthen.</p>
+        </div>
+        <div className="promise-grid">
+          <article className="promise-card"><span aria-hidden="true">01</span><h3>Build your foundations</h3><p>Follow structured learning regions instead of jumping between disconnected topics.</p></article>
+          <article className="promise-card"><span aria-hidden="true">02</span><h3>Think through challenges</h3><p>Use varied knowledge checks to practise recall, interpretation and safe decision-making.</p></article>
+          <article className="promise-card"><span aria-hidden="true">03</span><h3>See your progress</h3><p>Track learning activity and revisit topics that need more practice.</p></article>
+        </div>
+      </section>
       <section className="pathway-section">
         <p className="eyebrow">YOUR JOURNEY, YOUR STAGE</p>
         <h2>One academy. Four pathways.</h2>
