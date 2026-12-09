@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { completeQuestSession, completeSpacedRepetitionReview, startQuestSession, startSpacedRepetitionSession, submitQuestion } from "./actions";
+import ReportContentForm from "./report-content-form";
 
 type LessonSection = { heading?: string; body?: string };
 type QuestionOption = { id: string; text: string };
@@ -319,6 +320,7 @@ export default function QuestPlayer({
                 )}
               </>
             )}
+            <ReportContentForm contentVersionId={item.versionId} />
           </article>
         );
       })}
