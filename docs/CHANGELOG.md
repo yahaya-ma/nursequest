@@ -361,3 +361,10 @@
 - The service worker deliberately excludes API, authentication and account routes. It does not cache learner progress, private content or assessment responses.
 - Offline lesson access and progress synchronization are not implemented. The offline page states this limitation explicitly.
 - Automated build and lint verification pending; installation and offline behavior still require real Android-device testing.
+
+
+## 2026-12-09 — PWA shell automated validation
+
+- Added a dependency-free Node validation script to check manifest structure, local icon existence, root-layout registration, offline fallback disclosure and service-worker exclusions for API/auth routes.
+- Added the PWA validation to pull-request and main CI.
+- This validates source-level safety boundaries only; browser installability and real-device offline behavior still require manual testing.

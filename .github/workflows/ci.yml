@@ -29,6 +29,8 @@ jobs:
         run: npm run lint
       - name: Validate clinical content drafts
         run: npm run validate:content-drafts
+      - name: Validate PWA shell
+        run: npm run validate:pwa-shell
       - name: Production build
         run: npm run build
       - name: Dependency audit
