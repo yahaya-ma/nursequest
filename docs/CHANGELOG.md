@@ -398,3 +398,13 @@
 - Draft validation requires two or more options and complete image source/licence/alt metadata.
 - Added a disposable PostgreSQL test for correct/incorrect answers and rejection of unknown option IDs.
 - No image assets or clinical image content were added; no content is clinically reviewed or published.
+
+
+## 2026-12-09 — Image-identification questions merged (PR #38)
+
+- Added dedicated image-identification question presentation with alternative text and visible source/licence attribution.
+- Added HTTPS-only learner image URL handling and server-side checks for image metadata and valid option IDs.
+- Extended the controlled content-authoring RPC and draft validator for image-identification items.
+- Added CI contract validation and disposable PostgreSQL tests for correct, incorrect and invalid option submissions.
+- PR #38 CI run #149 passed TypeScript, lint, draft validation, PWA validation, clinical-case contract validation, image-identification contract validation, production build, dependency audit and disposable PostgreSQL migration/RLS/evaluator tests.
+- No image assets were added; image rights and clinical correctness remain subject to per-image verification and qualified review before publication.
