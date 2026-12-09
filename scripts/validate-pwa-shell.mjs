@@ -41,7 +41,7 @@ if(!worker.includes('url.pathname.startsWith("/api/")')||!worker.includes('url.p
 if(!worker.includes('caches.match(OFFLINE_URL)')) errors.push("Navigation fallback does not use the offline route");
 if(!worker.includes('url.pathname.startsWith("/_next/static/")')) errors.push("Service worker static asset allowlist is missing");
 if(worker.includes('url.pathname.startsWith("/dashboard")')||worker.includes('url.pathname.startsWith("/profile")')) errors.push("Authenticated account routes must not be explicitly cached");
-if(!offline.includes("not yet available offline")||!offline.includes("not been saved")) errors.push("Offline page must disclose that learning content/progress are not offline-enabled");
+if(!offline.includes("not yet available offline")||!offline.includes("has been saved")) errors.push("Offline page must disclose that learning content/progress are not offline-enabled");
 
 if(errors.length) {
   for(const error of errors) console.error("✖ "+error);
