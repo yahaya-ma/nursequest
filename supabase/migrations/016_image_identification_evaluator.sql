@@ -149,7 +149,7 @@ begin
       end if;
       if jsonb_typeof(learner_content->'options')<>'array'
          or not exists (
-           select 1 from jsonb_array_elements(learner_content->'options') option
+           select 1 from jsonb_array_elements(learner_content->'options') AS opts(option)
            where option->>'id'=actual_answer#>>'{}'
          ) then
         raise exception 'Image-identification response is not a valid option ID';
