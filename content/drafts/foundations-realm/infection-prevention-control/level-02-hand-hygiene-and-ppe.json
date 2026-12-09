@@ -14,7 +14,7 @@
     "Experienced Nurses"
   ],
   "jurisdiction": "Nigeria",
-  "content_scope": "Foundational hand hygiene principles, the WHO Five Moments as presented in the Nigerian Manual of Infection Prevention and Control, routine hand hygiene methods and the principle that gloves do not replace hand hygiene.",
+  "content_scope": "Foundational hand hygiene principles, the WHO Five Moments as presented in the Nigerian Manual of Infection Prevention and Control, routine hand hygiene methods, glove use, basic PPE selection principles and the principle that gloves do not replace hand hygiene.",
   "clinical_safety_note": "Educational draft only. It is not a substitute for facility infection prevention and control policy, clinical supervision or task-specific risk assessment. PPE selection and isolation measures must follow current local protocols and the patient's assessed risks. A qualified Nigerian IPC reviewer must verify all content before publication.",
   "references": [
     {
@@ -68,7 +68,8 @@
     "reference_keys": [
       "NCDC_NIGERIAN_IPC_MANUAL_2021",
       "WHO_FIVE_MOMENTS_2021",
-      "WHO_STANDARD_PRECAUTIONS_2022"
+      "WHO_STANDARD_PRECAUTIONS_2022",
+      "NCDC_NIGERIAN_IPC_MANUAL_2021"
     ],
     "content_json": {
       "schema_version": 1,
@@ -94,6 +95,14 @@
         {
           "heading": "Safety boundary",
           "body": "This lesson covers foundational knowledge. It does not replace practical competency assessment, facility IPC policy, supervision or task-specific PPE and isolation precautions."
+        },
+        {
+          "heading": "Gloves and hand hygiene",
+          "body": "The Nigerian Manual states that hand hygiene is required before donning and after doffing gloves. Gloves do not replace hand hygiene. Gloves must be changed between patients and when moving from a contaminated body site to another body site or the environment, as indicated by the manual."
+        },
+        {
+          "heading": "PPE and point-of-care risk assessment",
+          "body": "PPE should be selected according to the task and anticipated exposure. The manual identifies factors for gown selection including the probable type of infectious agent, the volume of body substances likely to be encountered, and the extent and type of exposure to blood and body substances. Follow the facility's current risk-assessment and PPE policy."
         }
       ]
     }
@@ -370,6 +379,142 @@
         "prompt": "Standard Precautions are intended for use during the care of all patients, not only those with a confirmed infection.",
         "explanation": "True. WHO describes Standard Precautions as the minimum infection prevention and control practices used for all patients, at all times and in all settings. The Nigerian manual also places hand hygiene within Standard Precautions."
       }
+    },
+    {
+      "slug": "glove-change-between-patients",
+      "item_type": "question",
+      "sort_order": 9,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Reinforces the manual's instruction to change gloves between patients.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "A healthcare worker may use the same pair of disposable examination gloves for two different patients if the gloves appear clean.",
+        "explanation": "False. The Nigerian Manual states that gloves must always be changed between patients. Disposable gloves must not be reused, and hand hygiene is required before donning and after removing gloves."
+      }
+    },
+    {
+      "slug": "hand-hygiene-around-glove-use",
+      "item_type": "question",
+      "sort_order": 10,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Tests the required hand hygiene timing around glove use.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which statements about hand hygiene and glove use are consistent with the Nigerian Manual? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Perform hand hygiene before donning gloves when a hand hygiene indication is present."
+          },
+          {
+            "id": "b",
+            "text": "Perform hand hygiene after removing gloves."
+          },
+          {
+            "id": "c",
+            "text": "Gloves can be used as an alternative to hand hygiene."
+          },
+          {
+            "id": "d",
+            "text": "Change gloves between patients."
+          }
+        ],
+        "explanation": "The manual directs hand hygiene before donning and after doffing gloves and changing gloves between patients. Gloves must not be used as an alternative to hand hygiene."
+      }
+    },
+    {
+      "slug": "gown-selection-risk-factors",
+      "item_type": "question",
+      "sort_order": 11,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Checks the factors the manual identifies for choosing an appropriate gown.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "According to the Nigerian Manual, which factors should be considered when choosing an appropriate gown for an activity or procedure? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Probable type of infectious agent"
+          },
+          {
+            "id": "b",
+            "text": "Volume of body substances likely to be encountered"
+          },
+          {
+            "id": "c",
+            "text": "Extent and type of exposure to blood and body substances"
+          },
+          {
+            "id": "d",
+            "text": "The healthcare worker's preferred colour"
+          }
+        ],
+        "explanation": "The manual identifies the probable type of infectious agent, the volume of body substances likely to be encountered, and the extent and type of exposure to blood and body substances as factors in gown selection. Follow current facility policy and the task-specific risk assessment."
+      }
+    },
+    {
+      "slug": "glove-type-purpose-matching",
+      "item_type": "question",
+      "sort_order": 12,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Tests foundational recognition of glove categories and their example indications in the national manual.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each glove type with an example of its use described in the Nigerian Manual.",
+        "left_items": [
+          {
+            "id": "sterile",
+            "text": "Sterile gloves"
+          },
+          {
+            "id": "heavy-duty",
+            "text": "Heavy-duty gloves"
+          },
+          {
+            "id": "household-utility",
+            "text": "Household utility gloves"
+          },
+          {
+            "id": "heat-resistant",
+            "text": "Heat-resistant gloves"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "invasive",
+            "text": "Surgical or invasive procedures"
+          },
+          {
+            "id": "mortuary-waste",
+            "text": "Mortuary tasks or handling contaminated waste"
+          },
+          {
+            "id": "cleaning",
+            "text": "Cleaning and decontamination of instruments or surfaces"
+          },
+          {
+            "id": "autoclave",
+            "text": "Operating autoclaves or steam sterilisers"
+          }
+        ],
+        "explanation": "The manual lists sterile gloves for surgical or invasive procedures; heavy-duty gloves for mortuary tasks and contaminated waste; household utility gloves for cleaning and decontamination; and heat-resistant gloves for autoclaves and other heat equipment. The exact glove choice must follow task and facility policy."
+      }
     }
   ],
   "review_requirements": {
@@ -383,7 +528,9 @@
       "Verify the five moments, patient-zone examples, hand hygiene durations and method indications against the complete manual and current WHO guidance.",
       "Confirm the standard-precautions statement is accurately attributed and not conflated with transmission-based precautions.",
       "Review every matching relationship, distractor and explanation independently.",
-      "Ensure the lesson does not imply that a game result establishes practical hand hygiene competency."
+      "Ensure the lesson does not imply that a game result establishes practical hand hygiene competency.",
+      "Verify glove change, hand hygiene before/after glove use, gown-selection factors and glove-type examples against the full current national manual.",
+      "Check that the questions do not imply that this short lesson is sufficient to select PPE for complex or transmission-based precautions."
     ]
   }
 }
