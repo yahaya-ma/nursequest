@@ -307,7 +307,7 @@ begin
       raise exception 'Question format, prompt, answer key or evaluator version is invalid';
     end if;
 
-    if v_format in ('mcq','multiple_select','image_identification') then
+    if v_format in ('mcq','multiple_select') then
       if jsonb_typeof(p_content_json->'options')<>'array'
          or jsonb_array_length(p_content_json->'options')<2 then
         raise exception 'Choice questions require at least two options';
