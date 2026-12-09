@@ -200,7 +200,18 @@ export default function QuestPlayer({
 
   return (
     <div className="quest-player">
-      {completionMessage && <div className="answer-feedback correct" role="status"><strong>{mode === "review" ? "Review complete" : "Quest progress"}</strong><p>{completionMessage}</p></div>}
+      {bossBattle && mode === "quest" && (
+        <section className="boss-battle-banner" aria-label="Boss battle progress">
+          <p className="eyebrow">FINAL CHALLENGE · BOSS BATTLE</p>
+          <h2>Defeat the challenge</h2>
+          <p>Answer every required question correctly to complete this battle. You can retry incorrect answers; incorrect attempts earn no XP.</p>
+          <div className="boss-progress-track" role="progressbar" aria-label="Boss battle progress" aria-valuemin={0} aria-valuemax={requiredQuestionCount} aria-valuenow={bossCompletedCount}>
+            <span style={{ width: requiredQuestionCount ? ((bossCompletedCount / requiredQuestionCount) * 100) + "%" : "0%" }} />
+          </div>
+          <strong>{bossCompletedCount} / {requiredQuestionCount} questions cleared</strong>
+        </section>
+      )}
+      {completionMessage && <div className="answer-feedback correct" role="status"><strong>{mode === "review" ? "Review complete" : bossBattle ? "Boss defeated" : "Quest progress"}</strong><p>{completionMessage}</p></div>}
       {sessionError && <p className="form-error" role="alert">{sessionError}</p>}
       {items.map((item, index) => {
         const content = item.content;
@@ -354,7 +365,8 @@ export default function QuestPlayer({
                       </div>
                     ) : null}
 
-                    {!result && <button className="primary-button" type="button" onClick={() => submit(item)} disabled={pending || !sessionId || !hasAnswer(selected) || !matchingComplete}>{pending ? "Checking…" : "Check answer"}</button>}
+                    {!result && <button className="primary-button" type="button" onClick={() => submit(item)} disabled={pending || !sessionId || !hasAnswer(selected) || !matchingComplete}>{pending ? "Checking…" : bossBattle ? "Submit challenge answer" : "Check answer"}</button>}
+                    {attemptFeedback[item.id] && <div className="answer-feedback incorrect" role="status"><strong>Try again</strong><p>{attemptFeedback[item.id]}</p></div>}
                     {errors[item.id] && <p className="form-error" role="alert">{errors[item.id]}</p>}
                     {result && (
                       <div className={result.isCorrect ? "answer-feedback correct" : "answer-feedback incorrect"} role="status">
