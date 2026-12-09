@@ -212,3 +212,65 @@ export async function completeQuestSession(sessionId: string): Promise<QuestComp
     xpAwarded: typeof result.xp_awarded === "number" ? result.xp_awarded : 0,
   };
 }
+
+
+export type ClinicalIssueCategory =
+  | "clinical_accuracy"
+  | "outdated_reference"
+  | "unclear_explanation"
+  | "answer_or_rationale"
+  | "technical_issue"
+  | "other";
+
+export type ClinicalIssueReportResult =
+  | { ok: true }
+  | { ok: false; error: string };
+
+const CLINICAL_ISSUE_CATEGORIES: ClinicalIssueCategory[] = [
+  "clinical_accuracy",
+  "outdated_reference",
+  "unclear_explanation",
+  "answer_or_rationale",
+  "technical_issue",
+  "other",
+];
+
+export async function reportClinicalContentIssue(
+  contentVersionId: string,
+  category: ClinicalIssueCategory,
+  description: string,
+): Promise<ClinicalIssueReportResult> {
+  if (!UUID_PATTERN.test(contentVersionId)) {
+    return { ok: false, error: "This content reference is invalid. Refresh the page and try again." };
+  }
+  if (!CLINICAL_ISSUE_CATEGORIES.includes(category)) {
+    return { ok: false, error: "Choose a valid report category." };
+  }
+  const trimmedDescription = description.trim();
+  if (trimmedDescription.length < 10 || trimmedDescription.length > 4000) {
+    return { ok: false, error: "Describe the issue in 10–4,000 characters." };
+  }
+
+  const supabase = await createClient();
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError || !user) {
+    return { ok: false, error: "Sign in again before submitting a report." };
+  }
+
+  const { data, error } = await supabase
+    .from("clinical_error_reports")
+    .insert({
+      reporter_id: user.id,
+      content_version_id: contentVersionId,
+      category,
+      description: trimmedDescription,
+      status: "submitted",
+    })
+    .select("id")
+    .single();
+
+  if (error || !data?.id) {
+    return { ok: false, error: "Your report could not be submitted. Please try again." };
+  }
+  return { ok: true };
+}
