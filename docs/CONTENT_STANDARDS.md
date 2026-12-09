@@ -24,7 +24,7 @@ The database workflow implements the lifecycle as:
 - Content editors create draft quests, items, versions and reference records through role-checked server functions.
 - Every content version must cite at least one HTTPS clinical reference with issuing organization and jurisdiction.
 - Question answer keys are stored separately from learner-visible content and remain private.
-- Supported question formats at this stage: MCQ, true/false, multiple-select, matching, ordering and calculation. Clinical-case and image-identification authoring remain disabled until their dedicated player and evaluator exist.
+- Supported scored formats: MCQ, true/false, multiple-select, matching, ordering, calculation and image-identification. Structured clinical case briefs are non-scored context items; adaptive clinical-case scoring remains disabled. Image-identification requires HTTPS image provenance, alt text, source and licence metadata, a dedicated learner interaction and server-side option validation.
 - Content editors submit their own drafts for review. Clinical reviewers cannot approve content they authored.
 - Routine content requires one independent approval. Medication Safety Fundamentals content, calculations and high/critical-risk content require two distinct clinical reviewers.
 - Reviewer decisions are append-only. Changes requested or rejected content must be revised as a new version; prior decisions are preserved.
@@ -65,3 +65,12 @@ The first Foundations Realm draft package is at `content/drafts/foundations-real
 - Each decision point must be a separate question item with its own references, private answer key and existing server-side evaluator. A case brief itself is not scored.
 - Do not author adaptive branching, diagnosis claims outside nursing scope, medication doses, emergency algorithms or procedural steps without a separate approved design and qualified specialist review.
 - Case content remains draft until the required independent clinical review and publisher approval are recorded.
+
+
+## Image source and licensing requirements
+
+- Use images only when the source and licence/permission are explicit and suitable for public educational redistribution.
+- Preserve creator, original source URL, licence name/version and attribution requirements.
+- Require descriptive alternative text; never use the answer itself as alt text when it would reveal the assessment answer.
+- Do not use real patient photographs, identifiable records, copyrighted textbook/website images without permission, or generated anatomy/diagnostic images as authoritative clinical evidence.
+- Automated schema, URL and evaluator tests do not establish image rights or clinical accuracy. A qualified reviewer must verify both before publication.
