@@ -33,7 +33,7 @@
 
 ## Learning and progression (later phases)
 - [x] Six currently enabled formats have server-side evaluation: MCQ, true/false, multiple-select, matching, ordering and calculation.
-- [x] Structured clinical-case brief presentation is implemented as a non-scored content item; CI contract check added.
+- [x] Structured clinical-case brief presentation is implemented as a non-scored content item; PR #36 CI contract check passed.
 - [ ] Case decision-point sequencing/branching, dedicated adaptive evaluator and clinical-case assessment tests (not implemented).
 - [ ] Image-identification format has a dedicated image asset contract, rights review, learner interaction, evaluator and automated tests before being enabled.
 - [ ] Correct answers are evaluated on a trusted server-side path.
