@@ -35,7 +35,8 @@
 - [x] Six currently enabled formats have server-side evaluation: MCQ, true/false, multiple-select, matching, ordering and calculation.
 - [x] Structured clinical-case brief presentation is implemented as a non-scored content item; PR #36 CI contract check passed.
 - [ ] Case decision-point sequencing/branching, dedicated adaptive evaluator and clinical-case assessment tests (not implemented).
-- [ ] Image-identification format has a dedicated image asset contract, rights review, learner interaction, evaluator and automated tests before being enabled.
+- [x] Image-identification question contract, attributed image presentation, HTTPS/alt/source/licence validation and server-side option-ID evaluator implemented on feature branch; CI verification pending.
+- [ ] Verify actual image source rights and clinical correctness for each image before publication.
 - [ ] Correct answers are evaluated on a trusted server-side path.
 - [ ] Attempts persist correctly and are isolated by user.
 - [ ] Repeating a question does not falsely establish mastery.
