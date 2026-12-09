@@ -200,7 +200,7 @@ export default function QuestPlayer({
           const mapping = selected && !Array.isArray(selected) && typeof selected === "object" ? selected as Record<string, string> : {};
           return Boolean(mapping[entry.id]);
         });
-        const supported = ["mcq", "true_false", "multiple_select", "matching", "ordering", "calculation", "image_identification"].includes(format ?? "");
+        const supported = ["mcq", "true_false", "multiple_select", "matching", "ordering", "calculation", "image_identification"].includes(format ?? "") && (format !== "image_identification" || Boolean(content.image));
         return (
           <article className="player-item" key={item.id}>
             <span className="map-index">{mode === "review" ? "SPACED REVIEW" : item.itemType === "lesson" ? "LEARN" : `CHECK YOUR KNOWLEDGE · ${index + 1}`}</span>
