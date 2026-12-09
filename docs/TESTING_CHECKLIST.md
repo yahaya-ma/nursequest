@@ -32,7 +32,7 @@
 - [ ] Account deletion and audit-record retention behavior is tested against the approved retention policy.
 
 ## Learning and progression (later phases)
-- [x] Six currently enabled formats have server-side evaluation: MCQ, true/false, multiple-select, matching, ordering and calculation.
+- [x] Seven scored formats have server-side evaluation: MCQ, true/false, multiple-select, matching, ordering, calculation and image-identification.
 - [x] Structured clinical-case brief presentation is implemented as a non-scored content item; PR #36 CI contract check passed.
 - [ ] Case decision-point sequencing/branching, dedicated adaptive evaluator and clinical-case assessment tests (not implemented).
 - [x] Image-identification question contract, attributed image presentation, HTTPS/alt/source/licence validation and server-side option-ID evaluator merged in PR #38; CI run #149 passed.

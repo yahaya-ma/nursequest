@@ -429,7 +429,7 @@
 - Offline assessment, progress synchronization and real Android airplane-mode verification remain outstanding.
 
 
-## 2026-12-09 — Boss battle challenge mode (PR pending)
+## 2026-12-09 — Boss battle challenge mode merged (PR #43)
 
 - Added a dedicated boss battle learner banner and correct-answer progress meter.
 - Incorrect answers remain retryable; only correct answers clear required questions.
@@ -437,3 +437,6 @@
 - Incorrect boss battle attempts award zero XP; correct attempts use existing server-side rewards and idempotency rules.
 - Added disposable PostgreSQL tests for wrong-answer blocking, correct retry, reward handling and session completion.
 - No boss battle clinical content has been created or published; final challenge questions still require qualified review.
+
+- PR #43 CI run #158 passed TypeScript, lint, draft/PWA/case/image contract validation, production build, dependency audit and disposable PostgreSQL migration/RLS/boss battle tests.
+- Migration 017 is merged but has not been applied to the live Supabase project.
