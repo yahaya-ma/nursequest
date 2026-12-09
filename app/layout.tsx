@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import PwaRegister from "@/components/pwa-register";
 
 export const metadata: Metadata = {
   title: "NurseQuest — The Nursing Skills Academy",
   description: "Every challenge makes you a better nurse.",
   applicationName: "NurseQuest",
+  manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = {
@@ -16,7 +18,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><PwaRegister />{children}</body>
     </html>
   );
 }
