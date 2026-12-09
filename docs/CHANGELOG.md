@@ -326,3 +326,10 @@
 - Reports are linked to the exact content version; reporter identity is taken from the authenticated Supabase user. Categories and description length are validated server-side.
 - Reuses the existing `clinical_error_reports` table and own-report RLS policy; no schema migration or new privileges were required.
 - Live submission, staff triage and production runtime testing remain outstanding because Vercel has not yet been configured with the Supabase URL and publishable key.
+
+
+## 2026-12-09 — Stronger clinical draft structure validation (PR pending)
+
+- Expanded the public draft validator to check stable, non-empty IDs and labels for answer options, matching pairs and ordering items; duplicate IDs are rejected.
+- Added explicit checks for calculation unit IDs and learner-facing unit labels.
+- This is structural validation only. It does not evaluate clinical correctness, infer answer keys, or approve/publish content.
