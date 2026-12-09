@@ -249,7 +249,7 @@ returns uuid
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 declare
   actor_id uuid := (select auth.uid());
   v_item_type text;
@@ -404,6 +404,6 @@ begin
 
   return v_version_id;
 end;
-$;
+$$;
 
 commit;
