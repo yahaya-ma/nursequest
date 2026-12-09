@@ -276,3 +276,17 @@ a { color: inherit; }
 .review-packet h4 { margin:14px 0 6px; color:var(--navy); font-size:12px; }
 .review-packet pre { max-width:100%; overflow:auto; padding:10px; border-radius:8px; background:#f1f4f7; color:#344054; font-size:11px; white-space:pre-wrap; overflow-wrap:anywhere; }
 .review-packet p { font-size:12px; }
+
+
+/* Learner clinical-content issue reporting */
+.content-report { margin-top:18px; padding-top:14px; border-top:1px solid #edf0f2; }
+.content-report-toggle { border:0; padding:4px 0; background:transparent; color:var(--teal); font-size:12px; font-weight:800; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.content-report-form { display:grid; gap:12px; max-width:620px; margin-top:12px; padding:16px; border:1px solid #e2e8ee; border-radius:12px; background:#fbfcfd; }
+.content-report-form label { display:grid; gap:6px; color:#344054; font-size:12px; font-weight:700; }
+.content-report-form select,.content-report-form textarea { width:100%; min-width:0; padding:10px 12px; border:1px solid #d0d5dd; border-radius:9px; background:white; color:var(--foreground); font:inherit; font-size:13px; }
+.content-report-form textarea { resize:vertical; line-height:1.55; }
+.content-report-form select:focus,.content-report-form textarea:focus { outline:3px solid rgba(43,122,120,.14); border-color:var(--teal); }
+.content-report-privacy { margin:0; color:var(--muted); font-size:11px; line-height:1.5; }
+.content-report-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.content-report-actions .primary-button,.content-report-actions .secondary-button { margin:0; }
+.content-report .form-error,.content-report .form-success { margin:0; font-size:12px; }
