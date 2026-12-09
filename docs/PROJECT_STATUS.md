@@ -71,7 +71,7 @@
 - PR #18 merged first-attempt/diversity-gated topic mastery and first-attempt review scheduling. Main CI passed.
 - PR #19 merged isolated authenticated review sessions, a due-review queue/player, review-only completion, XP protection against repeat-review farming, interval rescheduling and the daily review mission. CI passed.
 - Remaining: broader retention QA, streak/timezone edge-case tests, live Supabase validation and content/topic mapping.
-- Format-specific evaluators are implemented for six formats. Multiple-select is order-insensitive with duplicates rejected; matching uses exact key/value mappings; ordering preserves sequence; calculation requires identical explicit units and supports a bounded private absolute tolerance. Partial credit and unit conversion are not implemented. Structured clinical case briefs are rendered as non-scored items; adaptive clinical-case question scoring and image-identification remain disabled.
+- Format-specific evaluators are implemented for six formats. Multiple-select is order-insensitive with duplicates rejected; matching uses exact key/value mappings; ordering preserves sequence; calculation requires identical explicit units and supports a bounded private absolute tolerance. Partial credit and unit conversion are not implemented. Structured clinical case briefs are rendered as non-scored items; adaptive clinical-case question scoring remains disabled. Image-identification support is on branch `feat/image-identification-questions`, pending CI/merge; no image content is approved or published.
 
 ## Known risks and limitations
 
