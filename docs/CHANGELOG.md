@@ -333,3 +333,12 @@
 - Expanded the public draft validator to check stable, non-empty IDs and labels for answer options, matching pairs and ordering items; duplicate IDs are rejected.
 - Added explicit checks for calculation unit IDs and learner-facing unit labels.
 - This is structural validation only. It does not evaluate clinical correctness, infer answer keys, or approve/publish content.
+
+
+## 2026-12-09 — Second Foundations Realm draft package added
+
+- Added an unreviewed eight-question package for the Infection Prevention and Control region, level outline `hand-hygiene-and-ppe`.
+- Content focuses on foundational hand hygiene and uses the Nigerian Manual of Infection Prevention and Control (Federal Ministry of Health/NCDC, September 2021), WHO Five Moments (2021) and WHO Standard Precautions aide-memoire (2022).
+- Package contains learner-facing prompts/options/explanations only; no private answer keys or scoring rules are committed.
+- Package remains draft/not submitted for review/not published. No staff roles or publication permissions changed.
+- Expanded draft validation PR #32 is merged; its PR CI run #119 and main CI run #120 passed. CI run #121 for this new package is pending.
