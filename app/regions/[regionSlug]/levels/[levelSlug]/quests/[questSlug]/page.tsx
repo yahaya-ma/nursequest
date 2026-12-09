@@ -78,6 +78,21 @@ export default async function QuestPage({
         isRequired: item.is_required,
         content: {
           title: typeof content.title === "string" ? content.title : undefined,
+          image: content.image && typeof content.image === "object" &&
+            typeof (content.image as { url?: unknown }).url === "string" &&
+            typeof (content.image as { alt_text?: unknown }).alt_text === "string" &&
+            typeof (content.image as { source?: unknown }).source === "string" &&
+            typeof (content.image as { license?: unknown }).license === "string"
+            ? {
+                url: (content.image as { url: string }).url,
+                alt_text: (content.image as { alt_text: string }).alt_text,
+                source: (content.image as { source: string }).source,
+                license: (content.image as { license: string }).license,
+                attribution: typeof (content.image as { attribution?: unknown }).attribution === "string"
+                  ? (content.image as { attribution: string }).attribution
+                  : undefined,
+              }
+            : undefined,
           heading: typeof content.heading === "string" ? content.heading : undefined,
           body: typeof content.body === "string" ? content.body : undefined,
           sections,
