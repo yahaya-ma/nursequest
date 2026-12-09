@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "validate:content-drafts": "node scripts/validate-content-drafts.mjs"
+    "validate:content-drafts": "node scripts/validate-content-drafts.mjs",
+    "validate:pwa-shell": "node scripts/validate-pwa-shell.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
