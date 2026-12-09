@@ -342,3 +342,12 @@
 - Package contains learner-facing prompts/options/explanations only; no private answer keys or scoring rules are committed.
 - Package remains draft/not submitted for review/not published. No staff roles or publication permissions changed.
 - Expanded draft validation PR #32 is merged; its PR CI run #119 and main CI run #120 passed. CI run #121 for this new package is pending.
+
+
+## 2026-12-09 — Principles of Infection Prevention draft package added
+
+- Added an unreviewed eight-question package for the Infection Prevention and Control region's first level.
+- Covers the chain of infection, six links, interruption of transmission, Standard Precautions and the relationship with Transmission-based Precautions.
+- Uses the Nigerian Manual of Infection Prevention and Control (Federal Ministry of Health/NCDC, 2021) and WHO Standard Precautions aide-memoire (2022).
+- No private answer keys or scoring rules are committed. Package remains draft/not submitted/not published.
+- The Hand Hygiene package CI run #121 (`48276498101`) passed. CI for this additional package is pending.
