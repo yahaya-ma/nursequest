@@ -316,3 +316,13 @@
 - Reuses the existing clinical_error_reports table and own-report RLS policy; no database migration or new privileges required.
 - No report has been submitted to live Supabase as part of this code change. CI and deployed-browser verification are pending.
 - No clinical content, staff roles, answer keys, production secrets, paid services or MedSurg Mentor resources changed.
+
+
+## 2026-12-09 — Learner clinical issue reporting merged (PR #31)
+
+- PR #31 merged the learner-facing report form and authenticated server action.
+- CI run #115 (`48275032788`) passed TypeScript, lint, content-draft validation, production build, dependency audit and disposable PostgreSQL migration/RLS assertions.
+- Main CI run #116 (`48275200024`) passed both verification and database-migrations jobs.
+- Reports are linked to the exact content version; reporter identity is taken from the authenticated Supabase user. Categories and description length are validated server-side.
+- Reuses the existing `clinical_error_reports` table and own-report RLS policy; no schema migration or new privileges were required.
+- Live submission, staff triage and production runtime testing remain outstanding because Vercel has not yet been configured with the Supabase URL and publishable key.
