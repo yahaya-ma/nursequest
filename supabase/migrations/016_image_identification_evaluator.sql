@@ -37,6 +37,8 @@ declare
   v_tolerance numeric := 0;
   expected_value numeric;
   actual_value numeric;
+  v_session_type text;
+  v_review_item_id uuid;
 begin
   if learner_id is null then raise exception 'Authentication required'; end if;
   if p_client_submission_id is null then raise exception 'A submission identifier is required'; end if;
@@ -76,11 +78,31 @@ begin
   if item_id is null then raise exception 'Published question not found'; end if;
   if expected_answer is null then raise exception 'Question answer key is incomplete'; end if;
 
-  if p_session_id is not null and not exists (
-    select 1 from public.learning_sessions s
-    where s.id=p_session_id and s.user_id=learner_id
-      and s.quest_id=v_quest_id and s.status='in_progress'
-  ) then raise exception 'Learning session is invalid'; end if;
+  if p_session_id is null then raise exception 'Learning session is required'; end if;
+  select s.session_type,s.review_item_id
+    into v_session_type,v_review_item_id
+  from public.learning_sessions s
+  where s.id=p_session_id and s.user_id=learner_id
+    and s.quest_id=v_quest_id and s.status='in_progress'
+  for share;
+  if v_session_type is null then raise exception 'Learning session is invalid'; end if;
+  if v_session_type='review' and not exists (
+    select 1 from public.spaced_repetition_items sri
+    where sri.id=v_review_item_id and sri.user_id=learner_id
+      and sri.content_item_id=item_id
+  ) then raise exception 'Question does not belong to this review session'; end if;
+  if v_session_type='review' and not exists (
+    select 1 from public.content_versions latest
+    where latest.id=p_content_version_id and latest.content_item_id=item_id
+      and latest.status='published'
+      and latest.version_number=(
+        select max(cv.version_number) from public.content_versions cv
+        where cv.content_item_id=item_id and cv.status='published'
+      )
+  ) then raise exception 'Review must use the latest published question version'; end if;
+  if v_session_type='quest' and v_review_item_id is not null then
+    raise exception 'Quest session has an invalid review item';
+  end if;
 
   actual_answer := p_response->'answer';
 
@@ -141,7 +163,7 @@ begin
         raise exception 'Image-identification answers must be one option ID';
       end if;
       if jsonb_typeof(learner_content->'image')<>'object'
-         or coalesce(learner_content->'image'->>'url','') !~ '^https://'
+         or coalesce(learner_content->'image'->>'url','') !~ '^https://[^/@]+'
          or coalesce(learner_content->'image'->>'alt_text','')=''
          or coalesce(learner_content->'image'->>'source','')=''
          or coalesce(learner_content->'image'->>'license','')='' then
@@ -177,14 +199,20 @@ begin
     'is_correct',is_answer_correct,'score',case when is_answer_correct then 100 else 0 end
   ));
 
-  awarded_xp := case when is_answer_correct then 10 else 2 end;
-  insert into public.reward_ledger(
-    user_id,currency,amount,event_type,source_type,source_id,idempotency_key,metadata
-  ) values (
-    learner_id,'xp',awarded_xp,'question_submitted','question_attempt',
-    attempt_id::text,'question-xp:'||attempt_id::text,
-    jsonb_build_object('correct',is_answer_correct,'format',question_format)
-  );
+  awarded_xp := case
+    when v_session_type='review' then 0
+    when is_answer_correct then 10
+    else 2
+  end;
+  if awarded_xp>0 then
+    insert into public.reward_ledger(
+      user_id,currency,amount,event_type,source_type,source_id,idempotency_key,metadata
+    ) values (
+      learner_id,'xp',awarded_xp,'question_submitted','question_attempt',
+      attempt_id::text,'question-xp:'||attempt_id::text,
+      jsonb_build_object('correct',is_answer_correct,'format',question_format)
+    );
+  end if;
 
   select coalesce(p.timezone,'Africa/Lagos') into learner_timezone
   from public.profiles p where p.id=learner_id;
@@ -209,30 +237,31 @@ begin
     last_activity_date=greatest(public.user_streaks.last_activity_date,excluded.last_activity_date),
     timezone=excluded.timezone,updated_at=now();
 
-  update public.user_daily_missions udm
-  set progress=jsonb_build_object('count',(
-        select count(distinct ci.id)
-        from public.question_attempts a
-        join public.content_versions cv on cv.id=a.content_version_id
-        join public.content_items ci on ci.id=cv.content_item_id
-        where a.user_id=learner_id and (a.submitted_at at time zone learner_timezone)::date=learner_date
-      )),
-      completed_at=case when (
-        select count(distinct ci.id)
-        from public.question_attempts a
-        join public.content_versions cv on cv.id=a.content_version_id
-        join public.content_items ci on ci.id=cv.content_item_id
-        where a.user_id=learner_id and (a.submitted_at at time zone learner_timezone)::date=learner_date
-      )>=3 then coalesce(udm.completed_at,now()) else udm.completed_at end
-  from public.daily_missions dm
-  where udm.user_id=learner_id and udm.assigned_date=learner_date
-    and dm.id=udm.mission_id and dm.slug='daily-recall-three';
+  if v_session_type='quest' then
+    update public.user_daily_missions udm
+    set progress=jsonb_build_object('count',(
+          select count(distinct ci.id)
+          from public.question_attempts a
+          join public.content_versions cv on cv.id=a.content_version_id
+          join public.content_items ci on ci.id=cv.content_item_id
+          where a.user_id=learner_id and (a.submitted_at at time zone learner_timezone)::date=learner_date
+        )),
+        completed_at=case when (
+          select count(distinct ci.id)
+          from public.question_attempts a
+          join public.content_versions cv on cv.id=a.content_version_id
+          join public.content_items ci on ci.id=cv.content_item_id
+          where a.user_id=learner_id and (a.submitted_at at time zone learner_timezone)::date=learner_date
+        )>=3 then coalesce(udm.completed_at,now()) else udm.completed_at end
+    from public.daily_missions dm
+    where udm.user_id=learner_id and udm.assigned_date=learner_date
+      and dm.id=udm.mission_id and dm.slug='daily-recall-three';
+  end if;
 
   return jsonb_build_object('attempt_id',attempt_id,'is_correct',is_answer_correct,
     'score',case when is_answer_correct then 100 else 0 end,'xp_awarded',awarded_xp);
 end;
 $$;
-
 revoke all on function public.submit_question_attempt(uuid,jsonb,uuid,uuid) from public,anon;
 grant execute on function public.submit_question_attempt(uuid,jsonb,uuid,uuid) to authenticated;
 
