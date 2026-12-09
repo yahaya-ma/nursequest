@@ -236,4 +236,174 @@ $$;
 revoke all on function public.submit_question_attempt(uuid,jsonb,uuid,uuid) from public,anon;
 grant execute on function public.submit_question_attempt(uuid,jsonb,uuid,uuid) to authenticated;
 
+create or replace function public.create_content_version(
+  p_content_item_id uuid,
+  p_content_json jsonb,
+  p_rationale text,
+  p_answer_key jsonb default null,
+  p_scoring_rules jsonb default '{}'::jsonb,
+  p_evaluator_version text default null,
+  p_reference_ids uuid[] default '{}'::uuid[]
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  actor_id uuid := (select auth.uid());
+  v_item_type text;
+  v_version_number integer;
+  v_version_id uuid;
+  v_format text;
+  v_answer jsonb;
+  v_reference_count integer;
+  v_option_count integer;
+begin
+  if actor_id is null or not public.has_role('content_editor') then
+    raise exception 'Content editor role required';
+  end if;
+  if p_content_item_id is null or p_content_json is null
+     or jsonb_typeof(p_content_json)<>'object'
+     or length(coalesce(p_rationale,''))<10 or length(coalesce(p_rationale,''))>5000
+     or octet_length(p_content_json::text)>50000 then
+    raise exception 'Content version details are invalid';
+  end if;
+  select ci.item_type into v_item_type
+  from public.content_items ci
+  join public.quests q on q.id=ci.quest_id
+  join public.levels l on l.id=q.level_id
+  where ci.id=p_content_item_id and q.publication_status='draft'
+    and l.publication_status='draft';
+  if v_item_type is null then raise exception 'Content item not found in a draft quest'; end if;
+
+  if coalesce(cardinality(p_reference_ids),0)=0 then
+    raise exception 'At least one clinical reference is required';
+  end if;
+  select count(distinct cr.id) into v_reference_count
+  from public.clinical_references cr where cr.id=any(p_reference_ids);
+  if v_reference_count<>cardinality(p_reference_ids) then
+    raise exception 'Clinical references must exist and cannot be duplicated';
+  end if;
+
+  if v_item_type='lesson' then
+    if not (
+      (jsonb_typeof(p_content_json->'title')='string' and length(p_content_json->>'title')>2)
+      or (jsonb_typeof(p_content_json->'heading')='string' and length(p_content_json->>'heading')>2)
+    ) then
+      raise exception 'Lesson content requires a title or heading';
+    end if;
+    if coalesce(jsonb_typeof(p_content_json->'body')='string' and length(p_content_json->>'body')>0,false)=false
+       and coalesce(jsonb_typeof(p_content_json->'sections')='array' and jsonb_array_length(p_content_json->'sections')>0,false)=false then
+      raise exception 'Lesson content requires body text or structured sections';
+    end if;
+  elsif v_item_type='question' then
+    v_format:=p_content_json->>'question_format';
+    v_answer:=p_answer_key->'answer';
+    if length(coalesce(p_content_json->>'prompt',''))<5
+       or v_format is null or v_format not in ('mcq','true_false','multiple_select','matching','ordering','calculation','image_identification')
+       or jsonb_typeof(p_answer_key)<>'object' or v_answer is null
+       or coalesce(p_evaluator_version,'') not in ('format-evaluators-v1','strict-jsonb-v1','image-identification-v1') then
+      raise exception 'Question format, prompt, answer key or evaluator version is invalid';
+    end if;
+
+    if v_format in ('mcq','multiple_select','image_identification') then
+      if jsonb_typeof(p_content_json->'options')<>'array'
+         or jsonb_array_length(p_content_json->'options')<2 then
+        raise exception 'Choice questions require at least two options';
+      end if;
+    elsif v_format='image_identification' then
+      if jsonb_typeof(p_content_json->'image')<>'object'
+         or coalesce(p_content_json->'image'->>'url','') !~ '^https://[^/@]+'
+         or length(coalesce(p_content_json->'image'->>'alt_text',''))<8
+         or length(coalesce(p_content_json->'image'->>'source',''))<3
+         or length(coalesce(p_content_json->'image'->>'license',''))<2
+         or jsonb_typeof(v_answer)<>'string'
+         or not exists (
+           select 1 from jsonb_array_elements(p_content_json->'options') as opts(option)
+           where option->>'id'=v_answer#>>'{}'
+         ) then
+        raise exception 'Image-identification questions require an attributed HTTPS image and a valid option answer';
+      end if;
+    elsif v_format='matching' then
+      if jsonb_typeof(p_content_json->'left_items')<>'array'
+         or jsonb_typeof(p_content_json->'right_options')<>'array'
+         or jsonb_array_length(p_content_json->'left_items')<2
+         or jsonb_array_length(p_content_json->'right_options')<2 then
+        raise exception 'Matching questions require at least two items on each side';
+      end if;
+    elsif v_format='ordering' then
+      if jsonb_typeof(p_content_json->'items')<>'array'
+         or jsonb_array_length(p_content_json->'items')<2 then
+        raise exception 'Ordering questions require at least two items';
+      end if;
+    elsif v_format='calculation' then
+      if jsonb_typeof(p_content_json->'unit')<>'string'
+         or length(p_content_json->>'unit')=0
+         or jsonb_typeof(v_answer)<>'object'
+         or jsonb_typeof(v_answer->'value')<>'number'
+         or jsonb_typeof(v_answer->'unit')<>'string'
+         or v_answer->>'unit'<>p_content_json->>'unit' then
+        raise exception 'Calculation questions require a matching numeric answer and explicit unit';
+      end if;
+    end if;
+
+    if v_format='mcq' and (
+      jsonb_typeof(v_answer)<>'string'
+      or not exists(select 1 from jsonb_array_elements(p_content_json->'options') as opts(option)
+        where option->>'id'=v_answer#>>'{}')
+    ) then
+      raise exception 'MCQ answer key must reference a valid option ID';
+    elsif v_format='true_false' and (jsonb_typeof(v_answer)<>'string' or v_answer not in ('"true"'::jsonb,'"false"'::jsonb)) then
+      raise exception 'True/false answer key must be true or false';
+    elsif v_format='multiple_select' and (
+      jsonb_typeof(v_answer)<>'array'
+      or jsonb_array_length(v_answer)=0
+      or (select count(*) from jsonb_array_elements_text(v_answer))<>
+         (select count(distinct value) from jsonb_array_elements_text(v_answer) as x(value))
+      or exists(select 1 from jsonb_array_elements_text(v_answer) as a(value)
+        where not exists(select 1 from jsonb_array_elements(p_content_json->'options') as opts(option) where option->>'id'=a.value))
+    ) then
+      raise exception 'Multiple-select answer key must contain unique valid option IDs';
+    elsif v_format='matching' and (
+      jsonb_typeof(v_answer)<>'object'
+      or (select count(*) from jsonb_object_keys(v_answer))<>jsonb_array_length(p_content_json->'left_items')
+      or exists(select 1 from jsonb_object_keys(v_answer) as answer_keys(key)
+        where not exists(select 1 from jsonb_array_elements(p_content_json->'left_items') as left_items(item) where item->>'id'=key))
+      or exists(select 1 from jsonb_each_text(v_answer) m
+        where not exists(select 1 from jsonb_array_elements(p_content_json->'right_options') as right_options(option) where option->>'id'=m.value))
+    ) then
+      raise exception 'Matching answer key must map every left item to a valid right option';
+    elsif v_format='ordering' and (
+      jsonb_typeof(v_answer)<>'array'
+      or jsonb_array_length(v_answer)<>jsonb_array_length(p_content_json->'items')
+      or (select count(*) from jsonb_array_elements_text(v_answer))<>
+         (select count(distinct value) from jsonb_array_elements_text(v_answer) as x(value))
+      or exists(select 1 from jsonb_array_elements_text(v_answer) as a(value)
+        where not exists(select 1 from jsonb_array_elements(p_content_json->'items') as items(item) where item->>'id'=a.value))
+    ) then
+      raise exception 'Ordering answer key must contain every item ID exactly once';
+    end if;
+  end if;
+
+  select coalesce(max(cv.version_number),0)+1 into v_version_number
+  from public.content_versions cv where cv.content_item_id=p_content_item_id;
+  insert into public.content_versions(
+    content_item_id,version_number,status,content_json,rationale,created_by
+  ) values(
+    p_content_item_id,v_version_number,'draft',p_content_json,p_rationale,actor_id
+  ) returning id into v_version_id;
+
+  if v_item_type='question' then
+    insert into public.question_answer_keys(content_version_id,answer_key,scoring_rules,evaluator_version)
+    values(v_version_id,p_answer_key,coalesce(p_scoring_rules,'{}'::jsonb),p_evaluator_version);
+  end if;
+
+  insert into public.content_version_references(content_version_id,clinical_reference_id)
+  select v_version_id,unnest(p_reference_ids);
+
+  return v_version_id;
+end;
+$;
+
 commit;
