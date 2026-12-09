@@ -368,3 +368,11 @@
 - Added a dependency-free Node validation script to check manifest structure, local icon existence, root-layout registration, offline fallback disclosure and service-worker exclusions for API/auth routes.
 - Added the PWA validation to pull-request and main CI.
 - This validates source-level safety boundaries only; browser installability and real-device offline behavior still require manual testing.
+
+
+## 2026-12-09 — PWA source validation merged (PR #34)
+
+- Added `scripts/validate-pwa-shell.mjs` and `npm run validate:pwa-shell`.
+- CI now verifies the PWA manifest, local icon files, root metadata registration, offline fallback disclosure and service-worker API/auth exclusions.
+- PR #34 CI run #136 passed TypeScript, lint, clinical draft validation, PWA shell validation, production build, dependency audit and disposable PostgreSQL migration/RLS checks.
+- Real Android installation and airplane-mode tests remain outstanding; offline learning content and progress synchronization are not implemented.

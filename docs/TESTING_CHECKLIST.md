@@ -45,7 +45,7 @@
 - [ ] Procedural assessment is not conflated with quiz scores.
 
 ## PWA and release (later phases)
-- [x] PWA manifest, app icons, service-worker registration and offline fallback implemented; PR #33 CI passed. Source-level PWA validation script is being added in follow-up PR.
+- [x] PWA manifest, app icons, service-worker registration and offline fallback implemented; PR #33 CI passed. PR #34 source-level PWA validator also passes in CI.
 - [ ] Installation tested on real Android devices.
 - [ ] Offline shell tested in browser/device airplane mode.
 - [ ] Selected offline learning content tested (not implemented yet).
