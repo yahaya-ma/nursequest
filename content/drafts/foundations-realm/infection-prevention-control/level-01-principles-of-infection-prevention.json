@@ -1,0 +1,374 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "infection-prevention-control",
+  "level_slug": "principles-of-infection-prevention",
+  "level_title": "Principles of Infection Prevention",
+  "audience": [
+    "Nursing Students",
+    "Intern Nurses",
+    "Newly Qualified Nurses",
+    "Experienced Nurses"
+  ],
+  "jurisdiction": "Nigeria",
+  "content_scope": "Foundational understanding of the chain of infection, breaking links in transmission, Standard Precautions and the relationship between Standard and Transmission-based Precautions.",
+  "clinical_safety_note": "Educational draft only. It is not an infection-control protocol or substitute for current facility policy, point-of-care risk assessment, supervision or infection-prevention specialist advice. A qualified Nigerian IPC reviewer must verify the content and source currency before publication.",
+  "references": [
+    {
+      "key": "NCDC_NIGERIAN_IPC_MANUAL_2021",
+      "title": "The Nigerian Manual of Infection Prevention and Control",
+      "issuing_organization": "Federal Ministry of Health / Nigeria Centre for Disease Control",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://ncdc.gov.ng/themes/common/docs/protocols/296_1649340294.pdf",
+      "publication_date": "2021-09",
+      "accessed_on": "2026-12-09",
+      "supports": [
+        "chain of infection transmission",
+        "six links in the chain",
+        "Standard Precautions",
+        "Transmission-based Precautions",
+        "healthcare worker responsibilities"
+      ]
+    },
+    {
+      "key": "WHO_STANDARD_PRECAUTIONS_2022",
+      "title": "Standard precautions for the prevention and control of infections: aide-memoire",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.who.int/publications/i/item/WHO-UHL-IHS-IPC-2022.1",
+      "publication_date": "2022-06-20",
+      "accessed_on": "2026-12-09",
+      "supports": [
+        "standard precautions are minimum practices for all patients",
+        "infection prevention and control"
+      ]
+    }
+  ],
+  "lesson": {
+    "slug": "understanding-the-chain-of-infection",
+    "item_type": "lesson",
+    "title": "Understanding the Chain of Infection",
+    "rationale": "Understanding how infection is transmitted helps healthcare workers identify opportunities to interrupt transmission.",
+    "reference_keys": [
+      "NCDC_NIGERIAN_IPC_MANUAL_2021",
+      "WHO_STANDARD_PRECAUTIONS_2022"
+    ],
+    "content_json": {
+      "schema_version": 1,
+      "title": "Understanding the Chain of Infection",
+      "body": "The Nigerian Manual of Infection Prevention and Control describes a chain of transmission: a series of events that must occur before a microorganism can be transferred from one host to another. Infection prevention measures are designed to break one or more links in this chain.",
+      "sections": [
+        {
+          "heading": "The six links",
+          "body": "The six links described in the manual are: infectious agent, reservoir, portal of exit, mode of transmission, portal of entry and susceptible host. The links form a sequence through which an infectious agent can move from a source to another host."
+        },
+        {
+          "heading": "Interrupting transmission",
+          "body": "Different controls act at different points. Examples in the manual include cleaning and disinfecting contaminated surfaces, sterilising instruments, hand hygiene, appropriate PPE, cough etiquette, safe handling of blood and body fluids, environmental cleaning and immunisation."
+        },
+        {
+          "heading": "Standard Precautions",
+          "body": "The Nigerian Manual describes Standard Precautions as the minimum standard for all patients. It includes hand hygiene, appropriate PPE, respiratory hygiene, prevention of needlestick injuries, environmental cleaning, decontamination and sterilisation of equipment, safe linen management and healthcare waste management."
+        },
+        {
+          "heading": "Transmission-based Precautions",
+          "body": "Transmission-based Precautions are additional measures for patients with known or suspected infection or colonisation by pathogens requiring additional controls. The manual categorises them as contact, droplet and airborne precautions. They are used in addition to, not instead of, Standard Precautions."
+        },
+        {
+          "heading": "Shared responsibility",
+          "body": "Infection prevention is part of every healthcare worker's responsibility. Apply current facility policies and seek guidance from the infection prevention and control team when the required precautions are uncertain."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "slug": "chain-of-infection-ordering",
+      "item_type": "question",
+      "sort_order": 1,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Tests recall of the six-link sequence presented in the Nigerian IPC manual.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "ordering",
+        "prompt": "Arrange the six links of the chain of infection in the sequence shown in the Nigerian Manual.",
+        "items": [
+          {
+            "id": "infectious-agent",
+            "text": "Infectious agent"
+          },
+          {
+            "id": "reservoir",
+            "text": "Reservoir"
+          },
+          {
+            "id": "portal-exit",
+            "text": "Portal of exit"
+          },
+          {
+            "id": "mode-transmission",
+            "text": "Mode of transmission"
+          },
+          {
+            "id": "portal-entry",
+            "text": "Portal of entry"
+          },
+          {
+            "id": "susceptible-host",
+            "text": "Susceptible host"
+          }
+        ],
+        "explanation": "The sequence is infectious agent, reservoir, portal of exit, mode of transmission, portal of entry and susceptible host. Infection prevention measures can prevent transmission by interrupting one or more links."
+      }
+    },
+    {
+      "slug": "reservoir-definition",
+      "item_type": "question",
+      "sort_order": 2,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Checks understanding of the reservoir as the habitat in which an infectious agent lives and multiplies.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "In the chain of infection, what is a reservoir?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The principal habitat in which an infectious agent lives, grows and multiplies"
+          },
+          {
+            "id": "b",
+            "text": "The route by which a person receives a vaccine"
+          },
+          {
+            "id": "c",
+            "text": "The protective equipment worn by a healthcare worker"
+          },
+          {
+            "id": "d",
+            "text": "The point at which a patient recovers"
+          }
+        ],
+        "explanation": "The Nigerian Manual defines a reservoir as the principal habitat in which an infectious agent lives, grows and multiplies. Examples include the human body, animals, water and food."
+      }
+    },
+    {
+      "slug": "ways-to-break-transmission-multiselect",
+      "item_type": "question",
+      "sort_order": 3,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Connects practical IPC measures with interruption of the chain of transmission.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which measures are identified in the Nigerian Manual as ways to help interrupt links in the chain of infection? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Appropriate hand hygiene"
+          },
+          {
+            "id": "b",
+            "text": "Appropriate use of personal protective equipment"
+          },
+          {
+            "id": "c",
+            "text": "Cleaning and disinfecting contaminated surfaces"
+          },
+          {
+            "id": "d",
+            "text": "Sterilising surgical instruments"
+          },
+          {
+            "id": "e",
+            "text": "Reusing contaminated equipment without reprocessing"
+          }
+        ],
+        "explanation": "The manual identifies hand hygiene, appropriate PPE, environmental cleaning, disinfection and sterilisation among measures that interrupt transmission. Reusing contaminated equipment without reprocessing would undermine infection prevention."
+      }
+    },
+    {
+      "slug": "standard-precautions-for-all-patients",
+      "item_type": "question",
+      "sort_order": 4,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021",
+        "WHO_STANDARD_PRECAUTIONS_2022"
+      ],
+      "rationale": "Reinforces that Standard Precautions are not reserved only for patients with a known infection.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "Standard Precautions are the minimum infection prevention measures for all patients, including when an infection has not been recognised.",
+        "explanation": "True. The Nigerian Manual describes Standard Precautions as the minimum standard of care for all patients and notes that they address recognised and unrecognised sources of microorganisms."
+      }
+    },
+    {
+      "slug": "standard-precautions-components-matching",
+      "item_type": "question",
+      "sort_order": 5,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Checks recognition of key elements explicitly listed in the Nigerian Manual.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each Standard Precautions activity with its purpose.",
+        "left_items": [
+          {
+            "id": "hand-hygiene",
+            "text": "Hand hygiene"
+          },
+          {
+            "id": "respiratory-hygiene",
+            "text": "Respiratory hygiene and cough etiquette"
+          },
+          {
+            "id": "equipment-reprocessing",
+            "text": "Decontamination, disinfection and sterilisation of equipment"
+          },
+          {
+            "id": "waste-management",
+            "text": "Healthcare waste management"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "reduce-hand-transfer",
+            "text": "Reduce microorganisms carried on hands"
+          },
+          {
+            "id": "contain-respiratory",
+            "text": "Reduce spread from coughs and sneezes"
+          },
+          {
+            "id": "safe-reuse",
+            "text": "Make reusable devices and equipment safe for their intended reuse"
+          },
+          {
+            "id": "safe-disposal",
+            "text": "Handle and dispose of waste safely"
+          }
+        ],
+        "explanation": "The Nigerian Manual includes hand hygiene, respiratory hygiene, equipment decontamination/disinfection/sterilisation and healthcare waste management among Standard Precautions."
+      }
+    },
+    {
+      "slug": "transmission-based-precautions-additional",
+      "item_type": "question",
+      "sort_order": 6,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Prevents the misconception that transmission-based precautions replace Standard Precautions.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "Transmission-based Precautions are additional measures and should be applied together with Standard Precautions when indicated.",
+        "explanation": "True. The Nigerian Manual states that Transmission-based Precautions supplement Standard Precautions and are applied in addition to them."
+      }
+    },
+    {
+      "slug": "transmission-based-categories",
+      "item_type": "question",
+      "sort_order": 7,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Tests recognition of the three categories used in the manual without teaching pathogen-specific protocols.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which categories of Transmission-based Precautions are listed in the Nigerian Manual? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Contact precautions"
+          },
+          {
+            "id": "b",
+            "text": "Droplet precautions"
+          },
+          {
+            "id": "c",
+            "text": "Airborne precautions"
+          },
+          {
+            "id": "d",
+            "text": "Nutritional precautions"
+          },
+          {
+            "id": "e",
+            "text": "Exercise precautions"
+          }
+        ],
+        "explanation": "The manual categorises Transmission-based Precautions as contact, droplet and airborne. The required precautions for an individual patient depend on the suspected or confirmed infection and current facility policy."
+      }
+    },
+    {
+      "slug": "ipc-shared-responsibility",
+      "item_type": "question",
+      "sort_order": 8,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Reinforces the manual's position that IPC is a shared responsibility across healthcare workers.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "According to the Nigerian Manual, who is responsible for applying infection prevention and control practices in healthcare settings?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Every healthcare worker, with support from the facility's IPC structures"
+          },
+          {
+            "id": "b",
+            "text": "Only the infection prevention and control nurse"
+          },
+          {
+            "id": "c",
+            "text": "Only senior management"
+          },
+          {
+            "id": "d",
+            "text": "Only staff working in isolation rooms"
+          }
+        ],
+        "explanation": "The manual identifies infection prevention and control as the responsibility of every healthcare worker. IPC teams and facility leadership provide oversight, training, support and resources."
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "additional_review_required_if": [
+      "The content is expanded into specific PPE selection, isolation, organism-specific or outbreak protocols"
+    ],
+    "review_checks": [
+      "Confirm the 2021 Nigerian Manual remains current or identify a superseding national reference.",
+      "Verify the six links and their sequence against the full manual.",
+      "Check that examples of controls are accurately associated with the relevant links and do not imply that one measure is sufficient in every situation.",
+      "Verify the scope and distinction between Standard and Transmission-based Precautions.",
+      "Review every answer, distractor, matching relationship and explanation independently.",
+      "Ensure no pathogen-specific isolation or PPE instruction is introduced without current facility-appropriate guidance."
+    ]
+  }
+}
