@@ -290,3 +290,15 @@ a { color: inherit; }
 .content-report-actions { display:flex; flex-wrap:wrap; gap:8px; }
 .content-report-actions .primary-button,.content-report-actions .secondary-button { margin:0; }
 .content-report .form-error,.content-report .form-success { margin:0; font-size:12px; }
+
+
+/* Structured clinical case briefs */
+.clinical-case-brief { display:grid; gap:4px; padding:18px; border:1px solid #d8e5e8; border-radius:14px; background:#f8fbfc; }
+.clinical-case-brief > h2 { margin:0 0 8px; }
+.clinical-case-brief .lesson-section { margin-top:14px; }
+.clinical-case-brief ul { display:grid; gap:7px; padding-left:20px; color:#475467; font-size:13px; line-height:1.65; }
+.case-findings { display:grid; gap:8px; margin:0; }
+.case-findings > div { display:grid; grid-template-columns:minmax(120px,.7fr) minmax(0,1.3fr); gap:12px; padding:10px 12px; border:1px solid #e4eaf0; border-radius:9px; background:#fff; }
+.case-findings dt { color:#475467; font-size:12px; font-weight:800; }
+.case-findings dd { margin:0; color:#344054; font-size:13px; line-height:1.5; }
+@media(max-width:520px) { .case-findings > div { grid-template-columns:1fr; gap:4px; } }
