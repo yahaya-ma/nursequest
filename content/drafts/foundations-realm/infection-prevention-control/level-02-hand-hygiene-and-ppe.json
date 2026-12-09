@@ -1,0 +1,389 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "infection-prevention-control",
+  "level_slug": "hand-hygiene-and-ppe",
+  "level_title": "Hand Hygiene and Personal Protective Equipment",
+  "audience": [
+    "Nursing Students",
+    "Intern Nurses",
+    "Newly Qualified Nurses",
+    "Experienced Nurses"
+  ],
+  "jurisdiction": "Nigeria",
+  "content_scope": "Foundational hand hygiene principles, the WHO Five Moments as presented in the Nigerian Manual of Infection Prevention and Control, routine hand hygiene methods and the principle that gloves do not replace hand hygiene.",
+  "clinical_safety_note": "Educational draft only. It is not a substitute for facility infection prevention and control policy, clinical supervision or task-specific risk assessment. PPE selection and isolation measures must follow current local protocols and the patient's assessed risks. A qualified Nigerian IPC reviewer must verify all content before publication.",
+  "references": [
+    {
+      "key": "NCDC_NIGERIAN_IPC_MANUAL_2021",
+      "title": "The Nigerian Manual of Infection Prevention and Control",
+      "issuing_organization": "Federal Ministry of Health / Nigeria Centre for Disease Control",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://ncdc.gov.ng/themes/common/docs/protocols/296_1649340294.pdf",
+      "publication_date": "2021-09",
+      "accessed_on": "2026-12-09",
+      "supports": [
+        "standard precautions",
+        "five moments for hand hygiene",
+        "patient zone",
+        "alcohol-based hand rub indications",
+        "handwashing and handrub duration",
+        "glove use and hand hygiene"
+      ]
+    },
+    {
+      "key": "WHO_FIVE_MOMENTS_2021",
+      "title": "Five Moments for Hand Hygiene",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.who.int/publications/m/item/five-moments-for-hand-hygiene",
+      "publication_date": "2021-03-04",
+      "accessed_on": "2026-12-09",
+      "supports": [
+        "WHO Five Moments for Hand Hygiene"
+      ]
+    },
+    {
+      "key": "WHO_STANDARD_PRECAUTIONS_2022",
+      "title": "Standard precautions for the prevention and control of infections: aide-memoire",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.who.int/publications/i/item/WHO-UHL-IHS-IPC-2022.1",
+      "publication_date": "2022-06-20",
+      "accessed_on": "2026-12-09",
+      "supports": [
+        "standard precautions apply to all patients",
+        "infection prevention and control principles"
+      ]
+    }
+  ],
+  "lesson": {
+    "slug": "hand-hygiene-as-a-standard-precaution",
+    "item_type": "lesson",
+    "title": "Hand Hygiene: A Standard Precaution",
+    "rationale": "Hand hygiene is a core infection prevention measure and must be performed at the appropriate moments using an effective technique.",
+    "reference_keys": [
+      "NCDC_NIGERIAN_IPC_MANUAL_2021",
+      "WHO_FIVE_MOMENTS_2021",
+      "WHO_STANDARD_PRECAUTIONS_2022"
+    ],
+    "content_json": {
+      "schema_version": 1,
+      "title": "Hand Hygiene: A Standard Precaution",
+      "body": "Hand hygiene is a core part of Standard Precautions. The Nigerian Manual of Infection Prevention and Control describes routine hand hygiene as mandatory for healthcare workers and caregivers and explains that correct timing, technique and duration are necessary to reduce transmission.",
+      "sections": [
+        {
+          "heading": "The patient zone",
+          "body": "The patient zone includes the patient's immediate surroundings and items touched by or in direct contact with the patient, such as bed rails, bedside tables, bed linen, infusion tubing and medical equipment. Contact with the patient zone can create a hand hygiene indication even when the nurse has not directly touched the patient."
+        },
+        {
+          "heading": "The Five Moments",
+          "body": "Perform hand hygiene before touching a patient; before a clean or aseptic procedure; after body fluid exposure risk; after touching a patient; and after touching patient surroundings. These moments help identify when hand hygiene is needed during care."
+        },
+        {
+          "heading": "Choosing a routine method",
+          "body": "The Nigerian Manual identifies alcohol-based hand rub as the preferred routine method when hands are not visibly soiled. It directs that hands be washed with soap and water when visibly soiled and in the specified spore-forming organism context. Follow current facility policy for organism-specific precautions."
+        },
+        {
+          "heading": "Timing and gloves",
+          "body": "The manual describes 20–30 seconds for the alcohol-based hand rub procedure and 40–60 seconds for handwashing with soap and water. Gloves do not replace hand hygiene. Perform hand hygiene at the indicated moments and after glove removal."
+        },
+        {
+          "heading": "Safety boundary",
+          "body": "This lesson covers foundational knowledge. It does not replace practical competency assessment, facility IPC policy, supervision or task-specific PPE and isolation precautions."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "slug": "five-moments-before-patient-contact",
+      "item_type": "question",
+      "sort_order": 1,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021",
+        "WHO_FIVE_MOMENTS_2021"
+      ],
+      "rationale": "Tests recognition of the first WHO moment as presented in the Nigerian IPC manual.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "A nurse is about to begin a physical examination. Which hand hygiene moment applies immediately before touching the patient?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Before touching a patient"
+          },
+          {
+            "id": "b",
+            "text": "After touching patient surroundings"
+          },
+          {
+            "id": "c",
+            "text": "After body fluid exposure risk"
+          },
+          {
+            "id": "d",
+            "text": "After touching a patient"
+          }
+        ],
+        "explanation": "This is Moment 1: before touching a patient. The Nigerian Manual gives physical examination as an example. The purpose is to protect the patient from harmful germs carried on the healthcare worker's hands."
+      }
+    },
+    {
+      "slug": "patient-zone-multiselect",
+      "item_type": "question",
+      "sort_order": 2,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Checks understanding that the patient zone includes immediate surroundings and equipment, not only direct skin contact.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which items are examples of the patient zone described in the Nigerian Manual of Infection Prevention and Control? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The patient's bed rails"
+          },
+          {
+            "id": "b",
+            "text": "The bedside table"
+          },
+          {
+            "id": "c",
+            "text": "The patient's bed linen"
+          },
+          {
+            "id": "d",
+            "text": "Infusion tubing in direct contact with the patient"
+          },
+          {
+            "id": "e",
+            "text": "A staff room desk in another part of the facility"
+          }
+        ],
+        "explanation": "The patient zone includes the patient's immediate surroundings and items touched by or in direct contact with the patient, including bed rails, bedside tables, bed linen, infusion tubing and medical equipment. A staff room desk elsewhere is not part of that patient's immediate zone."
+      }
+    },
+    {
+      "slug": "five-moments-matching",
+      "item_type": "question",
+      "sort_order": 3,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021",
+        "WHO_FIVE_MOMENTS_2021"
+      ],
+      "rationale": "Requires learners to connect care activities with the correct moment.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each care activity with the applicable hand hygiene moment.",
+        "left_items": [
+          {
+            "id": "activity-1",
+            "text": "Approaching a patient to perform a physical examination"
+          },
+          {
+            "id": "activity-2",
+            "text": "Immediately before setting up an IV line"
+          },
+          {
+            "id": "activity-3",
+            "text": "After changing a wound dressing and facing body fluid exposure risk"
+          },
+          {
+            "id": "activity-4",
+            "text": "After completing direct patient contact"
+          },
+          {
+            "id": "activity-5",
+            "text": "After touching the patient's bedside equipment without touching the patient"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "moment-1",
+            "text": "Before touching a patient"
+          },
+          {
+            "id": "moment-2",
+            "text": "Before a clean/aseptic procedure"
+          },
+          {
+            "id": "moment-3",
+            "text": "After body fluid exposure risk"
+          },
+          {
+            "id": "moment-4",
+            "text": "After touching a patient"
+          },
+          {
+            "id": "moment-5",
+            "text": "After touching patient surroundings"
+          }
+        ],
+        "explanation": "The five moments are: before touching a patient; before a clean/aseptic procedure; after body fluid exposure risk; after touching a patient; and after touching patient surroundings."
+      }
+    },
+    {
+      "slug": "gloves-do-not-replace-hand-hygiene",
+      "item_type": "question",
+      "sort_order": 4,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Reinforces a basic safety principle explicitly stated in the Nigerian IPC manual.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "Wearing gloves removes the need to perform hand hygiene at the indicated moments.",
+        "explanation": "False. The Nigerian Manual explicitly states that glove use does not replace the need for hand hygiene. Hand hygiene remains necessary at the appropriate moments, including after glove removal."
+      }
+    },
+    {
+      "slug": "routine-hand-hygiene-method",
+      "item_type": "question",
+      "sort_order": 5,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Tests the manual's distinction between routine alcohol-based hand rub on visibly clean hands and washing visibly soiled hands.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "According to the Nigerian Manual, which method is preferred for routine hand hygiene when hands are not visibly soiled?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Alcohol-based hand rub"
+          },
+          {
+            "id": "b",
+            "text": "Rinsing hands briefly with water only"
+          },
+          {
+            "id": "c",
+            "text": "Wearing a second pair of gloves"
+          },
+          {
+            "id": "d",
+            "text": "Wiping hands on a clean towel"
+          }
+        ],
+        "explanation": "The manual identifies alcohol-based hand rub as the preferred routine product when hands are not visibly soiled. It directs handwashing with soap and water when hands are visibly soiled and in the specified spore-forming organism context."
+      }
+    },
+    {
+      "slug": "hand-hygiene-duration-matching",
+      "item_type": "question",
+      "sort_order": 6,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Checks recall of the durations stated in the Nigerian Manual for routine hand rub and handwashing.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each hand hygiene method with the procedure duration stated in the Nigerian Manual.",
+        "left_items": [
+          {
+            "id": "method-1",
+            "text": "Alcohol-based hand rub"
+          },
+          {
+            "id": "method-2",
+            "text": "Handwashing with soap and water"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "duration-1",
+            "text": "20–30 seconds"
+          },
+          {
+            "id": "duration-2",
+            "text": "40–60 seconds"
+          }
+        ],
+        "explanation": "The manual states 20–30 seconds for the alcohol-based hand rub procedure and 40–60 seconds for handwashing with soap and water. Follow the complete technique, not timing alone."
+      }
+    },
+    {
+      "slug": "patient-surroundings-moment",
+      "item_type": "question",
+      "sort_order": 7,
+      "is_required": true,
+      "reference_keys": [
+        "NCDC_NIGERIAN_IPC_MANUAL_2021",
+        "WHO_FIVE_MOMENTS_2021"
+      ],
+      "rationale": "Tests recognition of Moment 5, including situations where the patient is not directly touched.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "A nurse adjusts equipment on a patient's bedside table and drip stand without touching the patient. Which hand hygiene moment applies after this contact?",
+        "options": [
+          {
+            "id": "a",
+            "text": "After touching patient surroundings"
+          },
+          {
+            "id": "b",
+            "text": "Before touching a patient"
+          },
+          {
+            "id": "c",
+            "text": "Before a clean/aseptic procedure"
+          },
+          {
+            "id": "d",
+            "text": "After body fluid exposure risk"
+          }
+        ],
+        "explanation": "Moment 5 is after touching patient surroundings. The patient zone includes the immediate surroundings and equipment associated with the patient, even if direct patient contact did not occur."
+      }
+    },
+    {
+      "slug": "standard-precautions-scope",
+      "item_type": "question",
+      "sort_order": 8,
+      "is_required": true,
+      "reference_keys": [
+        "WHO_STANDARD_PRECAUTIONS_2022",
+        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      ],
+      "rationale": "Reinforces the broad application of Standard Precautions.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "Standard Precautions are intended for use during the care of all patients, not only those with a confirmed infection.",
+        "explanation": "True. WHO describes Standard Precautions as the minimum infection prevention and control practices used for all patients, at all times and in all settings. The Nigerian manual also places hand hygiene within Standard Precautions."
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "additional_review_required_if": [
+      "The reviewer identifies a high-risk clinical interpretation",
+      "The content is expanded into specific isolation, PPE selection, invasive procedure or organism-specific guidance"
+    ],
+    "review_checks": [
+      "Confirm the 2021 Nigerian Manual remains the appropriate current national reference or identify a superseding policy.",
+      "Verify the five moments, patient-zone examples, hand hygiene durations and method indications against the complete manual and current WHO guidance.",
+      "Confirm the standard-precautions statement is accurately attributed and not conflated with transmission-based precautions.",
+      "Review every matching relationship, distractor and explanation independently.",
+      "Ensure the lesson does not imply that a game result establishes practical hand hygiene competency."
+    ]
+  }
+}
