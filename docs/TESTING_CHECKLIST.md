@@ -11,8 +11,8 @@
 - [ ] Supabase Auth endpoint is reachable (does not substitute for flow testing).
 - [ ] Signup, login, logout, session persistence and refresh are tested through the application.
 - [ ] Database connection is tested through the application using the publishable key.
-- [ ] Free-tier deployment succeeds without enabling paid services.
-- [ ] Deployed environment variables are configured without exposing secrets.
+- [x] Free-tier production deployment succeeds without enabling paid services; latest deployment is READY. Live app flow verification remains pending.
+- [x] Deployed environment variables are configured without exposing secrets (Production scope; values not exposed).
 
 ## Database and authorization
 - [ ] Migrations apply to a clean Supabase project in order.
@@ -69,3 +69,14 @@
 - [ ] Test all allowed/denied RLS cases using separate real Auth identities through the API.
 - [ ] Confirm learner answer-key queries are denied.
 - [ ] Confirm staff roles cannot be self-assigned and content/reward writes are only possible through future trusted server paths.
+
+
+## Production deployment checkpoint — 2026-12-09
+- [x] Vercel Production contains `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+- [x] Fresh production deployment from main commit `08285a1007c9ebac62701cdfb7d8b80fcd6148b1` reached `READY`.
+- [ ] Verify public landing page access and deployment-protection behavior from a normal signed-out browser.
+- [ ] Complete production signup, email confirmation, login, logout, session refresh and profile persistence.
+- [ ] Submit a test clinical-content report through the production learner UI.
+- [ ] Test learner A/B isolation and denial of draft content and answer-key reads through the live Supabase API.
+- [ ] Apply reviewed migrations 016–017 to live Supabase after confirming a recoverable database export; verify remote migration history and live evaluator/boss-battle behavior.
+- [ ] Test production learning sessions and all seven scored formats with published test fixtures; no clinical content is currently published.

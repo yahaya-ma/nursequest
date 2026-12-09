@@ -440,3 +440,12 @@
 
 - PR #43 CI run #158 passed TypeScript, lint, draft/PWA/case/image contract validation, production build, dependency audit and disposable PostgreSQL migration/RLS/boss battle tests.
 - Migration 017 is merged but has not been applied to the live Supabase project.
+
+
+## 2026-12-09 — Production environment configured and deployment refreshed
+- Verified that Vercel contains both required public Supabase environment variables: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, scoped to Production. Values were not decrypted or exposed.
+- Triggered a fresh production deployment from main commit `08285a1007c9ebac62701cdfb7d8b80fcd6148b1`; deployment `dpl_7fXyVNhD4659VvLB6re9vBr7gzEu` reached `READY`.
+- Recent Vercel runtime-error query returned no errors in the selected 30-minute window. Live signup/login/profile and RLS behavior have not yet been verified.
+- Inspected migrations 016 and 017: they add image-identification evaluator validation and boss-battle-specific reward/completion rules by replacing trusted database functions. They have not been applied to live Supabase.
+- Corrected stale production deployment/environment status in project documentation.
+- No live database changes, paid services or budget changes were made.
