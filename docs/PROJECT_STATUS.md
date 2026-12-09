@@ -125,3 +125,17 @@ Obtain a recoverable Supabase database export, review the exact 016–017 migrat
 2. Review and apply migrations 016–017 only after backup verification and explicit owner approval, then test live evaluator, boss battle and learner/staff RLS behavior.
 3. Continue repository-side content and UX work without publishing unreviewed clinical material.
 4. Deploy the latest main commit when the free Vercel deployment allowance permits; then complete real-browser visual and functional checks on desktop and Android.
+
+
+## Verified release checkpoint — 2026-12-09 (main 86142d91e6ecd66db4d1595971f2740ddbf2c05b)
+
+- GitHub Actions main CI run #175 completed successfully for commit `86142d91e6ecd66db4d1595971f2740ddbf2c05b` (PR #51 merge). This confirms the configured automated checks passed; it does not certify live Supabase behavior, clinical approval or real-device UX.
+- Vercel Production deployment `dpl_CZoybY5EdRM57Z8iBrB2xBnQT5Gv` reached `READY` for the same commit. Stable alias: `https://nursequest-yahaya-ma.vercel.app`. This resolves the prior pending deployment state; the previous note about no deployment for commit `80bba1f` is historical.
+- No open pull requests were present at the start of this checkpoint.
+- Release status remains **not ready for public launch**. The verified repository build and deployment are necessary but insufficient. The following are still hard gates: recoverable live database export; reviewed and owner-approved live migrations 016–017; live API/RLS isolation and Auth/learner workflow tests; real desktop/mobile visual and interaction review; Android installation/offline tests; 60–100 clinically reviewed questions and 8–10 clinically reviewed cases; qualified reviewer/publisher governance; and pilot testing.
+- Current content remains 36 draft questions across three packages, with zero clinically reviewed or published items. Do not make draft items learner-visible as published content or claim the MVP content target is complete.
+- Live Supabase migrations 001–015 remain recorded as applied. Migrations 016–017 remain unapplied. The earlier Docker/Podman dump failure means no recoverable backup is verified. No live DB changes were made in this checkpoint.
+- Budget remains $0 / ₦0; no paid plan, domain, service or integration was enabled.
+
+### Next single action
+Create and verify a recoverable Docker-free export of the live Supabase database. Do not apply migrations 016–017 until the backup is verified and the owner explicitly approves the exact live migration operation.
