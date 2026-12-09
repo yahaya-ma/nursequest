@@ -22,11 +22,17 @@ type PlayerContent = {
   unit_label?: string;
   answer_placeholder?: string;
   explanation?: string;
+  case_summary?: string;
+  patient_context?: string;
+  presenting_concern?: string;
+  history?: string[];
+  assessment_findings?: { label: string; value: string }[];
+  case_safety_note?: string;
 };
 type PlayerItem = {
   id: string;
   slug: string;
-  itemType: "lesson" | "question";
+  itemType: "lesson" | "question" | "clinical_case";
   versionId: string;
   isRequired: boolean;
   content: PlayerContent;
@@ -196,7 +202,17 @@ export default function QuestPlayer({
         return (
           <article className="player-item" key={item.id}>
             <span className="map-index">{mode === "review" ? "SPACED REVIEW" : item.itemType === "lesson" ? "LEARN" : `CHECK YOUR KNOWLEDGE · ${index + 1}`}</span>
-            {item.itemType === "lesson" ? (
+            {item.itemType === "clinical_case" ? (
+              <section className="clinical-case-brief" aria-labelledby={"case-title-" + item.id}>
+                <h2 id={"case-title-" + item.id}>{content.title ?? "Clinical case"}</h2>
+                {content.case_summary && <p className="player-body">{content.case_summary}</p>}
+                {content.patient_context && <section className="lesson-section"><h3>Patient context</h3><p>{content.patient_context}</p></section>}
+                {content.presenting_concern && <section className="lesson-section"><h3>Presenting concern</h3><p>{content.presenting_concern}</p></section>}
+                {content.history && content.history.length > 0 && <section className="lesson-section"><h3>Relevant history</h3><ul>{content.history.map((entry, entryIndex) => <li key={entryIndex}>{entry}</li>)}</ul></section>}
+                {content.assessment_findings && content.assessment_findings.length > 0 && <section className="lesson-section"><h3>Available assessment findings</h3><dl className="case-findings">{content.assessment_findings.map((finding, findingIndex) => <div key={findingIndex}><dt>{finding.label}</dt><dd>{finding.value}</dd></div>)}</dl></section>}
+                {content.case_safety_note && <p className="player-safety-note">{content.case_safety_note}</p>}
+              </section>
+            ) : item.itemType === "lesson" ? (
               <>
                 <h2>{content.title ?? content.heading ?? "Lesson"}</h2>
                 {content.body && <p className="player-body">{content.body}</p>}
