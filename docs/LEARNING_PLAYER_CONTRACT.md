@@ -58,3 +58,13 @@
 - Correct review doubles the interval up to 60 days; incorrect review resets to one day and increments lapse count.
 - The daily review mission completes only after the server validates a completed review session; it awards 5 coins once per learner-local day.
 - The review session cannot be used to answer another item in the same quest or complete the quest itself.
+
+
+## Structured clinical case briefs
+
+- The quest route now retrieves published `clinical_case` content items in addition to lessons and questions.
+- The player renders a case title, summary, non-identifying patient context, presenting concern, relevant history, and labelled assessment findings.
+- A case brief is contextual teaching material, not a scored assessment and does not award XP.
+- Case decision points are separate required question items in the same quest and use existing tested evaluators. The dedicated `clinical_case` question evaluator remains disabled; branching/adaptive cases and partial credit are not supported.
+- Only published learner-facing fields are selected. Private answer keys remain server-only.
+- No case content has been clinically reviewed or published as part of this implementation.
