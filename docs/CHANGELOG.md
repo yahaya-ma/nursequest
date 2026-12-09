@@ -306,3 +306,13 @@
 - Inspected project environment configuration: zero environment variables are currently present. Supabase-backed production routes will not function until the owner adds `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the existing Supabase project. `NEXT_PUBLIC_SITE_URL=https://nursequest-yahaya-ma.vercel.app` is recommended for canonical URL handling. Never add service-role credentials to client-exposed variables.
 - Vercel project currently reports SSO deployment protection enabled for deployments except custom domains; access should be checked before public sharing. No custom domain or paid upgrade was purchased.
 - GitHub main CI run #112 (`48271404519`) passed. No database changes, staff-role changes, clinical publication, MedSurg Mentor changes or budget changes.
+
+
+## 2026-12-09 — Learner clinical-content issue reporting (PR pending)
+
+- Added a report control to each learner-facing lesson/question card, with categories for clinical accuracy/safety, outdated references, unclear explanations, answer/rationale concerns, technical issues and other.
+- Added an authenticated server action that derives reporter identity from Supabase Auth, validates the content-version UUID, category and 10–4,000-character description, and inserts a submitted report linked to the exact content version.
+- Added an accessible, mobile-responsive form and explicit warning not to include patient-identifying information.
+- Reuses the existing clinical_error_reports table and own-report RLS policy; no database migration or new privileges required.
+- No report has been submitted to live Supabase as part of this code change. CI and deployed-browser verification are pending.
+- No clinical content, staff roles, answer keys, production secrets, paid services or MedSurg Mentor resources changed.

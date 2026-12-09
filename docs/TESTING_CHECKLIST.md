@@ -40,7 +40,7 @@
 - [ ] XP, coins, streaks, unlocks and mastery are validated server-side.
 - [ ] Clinical content cannot be published without qualified review.
 - [ ] Medication calculations, emergency/resuscitation content and invasive-procedure content receive heightened review.
-- [ ] Error reporting is usable and traceable.
+- [x] Learners have a content-version-linked issue-report form with server-side authentication, category/description validation and own-report RLS insertion. Automated CI and live submission verification are pending.
 - [ ] Procedural assessment is not conflated with quiz scores.
 
 ## PWA and release (later phases)

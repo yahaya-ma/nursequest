@@ -32,6 +32,12 @@
 - Vercel project inspection found no environment variables. Owner must add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the existing local `.env.local` / Supabase project settings; optionally set `NEXT_PUBLIC_SITE_URL` to `https://nursequest-yahaya-ma.vercel.app`. Never copy service-role keys or expose secrets. Then redeploy and test deployed Auth/database flows.
 - Vercel project reports SSO deployment protection enabled for all deployments except custom domains; inspect access behavior before sharing the preview/production URL publicly. Do not purchase a custom domain or upgrade.
 
+## Learner clinical-content reporting
+
+- Added a report action and per-content form for clinical accuracy/safety, outdated references, unclear explanations, answer/rationale concerns, technical issues and other.
+- Reporter identity is derived server-side from the authenticated session; content version, category and description are validated before insert. The existing RLS policy limits report insertion to the reporter's own user ID and submitted state.
+- Patient-identifying information is explicitly prohibited in the report text. Automated CI and real live submission verification remain pending.
+
 ## Phase 1 status
 
 - Implemented and merged: landing page, signup/login/logout, email confirmation callback, session refresh, protected dashboard, pathway onboarding, profile editing and account navigation.
