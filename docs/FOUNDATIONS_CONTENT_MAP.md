@@ -58,12 +58,12 @@ Sources accessed 8 December 2026. The draft package stores source metadata and l
 - Region: Infection Prevention and Control
 - Level: Hand Hygiene and Personal Protective Equipment
 - Draft package: `content/drafts/foundations-realm/infection-prevention-control/level-02-hand-hygiene-and-ppe.json`
-- Content: one introductory lesson and eight required questions.
+- Content: one introductory lesson and twelve required questions.
 - Formats represented: MCQ, multiple-select, matching and true/false.
 - Primary Nigerian source: The Nigerian Manual of Infection Prevention and Control (Federal Ministry of Health / NCDC, September 2021).
 - Supporting sources: WHO Five Moments for Hand Hygiene (2021) and WHO Standard Precautions aide-memoire (2022).
-- Scope is limited to foundational hand hygiene, patient-zone awareness, the Five Moments, routine method selection, stated procedure durations and the principle that gloves do not replace hand hygiene.
-- Draft only. The level also includes PPE in its curriculum title; PPE selection content remains to be authored and reviewed separately.
+- Scope includes foundational hand hygiene, patient-zone awareness, the Five Moments, routine method selection, stated procedure durations, glove use, basic glove categories and gown-selection factors. It does not replace facility PPE risk assessment.
+- Draft only. The level also includes PPE in its curriculum title; PPE coverage is introductory only; more advanced PPE and transmission-based precautions remain to be authored and reviewed separately.
 
 ### Clinical review notes
 
