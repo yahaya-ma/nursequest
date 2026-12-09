@@ -306,3 +306,10 @@ a { color: inherit; }
 .identification-image { display:grid; gap:8px; margin:16px 0; }
 .identification-image img { display:block; width:100%; height:auto; max-height:440px; object-fit:contain; border:1px solid #d8e5e8; border-radius:12px; background:#f8fafc; }
 .identification-image figcaption { color:#667085; font-size:11px; line-height:1.5; }
+
+.offline-save-control { display:grid; justify-items:start; gap:6px; margin-top:16px; }
+.offline-library { display:grid; gap:16px; padding:24px 0 48px; }
+.offline-library > h1 { margin:0; }
+.offline-lesson-card { display:grid; gap:12px; padding:18px; border:1px solid #e4eaf0; border-radius:14px; background:#fff; }
+.offline-lesson-card h2 { margin:0; }
+.offline-lesson-card .text-button { justify-self:start; }
