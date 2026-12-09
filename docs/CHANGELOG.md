@@ -353,3 +353,11 @@
 - The Hand Hygiene package CI run #121 (`48276498101`) passed. CI for this additional package is pending.
 
 - Expanded the Hand Hygiene and PPE draft to 12 questions, adding glove change, hand hygiene around glove use, gown-selection factors and glove-type examples. The package remains unreviewed and unpublished.
+
+
+## 2026-12-09 — Installable PWA shell (PR pending)
+
+- Added a web app manifest, NurseQuest app icons, service-worker registration, static asset caching and a network-first navigation strategy with an offline fallback page.
+- The service worker deliberately excludes API, authentication and account routes. It does not cache learner progress, private content or assessment responses.
+- Offline lesson access and progress synchronization are not implemented. The offline page states this limitation explicitly.
+- Automated build and lint verification pending; installation and offline behavior still require real Android-device testing.
