@@ -319,3 +319,53 @@ a { color: inherit; }
 .boss-battle-banner p { margin:0; color:#475467; line-height:1.6; }
 .boss-progress-track { height:10px; overflow:hidden; border-radius:999px; background:#eadfc9; }
 .boss-progress-track span { display:block; height:100%; border-radius:inherit; background:#a66a24; transition:width .2s ease; }
+
+
+/* Design refinement: accessible interaction states and a confident academy identity */
+:root { --navy-deep:#10283f; --teal-deep:#216966; --focus-ring:rgba(43,122,120,.28); }
+html { scroll-behavior:smooth; }
+body { -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+::selection { background:#d6ebe7; color:var(--navy-deep); }
+a,button,input { -webkit-tap-highlight-color:transparent; }
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible { outline:3px solid var(--focus-ring); outline-offset:3px; }
+button:disabled { cursor:not-allowed; opacity:.65; }
+.primary-button,.nav-cta,.world-action { transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease; }
+.primary-button:hover,.nav-cta:hover,.world-action:hover { transform:translateY(-1px); box-shadow:0 8px 20px rgba(16,40,63,.13); }
+.hero { min-height:570px; }
+.hero-description { color:#526174; }
+.hero-art { background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.92) 0 18%,transparent 18.5%),radial-gradient(circle at 50% 50%,#dcebe8 0,#e8f0f2 54%,#f2f5f8 100%); border:1px solid #e0e9ed; }
+.orbit-one { border-style:dashed; }
+.orbit-two { border-color:rgba(23,50,77,.11); }
+.nori-card { backdrop-filter:blur(10px); }
+.nori-avatar { position:relative; border:5px solid #e2f1ee; border-radius:36px; background:linear-gradient(145deg,#214b68,#17324d); box-shadow:0 10px 24px rgba(23,50,77,.18); }
+.nori-avatar:before,.nori-avatar:after { content:""; position:absolute; top:42px; width:7px; height:7px; border-radius:50%; background:#d9f1eb; }
+.nori-avatar:before { left:31px; } .nori-avatar:after { right:31px; }
+.pathway-card { position:relative; overflow:hidden; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+.pathway-card:after { content:""; position:absolute; right:-25px; bottom:-35px; width:100px; height:100px; border:1px solid rgba(43,122,120,.13); border-radius:50%; }
+.pathway-card:hover { transform:translateY(-3px); border-color:#b8d4d0; box-shadow:0 14px 30px rgba(23,50,77,.07); }
+.pathway-card h3 { line-height:1.35; }
+.landing-footer { color:#667085; }
+.auth-card,.onboarding-card,.profile-panel,.map-level-card,.player-item,.progress-stat,.mission-card,.achievement-card { box-shadow:0 8px 28px rgba(23,50,77,.035); }
+.auth-form input:hover,.onboarding-form>input:hover,.profile-form>input:hover { border-color:#98aaaf; }
+.dashboard-header { gap:18px; }
+.dashboard-nav { flex-wrap:wrap; justify-content:flex-end; }
+.dashboard-nav>a,.text-button { min-height:40px; display:inline-flex; align-items:center; }
+.map-region-card:focus-visible,.region-card-link:focus-visible { outline:3px solid var(--focus-ring); outline-offset:3px; }
+.map-region-card { box-shadow:0 6px 20px rgba(23,50,77,.025); }
+.map-region-card:hover { box-shadow:0 12px 28px rgba(23,50,77,.07); }
+.map-world-heading,.world-panel { background:linear-gradient(120deg,#10283f,#1d4960); }
+@media(max-width:760px) { .dashboard-header { align-items:flex-start; flex-direction:column; padding-bottom:16px; } .dashboard-nav { width:100%; justify-content:flex-start; gap:8px 16px; } .dashboard-nav>a,.text-button { min-height:36px; } .hero { min-height:0; } }
+@media(max-width:520px) { .hero h1 { font-size:clamp(40px,11vw,48px); } .hero-description { font-size:15px; line-height:1.7; } .hero-actions { align-items:stretch; flex-direction:column; } .hero-actions>a { width:100%; } .secondary-button { justify-content:center; } .dashboard-nav { overflow-x:auto; flex-wrap:nowrap; padding-bottom:5px; } .dashboard-nav>a,.dashboard-nav form { flex:0 0 auto; } .dashboard-nav>a,.text-button { white-space:nowrap; } .pathway-card { min-height:150px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
+
+/* Landing page: clear learning proposition */
+.academy-promise { display:grid; grid-template-columns:.9fr 1.1fr; gap:46px; align-items:center; padding:58px 0 66px; border-top:1px solid #e4e9ef; }
+.promise-intro .eyebrow { margin:0 0 13px; }
+.promise-intro h2 { max-width:430px; margin:0; color:var(--navy); font-size:clamp(27px,3.5vw,38px); line-height:1.12; letter-spacing:-.045em; }
+.promise-intro>p:last-child { max-width:440px; color:var(--muted); font-size:14px; line-height:1.75; }
+.promise-grid { display:grid; gap:12px; }
+.promise-card { display:grid; grid-template-columns:38px 1fr; column-gap:14px; padding:17px 19px; border:1px solid #e3e9ef; border-radius:14px; background:rgba(255,255,255,.8); }
+.promise-card>span { grid-row:span 2; display:grid; width:34px; height:34px; place-items:center; border-radius:11px; background:#eaf3f2; color:var(--teal-deep); font-size:11px; font-weight:800; }
+.promise-card h3 { margin:1px 0 4px; color:var(--navy); font-size:14px; }
+.promise-card p { margin:0; color:var(--muted); font-size:12px; line-height:1.6; }
+@media(max-width:850px) { .academy-promise { grid-template-columns:1fr; gap:22px; padding:42px 0 50px; } }
