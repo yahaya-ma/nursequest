@@ -31,6 +31,8 @@ jobs:
         run: npm run validate:content-drafts
       - name: Validate PWA shell
         run: npm run validate:pwa-shell
+      - name: Validate clinical case contract
+        run: npm run validate:clinical-case
       - name: Production build
         run: npm run build
       - name: Dependency audit
