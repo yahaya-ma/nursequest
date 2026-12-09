@@ -302,3 +302,7 @@ a { color: inherit; }
 .case-findings dt { color:#475467; font-size:12px; font-weight:800; }
 .case-findings dd { margin:0; color:#344054; font-size:13px; line-height:1.5; }
 @media(max-width:520px) { .case-findings > div { grid-template-columns:1fr; gap:4px; } }
+
+.identification-image { display:grid; gap:8px; margin:16px 0; }
+.identification-image img { display:block; width:100%; height:auto; max-height:440px; object-fit:contain; border:1px solid #d8e5e8; border-radius:12px; background:#f8fafc; }
+.identification-image figcaption { color:#667085; font-size:11px; line-height:1.5; }
