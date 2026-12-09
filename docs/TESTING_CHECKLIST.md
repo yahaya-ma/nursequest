@@ -34,7 +34,8 @@
 ## Learning and progression (later phases)
 - [x] Six currently enabled formats have server-side evaluation: MCQ, true/false, multiple-select, matching, ordering and calculation.
 - [x] Structured clinical-case brief presentation is implemented as a non-scored content item; PR #36 CI contract check passed.
-- [ ] Case decision-point sequencing/branching, dedicated adaptive evaluator and clinical-case assessment tests (not implemented).
+- [ ] Case decision-point branching/adaptive evaluator and clinical-case assessment tests (not implemented).
+- [x] Boss battle challenge requires correct answers for all required questions; wrong answers are retryable and award no XP; database test added on feature branch, CI pending.
 - [x] Image-identification question contract, attributed image presentation, HTTPS/alt/source/licence validation and server-side option-ID evaluator merged in PR #38; CI run #149 passed.
 - [ ] Verify actual image source rights and clinical correctness for each image before publication.
 - [ ] Correct answers are evaluated on a trusted server-side path.
