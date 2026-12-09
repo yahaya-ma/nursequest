@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-09  
 **Current phase:** Phase 4 — Clinical content and governance. Clinical governance, staff workbench, gamification, mastery, spaced reviews and the first Foundations Realm draft package are implemented.  
-**Status:** PRs #8–#31 are merged. PR #30 records the separate Vercel production deployment; PR #31 adds learner-facing clinical issue reporting. Main-branch CI run #116 (`48275200024`) passed on commit `0f6064b592964109d9474d60aa503eb974ee6720`. The separate Vercel Hobby project `nursequest` is linked to `yahaya-ma/nursequest`; its production build is `READY` at `nursequest-yahaya-ma.vercel.app`. Vercel still has zero environment variables, so production Supabase-backed runtime functionality is not configured. All 15 migrations (001–015) are applied to live Supabase project `siuwpuftfvvsiwsyqzaf`; live API/RLS isolation and production Auth verification remain pending. Three draft packages now exist: seven questions for Purpose of Patient Assessment, eight for Principles of Infection Prevention and eight for Hand Hygiene. All remain unreviewed and unpublished.
+**Status:** PRs #8–#31 are merged. PR #30 records the separate Vercel production deployment; PR #31 adds learner-facing clinical issue reporting. Main-branch CI run #116 (`48275200024`) passed on commit `0f6064b592964109d9474d60aa503eb974ee6720`. The separate Vercel Hobby project `nursequest` is linked to `yahaya-ma/nursequest`; its production build is `READY` at `nursequest-yahaya-ma.vercel.app`. Vercel still has zero environment variables, so production Supabase-backed runtime functionality is not configured. All 15 migrations (001–015) are applied to live Supabase project `siuwpuftfvvsiwsyqzaf`; live API/RLS isolation and production Auth verification remain pending. Three draft packages now exist: seven questions for Purpose of Patient Assessment, eight for Principles of Infection Prevention and twelve for Hand Hygiene and PPE. All remain unreviewed and unpublished. All remain unreviewed and unpublished.
 
 ## Completed and verified
 
@@ -34,14 +34,14 @@
 
 ## Clinical draft validation
 
-- Strengthened the draft validator to reject missing/duplicate item IDs, empty labels, malformed matching/ordering structures and incomplete calculation unit metadata. CI verification pending; structural checks do not constitute clinical review.
+- Strengthened the draft validator to reject missing/duplicate item IDs, empty labels, malformed matching/ordering structures and incomplete calculation unit metadata. Main CI runs #129–#132 passed after the expanded Hand Hygiene package and documentation updates; structural checks do not constitute clinical review.
 
 ## Foundations Realm draft content
 
 - Added a Principles of Infection Prevention package: one lesson and eight questions on the chain of infection and standard/transmission-based precautions, grounded in the Nigerian NCDC/Federal Ministry of Health IPC Manual (2021) and WHO Standard Precautions aide-memoire (2022).
 - Added a Hand Hygiene and PPE package: one lesson and twelve questions, grounded in the Nigerian IPC Manual (2021) and WHO references (2021, 2022).
-- Both packages are draft only, contain no public answer keys/scoring rules, and are not clinically reviewed or published. Advanced PPE selection and transmission-based precautions remain outstanding.
-- The Hand Hygiene package passed CI run #121; the Principles package CI is pending.
+- Both packages are draft only, contain no public answer keys/scoring rules, and are not clinically reviewed or published. Advanced PPE selection and transmission-based precautions remain outstanding. The PWA installable shell is now implemented on a feature branch; CI and device verification are pending.
+- The Principles and initial Hand Hygiene packages passed CI. The expanded twelve-question Hand Hygiene package and subsequent documentation updates passed main CI runs #129–#132.
 
 ## Learner clinical-content reporting
 
@@ -81,7 +81,7 @@
 - No live staff roles have been granted. The first administrator must still be bootstrapped by the project owner in the live Supabase SQL Editor after creating and confirming the intended owner account. No clinical reviewer, publisher or assessor roles should be assigned until qualifications and responsibilities are verified.
 - Mastery and spaced-repetition review are implemented; broader retention QA remains.
 - Procedural assessments remain separate from gamification and require verified assessor permissions.
-- PWA installation/offline sync is not implemented.
+- PWA manifest, icons, service-worker registration, static asset caching and offline fallback are implemented on branch `feat/pwa-installable-shell`; CI and real-device installation tests are pending. Offline lessons and progress synchronization are not implemented.
 - First Vercel production build is verified `READY`; production Supabase environment variables and runtime behavior are not yet verified.
 
 ## Budget
@@ -92,7 +92,7 @@ No paid services, upgrades, APIs, domains or packaging have been enabled.
 
 ## Last verified commit
 
-`bdf2ca79215c631edcdf6647fb4bf5327d7b4227` — PR #32 merge commit; PR CI run #119 and main CI run #120 passed. New Hand Hygiene draft package commit `bb5cf31007ba3a67e52adb2eb3393e9946fbd742` is awaiting main CI run #121. Vercel production deployment `dpl_CNwvrgVoiTjt8WLFhVRUN1nDGbvm` is `READY`. Supabase environment variables are not yet configured in Vercel; deployed runtime/Auth checks remain outstanding. Live Supabase migration versions 001–015 are confirmed remotely; live API/RLS isolation is not yet verified.
+Main CI runs #129–#132 passed for the expanded Hand Hygiene draft and the latest documentation state. PWA implementation is on branch `feat/pwa-installable-shell`; CI and merge are pending. Vercel production deployment `dpl_CNwvrgVoiTjt8WLFhVRUN1nDGbvm` is `READY`. Supabase environment variables are not yet configured in Vercel; deployed runtime/Auth checks remain outstanding. Live Supabase migration versions 001–015 are confirmed remotely; live API/RLS isolation is not yet verified.
 
 ## Next single action
 

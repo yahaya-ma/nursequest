@@ -32,7 +32,8 @@
 - [ ] Account deletion and audit-record retention behavior is tested against the approved retention policy.
 
 ## Learning and progression (later phases)
-- [ ] Each supported question format has correct answer validation and feedback.
+- [x] Six currently enabled formats have server-side evaluation: MCQ, true/false, multiple-select, matching, ordering and calculation.
+- [ ] Clinical-case and image-identification formats have dedicated interactions, evaluators and automated tests before being enabled.
 - [ ] Correct answers are evaluated on a trusted server-side path.
 - [ ] Attempts persist correctly and are isolated by user.
 - [ ] Repeating a question does not falsely establish mastery.
@@ -44,9 +45,11 @@
 - [ ] Procedural assessment is not conflated with quiz scores.
 
 ## PWA and release (later phases)
+- [x] PWA manifest, app icons, service-worker registration and offline fallback implemented; automated CI pending.
 - [ ] Installation tested on real Android devices.
-- [ ] Offline shell and selected offline content tested.
-- [ ] Offline progress synchronization handles conflicts and failures safely.
+- [ ] Offline shell tested in browser/device airplane mode.
+- [ ] Selected offline learning content tested (not implemented yet).
+- [ ] Offline progress synchronization handles conflicts and failures safely (not implemented; no offline writes are currently cached).
 - [ ] Functional, security, clinical and responsive checks completed.
 - [ ] Pilot feedback reviewed before public launch.
 
