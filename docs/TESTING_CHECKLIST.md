@@ -51,7 +51,8 @@
 - [x] PWA manifest, app icons, service-worker registration and offline fallback implemented; PR #33 CI passed. PR #34 source-level PWA validator also passes in CI.
 - [ ] Installation tested on real Android devices.
 - [ ] Offline shell tested in browser/device airplane mode.
-- [ ] Selected offline learning content tested (not implemented yet).
+- [x] Selected published lesson text can be explicitly saved to device-local IndexedDB and opened from the offline lesson library; source validation added.
+- [ ] Verify save/read/remove and offline route/client asset behavior in real browsers and Android airplane mode.
 - [ ] Offline progress synchronization handles conflicts and failures safely (not implemented; no offline writes are currently cached).
 - [ ] Functional, security, clinical and responsive checks completed.
 - [ ] Pilot feedback reviewed before public launch.
