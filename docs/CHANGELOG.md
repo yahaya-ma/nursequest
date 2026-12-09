@@ -378,7 +378,7 @@
 - Real Android installation and airplane-mode tests remain outstanding; offline learning content and progress synchronization are not implemented.
 
 
-## 2026-12-09 — Structured clinical case brief support (PR pending)
+## 2026-12-09 — Structured clinical case brief support (PR #36 merged)
 
 - Extended the published quest route to retrieve the existing `clinical_case` content item type and map only explicitly learner-visible case fields.
 - Added a separate case-brief presentation for summary, patient context, presenting concern, relevant history, assessment findings and a case safety note.
@@ -386,3 +386,5 @@
 - Kept the dedicated `clinical_case` question evaluator disabled; branching/adaptive case state and partial credit remain future work.
 - Added a CI contract check for learner-safe field mapping and the evaluator boundary.
 - No clinical case content, answer keys, database migrations or publication changes were made.
+
+- PR #36 CI run #140 passed TypeScript, lint, clinical draft validation, PWA validation, clinical-case contract validation, production build, dependency audit and disposable PostgreSQL migration/RLS checks.
