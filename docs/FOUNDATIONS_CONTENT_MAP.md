@@ -50,3 +50,25 @@ Sources accessed 8 December 2026. The draft package stores source metadata and l
 - Private answer keys must be created through the authenticated content workbench and stored only in `question_answer_keys`.
 - The independent clinical review and publisher release workflow must be completed before any level or question is visible to learners.
 - A passing JSON validation script is not clinical approval.
+
+
+## Second draft package: Hand Hygiene and Personal Protective Equipment
+
+- World: The Foundations Realm
+- Region: Infection Prevention and Control
+- Level: Hand Hygiene and Personal Protective Equipment
+- Draft package: `content/drafts/foundations-realm/infection-prevention-control/level-02-hand-hygiene-and-ppe.json`
+- Content: one introductory lesson and eight required questions.
+- Formats represented: MCQ, multiple-select, matching and true/false.
+- Primary Nigerian source: The Nigerian Manual of Infection Prevention and Control (Federal Ministry of Health / NCDC, September 2021).
+- Supporting sources: WHO Five Moments for Hand Hygiene (2021) and WHO Standard Precautions aide-memoire (2022).
+- Scope is limited to foundational hand hygiene, patient-zone awareness, the Five Moments, routine method selection, stated procedure durations and the principle that gloves do not replace hand hygiene.
+- Draft only. The level also includes PPE in its curriculum title; PPE selection content remains to be authored and reviewed separately.
+
+### Clinical review notes
+
+1. Verify that the Nigerian Manual remains current or identify any superseding national policy.
+2. Independently verify the Five Moments, patient-zone examples, stated hand hygiene durations and method indications against the full manual and current WHO guidance.
+3. Confirm the scope does not imply that hand hygiene alone replaces risk assessment, PPE selection or transmission-based precautions.
+4. Review every answer, distractor and explanation independently.
+5. Practical hand hygiene performance must be assessed by a qualified clinical assessor; quiz completion is not procedural competence.
