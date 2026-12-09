@@ -288,3 +288,11 @@
 - Vercel rejected project creation because its GitHub integration is not installed/authorized for the NurseQuest repository.
 - No Vercel project was created, no existing MedSurg Mentor project was changed, and no paid plan or service was enabled.
 - Next deployment prerequisite: the owner must install/authorize the Vercel GitHub App for `yahaya-ma/nursequest`; then create a separate NurseQuest project and verify its deployment.
+
+
+## 2026-12-09 — Latest implementation and deployment records
+
+- PR #27 merged profile-update row verification. Main CI run #108 (`48184398965`) passed both jobs.
+- PR #28 documented the Vercel GitHub integration prerequisite and was merged as `92a365ed8fd382d98707a81327358efb480cb880` after PR CI run #109 (`48184522836`) passed both jobs.
+- Main-branch CI run #110 (`48270992406`) for the PR #28 merge was still in progress at the last check.
+- No Vercel project was created; the existing MedSurg Mentor project remains untouched. No paid services or budget changes.
