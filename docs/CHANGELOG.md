@@ -337,7 +337,7 @@
 
 ## 2026-12-09 — Second Foundations Realm draft package added
 
-- Added an unreviewed eight-question package for the Infection Prevention and Control region, level outline `hand-hygiene-and-ppe`.
+- Added an unreviewed twelve-question package for the Infection Prevention and Control region, level outline `hand-hygiene-and-ppe`.
 - Content focuses on foundational hand hygiene and uses the Nigerian Manual of Infection Prevention and Control (Federal Ministry of Health/NCDC, September 2021), WHO Five Moments (2021) and WHO Standard Precautions aide-memoire (2022).
 - Package contains learner-facing prompts/options/explanations only; no private answer keys or scoring rules are committed.
 - Package remains draft/not submitted for review/not published. No staff roles or publication permissions changed.
@@ -351,3 +351,5 @@
 - Uses the Nigerian Manual of Infection Prevention and Control (Federal Ministry of Health/NCDC, 2021) and WHO Standard Precautions aide-memoire (2022).
 - No private answer keys or scoring rules are committed. Package remains draft/not submitted/not published.
 - The Hand Hygiene package CI run #121 (`48276498101`) passed. CI for this additional package is pending.
+
+- Expanded the Hand Hygiene and PPE draft to 12 questions, adding glove change, hand hygiene around glove use, gown-selection factors and glove-type examples. The package remains unreviewed and unpublished.
