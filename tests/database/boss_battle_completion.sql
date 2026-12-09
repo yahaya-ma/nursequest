@@ -53,7 +53,7 @@ SELECT public.complete_quest_session((SELECT id FROM ci_boss_session));
 RESET ROLE;
 
 DO $$
-DECLARE wrong_xp integer; correct_xp integer; completion_xp integer; status text;
+DECLARE wrong_xp integer; correct_xp integer; completion_xp integer; v_session_status text;
 BEGIN
   SELECT coalesce(sum(rl.amount),0) INTO wrong_xp
   FROM public.reward_ledger rl
@@ -66,9 +66,9 @@ BEGIN
   SELECT coalesce(sum(amount),0) INTO completion_xp
   FROM public.reward_ledger
   WHERE source_type='quest' AND source_id=(SELECT id::text FROM public.quests WHERE slug='ci-boss-battle') AND currency='xp';
-  SELECT status INTO status FROM public.learning_sessions WHERE id=(SELECT id FROM ci_boss_session);
-  IF wrong_xp<>0 OR correct_xp<>10 OR completion_xp<>10 OR status<>'completed' THEN
-    RAISE EXCEPTION 'Boss battle rewards/completion invalid: wrong XP %, correct XP %, completion XP %, session %',wrong_xp,correct_xp,completion_xp,status;
+  SELECT ls.status INTO v_session_status FROM public.learning_sessions ls WHERE id=(SELECT id FROM ci_boss_session);
+  IF wrong_xp<>0 OR correct_xp<>10 OR completion_xp<>10 OR v_session_status<>'completed' THEN
+    RAISE EXCEPTION 'Boss battle rewards/completion invalid: wrong XP %, correct XP %, completion XP %, session %',wrong_xp,correct_xp,completion_xp,v_session_status;
   END IF;
 END;
 $$;
