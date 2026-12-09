@@ -76,16 +76,48 @@ function validatePackage(data,file) {
     if(!Array.isArray(question.reference_keys)||question.reference_keys.length===0) errors.push(file+": "+question.slug+" needs at least one reference");
     for(const key of question.reference_keys??[]) if(!referenceKeys.has(key)) errors.push(file+": "+question.slug+" uses unknown reference "+key);
 
+    const validateIds=(items,label)=>{
+      if(!Array.isArray(items)||items.length<2) {
+        errors.push(file+": "+question.slug+" requires at least two "+label);
+        return [];
+      }
+      const ids=[];
+      for(const item of items) {
+        requireText(item?.id,label+" ID",file,1);
+        requireText(item?.text,label+" text",file,1);
+        if(typeof item?.id==="string") ids.push(item.id);
+      }
+      if(ids.length!==new Set(ids).size) errors.push(file+": "+question.slug+" has duplicate "+label+" IDs");
+      return ids;
+    };
+
     switch(content?.question_format) {
-      case "mcq":
-      case "multiple_select":
-        if(!Array.isArray(content.options)||content.options.length<2) errors.push(file+": "+question.slug+" requires at least two options");
+      case "mcq": {
+        const ids=validateIds(content.options,"option");
+        if(ids.length<2) break;
+        if(content.options.some((option)=>typeof option.text!=="string"||!option.text.trim())) errors.push(file+": "+question.slug+" has an empty option label");
         break;
-      case "matching":
-        if(!Array.isArray(content.left_items)||content.left_items.length<2||!Array.isArray(content.right_options)||content.right_options.length<2) errors.push(file+": "+question.slug+" requires at least two matching items on each side");
+      }
+      case "multiple_select": {
+        const ids=validateIds(content.options,"option");
+        if(ids.length<2) break;
+        if(content.options.some((option)=>typeof option.text!=="string"||!option.text.trim())) errors.push(file+": "+question.slug+" has an empty option label");
         break;
+      }
+      case "true_false":
+        break;
+      case "matching": {
+        const leftIds=validateIds(content.left_items,"left matching item");
+        const rightIds=validateIds(content.right_options,"right matching option");
+        if(leftIds.length&&rightIds.length&&leftIds.length<2) errors.push(file+": "+question.slug+" requires at least two left matching items");
+        break;
+      }
       case "ordering":
-        if(!Array.isArray(content.items)||content.items.length<2) errors.push(file+": "+question.slug+" requires at least two ordering items");
+        validateIds(content.items,"ordering item");
+        break;
+      case "calculation":
+        requireText(content.unit,"calculation unit ID",file,1);
+        requireText(content.unit_label,"calculation unit label",file,1);
         break;
     }
   }

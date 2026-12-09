@@ -32,6 +32,10 @@
 - Vercel project inspection most recently found zero environment variables. Owner must add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from Supabase project settings; optionally set `NEXT_PUBLIC_SITE_URL` to `https://nursequest-yahaya-ma.vercel.app`. Never add service-role keys to client-exposed variables. Then redeploy and test deployed Auth/database flows.
 - Vercel project reports SSO deployment protection enabled for all deployments except custom domains; inspect access behavior before sharing the preview/production URL publicly. Do not purchase a custom domain or upgrade.
 
+## Clinical draft validation
+
+- Strengthened the draft validator to reject missing/duplicate item IDs, empty labels, malformed matching/ordering structures and incomplete calculation unit metadata. CI verification pending; structural checks do not constitute clinical review.
+
 ## Learner clinical-content reporting
 
 - Added a report action and per-content form for clinical accuracy/safety, outdated references, unclear explanations, answer/rationale concerns, technical issues and other.
