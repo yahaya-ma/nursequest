@@ -40,3 +40,8 @@
 
 ## Explicit exclusions
 No paid services, AI Nori, multiplayer, global leagues, advanced simulation or institutional dashboard in the MVP.
+
+
+## Boss battle completion semantics
+
+A quest with `quest_type = 'boss_battle'` uses the existing trusted question evaluators and session lifecycle, but its completion rule is stricter: every required latest published question must have at least one correct attempt in the active quest session. Incorrect answers can be retried and do not award XP. Correct attempts and the existing idempotent quest-completion reward remain server-calculated. Boss battles are learning challenges, not proof of clinical competence. They must not be used for procedural sign-off.
