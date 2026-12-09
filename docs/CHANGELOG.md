@@ -388,3 +388,13 @@
 - No clinical case content, answer keys, database migrations or publication changes were made.
 
 - PR #36 CI run #140 passed TypeScript, lint, clinical draft validation, PWA validation, clinical-case contract validation, production build, dependency audit and disposable PostgreSQL migration/RLS checks.
+
+
+## 2026-12-09 — Image-identification question support (PR pending)
+
+- Added a dedicated image-identification format using single-option responses and a private answer key.
+- Added server-side validation for HTTPS image URL, alternative text, source, licence metadata and submitted option membership before scoring.
+- Added a learner player image display with attribution and alt text; learner route rejects non-HTTPS image URLs and embedded URL credentials.
+- Draft validation requires two or more options and complete image source/licence/alt metadata.
+- Added a disposable PostgreSQL test for correct/incorrect answers and rejection of unknown option IDs.
+- No image assets or clinical image content were added; no content is clinically reviewed or published.
