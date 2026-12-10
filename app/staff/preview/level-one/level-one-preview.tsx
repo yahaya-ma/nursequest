@@ -169,7 +169,7 @@ export default function LevelOnePreview({ draft }: { draft: DraftPackage }) {
                           style={{ display: "block", marginTop: 8, width: "100%", padding: 10 }}
                         >
                           <option value="">Choose the matching type</option>
-                          {content.right_options.map((option) => (
+                          {content.right_options?.map((option) => (
                             <option key={option.id} value={option.id}>{option.text}</option>
                           ))}
                         </select>
