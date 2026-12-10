@@ -1,0 +1,545 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "vital-signs-patient-assessment",
+  "level_slug": "temperature-and-pulse",
+  "level_title": "Temperature and Pulse",
+  "audience": [
+    "Nursing Students",
+    "Intern Nurses",
+    "Newly Qualified Nurses",
+    "Experienced Nurses"
+  ],
+  "jurisdiction": "Nigeria",
+  "content_scope": "Foundational concepts for measuring and documenting body temperature and peripheral pulse, selecting an appropriate measurement route and interpreting findings in context. This package does not establish local normal ranges, fever definitions, escalation thresholds or treatment.",
+  "clinical_safety_note": "Educational draft only. Measurement route, device use, age-specific method selection, interpretation and escalation must follow current institutional policy, device instructions and the responsible clinical team's direction. This package intentionally does not establish Nigerian national temperature or pulse reference ranges. Clinical review is required before publication.",
+  "references": [
+    {
+      "key": "OPENRN_NURSING_SKILLS_2023",
+      "title": "Nursing Skills, 2nd edition — Chapter 1: General Survey",
+      "issuing_organization": "Open Resources for Nursing / Chippewa Valley Technical College; hosted by National Center for Biotechnology Information",
+      "jurisdiction": "United States / general nursing education reference",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK596717/",
+      "publication_date": "2023",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "pulse rate and rhythm concepts",
+        "pulse force and equality",
+        "radial pulse palpation principles",
+        "full 60-second pulse count",
+        "contextual interpretation and baseline comparison"
+      ],
+      "localisation_caution": "General nursing education reference, not Nigerian regulation or a substitute for local clinical policy."
+    },
+    {
+      "key": "OPENSTAX_FUNDAMENTALS_VITAL_SIGNS",
+      "title": "Fundamentals of Nursing — Section 7.2: How to Perform Vital Signs",
+      "issuing_organization": "OpenStax / Rice University",
+      "jurisdiction": "United States / general nursing education reference",
+      "source_url": "https://openstax.org/books/fundamentals-nursing/pages/7-2-how-to-perform-vital-signs",
+      "publication_date": "2023",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "temperature measurement routes",
+        "importance of documenting the measurement route",
+        "method selection considerations including age, cognition, consciousness, health status and agency policy"
+      ],
+      "localisation_caution": "General nursing education reference. Specific age-based route recommendations and device instructions must be checked against current local paediatric and institutional protocols before teaching as practice."
+    },
+    {
+      "key": "CHPRBN_NATIONAL_STANDING_ORDERS_2024",
+      "title": "National Standing Orders for Community Health Extension Workers",
+      "issuing_organization": "Community Health Practitioners Registration Board of Nigeria in collaboration with National Primary Health Care Development Agency",
+      "jurisdiction": "Nigeria; community health extension worker practice",
+      "source_url": "https://chprbn.gov.ng/wp-content/uploads/2024/12/CHEW-Illustrated_compressed.pdf",
+      "publication_date": "2024",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "national context for checking and recording temperature and pulse as part of examination"
+      ],
+      "localisation_caution": "This document is specifically for Community Health Extension Workers. It is not an NMCN nursing procedure manual and must not be represented as a registered-nurse scope or procedure standard."
+    }
+  ],
+  "lesson": {
+    "slug": "measuring-temperature-and-pulse",
+    "item_type": "lesson",
+    "title": "Measuring Temperature and Pulse",
+    "rationale": "Reliable temperature and pulse observations depend on appropriate technique, correct equipment, contextual interpretation and clear documentation.",
+    "reference_keys": [
+      "OPENRN_NURSING_SKILLS_2023",
+      "OPENSTAX_FUNDAMENTALS_VITAL_SIGNS",
+      "CHPRBN_NATIONAL_STANDING_ORDERS_2024"
+    ],
+    "content_json": {
+      "schema_version": 1,
+      "title": "Measuring Temperature and Pulse",
+      "body": "Temperature and pulse are objective assessment findings. A number on an observation chart is only useful when the measurement was obtained appropriately, the method is known, the finding is interpreted in context and the result is documented accurately. Always follow the current facility policy, the device manufacturer's instructions and the patient's individual monitoring plan.",
+      "sections": [
+        {
+          "heading": "Body temperature: what is being measured",
+          "body": "Body temperature is an indicator of thermal state. Digital devices may display degrees Celsius or Fahrenheit. Confirm the unit shown by the device before recording the result; do not assume the scale. A reading should be interpreted with the patient's age, condition, symptoms, baseline, measurement site and the method used."
+        },
+        {
+          "heading": "Temperature measurement routes",
+          "body": "Common clinical routes include oral, axillary, tympanic, rectal and temporal/forehead measurement. These routes do not necessarily produce interchangeable readings. The appropriate route depends on factors such as developmental age, ability to cooperate, level of consciousness, health status, contraindications, available equipment and facility policy. Do not choose a route solely for convenience."
+        },
+        {
+          "heading": "Record the route and method",
+          "body": "Always document the actual temperature together with the route/site and the unit. If the device, route or measurement conditions may affect interpretation, record the relevant context according to local documentation policy. Do not apply a fixed arithmetic correction to convert one route's result into another route's result unless an approved protocol specifically directs it."
+        },
+        {
+          "heading": "Pulse: rate is only one characteristic",
+          "body": "A peripheral pulse is the palpable pressure wave associated with cardiac contraction. Pulse rate is expressed in beats per minute. Assessment also considers rhythm, force/volume and, when relevant, equality between corresponding peripheral sites. A palpable peripheral pulse and an auscultated heart rate are related but are not identical measurements in every circumstance."
+        },
+        {
+          "heading": "Radial pulse assessment",
+          "body": "For an appropriate patient, the radial pulse is commonly assessed at the wrist on the thumb side. Use the pads of the fingers rather than the thumb, and apply gentle pressure so that the arterial pulsation is not obliterated. Do not press excessively. The radial pulse may be difficult to assess in infants and young children; use the age-appropriate site and technique taught in current paediatric policy and under supervision."
+        },
+        {
+          "heading": "Count and describe the pulse",
+          "body": "Count the pulse for a full 60 seconds, particularly when rhythm is irregular or uncertain. Note whether the rhythm is regular or irregular and describe pulse force using the scale approved by the facility. Do not assume that a rate alone fully describes cardiovascular status. Compare with the patient's documented baseline and assess the wider clinical picture."
+        },
+        {
+          "heading": "Factors that can influence a reading",
+          "body": "Activity, pain, emotional stress, fever, medications and the patient's underlying condition may influence pulse or temperature observations. If the patient has just been active or is distressed, document the circumstances and repeat the observation when clinically appropriate and safe. Do not delay escalation when the patient appears acutely unwell."
+        },
+        {
+          "heading": "Documentation and response",
+          "body": "Record the measured value, unit, route/site, date and time, relevant circumstances, and pulse characteristics in the approved record. Compare results with previous observations and the individual monitoring plan. Recheck unexpected results when appropriate, assess the patient, and promptly report concerning findings through the facility's escalation pathway. Never rely on a game, a single number or an unverified reference range to make a clinical decision."
+        }
+      ],
+      "safety_note": "This lesson is educational, not a clinical procedure checklist. The learner must practise measurement under supervision and be assessed by a qualified clinical assessor. Use local protocols for age-specific ranges, fever definitions, abnormal observations and escalation."
+    }
+  },
+  "questions": [
+    {
+      "slug": "temperature-route-documentation-mcq",
+      "item_type": "question",
+      "sort_order": 1,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_FUNDAMENTALS_VITAL_SIGNS"
+      ],
+      "rationale": "Different measurement routes can produce different readings, so the route is needed to interpret and compare results appropriately.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "A nurse records a patient's temperature. Which additional detail is essential for interpreting the measurement correctly?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The route or site used to obtain the temperature"
+          },
+          {
+            "id": "b",
+            "text": "The brand colour of the nurse's uniform"
+          },
+          {
+            "id": "c",
+            "text": "The patient's preferred meal"
+          },
+          {
+            "id": "d",
+            "text": "The room number only"
+          }
+        ],
+        "explanation": "Temperature readings vary by measurement route. Documenting the route or site, together with the value and unit, helps the care team interpret and compare results."
+      }
+    },
+    {
+      "slug": "temperature-method-selection-factors-multiselect",
+      "item_type": "question",
+      "sort_order": 2,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_FUNDAMENTALS_VITAL_SIGNS"
+      ],
+      "rationale": "The safest method depends on the individual patient and local policy rather than convenience alone.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which factors should be considered when selecting a temperature measurement method? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The patient's developmental age"
+          },
+          {
+            "id": "b",
+            "text": "The patient's ability to cooperate and level of consciousness"
+          },
+          {
+            "id": "c",
+            "text": "The patient's health status and relevant contraindications"
+          },
+          {
+            "id": "d",
+            "text": "The device instructions and facility policy"
+          },
+          {
+            "id": "e",
+            "text": "Which method is quickest for the nurse, regardless of patient factors"
+          }
+        ],
+        "explanation": "Method selection should account for age, cognition, consciousness, health status, device instructions and agency policy. Convenience alone is not a safe basis for choosing a route."
+      }
+    },
+    {
+      "slug": "temperature-route-matching",
+      "item_type": "question",
+      "sort_order": 3,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_FUNDAMENTALS_VITAL_SIGNS"
+      ],
+      "rationale": "Matching route names with their measurement sites reinforces accurate documentation and communication.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each temperature route with the site at which the measurement is obtained.",
+        "left_items": [
+          {
+            "id": "oral",
+            "text": "Oral"
+          },
+          {
+            "id": "axillary",
+            "text": "Axillary"
+          },
+          {
+            "id": "tympanic",
+            "text": "Tympanic"
+          },
+          {
+            "id": "temporal",
+            "text": "Temporal"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "mouth",
+            "text": "Mouth"
+          },
+          {
+            "id": "armpit",
+            "text": "Axilla (armpit)"
+          },
+          {
+            "id": "ear",
+            "text": "Ear canal/tympanic membrane area"
+          },
+          {
+            "id": "forehead",
+            "text": "Forehead/temporal area"
+          }
+        ],
+        "explanation": "The route identifies the anatomical site used: oral at the mouth, axillary at the armpit, tympanic at the ear and temporal at the forehead. Follow the specific device instructions for each route."
+      }
+    },
+    {
+      "slug": "temperature-unit-check-truefalse",
+      "item_type": "question",
+      "sort_order": 4,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_FUNDAMENTALS_VITAL_SIGNS"
+      ],
+      "rationale": "Confirming the displayed unit prevents recording a value under the wrong temperature scale.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "Before documenting a digital temperature, the nurse should confirm whether the device is displaying degrees Celsius or Fahrenheit.",
+        "explanation": "The unit must be checked and recorded accurately. Confusing Celsius and Fahrenheit can lead to serious interpretation errors."
+      }
+    },
+    {
+      "slug": "temperature-route-noninterchangeable-mcq",
+      "item_type": "question",
+      "sort_order": 5,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_FUNDAMENTALS_VITAL_SIGNS"
+      ],
+      "rationale": "Measurements obtained from different anatomical sites are not automatically interchangeable.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "A patient's temperature was measured using the axillary route yesterday and the oral route today. What is the safest documentation approach?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Record each value with its actual route and compare them in clinical context"
+          },
+          {
+            "id": "b",
+            "text": "Change the earlier value by a fixed amount without an approved protocol"
+          },
+          {
+            "id": "c",
+            "text": "Remove the route from the record because both values are temperatures"
+          },
+          {
+            "id": "d",
+            "text": "Assume the readings are directly interchangeable"
+          }
+        ],
+        "explanation": "Different routes may produce different readings. Record the actual route and interpret the trend in context. Do not apply a fixed correction unless an approved protocol directs it."
+      }
+    },
+    {
+      "slug": "pulse-characteristics-multiselect",
+      "item_type": "question",
+      "sort_order": 6,
+      "is_required": true,
+      "reference_keys": [
+        "OPENRN_NURSING_SKILLS_2023"
+      ],
+      "rationale": "A pulse assessment includes more than counting beats; rhythm, force and relevant equality are also considered.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which characteristics may be included when documenting a peripheral pulse assessment? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rate"
+          },
+          {
+            "id": "b",
+            "text": "Rhythm"
+          },
+          {
+            "id": "c",
+            "text": "Force or volume"
+          },
+          {
+            "id": "d",
+            "text": "Equality between relevant corresponding sites"
+          },
+          {
+            "id": "e",
+            "text": "The patient's shoe size"
+          }
+        ],
+        "explanation": "Pulse assessment includes rate, rhythm and force; equality may also be compared when clinically indicated. These findings provide more information than rate alone."
+      }
+    },
+    {
+      "slug": "radial-pulse-finger-technique-mcq",
+      "item_type": "question",
+      "sort_order": 7,
+      "is_required": true,
+      "reference_keys": [
+        "OPENRN_NURSING_SKILLS_2023"
+      ],
+      "rationale": "The finger pads provide tactile sensitivity and excessive pressure can obliterate the arterial pulsation.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "When assessing an appropriate adult patient's radial pulse, which technique is most appropriate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use the pads of the fingers with gentle pressure on the thumb side of the wrist"
+          },
+          {
+            "id": "b",
+            "text": "Use the thumb and press firmly until the pulse disappears"
+          },
+          {
+            "id": "c",
+            "text": "Press both carotid arteries at the same time"
+          },
+          {
+            "id": "d",
+            "text": "Place the fingers over the centre of the palm"
+          }
+        ],
+        "explanation": "The radial pulse is palpated on the thumb side of the wrist using finger pads and gentle pressure. Excessive pressure can obliterate the pulse. Never palpate both carotid arteries simultaneously."
+      }
+    },
+    {
+      "slug": "pulse-count-duration-truefalse",
+      "item_type": "question",
+      "sort_order": 8,
+      "is_required": true,
+      "reference_keys": [
+        "OPENRN_NURSING_SKILLS_2023"
+      ],
+      "rationale": "A full 60-second count is recommended, especially when rhythm is irregular.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "When a pulse rhythm is irregular or uncertain, counting for a full 60 seconds is recommended.",
+        "explanation": "A full 60-second count is best practice, especially when the rhythm is irregular. A shorter count may fail to represent an irregular pattern accurately."
+      }
+    },
+    {
+      "slug": "pulse-rhythm-ordering",
+      "item_type": "question",
+      "sort_order": 9,
+      "is_required": true,
+      "reference_keys": [
+        "OPENRN_NURSING_SKILLS_2023"
+      ],
+      "rationale": "A systematic sequence supports accurate pulse assessment and documentation.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "ordering",
+        "prompt": "Arrange the following actions in a safe sequence for a routine radial pulse assessment in an appropriate adult patient.",
+        "items": [
+          {
+            "id": "explain",
+            "text": "Explain the assessment and obtain cooperation"
+          },
+          {
+            "id": "position",
+            "text": "Position the patient comfortably and allow rest when clinically appropriate"
+          },
+          {
+            "id": "locate",
+            "text": "Locate the radial pulse with finger pads using gentle pressure"
+          },
+          {
+            "id": "count",
+            "text": "Count for a full 60 seconds and assess rhythm and force"
+          },
+          {
+            "id": "document",
+            "text": "Document the findings and relevant context"
+          }
+        ],
+        "explanation": "Explain the assessment, prepare the patient, locate the pulse gently, count and assess its characteristics, then document. The patient's condition may require an adapted sequence or immediate escalation."
+      }
+    },
+    {
+      "slug": "pulse-context-case-mcq",
+      "item_type": "question",
+      "sort_order": 10,
+      "is_required": true,
+      "reference_keys": [
+        "OPENRN_NURSING_SKILLS_2023"
+      ],
+      "rationale": "Activity and emotional or physical stress can affect pulse; findings should be interpreted against the patient's baseline and condition.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "A stable adult patient has just walked briskly back from the bathroom. The nurse obtains a pulse reading that differs from the patient's documented resting baseline. What is the best next step when clinically appropriate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Consider the recent activity, allow the patient to rest if safe, reassess and document the circumstances"
+          },
+          {
+            "id": "b",
+            "text": "Ignore the reading because activity always explains every change"
+          },
+          {
+            "id": "c",
+            "text": "Change the recorded value to match the previous baseline"
+          },
+          {
+            "id": "d",
+            "text": "Diagnose an arrhythmia from this single observation"
+          }
+        ],
+        "explanation": "Activity may influence pulse rate. When clinically appropriate and safe, reassess after rest, document the circumstances and compare with baseline. Do not dismiss concerning symptoms or make a diagnosis from one reading."
+      }
+    },
+    {
+      "slug": "pulse-rate-vs-heart-rate-matching",
+      "item_type": "question",
+      "sort_order": 11,
+      "is_required": true,
+      "reference_keys": [
+        "OPENRN_NURSING_SKILLS_2023"
+      ],
+      "rationale": "A palpable pulse and an auscultated heart rate are related measurements but describe different observations.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each term with the description that best defines it.",
+        "left_items": [
+          {
+            "id": "pulse",
+            "text": "Peripheral pulse rate"
+          },
+          {
+            "id": "heart",
+            "text": "Auscultated heart rate"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "palpable",
+            "text": "Number of palpable arterial pulsations counted per minute"
+          },
+          {
+            "id": "auscultated",
+            "text": "Number of heart beats heard per minute"
+          }
+        ],
+        "explanation": "A peripheral pulse is counted by palpating arterial pulsations. Heart rate is assessed by listening to cardiac beats. They may differ if some contractions do not produce a palpable peripheral pulse."
+      }
+    },
+    {
+      "slug": "temperature-pulse-documentation-case-multiselect",
+      "item_type": "question",
+      "sort_order": 12,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_FUNDAMENTALS_VITAL_SIGNS",
+        "OPENRN_NURSING_SKILLS_2023",
+        "CHPRBN_NATIONAL_STANDING_ORDERS_2024"
+      ],
+      "rationale": "Good documentation preserves measurement method, unit, site and clinical context for interpretation and continuity of care.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "A nurse records a temperature and radial pulse during a routine assessment. Which documentation elements are appropriate? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Temperature value and unit"
+          },
+          {
+            "id": "b",
+            "text": "Temperature route or site"
+          },
+          {
+            "id": "c",
+            "text": "Pulse rate and rhythm, with force when assessed"
+          },
+          {
+            "id": "d",
+            "text": "Date and time, plus relevant circumstances"
+          },
+          {
+            "id": "e",
+            "text": "An invented normal value if the device reading seems unexpected"
+          }
+        ],
+        "explanation": "Document the actual values, units, temperature route, pulse characteristics, date/time and relevant context according to facility policy. Never replace an unexpected reading with an assumed or invented value."
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "additional_review_required_if": [
+      "A reviewer identifies a high-risk interpretation, paediatric measurement recommendation or clinical escalation implication",
+      "Any normal range, fever threshold, treatment threshold or emergency response instruction is proposed for addition"
+    ],
+    "review_checks": [
+      "Confirm that every temperature route, device instruction and patient-selection statement is current and appropriate to Nigerian institutional practice.",
+      "Confirm that no universal temperature range, fever definition or route correction has been implied without a jurisdiction-appropriate source.",
+      "Verify pulse assessment technique, full 60-second count, rhythm/force terminology and age-appropriate site selection against current nursing standards and local policy.",
+      "Ensure the CHPRBN National Standing Orders are described only as a CHEW-specific national reference, not an NMCN nursing procedure standard.",
+      "Verify every question, distractor, explanation and private answer key independently.",
+      "Confirm the material distinguishes knowledge testing from observed practical competency assessment.",
+      "Check that any concerning clinical finding is directed to local escalation policy and is not managed by a game score or isolated numerical threshold."
+    ]
+  }
+}
