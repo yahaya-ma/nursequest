@@ -5,9 +5,9 @@
 ## Current inventory snapshot — 10 December 2026
 
 - Planned curriculum: 12 levels across four regions.
-- Draft packages present: 4 of 12 (Purpose of Patient Assessment; Temperature and Pulse; Principles of Infection Prevention; Hand Hygiene and Personal Protective Equipment).
-- Current learner-visible draft questions: 48 (10 + 12 + 11 + 15).
-- Current format distribution: 15 MCQ, 12 multiple-select, 9 true/false, 8 matching and 4 ordering.
+- Draft packages present: 5 of 12 (Purpose of Patient Assessment; Temperature and Pulse; Respiration, Blood Pressure and Oxygenation; Principles of Infection Prevention; Hand Hygiene and Personal Protective Equipment).
+- Current learner-visible draft questions: 60 (10 + 12 + 12 + 11 + 15).
+- Current format distribution: 19 MCQ, 16 multiple-select, 11 true/false, 9 matching and 5 ordering.
 - No calculation or image-identification questions are currently present in the packages.
 - No structured clinical case briefs are currently present.
 - All packages remain draft, not submitted for clinical review and not published. These counts describe repository content only; they do not represent clinically reviewed or approved material.
@@ -137,3 +137,26 @@ After completing this level, the learner should be able to:
 4. No normal ranges or escalation thresholds should be added without current jurisdiction-appropriate sources and explicit reviewer approval.
 5. Verify every question, distractor, explanation and private answer key independently.
 6. Practical measurement must be observed and assessed by a qualified clinical assessor; quiz performance is not proof of competence.
+
+
+## Third level: Respiration, Blood Pressure and Oxygenation — draft package added 10 December 2026
+
+- World: The Foundations Realm
+- Region: Vital Signs and Patient Assessment
+- Level: Respiration, Blood Pressure and Oxygenation
+- Draft package: `content/drafts/foundations-realm/vital-signs-patient-assessment/level-03-respiration-blood-pressure-oxygenation.json`
+- Content: one introductory lesson and twelve required questions.
+- Formats represented: MCQ, multiple-select, true/false, matching and ordering.
+- Scope: respiratory rate, rhythm, depth and work of breathing; recognition of deterioration; blood pressure cuff selection and positioning; manual measurement concepts; pulse oximetry principles, limitations and signal quality.
+- Explicit exclusions: no universal Nigerian normal ranges, escalation thresholds, oxygen targets, diagnosis or treatment directions. Use current local policy and the patient's prescribed monitoring plan.
+- References: OpenStax Fundamentals of Nursing section 7.2 (2023); Open RN Nursing Skills chapter 10 (2021). Both are general educational references, not Nigerian national regulation.
+- Draft only; not submitted for clinical review and not published.
+
+### Clinical review notes
+
+1. Verify respiratory assessment, distress cues and escalation language against current Nigerian institutional guidance.
+2. Verify blood pressure cuff sizing, positioning, contraindications and manual measurement technique against current standards.
+3. Verify pulse oximetry limitations and ensure the lesson does not imply SpO2 measures ventilation or rules out deterioration.
+4. Do not add universal numerical thresholds or oxygen targets without current jurisdiction-appropriate sources and qualified reviewer approval.
+5. Verify every question, distractor, explanation and private answer key independently.
+6. Practical respiratory, blood pressure and oxygenation assessment must be observed and assessed by a qualified clinical assessor.
