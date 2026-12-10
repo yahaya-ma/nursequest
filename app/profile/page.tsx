@@ -11,12 +11,17 @@ const pathways = [
   ["experienced_nurse", "Experienced Nurse"],
 ] as const;
 
+function pathwayLabel(value: string | null) {
+  return pathways.find(([key]) => key === value)?.[1] ?? "Not set";
+}
+
 export default async function ProfilePage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; saved?: string }>;
+  searchParams: Promise<{ error?: string; saved?: string; edit?: string }>;
 }) {
-  const { error, saved } = await searchParams;
+  const { error, saved, edit } = await searchParams;
+  const isEditing = edit === "1" || Boolean(error);
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
@@ -41,24 +46,42 @@ export default async function ProfilePage({
       </header>
       <section className="profile-panel">
         <p className="eyebrow">YOUR ACCOUNT</p>
-        <h1>Profile settings</h1>
-        <p className="muted">Keep your learning pathway and display name up to date.</p>
+        <h1>Profile</h1>
+        <p className="muted">Your personal learning details.</p>
         {saved ? <p className="form-success" role="status">Your profile has been updated.</p> : null}
         {error ? <p className="form-error" role="alert">{error}</p> : null}
-        <form action={updateProfile} className="profile-form">
-          <label htmlFor="displayName">Display name</label>
-          <input id="displayName" name="displayName" minLength={2} maxLength={80} defaultValue={profile.display_name ?? ""} required />
-          <fieldset>
-            <legend>Learning pathway</legend>
-            {pathways.map(([value, label]) => (
-              <label className="profile-pathway" key={value}>
-                <input type="radio" name="pathway" value={value} defaultChecked={profile.pathway === value} required />
-                <span>{label}</span>
-              </label>
-            ))}
-          </fieldset>
-          <button className="primary-button" type="submit">Save changes</button>
-        </form>
+
+        {isEditing ? (
+          <form action={updateProfile} className="profile-form">
+            <label htmlFor="displayName">Name</label>
+            <input id="displayName" name="displayName" minLength={2} maxLength={80} defaultValue={profile.display_name ?? ""} required />
+            <fieldset>
+              <legend>Learning pathway</legend>
+              {pathways.map(([value, label]) => (
+                <label className="profile-pathway" key={value}>
+                  <input type="radio" name="pathway" value={value} defaultChecked={profile.pathway === value} required />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </fieldset>
+            <div className="profile-actions">
+              <button className="primary-button" type="submit">Save changes</button>
+              <Link className="profile-cancel" href="/profile">Cancel</Link>
+            </div>
+          </form>
+        ) : (
+          <div className="profile-details">
+            <div className="profile-detail">
+              <span className="profile-detail-label">Name</span>
+              <p>{profile.display_name || "Name not set"}</p>
+            </div>
+            <div className="profile-detail">
+              <span className="profile-detail-label">Learning pathway</span>
+              <p>{pathwayLabel(profile.pathway)}</p>
+            </div>
+            <Link className="primary-button profile-edit-button" href="/profile?edit=1">Edit profile</Link>
+          </div>
+        )}
         <p className="legal-note">Your selected pathway guides educational content. It does not establish professional registration or clinical competence.</p>
       </section>
     </main>
