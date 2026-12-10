@@ -7,7 +7,7 @@
 - Planned curriculum: 12 levels across four regions.
 - Draft packages present: 5 of 12 (Purpose of Patient Assessment; Temperature and Pulse; Respiration, Blood Pressure and Oxygenation; Principles of Infection Prevention; Hand Hygiene and Personal Protective Equipment).
 - Current learner-visible draft questions: 60 (10 + 12 + 12 + 11 + 15).
-- Current format distribution: 17 MCQ, 15 multiple-select, 10 true/false, 9 matching and 5 ordering.
+- Current format distribution: 19 MCQ, 16 multiple-select, 11 true/false, 9 matching and 5 ordering.
 - No calculation or image-identification questions are currently present in the packages.
 - No structured clinical case briefs are currently present.
 - All packages remain draft, not submitted for clinical review and not published. These counts describe repository content only; they do not represent clinically reviewed or approved material.
