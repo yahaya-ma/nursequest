@@ -1,0 +1,94 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "basic-nursing-procedures",
+  "case_slug": "case-05-identity-discrepancy",
+  "title": "Two Records, One Patient",
+  "jurisdiction": "Nigeria",
+  "references": [
+    {
+      "key": "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+      "title": "National Patient Safety and Care Quality Policy and Implementation Strategy",
+      "issuing_organization": "Federal Ministry of Health and Social Welfare, Nigeria",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://health.gov.ng/hospital-services-policy/",
+      "publication_date": "2024",
+      "accessed_on": "2026-12-10"
+    }
+  ],
+  "case_brief": {
+    "item_type": "clinical_case",
+    "slug": "case-05-identity-discrepancy",
+    "title": "Two Records, One Patient",
+    "content_json": {
+      "schema_version": 1,
+      "title": "Two Records, One Patient",
+      "case_summary": "A fictional patient gives a different identifier from the one shown on the wristband and specimen request before a planned collection.",
+      "patient_context": "Fictional adult outpatient; no real identifiers are used.",
+      "presenting_concern": "Conflicting patient identity information before a specimen collection.",
+      "history": [
+        "The patient is alert and able to communicate.",
+        "The request and wristband do not match."
+      ],
+      "assessment_findings": [
+        {
+          "label": "Patient statement",
+          "value": "Identifier differs from the request"
+        },
+        {
+          "label": "Wristband",
+          "value": "Does not match the specimen request"
+        }
+      ],
+      "case_safety_note": "Educational simulation only; apply local approved identifiers and policy."
+    }
+  },
+  "decision_points": [
+    {
+      "item_type": "question",
+      "slug": "case-05-identity-discrepancy-decision-01",
+      "is_required": true,
+      "reference_keys": [
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024"
+      ],
+      "rationale": "A mismatch requires a pause and resolution through the approved identity process. Never guess or collect under conflicting identity information.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "What should the nurse do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop and resolve identity using the approved facility process before collection"
+          },
+          {
+            "id": "b",
+            "text": "Choose the identifier that appears most familiar"
+          },
+          {
+            "id": "c",
+            "text": "Use the bed or room number"
+          },
+          {
+            "id": "d",
+            "text": "Collect now and correct the labels later"
+          }
+        ],
+        "explanation": "A mismatch requires a pause and resolution through the approved identity process. Never guess or collect under conflicting identity information."
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "review_checks": [
+      "Confirm the scenario is fictional/composite and contains no patient-identifying details.",
+      "Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.",
+      "Confirm the action is within nursing scope and follows facility escalation policy.",
+      "Check that the case brief remains context only and each decision point is stored as a separate required question item.",
+      "Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included."
+    ]
+  }
+}
