@@ -542,3 +542,13 @@
 ## 2026-12-10
 - Merged the Level 1 staff-only draft preview (PR #66).
 - Added a draft bulk question importer proposal (migration 019, staff UI and protected server action); pending CI, review and deployment.
+
+
+## 2026-12-11 — Production migration 019 applied and verified
+
+- After explicit owner approval, applied `019_secure_bulk_question_import.sql` to the NurseQuest production Supabase project `siuwpuftfvvsiwsyqzaf` using `supabase db push --remote`.
+- The remote dry run immediately before application showed exactly one pending migration: 019.
+- Verified after application with `supabase migration list --remote`: local and remote migration versions 001–019 match; no pending migrations remain.
+- The migration installs the transactional, role-checked bulk question RPC and reuses the existing version creation/private answer-key workflow. Imported content remains draft.
+- This verifies schema migration only. The production RPC/UI workflow, staff-role access, real data import, private key isolation and reviewer/publishing process still require controlled testing. No questions were imported and no clinical content was approved or published in this checkpoint.
+- No Docker/Podman installation, paid services, plan changes or budget changes were required. Budget remains $0 / ₦0.
