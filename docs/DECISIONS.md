@@ -169,3 +169,12 @@
 **Boundary:** The Level 1 staff preview is an interaction-only editorial surface. Private keys must be entered through the protected workbench and must never be committed to the public repository or returned to learner routes. AI-generated key proposals remain drafts and cannot count as clinical approval.
 
 **Status:** Existing workflow verified at source level and in CI run #220's disposable PostgreSQL suite. Live Supabase staff workflow and API/RLS behavior still require controlled verification; no key records or reviewer decisions were created in this checkpoint.
+
+
+## 2026-12-10 — Preserve the workbench as the authoring path
+
+**Decision:** Use the existing staff workbench to create Level 1 quest, items, references and versioned content. Do not create a parallel package-import pipeline until actual live-data inspection demonstrates that the existing workbench is insufficient. This avoids a second content lifecycle and avoids non-atomic bulk writes.
+
+**Answer-key policy:** Store answer keys only in the protected database table through the server-side version-creation RPC. Use exact-match scoring already implemented for the supported formats. Candidate keys remain unapproved until independently checked against current authoritative references by a qualified reviewer.
+
+**Status:** Workbench source and CI test coverage inspected; no live content records or reviewer actions were created.
