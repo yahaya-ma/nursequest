@@ -537,3 +537,10 @@
 - Confirmed question answer-key validation is format-specific and grading is exact-match for multiple-select, matching and ordering; MCQ and true/false are also strict single-answer checks. Calculation tolerance is separately controlled.
 - No new import or grading code was added because the existing workflow already supports these operations and the current preview remains intentionally separate.
 - CI run #221 passed all verification jobs. Live user-role and data-entry actions have not been exercised in this session.
+
+
+## 2026-12-10
+- Added a protected, atomic bulk question import path to the staff workbench (PR #67, draft).
+- Added migration 019 with a role-checked RPC that creates question items and versions in one transaction, reusing private answer-key storage.
+- Added a server action that resolves registered Level 1 reference IDs and a staff UI form for a single JSON bundle import.
+- The feature remains unmerged and un-deployed pending CI and review.
