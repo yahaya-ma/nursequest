@@ -160,3 +160,12 @@
 **Administrator sequence:** The first administrator is bootstrapped only after all fifteen migrations have been applied and verified. Clinical reviewer/publisher roles are then granted only to appropriately qualified people. AI and CI cannot assign qualifications, approve content or publish clinical content.
 
 **Status:** Runbook reconciliation is documentation-only and pending PR CI. No live migration or role assignment has occurred.
+
+
+## 2026-12-10 — Reuse the existing clinical content governance pipeline
+
+**Decision:** Do not add a second answer-key schema, evaluator, or review workflow for the Level 1 preview. The existing `question_answer_keys` table, trusted server-side evaluators, version-creation RPC, reviewer packet, author/reviewer separation, risk-based approval counts and publisher gates remain the canonical implementation.
+
+**Boundary:** The Level 1 staff preview is an interaction-only editorial surface. Private keys must be entered through the protected workbench and must never be committed to the public repository or returned to learner routes. AI-generated key proposals remain drafts and cannot count as clinical approval.
+
+**Status:** Existing workflow verified at source level and in CI run #220's disposable PostgreSQL suite. Live Supabase staff workflow and API/RLS behavior still require controlled verification; no key records or reviewer decisions were created in this checkpoint.
