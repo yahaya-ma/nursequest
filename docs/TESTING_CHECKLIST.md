@@ -86,3 +86,13 @@
 - [x] Latest main commit `86142d91e6ecd66db4d1595971f2740ddbf2c05b` passed GitHub Actions CI run #175.
 - [x] Vercel Production deployment `dpl_CZoybY5EdRM57Z8iBrB2xBnQT5Gv` reached `READY` and carries the stable production alias.
 - [ ] This does not replace signed-out browser visual review, live Auth/RLS tests, Android install/offline tests, clinical review or pilot acceptance.
+
+
+## Database backup and migration checkpoint — 2026-12-10
+- [x] Create a full Docker-free PostgreSQL custom-format export before migrations 016–017.
+- [x] Confirm the archive can be read by `pg_restore --list` (739 archive-list lines).
+- [ ] Test restoring the archive into a separate disposable database; archive listing alone is not a restore test.
+- [ ] Store a second secure copy of the backup.
+- [ ] Confirm direct read-only `psql` authentication using the newly reset NurseQuest database password.
+- [ ] Run and inspect the explicit custom-pooler migration dry run; the latest attempt failed authentication (SQLSTATE 28P01).
+- [ ] Obtain explicit owner approval before applying migrations 016–017 to production.
