@@ -466,3 +466,11 @@
 - Confirmed Vercel Production deployment `dpl_CZoybY5EdRM57Z8iBrB2xBnQT5Gv` reached `READY` for the same commit and the stable alias is `https://nursequest-yahaya-ma.vercel.app`.
 - Updated release-readiness records to distinguish completed repository/deployment checks from outstanding live database, RLS, clinical review, browser/device and pilot gates.
 - No application code, live database, clinical publication, access roles, paid services or budget changes were made.
+
+
+## 2026-12-10 — Production checkpoint and database export
+
+- Merged PR #52 and fast-forwarded the user's local `main` to `ca1dbe1e4545b16ad9475580d8d50eb67b83978f`; local working tree was clean.
+- Created a full PostgreSQL custom-format export (535,743 bytes) using installed PostgreSQL 18.7 tools without Docker. `pg_restore --list` successfully read 739 archive-list lines. A restore test and second secure copy remain outstanding.
+- Confirmed migrations 016–017 remain unapplied. The explicit NurseQuest pooler dry run reached the correct host but failed password authentication (SQLSTATE 28P01), including after a database password reset. Direct `psql` authentication with the new password remains unverified.
+- No production schema changes, staff-role grants, clinical publication, paid services or budget changes were made.
