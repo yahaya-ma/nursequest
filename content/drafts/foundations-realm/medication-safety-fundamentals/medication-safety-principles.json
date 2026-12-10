@@ -129,7 +129,10 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_MED"
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NAFDAC_GPV_2021",
+        "NMCN_CODE"
       ],
       "rationale": "Medication-related harm can arise at multiple points across the medication-use system and requires system-level safeguards.",
       "content_json": {
@@ -162,7 +165,10 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_HIGH"
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NAFDAC_GPV_2021",
+        "NMCN_CODE"
       ],
       "rationale": "WHO describes medication risks as involving medicines, people and system/work-environment factors.",
       "content_json": {
@@ -199,7 +205,10 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NAFDAC"
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NAFDAC_GPV_2021",
+        "NMCN_CODE"
       ],
       "rationale": "Errors and suspected adverse reactions should be managed, documented and reported through facility and applicable pharmacovigilance pathways.",
       "content_json": {
@@ -214,7 +223,10 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_MED"
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NAFDAC_GPV_2021",
+        "NMCN_CODE"
       ],
       "rationale": "These are complementary safety practices across the medication-use process.",
       "content_json": {
@@ -265,7 +277,10 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NMCN"
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NAFDAC_GPV_2021",
+        "NMCN_CODE"
       ],
       "rationale": "An unclear or conflicting order must be resolved before proceeding. Never guess or alter a prescription independently.",
       "content_json": {
