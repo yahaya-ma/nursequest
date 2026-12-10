@@ -1,0 +1,298 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "medication-safety-fundamentals",
+  "level_slug": "dosage-calculation-foundations",
+  "level_title": "Dosage Calculation Foundations",
+  "audience": [
+    "Nursing Students",
+    "Intern Nurses",
+    "Newly Qualified Nurses",
+    "Experienced Nurses"
+  ],
+  "jurisdiction": "Nigeria",
+  "content_scope": "A safety-first introduction to structured medication calculation thinking, units, concentration, dimensional consistency, independent verification and stop rules. No real drug dose, patient-specific calculation, dose range or administration instruction is included in this draft.",
+  "clinical_safety_note": "High-risk draft. No clinical medication calculations are included. This is not a substitute for supervised calculation teaching, local calculation policy or independent verification. Two qualified reviewers are mandatory before any calculation items or publication.",
+  "references": [
+    {
+      "key": "WHO_MEDICATION_WITHOUT_HARM_2024",
+      "title": "Medication without harm: Policy brief",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.who.int/publications/i/item/9789240062764/",
+      "publication_date": "2024-03-07",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "medication safety systems",
+        "high-risk situations",
+        "polypharmacy",
+        "transitions of care"
+      ],
+      "localisation_caution": "International policy resource; not a Nigerian prescribing or administration protocol."
+    },
+    {
+      "key": "WHO_HIGH_RISK_MED_2019",
+      "title": "Medication safety in high-risk situations",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.who.int/publications/i/item/medication-safety-in-high-risk-situations",
+      "publication_date": "2019-06-05",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "high-alert medication risks",
+        "human and system factors",
+        "risk reduction"
+      ],
+      "localisation_caution": "International resource; local high-alert lists and safeguards must be verified."
+    },
+    {
+      "key": "NMCN_CODE",
+      "title": "Code of Professional Conduct for Nurses and Midwives in Nigeria",
+      "issuing_organization": "Nursing and Midwifery Council of Nigeria",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://www.nmcn.gov.ng/codec.html",
+      "publication_date": "Current web edition; date to verify",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "professional accountability",
+        "documentation",
+        "confidentiality",
+        "patient dignity"
+      ],
+      "localisation_caution": "Reviewer must verify that this remains the current official Code and the exact wording used."
+    }
+  ],
+  "lesson": {
+    "slug": "dosage-calculation-foundations-lesson",
+    "item_type": "lesson",
+    "title": "Dosage Calculation Foundations",
+    "rationale": "A safety-first introduction to structured medication calculation thinking, units, concentration, dimensional consistency, independent verification and stop rules. No real drug dose, patient-specific calculation, dose range or administration instruction is included in this draft.",
+    "reference_keys": [
+      "WHO_MEDICATION_WITHOUT_HARM_2024",
+      "WHO_HIGH_RISK_MED_2019",
+      "NMCN_CODE"
+    ],
+    "content_json": {
+      "schema_version": 1,
+      "title": "Dosage Calculation Foundations",
+      "body": "A safety-first introduction to structured medication calculation thinking, units, concentration, dimensional consistency, independent verification and stop rules. No real drug dose, patient-specific calculation, dose range or administration instruction is included in this draft.",
+      "sections": [
+        {
+          "heading": "Why calculation safety matters",
+          "body": "A calculation is only one part of medication safety. A mathematically correct result can still be unsafe if the order, patient, product, concentration, route or units are wrong."
+        },
+        {
+          "heading": "Read before calculating",
+          "body": "Identify the exact prescribed quantity, product concentration, dosage form and required unit. If any part is missing, ambiguous or inconsistent, stop and seek clarification."
+        },
+        {
+          "heading": "Units and dimensional consistency",
+          "body": "Write units at every step and check that they cancel or combine as intended. Do not mix mass, volume, concentration or time units without a validated conversion."
+        },
+        {
+          "heading": "Independent verification",
+          "body": "Use an approved calculator or institutional tool where required. High-risk calculations must receive the independent verification required by policy and the two-reviewer content governance rule."
+        },
+        {
+          "heading": "Reasonableness and uncertainty",
+          "body": "Check whether the result is consistent with the order, product label and approved reference. A calculator does not validate clinical appropriateness."
+        },
+        {
+          "heading": "Stop rules",
+          "body": "Never guess, round without an approved rule, use an unverified conversion or proceed when the order or product is unclear. Escalate uncertainty to the authorised clinician or pharmacist."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "slug": "calc-not-enough",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_HIGH"
+      ],
+      "rationale": "Calculation is only one component of medication safety; the order and product details and patient context must also be correct.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "Why does a mathematically correct medication calculation not automatically prove that an administration is safe?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The order, patient, product, concentration, route and units must also be verified"
+          },
+          {
+            "id": "b",
+            "text": "A calculator always makes results unsafe"
+          },
+          {
+            "id": "c",
+            "text": "Arithmetic is unrelated to medication safety"
+          },
+          {
+            "id": "d",
+            "text": "The result can be used without checking the prescription"
+          }
+        ],
+        "explanation": "Calculation is only one component of medication safety; the order and product details and patient context must also be correct."
+      }
+    },
+    {
+      "slug": "calc-before",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MED"
+      ],
+      "rationale": "A calculation must not proceed with guessed or missing prescription/product information.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which information must be clear before a medication calculation is attempted? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The authorised prescribed quantity"
+          },
+          {
+            "id": "b",
+            "text": "The product concentration or strength as supplied"
+          },
+          {
+            "id": "c",
+            "text": "The required unit"
+          },
+          {
+            "id": "d",
+            "text": "The intended patient and relevant order context"
+          },
+          {
+            "id": "e",
+            "text": "A guessed value for any missing field"
+          }
+        ],
+        "explanation": "A calculation must not proceed with guessed or missing prescription/product information."
+      }
+    },
+    {
+      "slug": "calc-units",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MED"
+      ],
+      "rationale": "Tracking units makes mismatched or incorrectly converted quantities easier to identify.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "Writing units throughout a calculation helps detect dimensional errors.",
+        "explanation": "Tracking units makes mismatched or incorrectly converted quantities easier to identify."
+      }
+    },
+    {
+      "slug": "calc-safety",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_HIGH"
+      ],
+      "rationale": "Calculation safety depends on unit consistency, product verification, independent checking and stopping when uncertain.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each calculation safety check with its purpose.",
+        "explanation": "Calculation safety depends on unit consistency, product verification, independent checking and stopping when uncertain.",
+        "left_items": [
+          {
+            "id": "l1",
+            "text": "Unit tracking"
+          },
+          {
+            "id": "l2",
+            "text": "Independent verification"
+          },
+          {
+            "id": "l3",
+            "text": "Product check"
+          },
+          {
+            "id": "l4",
+            "text": "Stop rule"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "r1",
+            "text": "Detect incompatible or incorrectly combined units"
+          },
+          {
+            "id": "r2",
+            "text": "Provide a separate check when required by policy"
+          },
+          {
+            "id": "r3",
+            "text": "Confirm the supplied concentration/strength matches the authorised order"
+          },
+          {
+            "id": "r4",
+            "text": "Prevent guessing when information is missing or inconsistent"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "calc-safe-workflow",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MED"
+      ],
+      "rationale": "A safe workflow verifies the order and product before calculation and includes unit checks, reasonableness and independent verification.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "ordering",
+        "prompt": "Arrange the high-level medication calculation safety workflow.",
+        "explanation": "A safe workflow verifies the order and product before calculation and includes unit checks, reasonableness and independent verification.",
+        "items": [
+          {
+            "id": "s1",
+            "text": "Verify the authorised order and patient context"
+          },
+          {
+            "id": "s2",
+            "text": "Confirm the exact product and supplied concentration"
+          },
+          {
+            "id": "s3",
+            "text": "Set out the quantities and units using an approved method"
+          },
+          {
+            "id": "s4",
+            "text": "Check dimensional consistency and reasonableness"
+          },
+          {
+            "id": "s5",
+            "text": "Obtain required independent verification and clarify any uncertainty"
+          }
+        ]
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 2,
+    "additional_review_required_if": [
+      "Any medication dose, calculation, route-specific direction, high-alert medication example or high/critical-risk statement is introduced or changed."
+    ],
+    "review_checks": [
+      "Two distinct qualified clinical reviewers with medication-calculation competence must review the entire level and all keys.",
+      "No real drug, patient, dose, dose range, infusion rate or clinical administration calculation may be added without separately approved source material and verification.",
+      "Verify terminology, unit conventions and institutional calculation policy for the intended Nigerian setting.",
+      "Test every numeric item independently using a second method before adding any numerical examples.",
+      "Confirm stop rules and independent-check requirements match current local policy."
+    ]
+  }
+}
