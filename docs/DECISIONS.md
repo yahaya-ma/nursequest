@@ -185,3 +185,12 @@
 - **Security:** Authenticated role-checked action, transactional RPC, private answer keys via existing version creation, duplicate rejection and draft-only status.
 - **Rejected:** Public repository answer-key seed files and client-side direct writes to protected tables.
 - **Status:** Implemented on a main-based branch; pending CI and deployment.
+
+
+## 2026-12-11 — Apply secure bulk question importer migration
+
+**Decision:** Apply migration 019 to the NurseQuest production Supabase project only after confirming the linked project reference, reconciling local/remote migration history, reviewing the migration, completing a remote dry run and obtaining explicit owner approval.
+
+**Result:** Migration 019 was applied successfully to project `siuwpuftfvvsiwsyqzaf`. A post-apply remote migration listing confirms local and remote versions 001–019 match.
+
+**Boundary:** The migration installs a role-checked transactional RPC; it does not grant staff roles, import question records, approve answer keys, create reviewer decisions or publish clinical content. Production RPC/UI behavior and API/RLS isolation remain separate verification tasks.
