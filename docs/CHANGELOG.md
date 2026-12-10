@@ -486,3 +486,10 @@
 - Updated the Foundations content map. Everything remains draft, not submitted for clinical review and unpublished.
 - PR #59 merged after GitHub Actions CI and Vercel check passed. Merge commit: `d4ff76a5974b34f9e4dd26b2d60770e599ea84fd`.
 - No live database changes, role grants, clinical approvals, publication, paid services or budget changes.
+
+
+## 2026-12-10 — Clinical case draft validation support
+
+- The first PR #60 CI attempt correctly exposed that the existing draft validator treated structured clinical case bundles as level packages.
+- Extended `scripts/validate-content-drafts.mjs` to validate case briefs and their separate required decision-point questions, reference integrity, publication state, private answer/scoring separation and two-reviewer requirements for medication-related cases.
+- The initial CI failure was not ignored; the validator was corrected and the PR must pass a fresh CI run before merge.
