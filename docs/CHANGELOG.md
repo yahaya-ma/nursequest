@@ -466,3 +466,12 @@
 - Confirmed Vercel Production deployment `dpl_CZoybY5EdRM57Z8iBrB2xBnQT5Gv` reached `READY` for the same commit and the stable alias is `https://nursequest-yahaya-ma.vercel.app`.
 - Updated release-readiness records to distinguish completed repository/deployment checks from outstanding live database, RLS, clinical review, browser/device and pilot gates.
 - No application code, live database, clinical publication, access roles, paid services or budget changes were made.
+
+
+## 2026-12-10 — Respiration, blood pressure and oxygenation draft
+
+- Added the third Vital Signs and Patient Assessment level as a draft package: one lesson and twelve learner-visible questions across five formats.
+- Scope covers respiratory assessment and deterioration cues, blood pressure measurement fundamentals, and pulse oximetry principles and limitations.
+- Added explicit exclusions for universal thresholds, oxygen targets, diagnosis and treatment directions pending current local guidance and qualified clinical review.
+- Updated the Foundations content map. The five current packages contain 60 draft questions across five formats; none are clinically reviewed or published.
+- Automated CI and draft-contract validation are pending. No live database, published content, or budget changes.
