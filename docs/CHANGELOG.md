@@ -511,3 +511,12 @@
 - PR #62 CI run #48559696754 passed, including all repository validators, production build, dependency audit and disposable PostgreSQL migration/security tests.
 - Production deployment for the content milestone commit `b5f786e346d43aafdbed51867d0d03211eab6c9e` reached READY. A subsequent documentation-only main deployment is queued; no new application feature or clinical content publication was introduced.
 - Live Supabase verification, qualified clinical review, real desktop/Android testing and the 20–30-person pilot remain outstanding.
+
+
+## 2026-12-10 — Live Supabase migrations 016–017 applied
+
+- After the owner confirmed the target NurseQuest production project and explicitly approved the operation, applied `016_image_identification_evaluator.sql` and `017_boss_battle_completion.sql` to project `siuwpuftfvvsiwsyqzaf`.
+- The Supabase CLI completed the push without reporting an SQL error.
+- Verified with `supabase migration list --remote`: local and remote migration versions 001–017 match; no pending migrations remain.
+- This records migration application only. Live Auth signup/login, profile creation, API-level cross-user RLS isolation, image evaluator behavior and boss-battle behavior still require production smoke tests.
+- No staff roles were granted and no clinical content was published. Budget remains $0 / ₦0.
