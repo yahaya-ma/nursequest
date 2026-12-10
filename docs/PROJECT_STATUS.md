@@ -192,3 +192,16 @@ Create and verify a recoverable Docker-free export of the live Supabase database
 3. **Outstanding:** Verify the new image-identification evaluator and boss-battle completion behavior using appropriately published test fixtures; do not publish draft clinical content merely to facilitate testing.
 4. **Outstanding:** Continue desktop/mobile browser and real Android PWA testing, independent clinical review, and pilot-readiness gates.
 5. **Release status:** Not approved for public launch. Migration completion alone does not satisfy security, clinical, UX or pilot release gates.
+
+
+## 2026-12-10 — Level 1 staff interaction preview checkpoint
+
+- PR #66 adds a staff-only preview route for the canonical Purpose of Patient Assessment Level 1 draft package. It renders the lesson and ten questions across MCQ, multiple-select, matching, true/false and ordering.
+- The preview interactions are temporary UI state only. It does not grade answers, persist reviewer notes, create learner sessions, award XP, or publish content.
+- The owner manually tested MCQ, multiple-select, matching, true/false and ordering interactions and reported that they work as expected.
+- GitHub Actions CI run #220 on head commit `bd1639d761bd6cd3f26637498cfd0a51e4621cdf` passed both jobs: TypeScript/lint/content and PWA validators/production build/dependency audit; and disposable PostgreSQL migration/RLS/protected-answer-key/submission/reward tests. Vercel status check reported success.
+- Existing private answer-key storage, server-side evaluators, role-checked version creation, independent clinical review, reviewer packet and publication gates were inspected in migrations 002, 009, 014 and the staff workbench. Do not create a duplicate answer-key or grading system.
+- PR #66 remains open, draft and unmerged. The preview has not been merged or deployed to production.
+- No private answer keys were added to the public repository. No live Supabase data was created or changed, no staff roles were granted, and no clinical content was approved or published.
+- Outstanding: populate the canonical Level 1 package through the protected staff workbench when the required content records and qualified staff identities are available; independently verify every answer key, rationale, reference and jurisdictional statement; complete live API/RLS tests and browser/device QA.
+- Budget remains $0 / ₦0.
