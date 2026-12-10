@@ -1,0 +1,94 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "infection-prevention-control",
+  "case_slug": "case-03-contaminated-key-part",
+  "title": "A Break in Aseptic Practice",
+  "jurisdiction": "Nigeria",
+  "references": [
+    {
+      "key": "NIGERIA_NCDC_IPC_2021",
+      "title": "The Nigerian Manual of Infection Prevention and Control",
+      "issuing_organization": "Federal Ministry of Health and Nigeria Centre for Disease Control",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://ncdc.gov.ng/themes/common/docs/protocols/296_1649340294.pdf",
+      "publication_date": "2021-09",
+      "accessed_on": "2026-12-10"
+    }
+  ],
+  "case_brief": {
+    "item_type": "clinical_case",
+    "slug": "case-03-contaminated-key-part",
+    "title": "A Break in Aseptic Practice",
+    "content_json": {
+      "schema_version": 1,
+      "title": "A Break in Aseptic Practice",
+      "case_summary": "During a fictional supervised care activity, a learner notices that a key part of equipment may have contacted a non-sterile surface before use.",
+      "patient_context": "Fictional adult care scenario in a clinical skills environment.",
+      "presenting_concern": "Possible contamination of a key part before patient contact.",
+      "history": [
+        "The learner is working under a qualified supervisor.",
+        "The equipment has not yet been used on the patient."
+      ],
+      "assessment_findings": [
+        {
+          "label": "Equipment",
+          "value": "Potential contact between a key part and a non-sterile surface"
+        },
+        {
+          "label": "Patient contact",
+          "value": "Not yet occurred"
+        }
+      ],
+      "case_safety_note": "Educational simulation only; not an aseptic procedure checklist."
+    }
+  },
+  "decision_points": [
+    {
+      "item_type": "question",
+      "slug": "case-03-contaminated-key-part-decision-01",
+      "is_required": true,
+      "reference_keys": [
+        "NIGERIA_NCDC_IPC_2021"
+      ],
+      "rationale": "Suspected contamination requires stopping and replacing or reprocessing equipment according to the approved policy. Do not improvise a decontamination method.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "What is the safest response?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop and replace or reprocess the item according to policy before proceeding"
+          },
+          {
+            "id": "b",
+            "text": "Continue because the contact was brief"
+          },
+          {
+            "id": "c",
+            "text": "Wipe the key part with any available cloth"
+          },
+          {
+            "id": "d",
+            "text": "Hide the incident to avoid delaying the activity"
+          }
+        ],
+        "explanation": "Suspected contamination requires stopping and replacing or reprocessing equipment according to the approved policy. Do not improvise a decontamination method."
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "review_checks": [
+      "Confirm the scenario is fictional/composite and contains no patient-identifying details.",
+      "Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.",
+      "Confirm the action is within nursing scope and follows facility escalation policy.",
+      "Check that the case brief remains context only and each decision point is stored as a separate required question item.",
+      "Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included."
+    ]
+  }
+}
