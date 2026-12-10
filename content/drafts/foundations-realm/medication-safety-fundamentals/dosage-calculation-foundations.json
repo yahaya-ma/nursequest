@@ -113,7 +113,9 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_HIGH"
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NMCN_CODE"
       ],
       "rationale": "Calculation is only one component of medication safety; the order and product details and patient context must also be correct.",
       "content_json": {
@@ -146,7 +148,9 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_MED"
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NMCN_CODE"
       ],
       "rationale": "A calculation must not proceed with guessed or missing prescription/product information.",
       "content_json": {
@@ -183,7 +187,9 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_MED"
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NMCN_CODE"
       ],
       "rationale": "Tracking units makes mismatched or incorrectly converted quantities easier to identify.",
       "content_json": {
@@ -198,7 +204,9 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_HIGH"
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NMCN_CODE"
       ],
       "rationale": "Calculation safety depends on unit consistency, product verification, independent checking and stopping when uncertain.",
       "content_json": {
@@ -249,7 +257,9 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_MED"
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NMCN_CODE"
       ],
       "rationale": "A safe workflow verifies the order and product before calculation and includes unit checks, reasonableness and independent verification.",
       "content_json": {
