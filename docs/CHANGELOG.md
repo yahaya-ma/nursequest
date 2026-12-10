@@ -537,3 +537,8 @@
 - Confirmed question answer-key validation is format-specific and grading is exact-match for multiple-select, matching and ordering; MCQ and true/false are also strict single-answer checks. Calculation tolerance is separately controlled.
 - No new import or grading code was added because the existing workflow already supports these operations and the current preview remains intentionally separate.
 - CI run #221 passed all verification jobs. Live user-role and data-entry actions have not been exercised in this session.
+
+
+## 2026-12-10
+- Merged the Level 1 staff-only draft preview (PR #66).
+- Added a draft bulk question importer proposal (migration 019, staff UI and protected server action); pending CI, review and deployment.
