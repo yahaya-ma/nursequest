@@ -223,3 +223,24 @@ Create and verify a recoverable Docker-free export of the live Supabase database
 - CI passed on the previous stacked PR head, and Vercel preview reached READY. This new main-based branch is awaiting its own CI and preview verification.
 - No migration 019 has been applied to live Supabase and no question records or private answer keys have been bulk inserted.
 - Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Production migration 019 verified
+
+- The owner explicitly approved applying migration 019 to the NurseQuest production project `siuwpuftfvvsiwsyqzaf`.
+- The owner-run command `npx.cmd supabase db push --remote` completed successfully and reported applying `019_secure_bulk_question_import.sql`.
+- A subsequent `npx.cmd supabase migration list --remote` confirmed local and remote migration versions 001–019 match. No pending migrations are listed.
+- The immediately preceding remote dry run identified exactly one pending migration: 019. No unexpected migrations were included.
+- Migration 019 installs the transactional, authenticated `content_editor`-role-checked bulk question RPC. It accepts 1–30 records, requires existing non-duplicated clinical references and a draft quest/draft level, rejects duplicate slugs/sort orders, and creates versioned draft content through the existing protected answer-key workflow.
+- Migration application is verified; production execution of the RPC and the staff importer UI is not yet verified. No question bundles, private answer keys, staff-role grants, reviewer decisions or clinical publications were created as part of this migration checkpoint.
+- CI previously passed the migration/security suite against disposable PostgreSQL. That is not a substitute for controlled production API/RLS and staff-workflow tests.
+- The CLI's local `status` command could not inspect local containers because Docker/Podman is not installed. This did not block remote migration listing, remote dry-run or the approved remote migration push. No Docker installation or paid service was required.
+- Budget remains $0 / ₦0.
+
+### Current verification status and next action
+
+1. **Completed:** Production migrations 001–019 are confirmed in remote migration history.
+2. **Outstanding:** Verify the owner's authenticated account and appropriate staff role; do not grant roles without the project owner's explicit decision and qualification checks.
+3. **Outstanding:** Perform controlled production smoke tests of the bulk importer using a disposable draft quest and clinically reviewed test fixtures; verify role denial, validation failures, transaction rollback, duplicate rejection and private answer-key isolation. Do not use unpublished candidate clinical keys as approved content.
+4. **Outstanding:** Continue live API/RLS isolation, Auth, browser/device, independent clinical review and pilot-readiness checks.
+5. **Release status:** Not approved for public launch. Migration completion does not establish production workflow correctness or clinical approval.
