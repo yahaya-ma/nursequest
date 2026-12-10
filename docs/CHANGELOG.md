@@ -503,3 +503,11 @@
 - Added case-aware draft validation and validation against the twelve approved curriculum slugs. CI run #195 passed all verification jobs, including production build, dependency audit and disposable PostgreSQL migration/RLS/evaluator tests.
 - No clinical content was approved or published. Medication content and medication-related cases require two distinct qualified reviewers. Real medication calculations remain excluded.
 - Added explicit release gates for live Supabase verification, real desktop/Android PWA tests and the 20–30-person pilot. Budget remains $0 / ₦0.
+
+
+## 2026-12-10 — Pilot and release-gate documentation merged
+
+- Merged PR #62 with the NurseQuest MVP pilot plan, updated testing checklist, current project status, corrected database schema status and complete 001–017 migration runbook inventory.
+- PR #62 CI run #48559696754 passed, including all repository validators, production build, dependency audit and disposable PostgreSQL migration/security tests.
+- Production deployment for the content milestone commit `b5f786e346d43aafdbed51867d0d03211eab6c9e` reached READY. A subsequent documentation-only main deployment is queued; no new application feature or clinical content publication was introduced.
+- Live Supabase verification, qualified clinical review, real desktop/Android testing and the 20–30-person pilot remain outstanding.
