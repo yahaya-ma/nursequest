@@ -1,0 +1,275 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "basic-nursing-procedures",
+  "level_slug": "documentation-and-patient-comfort",
+  "level_title": "Documentation and Patient Comfort",
+  "audience": [
+    "Nursing Students",
+    "Intern Nurses",
+    "Newly Qualified Nurses",
+    "Experienced Nurses"
+  ],
+  "jurisdiction": "Nigeria",
+  "content_scope": "Professional principles for clear, timely, factual, attributable and confidential documentation, alongside dignity, comfort, communication and escalation. This does not prescribe a specific facility charting system.",
+  "clinical_safety_note": "Use the institution's approved record system, correction rules and escalation pathways. Never alter, backdate or falsify a clinical record.",
+  "references": [
+    {
+      "key": "NMCN_CODE",
+      "title": "Code of Professional Conduct for Nurses and Midwives in Nigeria",
+      "issuing_organization": "Nursing and Midwifery Council of Nigeria",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://www.nmcn.gov.ng/codec.html",
+      "publication_date": "Current web edition; date to verify",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "professional accountability",
+        "documentation",
+        "confidentiality",
+        "patient dignity"
+      ],
+      "localisation_caution": "Reviewer must verify that this remains the current official Code and the exact wording used."
+    },
+    {
+      "key": "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+      "title": "National Patient Safety and Care Quality Policy and Implementation Strategy",
+      "issuing_organization": "Federal Ministry of Health and Social Welfare, Nigeria",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://health.gov.ng/hospital-services-policy/",
+      "publication_date": "2024",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "patient safety systems",
+        "patient identification",
+        "communication and safe care"
+      ],
+      "localisation_caution": "Verify the linked final policy document and applicable institutional implementation requirements during clinical review."
+    }
+  ],
+  "lesson": {
+    "slug": "documentation-and-patient-comfort-lesson",
+    "item_type": "lesson",
+    "title": "Documentation and Patient Comfort",
+    "rationale": "Professional principles for clear, timely, factual, attributable and confidential documentation, alongside dignity, comfort, communication and escalation. This does not prescribe a specific facility charting system.",
+    "reference_keys": [
+      "NMCN_CODE",
+      "NIGERIA_PATIENT_SAFETY_POLICY_2024"
+    ],
+    "content_json": {
+      "schema_version": 1,
+      "title": "Documentation and Patient Comfort",
+      "body": "Professional principles for clear, timely, factual, attributable and confidential documentation, alongside dignity, comfort, communication and escalation. This does not prescribe a specific facility charting system.",
+      "sections": [
+        {
+          "heading": "Purpose of documentation",
+          "body": "Clinical records support communication, continuity, accountability and evaluation of care. Entries should be relevant, factual, clear, timely and attributable to the person making them."
+        },
+        {
+          "heading": "Factual and objective recording",
+          "body": "Distinguish what the patient reports from what is observed or measured. Use approved terminology and units. Avoid assumptions, judgemental language, unsupported conclusions or copied-forward inaccuracies."
+        },
+        {
+          "heading": "Corrections and late entries",
+          "body": "Follow the institution's approved process for correcting errors or adding late entries. Preserve the original audit trail; never erase, backdate or falsify records."
+        },
+        {
+          "heading": "Confidentiality",
+          "body": "Access only records needed for authorised duties. Protect screens, printouts and verbal information from unauthorised disclosure. Use approved communication channels."
+        },
+        {
+          "heading": "Comfort and dignity",
+          "body": "Assess pain, positioning, temperature, privacy, mobility and emotional needs within scope. Explain care, seek consent and reassess comfort after interventions."
+        },
+        {
+          "heading": "Escalation and handover",
+          "body": "Document significant changes, notifications, instructions received and actions taken according to policy. Documentation does not replace timely verbal escalation of urgent deterioration."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "slug": "documentation-quality",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NMCN"
+      ],
+      "rationale": "Professional documentation is timely, factual, attributable and distinguishes subjective from objective information.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "Which entry best reflects professional clinical documentation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A timely, factual, attributable entry that distinguishes reported symptoms from observed findings"
+          },
+          {
+            "id": "b",
+            "text": "A judgement about the patient's attitude without supporting observations"
+          },
+          {
+            "id": "c",
+            "text": "A copied entry from another patient's chart"
+          },
+          {
+            "id": "d",
+            "text": "An undocumented verbal assumption"
+          }
+        ],
+        "explanation": "Professional documentation is timely, factual, attributable and distinguishes subjective from objective information."
+      }
+    },
+    {
+      "slug": "recording-principles",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NMCN"
+      ],
+      "rationale": "Records must remain accurate and traceable. Corrections should follow approved processes and preserve the audit trail.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which practices support safe documentation? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use approved terminology and units"
+          },
+          {
+            "id": "b",
+            "text": "Record relevant findings and actions promptly"
+          },
+          {
+            "id": "c",
+            "text": "Protect confidentiality and access records only for authorised duties"
+          },
+          {
+            "id": "d",
+            "text": "Follow the approved correction process"
+          },
+          {
+            "id": "e",
+            "text": "Erase an earlier entry to hide a mistake"
+          }
+        ],
+        "explanation": "Records must remain accurate and traceable. Corrections should follow approved processes and preserve the audit trail."
+      }
+    },
+    {
+      "slug": "urgent-escalation-document",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NPSP"
+      ],
+      "rationale": "Documentation supports continuity but does not replace immediate verbal escalation or emergency response when indicated.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "Writing a note about a rapidly deteriorating patient is a substitute for promptly escalating the concern.",
+        "explanation": "Documentation supports continuity but does not replace immediate verbal escalation or emergency response when indicated."
+      }
+    },
+    {
+      "slug": "subjective-objective",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NMCN"
+      ],
+      "rationale": "Separate patient-reported information, observed data, care actions and authorship in the record.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match the information type with its example.",
+        "explanation": "Separate patient-reported information, observed data, care actions and authorship in the record.",
+        "left_items": [
+          {
+            "id": "l1",
+            "text": "Subjective information"
+          },
+          {
+            "id": "l2",
+            "text": "Objective information"
+          },
+          {
+            "id": "l3",
+            "text": "Action record"
+          },
+          {
+            "id": "l4",
+            "text": "Attribution"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "r1",
+            "text": "Patient reports feeling dizzy"
+          },
+          {
+            "id": "r2",
+            "text": "Observed finding or measured value"
+          },
+          {
+            "id": "r3",
+            "text": "Care provided and response documented"
+          },
+          {
+            "id": "r4",
+            "text": "Identification of the person making the entry"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "comfort-cycle",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NMCN"
+      ],
+      "rationale": "Patient-centred care includes explanation, assessment, appropriate action and reassessment/documentation.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "ordering",
+        "prompt": "Arrange a patient-centred comfort check cycle.",
+        "explanation": "Patient-centred care includes explanation, assessment, appropriate action and reassessment/documentation.",
+        "items": [
+          {
+            "id": "s1",
+            "text": "Explain the intended care and seek consent"
+          },
+          {
+            "id": "s2",
+            "text": "Assess comfort, privacy and relevant needs"
+          },
+          {
+            "id": "s3",
+            "text": "Provide appropriate support within scope"
+          },
+          {
+            "id": "s4",
+            "text": "Reassess and document the response"
+          }
+        ]
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "additional_review_required_if": [],
+    "review_checks": [
+      "Verify exact record-keeping and correction requirements against current NMCN guidance and facility policy.",
+      "Check that examples distinguish subjective and objective data accurately.",
+      "Verify confidentiality examples against applicable Nigerian law and institutional policy.",
+      "Ensure urgent escalation is not delayed by documentation.",
+      "Confirm the package does not prescribe an unapproved charting format."
+    ]
+  }
+}
