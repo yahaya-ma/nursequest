@@ -1,0 +1,98 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "vital-signs-patient-assessment",
+  "case_slug": "case-01-respiratory-change",
+  "title": "A Change in Breathing Pattern",
+  "jurisdiction": "Nigeria",
+  "references": [
+    {
+      "key": "OPENRN_RESPIRATORY_ASSESSMENT_2021",
+      "title": "Nursing Skills — Respiratory Assessment",
+      "issuing_organization": "Open Resources for Nursing / NCBI Bookshelf",
+      "jurisdiction": "United States; general nursing education",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK593192/",
+      "publication_date": "2021",
+      "accessed_on": "2026-12-10"
+    }
+  ],
+  "case_brief": {
+    "item_type": "clinical_case",
+    "slug": "case-01-respiratory-change",
+    "title": "A Change in Breathing Pattern",
+    "content_json": {
+      "schema_version": 1,
+      "title": "A Change in Breathing Pattern",
+      "case_summary": "A fictional adult inpatient reports worsening breathlessness. A nurse observes new increased work of breathing and a change in alertness while a displayed monitor value appears similar to an earlier observation.",
+      "patient_context": "Fictional adult inpatient in a general ward; no real patient, facility or date is represented.",
+      "presenting_concern": "Worsening breathlessness with new observable signs of deterioration.",
+      "history": [
+        "The patient reports that breathing feels more difficult than earlier.",
+        "The patient has a documented baseline observation plan."
+      ],
+      "assessment_findings": [
+        {
+          "label": "Respiratory effort",
+          "value": "New visible accessory muscle use"
+        },
+        {
+          "label": "Alertness",
+          "value": "Less alert than during the earlier interaction"
+        },
+        {
+          "label": "Monitor display",
+          "value": "A displayed value appears similar to an earlier reading; signal quality has not yet been confirmed"
+        }
+      ],
+      "case_safety_note": "Educational simulation only. Follow current facility escalation policy; no numeric thresholds or treatment instructions are provided."
+    }
+  },
+  "decision_points": [
+    {
+      "item_type": "question",
+      "slug": "case-01-respiratory-change-decision-01",
+      "is_required": true,
+      "reference_keys": [
+        "OPENRN_RESPIRATORY_ASSESSMENT_2021"
+      ],
+      "rationale": "New work of breathing and altered alertness can indicate deterioration. Prompt assessment and escalation take priority; checking monitor signal quality must not delay care.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "What is the safest immediate nursing response?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Assess the patient promptly and activate the local escalation pathway; do not rely on the monitor alone"
+          },
+          {
+            "id": "b",
+            "text": "Wait for the next scheduled observation round"
+          },
+          {
+            "id": "c",
+            "text": "Assume the similar monitor value proves the patient is stable"
+          },
+          {
+            "id": "d",
+            "text": "Leave the patient alone while searching for a reference"
+          }
+        ],
+        "explanation": "New work of breathing and altered alertness can indicate deterioration. Prompt assessment and escalation take priority; checking monitor signal quality must not delay care."
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "review_checks": [
+      "Confirm the scenario is fictional/composite and contains no patient-identifying details.",
+      "Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.",
+      "Confirm the action is within nursing scope and follows facility escalation policy.",
+      "Check that the case brief remains context only and each decision point is stored as a separate required question item.",
+      "Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included."
+    ]
+  }
+}
