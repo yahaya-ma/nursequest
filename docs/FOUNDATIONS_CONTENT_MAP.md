@@ -2,15 +2,53 @@
 
 **Status:** Draft planning and authoring package. Nothing in this document or the linked draft package is approved or published.
 
-## Current inventory snapshot — 10 December 2026
+## Current inventory snapshot — 10 December 2026 (supersedes earlier snapshot below)
 
 - Planned curriculum: 12 levels across four regions.
-- Draft packages present: 5 of 12 (Purpose of Patient Assessment; Temperature and Pulse; Respiration, Blood Pressure and Oxygenation; Principles of Infection Prevention; Hand Hygiene and Personal Protective Equipment).
-- Current learner-visible draft questions: 60 (10 + 12 + 12 + 11 + 15).
-- Current format distribution: 19 MCQ, 16 multiple-select, 11 true/false, 9 matching and 5 ordering.
-- No calculation or image-identification questions are currently present in the packages.
-- No structured clinical case briefs are currently present.
-- All packages remain draft, not submitted for clinical review and not published. These counts describe repository content only; they do not represent clinically reviewed or approved material.
+- Draft lesson packages: 12 of 12 (all outlined levels now have one draft lesson package).
+- Standalone learner-visible draft questions: 95 (60 in the first five packages plus 35 in the seven newly authored packages).
+- Fictional clinical case briefs: 8, each with one separate required decision-point question (8 additional draft questions; 103 draft questions if case decision points are counted).
+- Total draft learning items: 12 lessons + 8 case briefs + 103 question items = 123 items.
+- Standalone question formats: MCQ, multiple-select, true/false, matching and ordering. Clinical case decision points currently use MCQ.
+- No dosage calculation questions or image-identification questions have been added. The Dosage Calculation Foundations lesson deliberately covers safety principles only; real medication calculations remain gated for specialist review.
+- All 12 level packages and all 8 case packages remain draft, not submitted for clinical review and not published. None of these repository counts represent clinically reviewed or approved content.
+- Medication Safety Fundamentals packages and medication-related cases require two distinct qualified reviewers under the current governance policy.
+
+## Newly authored level packages — 10 December 2026
+
+| Region | Level | Draft questions | Required reviewers | Status |
+|---|---|---:|---:|---|
+| Infection Prevention and Control | Aseptic Practice and Waste Management | 5 | 1 | Draft; not submitted |
+| Basic Nursing Procedures | Patient Identification and Preparation | 5 | 1 | Draft; not submitted |
+| Basic Nursing Procedures | Specimen Collection Fundamentals | 5 | 1 | Draft; not submitted |
+| Basic Nursing Procedures | Documentation and Patient Comfort | 5 | 1 | Draft; not submitted |
+| Medication Safety Fundamentals | Principles of Medication Safety | 5 | 2 | Draft; not submitted |
+| Medication Safety Fundamentals | Medication Orders and Safety Checks | 5 | 2 | Draft; not submitted |
+| Medication Safety Fundamentals | Dosage Calculation Foundations | 5 | 2 | Draft; not submitted |
+
+## Clinical case briefs — 10 December 2026
+
+Eight fictional/composite case packages were added under `content/drafts/foundations-realm/clinical-cases/`:
+1. A Change in Breathing Pattern
+2. An Unexpected Blood Pressure Reading
+3. A Break in Aseptic Practice
+4. Waste at the Point of Care
+5. Two Records, One Patient
+6. The Unlabelled Specimen
+7. A Medication List Discrepancy
+8. The Incomplete Medication Order
+
+Each package contains a non-scored case brief and one separate required MCQ decision point. These packages are authoring drafts, not yet converted into quests/items through the authenticated staff workbench. Medication cases require two independent qualified reviewers. No patient-identifying information, real medicine doses or patient records are included.
+
+### New content review gates
+
+- Confirm every reference remains current and appropriate for the Nigerian jurisdiction or is clearly labelled as international/general education.
+- Independently verify every lesson statement, question, distractor, rationale and private answer key.
+- Verify the NMCN Code page and National Patient Safety policy source document during review.
+- Confirm the current local laboratory specimen requirements and waste segregation policy; do not assume universal tube colours, order-of-draw rules or waste colour codes.
+- Medication content requires two distinct qualified reviewers. Dosage calculation questions remain excluded until specialist-reviewed source material, verified worked examples and evaluator test cases are prepared.
+- Clinical case briefs require review of the brief and each linked decision question separately.
+- No automated validation or AI output is a substitute for clinical approval or publisher authorization.
 
 ## First level: Purpose of Patient Assessment
 
