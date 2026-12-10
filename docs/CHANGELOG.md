@@ -493,3 +493,13 @@
 - The first PR #60 CI attempt correctly exposed that the existing draft validator treated structured clinical case bundles as level packages.
 - Extended `scripts/validate-content-drafts.mjs` to validate case briefs and their separate required decision-point questions, reference integrity, publication state, private answer/scoring separation and two-reviewer requirements for medication-related cases.
 - The initial CI failure was not ignored; the validator was corrected and the PR must pass a fresh CI run before merge.
+
+
+## 2026-12-10 — Foundations draft content milestone merged
+
+- Merged PR #59 and PR #61. All twelve Foundations curriculum levels now have draft lesson packages.
+- Added seven remaining level packages, bringing the standalone question bank to 95 items across five formats.
+- Added eight fictional/composite clinical case briefs with eight separate required decision questions (103 question items counting case decisions).
+- Added case-aware draft validation and validation against the twelve approved curriculum slugs. CI run #195 passed all verification jobs, including production build, dependency audit and disposable PostgreSQL migration/RLS/evaluator tests.
+- No clinical content was approved or published. Medication content and medication-related cases require two distinct qualified reviewers. Real medication calculations remain excluded.
+- Added explicit release gates for live Supabase verification, real desktop/Android PWA tests and the 20–30-person pilot. Budget remains $0 / ₦0.
