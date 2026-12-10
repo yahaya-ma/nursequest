@@ -1,0 +1,98 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "vital-signs-patient-assessment",
+  "case_slug": "case-02-blood-pressure-technique",
+  "title": "An Unexpected Blood Pressure Reading",
+  "jurisdiction": "Nigeria",
+  "references": [
+    {
+      "key": "OPENSTAX_VITAL_SIGNS_2023",
+      "title": "Fundamentals of Nursing — How to Perform Vital Signs",
+      "issuing_organization": "OpenStax / Rice University",
+      "jurisdiction": "United States; general nursing education",
+      "source_url": "https://openstax.org/books/fundamentals-nursing/pages/7-2-how-to-perform-vital-signs",
+      "publication_date": "2023",
+      "accessed_on": "2026-12-10"
+    }
+  ],
+  "case_brief": {
+    "item_type": "clinical_case",
+    "slug": "case-02-blood-pressure-technique",
+    "title": "An Unexpected Blood Pressure Reading",
+    "content_json": {
+      "schema_version": 1,
+      "title": "An Unexpected Blood Pressure Reading",
+      "case_summary": "A fictional adult patient has a blood pressure measurement taken with an undersized cuff while the arm is unsupported and the patient is talking. The reading differs from previous measurements.",
+      "patient_context": "Fictional adult outpatient assessment; no real patient or facility is represented.",
+      "presenting_concern": "An unexpected blood pressure result obtained with potentially incorrect technique.",
+      "history": [
+        "The patient says the measurement was uncomfortable.",
+        "The previous measurement was taken under different conditions."
+      ],
+      "assessment_findings": [
+        {
+          "label": "Cuff",
+          "value": "Appears too small for the measured arm circumference"
+        },
+        {
+          "label": "Arm position",
+          "value": "Unsupported and below heart level"
+        },
+        {
+          "label": "Measurement conditions",
+          "value": "Patient was talking"
+        }
+      ],
+      "case_safety_note": "Educational simulation only. Does not teach thresholds, diagnosis or treatment."
+    }
+  },
+  "decision_points": [
+    {
+      "item_type": "question",
+      "slug": "case-02-blood-pressure-technique-decision-01",
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_2023"
+      ],
+      "rationale": "Cuff size, arm support and positioning can affect measurement accuracy. If safe, correct technique and repeat according to policy; do not delay escalation if the patient appears acutely unwell.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "What should the nurse do before interpreting the unexpected value, provided the patient is not acutely unwell?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Repeat using an appropriate cuff and correct positioning in accordance with local policy"
+          },
+          {
+            "id": "b",
+            "text": "Record the value as definitive without checking technique"
+          },
+          {
+            "id": "c",
+            "text": "Use the same undersized cuff on the other arm"
+          },
+          {
+            "id": "d",
+            "text": "Ignore the result because the patient was talking"
+          }
+        ],
+        "explanation": "Cuff size, arm support and positioning can affect measurement accuracy. If safe, correct technique and repeat according to policy; do not delay escalation if the patient appears acutely unwell."
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "review_checks": [
+      "Confirm the scenario is fictional/composite and contains no patient-identifying details.",
+      "Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.",
+      "Confirm the action is within nursing scope and follows facility escalation policy.",
+      "Check that the case brief remains context only and each decision point is stored as a separate required question item.",
+      "Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included."
+    ]
+  }
+}
