@@ -172,3 +172,23 @@ Create and verify a recoverable Docker-free export of the live Supabase database
 
 
 - PR #60 first CI attempt failed at `validate:content-drafts` because the validator did not yet recognize structured case-bundle JSON. The validator was extended on the PR branch; a fresh CI run on the updated head is required before merge. Database migration job passed its SQL smoke tests on the initial PR run; this is disposable CI PostgreSQL, not live Supabase verification.
+
+
+## Live Supabase migration checkpoint — 2026-12-10
+
+- Owner explicitly approved applying migrations 016 and 017 to the NurseQuest production project `siuwpuftfvvsiwsyqzaf`.
+- The owner-run command `npx.cmd supabase db push --remote` completed with CLI output confirming application of `016_image_identification_evaluator.sql` and `017_boss_battle_completion.sql`; no SQL error was reported.
+- A subsequent `npx.cmd supabase migration list --remote` confirmed local and remote migration versions 001–017 match. No pending migrations were listed.
+- The dry run immediately before application proposed exactly migrations 016 and 017. No other migration was proposed.
+- The recoverable database dump was selectively restored into a local PostgreSQL recovery-test database. Application schema/data restoration was verified by successful restore output and aggregate counts. This is not a full Supabase platform disaster-recovery test; managed Auth/API, Storage, Realtime and Supabase-specific services were not recreated locally.
+- Live Auth signup/login, profile-trigger behavior, API-level RLS isolation between two authenticated users, evaluator behavior against published content, and boss-battle completion behavior have not yet been tested against production.
+- No staff roles were granted, no clinical content was published, and no clinical reviewer approval was recorded.
+- Budget remains $0 / ₦0. No paid services, plan changes or upgrades were enabled.
+
+### Current verification status and next action
+
+1. **Completed:** Live production migrations 001–017 are confirmed in remote migration history.
+2. **Outstanding:** Run controlled production smoke tests for signup/login and profile creation, followed by API-level cross-user RLS isolation tests using two separate test accounts. Do not share passwords, access tokens, service-role keys or database connection strings in chat.
+3. **Outstanding:** Verify the new image-identification evaluator and boss-battle completion behavior using appropriately published test fixtures; do not publish draft clinical content merely to facilitate testing.
+4. **Outstanding:** Continue desktop/mobile browser and real Android PWA testing, independent clinical review, and pilot-readiness gates.
+5. **Release status:** Not approved for public launch. Migration completion alone does not satisfy security, clinical, UX or pilot release gates.
