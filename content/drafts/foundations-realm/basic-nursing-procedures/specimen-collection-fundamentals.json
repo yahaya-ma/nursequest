@@ -1,0 +1,291 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "basic-nursing-procedures",
+  "level_slug": "specimen-collection-fundamentals",
+  "level_title": "Specimen Collection Fundamentals",
+  "audience": [
+    "Nursing Students",
+    "Intern Nurses",
+    "Newly Qualified Nurses",
+    "Experienced Nurses"
+  ],
+  "jurisdiction": "Nigeria",
+  "content_scope": "Foundational safety principles for specimen requests, patient identity, collection preparation, labelling, handling, transport and result escalation. No venepuncture or other invasive collection procedure steps are taught.",
+  "clinical_safety_note": "No invasive collection steps are provided. Specimen type, tube selection, order of draw, storage and transport must follow the receiving laboratory's current instructions and facility policy.",
+  "references": [
+    {
+      "key": "WHO_PHLEBOTOMY_2010",
+      "title": "WHO Guidelines on Drawing Blood: Best Practices in Phlebotomy",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK138665/",
+      "publication_date": "2010",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "patient identification",
+        "specimen labelling",
+        "specimen handling",
+        "sharps disposal"
+      ],
+      "localisation_caution": "Tube selection, order of draw, specimen transport and acceptance criteria must be confirmed with the receiving Nigerian laboratory."
+    },
+    {
+      "key": "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+      "title": "National Patient Safety and Care Quality Policy and Implementation Strategy",
+      "issuing_organization": "Federal Ministry of Health and Social Welfare, Nigeria",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://health.gov.ng/hospital-services-policy/",
+      "publication_date": "2024",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "patient safety systems",
+        "patient identification",
+        "communication and safe care"
+      ],
+      "localisation_caution": "Verify the linked final policy document and applicable institutional implementation requirements during clinical review."
+    },
+    {
+      "key": "NIGERIA_NCDC_IPC_2021",
+      "title": "The Nigerian Manual of Infection Prevention and Control",
+      "issuing_organization": "Federal Ministry of Health and Nigeria Centre for Disease Control",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://ncdc.gov.ng/themes/common/docs/protocols/296_1649340294.pdf",
+      "publication_date": "2021-09",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "aseptic practice",
+        "environmental cleaning",
+        "healthcare waste segregation and management"
+      ],
+      "localisation_caution": "National Nigerian IPC reference; confirm whether a superseding version or facility policy applies."
+    }
+  ],
+  "lesson": {
+    "slug": "specimen-collection-fundamentals-lesson",
+    "item_type": "lesson",
+    "title": "Specimen Collection Fundamentals",
+    "rationale": "Foundational safety principles for specimen requests, patient identity, collection preparation, labelling, handling, transport and result escalation. No venepuncture or other invasive collection procedure steps are taught.",
+    "reference_keys": [
+      "WHO_PHLEBOTOMY_2010",
+      "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+      "NIGERIA_NCDC_IPC_2021"
+    ],
+    "content_json": {
+      "schema_version": 1,
+      "title": "Specimen Collection Fundamentals",
+      "body": "Foundational safety principles for specimen requests, patient identity, collection preparation, labelling, handling, transport and result escalation. No venepuncture or other invasive collection procedure steps are taught.",
+      "sections": [
+        {
+          "heading": "Before collection",
+          "body": "Confirm the authorised request, specimen type, required timing, patient preparation and receiving laboratory instructions. Resolve unclear or conflicting requests before collection."
+        },
+        {
+          "heading": "Patient identification",
+          "body": "Use the facility-approved identifiers and match the specimen request to the patient at the point of collection. Never pre-label empty containers unless the receiving laboratory's validated policy explicitly requires it."
+        },
+        {
+          "heading": "Collection and contamination",
+          "body": "Use the collection method, container and precautions specified by the laboratory and facility. Avoid contaminating the specimen or container. Invasive collection requires formal training and supervision."
+        },
+        {
+          "heading": "Labelling and documentation",
+          "body": "Label at the point of collection in the patient's presence using the laboratory's required identifiers, date/time and collector details. Match the label to the request before dispatch."
+        },
+        {
+          "heading": "Handling and transport",
+          "body": "Use leak-proof packaging and required storage, timing and transport conditions. Tube types, order of draw and rejection criteria vary; verify with the receiving laboratory."
+        },
+        {
+          "heading": "Safety and follow-up",
+          "body": "Dispose of sharps safely, perform hand hygiene and document collection issues. Report spills, exposure and rejected or compromised specimens through local pathways."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "slug": "specimen-request",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_PHLEBOTOMY"
+      ],
+      "rationale": "The request, identity, specimen requirements and laboratory instructions must be clear before collection.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "Before collecting a specimen, what should the nurse verify first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The authorised request, patient identity and receiving laboratory requirements"
+          },
+          {
+            "id": "b",
+            "text": "Only the colour of the container"
+          },
+          {
+            "id": "c",
+            "text": "Whether the patient is in a familiar bed"
+          },
+          {
+            "id": "d",
+            "text": "The previous patient's collection method"
+          }
+        ],
+        "explanation": "The request, identity, specimen requirements and laboratory instructions must be clear before collection."
+      }
+    },
+    {
+      "slug": "specimen-label",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_PHLEBOTOMY"
+      ],
+      "rationale": "Correct identification, labelling, documentation and transport are essential. Never guess unclear requests.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which elements are important in safe specimen identification and dispatch? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Match the specimen label to the patient and request"
+          },
+          {
+            "id": "b",
+            "text": "Label at the point of collection using local requirements"
+          },
+          {
+            "id": "c",
+            "text": "Use required date/time and collector details"
+          },
+          {
+            "id": "d",
+            "text": "Use leak-proof transport packaging when required"
+          },
+          {
+            "id": "e",
+            "text": "Guess the specimen type if the request is unclear"
+          }
+        ],
+        "explanation": "Correct identification, labelling, documentation and transport are essential. Never guess unclear requests."
+      }
+    },
+    {
+      "slug": "specimen-tube-order",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_PHLEBOTOMY"
+      ],
+      "rationale": "Tube additives and colour coding may vary; verify current laboratory instructions and local procedures.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "Tube colours and order of draw are universal and never need confirmation with the receiving laboratory.",
+        "explanation": "Tube additives and colour coding may vary; verify current laboratory instructions and local procedures."
+      }
+    },
+    {
+      "slug": "specimen-errors",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_PHLEBOTOMY"
+      ],
+      "rationale": "Specimen errors require a controlled response; never relabel by guesswork or send compromised material as if valid.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each specimen issue with the safest response.",
+        "explanation": "Specimen errors require a controlled response; never relabel by guesswork or send compromised material as if valid.",
+        "left_items": [
+          {
+            "id": "l1",
+            "text": "Identity mismatch"
+          },
+          {
+            "id": "l2",
+            "text": "Unlabelled specimen"
+          },
+          {
+            "id": "l3",
+            "text": "Leaking transport container"
+          },
+          {
+            "id": "l4",
+            "text": "Unclear collection request"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "r1",
+            "text": "Stop dispatch and resolve identity through policy"
+          },
+          {
+            "id": "r2",
+            "text": "Follow laboratory rejection and recollection policy; never guess identity"
+          },
+          {
+            "id": "r3",
+            "text": "Isolate/manage the leak using exposure and spill policy"
+          },
+          {
+            "id": "r4",
+            "text": "Clarify with the authorised requester or laboratory before collection"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "specimen-dispatch",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_PHLEBOTOMY"
+      ],
+      "rationale": "The specimen must be correctly identified, labelled, contained and handled according to laboratory requirements before dispatch.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "ordering",
+        "prompt": "Arrange the high-level checks before a specimen is dispatched.",
+        "explanation": "The specimen must be correctly identified, labelled, contained and handled according to laboratory requirements before dispatch.",
+        "items": [
+          {
+            "id": "s1",
+            "text": "Confirm the specimen and patient identifiers match the request"
+          },
+          {
+            "id": "s2",
+            "text": "Verify required label details and container integrity"
+          },
+          {
+            "id": "s3",
+            "text": "Apply required storage and transport conditions"
+          },
+          {
+            "id": "s4",
+            "text": "Send using the approved laboratory pathway and document dispatch"
+          }
+        ]
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "additional_review_required_if": [],
+    "review_checks": [
+      "Verify the current receiving laboratory's accepted identifiers, labels, containers, transport conditions and rejection criteria.",
+      "Do not prescribe universal tube colours or order-of-draw sequences; verify with the local laboratory.",
+      "Review sharps and exposure statements against current IPC policy.",
+      "Ensure no venepuncture or invasive procedure steps are taught.",
+      "Verify consent and documentation responsibilities."
+    ]
+  }
+}
