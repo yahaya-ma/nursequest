@@ -52,7 +52,7 @@ export default function LevelOnePreview({ draft }: { draft: DraftPackage }) {
                 <h3>{content.prompt}</h3>
                 {"options" in content && (
                   <div style={{ display: "grid", gap: 8, marginTop: 12 }}>
-                    {content.options.map((option) => (
+                    {content.options?.map((option) => (
                       <label key={option.id} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: 10, border: "1px solid var(--border, #ddd)", borderRadius: 10 }}>
                         <input type={content.question_format === "multiple_select" ? "checkbox" : "radio"} name={"question-" + index} />
                         <span>{option.text}</span>
@@ -62,12 +62,12 @@ export default function LevelOnePreview({ draft }: { draft: DraftPackage }) {
                 )}
                 {"left_items" in content && (
                   <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
-                    {content.left_items.map((item) => (
+                    {content.left_items?.map((item) => (
                       <div key={item.id} style={{ padding: 10, border: "1px solid var(--border, #ddd)", borderRadius: 10 }}>
                         <strong>{item.text}</strong>
                         <select defaultValue="" aria-label={"Match for " + item.text} style={{ display: "block", marginTop: 8, width: "100%", padding: 8 }}>
                           <option value="" disabled>Select a match</option>
-                          {content.right_options.map((option) => <option key={option.id} value={option.id}>{option.text}</option>)}
+                          {content.right_options?.map((option) => <option key={option.id} value={option.id}>{option.text}</option>)}
                         </select>
                       </div>
                     ))}
@@ -75,7 +75,7 @@ export default function LevelOnePreview({ draft }: { draft: DraftPackage }) {
                 )}
                 {"items" in content && (
                   <ol style={{ marginTop: 12, paddingLeft: 24 }}>
-                    {content.items.map((item) => <li key={item.id} style={{ marginBottom: 8 }}>{item.text}</li>)}
+                    {content.items?.map((item) => <li key={item.id} style={{ marginBottom: 8 }}>{item.text}</li>)}
                   </ol>
                 )}
                 {content.question_format === "true_false" && (
