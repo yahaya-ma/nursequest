@@ -147,7 +147,7 @@ export async function bulkImportQuestionsAction(formData:FormData) {
   try {
     questions=JSON.parse(field(formData,"questionsJson"));
     if(!Array.isArray(questions)||questions.length<1||questions.length>30) {
-      back("Question bundle must be a JSON array containing 1–30 questions.");
+      throw new Error("Question bundle must be a JSON array containing 1–30 questions.");
     }
   } catch(error) {
     back(error instanceof Error?error.message:"Question bundle must be valid JSON.");
