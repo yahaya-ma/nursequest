@@ -96,7 +96,8 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NMCN"
+        "NMCN_CODE",
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024"
       ],
       "rationale": "Professional documentation is timely, factual, attributable and distinguishes subjective from objective information.",
       "content_json": {
@@ -129,7 +130,8 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NMCN"
+        "NMCN_CODE",
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024"
       ],
       "rationale": "Records must remain accurate and traceable. Corrections should follow approved processes and preserve the audit trail.",
       "content_json": {
@@ -166,7 +168,8 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NPSP"
+        "NMCN_CODE",
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024"
       ],
       "rationale": "Documentation supports continuity but does not replace immediate verbal escalation or emergency response when indicated.",
       "content_json": {
@@ -181,7 +184,8 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NMCN"
+        "NMCN_CODE",
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024"
       ],
       "rationale": "Separate patient-reported information, observed data, care actions and authorship in the record.",
       "content_json": {
@@ -232,7 +236,8 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NMCN"
+        "NMCN_CODE",
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024"
       ],
       "rationale": "Patient-centred care includes explanation, assessment, appropriate action and reassessment/documentation.",
       "content_json": {
