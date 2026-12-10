@@ -1,0 +1,103 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "medication-safety-fundamentals",
+  "case_slug": "case-08-incomplete-medication-order",
+  "title": "The Incomplete Medication Order",
+  "jurisdiction": "Nigeria",
+  "references": [
+    {
+      "key": "WHO_HIGH_RISK_MED_2019",
+      "title": "Medication safety in high-risk situations",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.who.int/publications/i/item/medication-safety-in-high-risk-situations",
+      "publication_date": "2019-06-05",
+      "accessed_on": "2026-12-10"
+    },
+    {
+      "key": "NMCN_CODE",
+      "title": "Code of Professional Conduct for Nurses and Midwives in Nigeria",
+      "issuing_organization": "Nursing and Midwifery Council of Nigeria",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://www.nmcn.gov.ng/codec.html",
+      "publication_date": "Current web edition; date to verify",
+      "accessed_on": "2026-12-10"
+    }
+  ],
+  "case_brief": {
+    "item_type": "clinical_case",
+    "slug": "case-08-incomplete-medication-order",
+    "title": "The Incomplete Medication Order",
+    "content_json": {
+      "schema_version": 1,
+      "title": "The Incomplete Medication Order",
+      "case_summary": "A fictional medication order contains an unclear instruction and a missing required detail. The scheduled administration time is approaching.",
+      "patient_context": "Fictional adult inpatient; no medicine, dose or identifying detail is included.",
+      "presenting_concern": "Incomplete or ambiguous medication order.",
+      "history": [
+        "The nurse is authorised to administer medicines within scope and local policy.",
+        "The order has not been clarified."
+      ],
+      "assessment_findings": [
+        {
+          "label": "Order",
+          "value": "A required detail is missing and wording is ambiguous"
+        },
+        {
+          "label": "Timing",
+          "value": "Scheduled time is approaching"
+        }
+      ],
+      "case_safety_note": "Educational simulation only. No medication dose, route, frequency or treatment direction is provided."
+    }
+  },
+  "decision_points": [
+    {
+      "item_type": "question",
+      "slug": "case-08-incomplete-medication-order-decision-01",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_HIGH_RISK_MED_2019"
+      ],
+      "rationale": "An unclear or incomplete order must be clarified before proceeding. Time pressure does not justify guessing or independently altering an order.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "What should the nurse do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pause and obtain clarification from the authorised prescriber or appropriate professional before proceeding"
+          },
+          {
+            "id": "b",
+            "text": "Infer the missing detail from a previous patient's chart"
+          },
+          {
+            "id": "c",
+            "text": "Administer and document the uncertainty later"
+          },
+          {
+            "id": "d",
+            "text": "Ask a colleague to guess the intended instruction"
+          }
+        ],
+        "explanation": "An unclear or incomplete order must be clarified before proceeding. Time pressure does not justify guessing or independently altering an order."
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 2,
+    "review_checks": [
+      "Confirm the scenario is fictional/composite and contains no patient-identifying details.",
+      "Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.",
+      "Confirm the action is within nursing scope and follows facility escalation policy.",
+      "Check that the case brief remains context only and each decision point is stored as a separate required question item.",
+      "Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included."
+    ]
+  }
+}
