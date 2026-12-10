@@ -369,3 +369,15 @@ button:disabled { cursor:not-allowed; opacity:.65; }
 .promise-card h3 { margin:1px 0 4px; color:var(--navy); font-size:14px; }
 .promise-card p { margin:0; color:var(--muted); font-size:12px; line-height:1.6; }
 @media(max-width:850px) { .academy-promise { grid-template-columns:1fr; gap:22px; padding:42px 0 50px; } }
+
+
+/* Profile defaults to a clean read-only summary; editing is an explicit action. */
+.profile-details { display:grid; gap:18px; margin-top:30px; }
+.profile-detail { padding:18px 20px; border:1px solid #e3e9ef; border-radius:13px; background:#fbfcfd; }
+.profile-detail-label { display:block; color:#667085; font-size:12px; font-weight:700; }
+.profile-detail p { margin:8px 0 0; color:var(--navy); font-size:17px; font-weight:700; }
+.profile-edit-button { width:100%; margin-top:4px; }
+.profile-actions { display:grid; gap:8px; }
+.profile-actions .primary-button { width:100%; }
+.profile-cancel { display:inline-flex; min-height:42px; align-items:center; justify-content:center; color:var(--teal); font-size:13px; font-weight:700; text-decoration:none; }
+.profile-cancel:hover { text-decoration:underline; }
