@@ -86,3 +86,35 @@
 - [x] Latest main commit `86142d91e6ecd66db4d1595971f2740ddbf2c05b` passed GitHub Actions CI run #175.
 - [x] Vercel Production deployment `dpl_CZoybY5EdRM57Z8iBrB2xBnQT5Gv` reached `READY` and carries the stable production alias.
 - [ ] This does not replace signed-out browser visual review, live Auth/RLS tests, Android install/offline tests, clinical review or pilot acceptance.
+
+
+## Verified repository milestone — 2026-12-10
+
+- [x] PR #59 merged after GitHub Actions CI and Vercel check passed; content remains draft.
+- [x] PR #61 merged at `b5f786e346d43aafdbed51867d0d03211eab6c9e`.
+- [x] PR #61 CI run #195 passed: TypeScript, lint, clinical draft validation (including structured case packages and approved level slugs), PWA shell, clinical-case contract, image-identification contract, production build, npm audit, and disposable PostgreSQL migration/RLS/evaluator assertions.
+- [x] All 12 Foundations levels have draft lesson packages; 95 standalone questions plus 8 case decision questions; 8 fictional/composite case briefs.
+- [ ] Independent qualified clinical review and publisher release for every level and case.
+- [ ] Two distinct qualified reviewers for Medication Safety Fundamentals and medication-related cases.
+- [ ] Enter each case brief as a non-scored clinical_case item and its decision point(s) as separate required question items through the authenticated workbench; verify live player retrieval and server-side evaluation.
+
+## Live database and security — still blocked on owner-controlled access
+
+- [ ] Confirm recoverable database export/backup using an approved free method before further live migrations.
+- [ ] Reconfirm exact NurseQuest Supabase project and remote migration history.
+- [ ] Apply migrations 016–017 only after backup, SQL review, dry run and explicit owner approval.
+- [ ] Verify live schema objects, RLS policies, grants, Auth profile trigger and role bootstrap.
+- [ ] Test learner A/B isolation and denial of draft content, answer keys, reward-ledger writes and staff-role changes through the authenticated Supabase API using separate test accounts.
+- [ ] Verify editor/reviewer/publisher separation and reviewer independence using real qualified staff accounts.
+- [ ] Verify clinical error-report submission and review workflow in production.
+
+## Real-device and pilot gates
+
+- [ ] Verify the latest main deployment reaches Vercel READY and inspect production build/runtime status.
+- [ ] Test signed-out desktop access, signup, email confirmation, login, logout, session refresh and learner profile persistence in a real browser.
+- [ ] Test desktop responsive layout and full learner quest flow with reviewed/published test content.
+- [ ] Install the PWA on at least two real Android devices; verify install prompt, app icon/name, launch, navigation and update behavior.
+- [ ] Test saved lesson open/read/remove in airplane mode; confirm no offline progress writes are falsely shown as synchronized.
+- [ ] Complete accessibility, functional, privacy and security checks before recruiting pilot participants.
+- [ ] Conduct the 20–30-person pilot using `docs/PILOT_PLAN.md`; collect consented, minimal feedback and log defects.
+- [ ] Resolve all critical/high-severity defects and review pilot findings before public launch.

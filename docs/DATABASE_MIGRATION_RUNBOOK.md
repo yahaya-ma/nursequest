@@ -23,8 +23,10 @@ Apply every migration in the exact lexical order below. Do not stop after migrat
 | 013 | `013_validated_spaced_review_sessions.sql` | Due-review sessions, validated review completion and interval rescheduling |
 | 014 | `014_clinical_content_governance.sql` | Role-checked draft authoring, independent review and controlled publication |
 | 015 | `015_staff_role_management.sql` | Administrator-controlled staff-role grants and revocations |
+| 016 | `016_image_identification_evaluator.sql` | HTTPS image provenance checks and server-side image-identification answer evaluation |
+| 017 | `017_boss_battle_completion.sql` | Boss-battle-specific server-validated completion and reward behavior |
 
-The CI workflow applies every file matching `supabase/migrations/*.sql` in lexical order to a fresh PostgreSQL 16 database, then runs the database assertions. This verifies the committed migration set against the CI test schema, not against the live Supabase Auth service or production data.
+The CI workflow applies all seventeen files matching `supabase/migrations/*.sql` in lexical order to a fresh PostgreSQL 16 database, then runs the database assertions. This verifies the committed migration set against the CI test schema, not against the live Supabase Auth service or production data. Migrations 016–017 pass in disposable CI PostgreSQL but remain pending on the live Supabase project until the backup, preflight and owner-approval gates below are satisfied.
 
 ## Non-negotiable preflight
 
