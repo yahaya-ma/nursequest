@@ -178,3 +178,10 @@
 **Answer-key policy:** Store answer keys only in the protected database table through the server-side version-creation RPC. Use exact-match scoring already implemented for the supported formats. Candidate keys remain unapproved until independently checked against current authoritative references by a qualified reviewer.
 
 **Status:** Workbench source and CI test coverage inspected; no live content records or reviewer actions were created.
+
+
+## Decision — 2026-12-10: Bulk question authoring
+- **Decision:** Use a staff-only JSON bundle importer for repeated question authoring instead of asking content editors to create each question item and version through separate form submissions.
+- **Security constraints:** The importer must use authenticated role-checked server actions and a transactional database function; it must reuse the existing protected content-version and answer-key workflow, reject duplicates, and leave content in draft status.
+- **Rejected approach:** Embedding answer keys in public repository seed files or directly writing to protected tables from a client.
+- **Status:** Implemented in draft PR #67; merge, deployment and live use remain pending successful verification.
