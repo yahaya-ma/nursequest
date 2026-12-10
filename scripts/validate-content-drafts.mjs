@@ -140,6 +140,83 @@ function validatePackage(data,file) {
   packages.push({file,questions:data.questions?.length??0,formats:[...new Set((data.questions??[]).map((q)=>q.content_json?.question_format))]});
 }
 
+
+function validateCasePackage(data,file) {
+  if(data.status!=="draft"||data.publish_status!=="not_published"||data.clinical_review_status!=="not_submitted") {
+    errors.push(file+": case package must remain draft, not submitted and unpublished");
+  }
+  if(data.world_slug!=="foundations-realm"||!data.region_slug) errors.push(file+": case curriculum location is incomplete");
+  requireText(data.case_slug,"case slug",file,3);
+  requireText(data.title,"case title",file,5);
+  if(!Array.isArray(data.references)||data.references.length===0) errors.push(file+": case requires at least one reference");
+  const referenceKeys=new Set();
+  for(const reference of data.references??[]) {
+    requireText(reference.key,"reference key",file,3);
+    requireText(reference.title,"reference title",file,5);
+    requireText(reference.issuing_organization,"reference issuing organization",file,2);
+    requireText(reference.jurisdiction,"reference jurisdiction",file,2);
+    if(typeof reference.source_url!=="string"||!reference.source_url.startsWith("https://")) errors.push(file+": reference URL must use HTTPS");
+    if(referenceKeys.has(reference.key)) errors.push(file+": duplicate reference key "+reference.key);
+    referenceKeys.add(reference.key);
+  }
+  const brief=data.case_brief;
+  if(!brief||brief.item_type!=="clinical_case") errors.push(file+": structured clinical_case brief is required");
+  else {
+    requireText(brief.slug,"case brief slug",file,3);
+    const c=brief.content_json;
+    if(!c||c.schema_version!==1) errors.push(file+": case brief schema version must be 1");
+    requireText(c?.title,"case brief title",file,5);
+    requireText(c?.case_summary,"case summary",file,20);
+    requireText(c?.patient_context,"fictional patient context",file,10);
+    requireText(c?.presenting_concern,"presenting concern",file,5);
+    requireText(c?.case_safety_note,"case safety note",file,10);
+    if(!Array.isArray(c?.history)||c.history.length===0) errors.push(file+": case history is required");
+    if(!Array.isArray(c?.assessment_findings)||c.assessment_findings.length===0) errors.push(file+": case assessment findings are required");
+  }
+  if(!Array.isArray(data.decision_points)||data.decision_points.length<1) errors.push(file+": at least one separate decision-point question is required");
+  const slugs=new Set();
+  for(const question of data.decision_points??[]) {
+    requireText(question.slug,"decision-point slug",file,3);
+    if(slugs.has(question.slug)) errors.push(file+": duplicate decision-point slug "+question.slug);
+    slugs.add(question.slug);
+    if(question.item_type!=="question"||question.is_required!==true) errors.push(file+": case decision point must be a required question item");
+    requireText(question.rationale,"decision-point rationale",file,10);
+    const content=question.content_json;
+    if(!content||content.schema_version!==1) errors.push(file+": "+question.slug+" must use content schema version 1");
+    if(!supported.has(content?.question_format)||content?.question_format==="clinical_case") errors.push(file+": "+question.slug+" uses an unsupported scored format");
+    requireText(content?.prompt,"decision-point prompt",file,5);
+    requireText(content?.explanation,"decision-point explanation",file,10);
+    if(!Array.isArray(question.reference_keys)||question.reference_keys.length===0) errors.push(file+": "+question.slug+" needs at least one reference");
+    for(const key of question.reference_keys??[]) if(!referenceKeys.has(key)) errors.push(file+": "+question.slug+" uses unknown reference "+key);
+    if(["mcq","multiple_select"].includes(content?.question_format)) {
+      const ids=validateCaseIds(content.options,"option",file,question.slug);
+      if(ids.length<2) errors.push(file+": "+question.slug+" requires at least two options");
+    }
+  }
+  const required=data.review_requirements?.required_reviewers;
+  if(typeof required!=="number"||required<1) errors.push(file+": at least one independent reviewer is required");
+  if((data.region_slug==="medication-safety-fundamentals"||data.decision_points?.some(q=>/medication|dose/i.test(q.slug)))&&required<2) {
+    errors.push(file+": medication-related cases require two independent qualified reviewers");
+  }
+  inspectForbidden(data,"$",file);
+  packages.push({file,questions:data.decision_points?.length??0,formats:[...new Set((data.decision_points??[]).map((q)=>q.content_json?.question_format))]});
+}
+
+function validateCaseIds(items,label,file,slug) {
+  if(!Array.isArray(items)||items.length<2) {
+    errors.push(file+": "+slug+" requires at least two "+label+"s");
+    return [];
+  }
+  const ids=[];
+  for(const item of items) {
+    requireText(item?.id,label+" ID",file,1);
+    requireText(item?.text,label+" text",file,1);
+    if(typeof item?.id==="string") ids.push(item.id);
+  }
+  if(ids.length!==new Set(ids).size) errors.push(file+": "+slug+" has duplicate "+label+" IDs");
+  return ids;
+}
+
 const files=await walk(root);
 if(files.length===0) {
   console.log("No clinical content draft packages found; validation skipped.");
@@ -148,7 +225,7 @@ if(files.length===0) {
     const file=relative(process.cwd(),path);
     try {
       const data=JSON.parse(await readFile(path,"utf8"));
-      validatePackage(data,file);
+      if(data.case_brief) validateCasePackage(data,file);\n      else validatePackage(data,file);
     } catch(error) {
       errors.push(file+": invalid JSON or unreadable file ("+String(error)+")");
     }
