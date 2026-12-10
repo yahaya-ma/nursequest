@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-09  
+**Last updated:** 2026-12-10  
 **Current phase:** Phase 4 — Clinical content and governance, with Phase 0 production verification still open.  
 **Status:** Main is at `80bba1f5c9e3122fd0455b80930fe47a1c204d81`; PR #50 merged and main CI run #173 passed. The latest Vercel Production deployment remains `dpl_7a8dwBzMyYMVXNiWu7rFfKkENRFq` from commit `bcade726525aed38e214ec3c0016e25ec5c5671e` (`READY`). A Vercel status check for the current main commit reports the free-plan build-rate limit; no paid upgrade is approved or enabled. No deployment for commit `80bba1f` is recorded yet. PR #49's 36-question draft expansion remains repository-only and is not clinically reviewed or published. Vercel Production has both required public Supabase environment-variable names configured; values were not exposed. Production Auth/database flows, cross-user RLS isolation and real-device PWA behavior remain unverified. Migrations 001–015 are confirmed applied to live Supabase project `siuwpuftfvvsiwsyqzaf`; migrations 016–017 remain unapplied pending a recoverable backup, owner approval and live verification. Latest production deployment `dpl_7a8dwBzMyYMVXNiWu7rFfKkENRFq` is `READY` from commit `bcade726525aed38e214ec3c0016e25ec5c5671e`, which includes the PR #47 landing UI refinement. PR #49 adds draft content only and has not yet appeared in a newer production deployment. Vercel has both `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` configured for Production. The live site is deployed, but application-level production Auth/database flows have not yet been manually verified. Recent Vercel runtime-error query returned no errors in the selected 30-minute window; this is not a substitute for functional testing. Migrations 001–015 are confirmed applied to live Supabase project `siuwpuftfvvsiwsyqzaf`; migrations 016–017 remain unapplied pending reviewed migration execution and post-migration verification.  
 
@@ -139,3 +139,18 @@ Obtain a recoverable Supabase database export, review the exact 016–017 migrat
 
 ### Next single action
 Create and verify a recoverable Docker-free export of the live Supabase database. Do not apply migrations 016–017 until the backup is verified and the owner explicitly approves the exact live migration operation.
+
+
+## Current execution checkpoint — 2026-12-10
+
+- PR #52 (documentation release checkpoint) was merged to `main` as `ca1dbe1e4545b16ad9475580d8d50eb67b83978f`. The user's local `main` was fast-forwarded to this commit and `git status -sb` showed a clean working tree.
+- The latest application deployment remains Vercel Production deployment `dpl_CZoybY5EdRM57Z8iBrB2xBnQT5Gv`, READY for application commit `86142d91e6ecd66db4d1595971f2740ddbf2c05b`. PR #52 is documentation-only; no redeployment is required for that documentation change.
+- A Docker-free full PostgreSQL custom-format export was created at `Desktop\\nursequest-full-pre-migrations-016-017.dump` (535,743 bytes). `pg_restore --list` successfully read 739 archive-list lines, including schema and table-data entries. This establishes that the archive is readable, **not** that a restore has been tested. Keep the backup private and make a second secure copy before any production migration.
+- Migrations 016–017 remain unapplied to live Supabase. The explicit custom-pooler dry run reached the correct NurseQuest host but failed PostgreSQL password authentication. The database password was reset; the subsequent CLI dry run still returned SQLSTATE 28P01. A successful direct `psql` connection using the new password has not been confirmed. Do not retry `db push` until direct authentication succeeds and the exact dry-run plan is reviewed.
+- No production migration was applied during this checkpoint. No staff roles were granted and no clinical content was approved or published.
+- Current blockers remain live database authentication, live API/RLS isolation tests, real browser/device verification and qualified clinical review. The 36-question Foundations draft bank remains unreviewed and unpublished.
+- Budget remains $0 / ₦0. No paid services or upgrades were enabled.
+
+### Next single action
+
+When resuming database work, verify a direct read-only `psql` connection with the newly reset database password. Do not apply migrations 016–017 until authentication succeeds, the archive has a second safe copy, the exact migration plan is reviewed, and the owner explicitly approves the production operation.
