@@ -205,3 +205,11 @@ Create and verify a recoverable Docker-free export of the live Supabase database
 - No private answer keys were added to the public repository. No live Supabase data was created or changed, no staff roles were granted, and no clinical content was approved or published.
 - Outstanding: populate the canonical Level 1 package through the protected staff workbench when the required content records and qualified staff identities are available; independently verify every answer key, rationale, reference and jurisdictional statement; complete live API/RLS tests and browser/device QA.
 - Budget remains $0 / ₦0.
+
+
+## 2026-12-10 — PR #66 documentation verification
+
+- CI run #221 passed both jobs after the Level 1 preview documentation checkpoint: TypeScript, lint, draft/PWA/clinical contract validators, production build, dependency audit, disposable PostgreSQL migrations, RLS/protected answer-key checks, question submission and idempotent reward tests.
+- No production database operations, private answer-key writes, staff-role grants, reviewer decisions or clinical publication occurred.
+- The existing staff workbench supports creation of draft quests, content items, clinical references and versioned lesson/question content, including private answer-key JSON and scoring rules; submission for independent review is a separate action.
+- Level 1 content has not yet been imported into the live content tables. The next operational dependency is verified staff access and the required existing Foundations map/level records, followed by authoring through the workbench.
