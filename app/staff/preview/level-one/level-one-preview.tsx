@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type DraftPackage = typeof import("@/content/drafts/foundations-realm/vital-signs-patient-assessment/level-01-purpose-of-patient-assessment.json").default;
+type DraftPackage = typeof import("@/content/drafts/foundations-realm/vital-signs-patient-assessment/level-01-purpose-of-patient-assessment.json");
 
 export default function LevelOnePreview({ draft }: { draft: DraftPackage }) {
   const [notes, setNotes] = useState("");
