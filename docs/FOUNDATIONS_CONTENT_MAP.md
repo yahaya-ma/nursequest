@@ -5,9 +5,9 @@
 ## Current inventory snapshot — 10 December 2026
 
 - Planned curriculum: 12 levels across four regions.
-- Draft packages present: 3 of 12 (Purpose of Patient Assessment; Principles of Infection Prevention; Hand Hygiene and Personal Protective Equipment).
-- Current learner-visible draft questions: 36 (10 + 11 + 15).
-- Current format distribution: 11 MCQ, 9 multiple-select, 7 true/false, 6 matching and 3 ordering.
+- Draft packages present: 4 of 12 (Purpose of Patient Assessment; Temperature and Pulse; Principles of Infection Prevention; Hand Hygiene and Personal Protective Equipment).
+- Current learner-visible draft questions: 48 (10 + 12 + 11 + 15).
+- Current format distribution: 15 MCQ, 12 multiple-select, 9 true/false, 8 matching and 4 ordering.
 - No calculation or image-identification questions are currently present in the packages.
 - No structured clinical case briefs are currently present.
 - All packages remain draft, not submitted for clinical review and not published. These counts describe repository content only; they do not represent clinically reviewed or approved material.
@@ -103,3 +103,37 @@ Sources accessed 8 December 2026. The draft package stores source metadata and l
 2. Verify the six links and sequence, examples of control measures, and the distinction between Standard and Transmission-based Precautions.
 3. Review all question answer keys, distractors, matching pairs and rationales independently.
 4. Ensure that examples are not interpreted as a complete infection-control protocol.
+
+## Second level: Temperature and Pulse — draft package added 10 December 2026
+
+- World: The Foundations Realm
+- Region: Vital Signs and Patient Assessment
+- Level: Temperature and Pulse
+- Draft package: `content/drafts/foundations-realm/vital-signs-patient-assessment/level-02-temperature-and-pulse.json`
+- Content: one lesson and twelve required questions.
+- Formats represented: MCQ, multiple-select, matching, true/false and ordering.
+- Scope: temperature routes and method-selection factors; recording site and unit; pulse rate, rhythm, force and equality; radial pulse principles; 60-second count; context and documentation.
+- Explicit exclusions: no universal Nigerian temperature range, fever threshold, pulse escalation threshold, treatment instruction or route-conversion correction is asserted. Follow current local policy and device instructions.
+- References: Open RN Nursing Skills (2023); OpenStax Fundamentals of Nursing section 7.2 (2023); CHPRBN/NPHCDA National Standing Orders for CHEWs (2024), explicitly identified as CHEW-specific rather than an NMCN nursing procedure standard.
+- Draft only; not submitted for clinical review and not published.
+
+### Learning objectives
+
+After completing this level, the learner should be able to:
+
+1. Explain why temperature route and measurement unit must be documented.
+2. Identify patient and policy factors relevant to selecting a temperature method.
+3. Distinguish common temperature measurement sites.
+4. Describe the components of a pulse assessment beyond rate alone.
+5. Identify safe foundational principles for radial pulse palpation and counting.
+6. Explain why baseline, activity and clinical context matter when interpreting observations.
+7. Identify appropriate documentation elements and the need to use local escalation pathways.
+
+### Clinical review notes
+
+1. Verify all temperature route and method-selection statements against current Nigerian institutional and age-specific policy.
+2. Confirm that the CHEW standing orders are not misrepresented as an NMCN nursing procedure standard.
+3. Review pulse assessment technique and terminology against current nursing standards and local policy.
+4. No normal ranges or escalation thresholds should be added without current jurisdiction-appropriate sources and explicit reviewer approval.
+5. Verify every question, distractor, explanation and private answer key independently.
+6. Practical measurement must be observed and assessed by a qualified clinical assessor; quiz performance is not proof of competence.
