@@ -213,3 +213,19 @@ Create and verify a recoverable Docker-free export of the live Supabase database
 - No production database operations, private answer-key writes, staff-role grants, reviewer decisions or clinical publication occurred.
 - The existing staff workbench supports creation of draft quests, content items, clinical references and versioned lesson/question content, including private answer-key JSON and scoring rules; submission for independent review is a separate action.
 - Level 1 content has not yet been imported into the live content tables. The next operational dependency is verified staff access and the required existing Foundations map/level records, followed by authoring through the workbench.
+
+
+## 2026-12-10 — Secure bulk question importer implementation
+
+- Opened stacked draft PR #67 against the Level 1 preview branch; it adds a staff-only bulk question import form, server action, and migration 019.
+- The new PostgreSQL RPC accepts 1–30 question records, validates the draft quest, registered references, slugs, sort orders and required fields, then creates content items and versioned questions in one transaction by reusing the existing protected RPCs.
+- Private answer keys are passed to the existing protected version-creation function and stored in `question_answer_keys`; the importer does not grant direct table access or publish content.
+- The server action resolves the three already-registered Level 1 references by exact title and selects the earliest NMCN record to avoid the duplicate reference registration.
+- A failed item causes the database transaction to roll back; duplicate slugs/sort orders are rejected before insertion.
+- CI run #223 on the initial PR head passed the database migration job, TypeScript, lint and existing content/PWA/clinical contract validators. Production build and dependency audit were still running at the last check. A small server-action validation fix was pushed afterward and needs a fresh PR CI result.
+- The importer has not been merged, deployed, or applied to live Supabase. No question records or private answer keys have been bulk inserted. The Level 1 quest and lesson remain the only records created through the live workbench in this workflow.
+- PR #67 is draft and stacked on PR #66. Do not merge either automatically; review the final CI and migration diff first.
+- Budget remains $0 / ₦0; no paid services or upgrades.
+
+### Next action
+Complete CI for the latest PR #67 head, review the migration and server action, then merge/deploy through the approved workflow before using the one-shot importer for the ten Level 1 questions.
