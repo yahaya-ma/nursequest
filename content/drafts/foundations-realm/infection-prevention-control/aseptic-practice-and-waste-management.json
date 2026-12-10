@@ -95,7 +95,8 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NCDC"
+        "NIGERIA_NCDC_IPC_2021",
+        "WHO_INJECTION_TOOLKIT_2010"
       ],
       "rationale": "Aseptic practice protects susceptible sites and key parts from contamination; the required technique depends on the task and policy.",
       "content_json": {
@@ -128,7 +129,8 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NCDC"
+        "NIGERIA_NCDC_IPC_2021",
+        "WHO_INJECTION_TOOLKIT_2010"
       ],
       "rationale": "Technique selection depends on procedure, patient risk, intended equipment use and local policy—not convenience.",
       "content_json": {
@@ -165,7 +167,8 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NCDC"
+        "NIGERIA_NCDC_IPC_2021",
+        "WHO_INJECTION_TOOLKIT_2010"
       ],
       "rationale": "Clean and sterile techniques have different purposes and must be selected according to procedure requirements and policy.",
       "content_json": {
@@ -180,7 +183,8 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NCDC"
+        "NIGERIA_NCDC_IPC_2021",
+        "WHO_INJECTION_TOOLKIT_2010"
       ],
       "rationale": "These concepts are related but distinct. Follow approved products, contact times and facility waste streams.",
       "content_json": {
@@ -231,7 +235,8 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NCDC"
+        "NIGERIA_NCDC_IPC_2021",
+        "WHO_INJECTION_TOOLKIT_2010"
       ],
       "rationale": "The sharp should be disposed of immediately without recapping; complete hand hygiene and reporting/documentation as required. This is not a procedural technique guide.",
       "content_json": {
