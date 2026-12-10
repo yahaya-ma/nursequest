@@ -1,9 +1,9 @@
 # Database Schema and Security Design
 
-**Status:** Design proposal with unapplied SQL drafts in `supabase/migrations/` — not applied to Supabase.  
+**Status:** Schema design reference for the implemented NurseQuest database. The migration runbook records migrations 001–015 as applied to the live project; migrations 016–017 remain pending. Live RLS/Auth verification is incomplete.  
 **Reviewed against:** `MASTER_BLUEPRINT.md`, `PRODUCT_REQUIREMENTS.md`, and the current `ARCHITECTURE.md`.  
 **Database inspection:** On 2026-12-08, the Supabase `public` schema contained no application tables.  
-**Implementation gate:** Do not apply migrations until this design and the generated SQL have been reviewed.
+**Implementation gate:** Do not apply migrations 016–017 until the exact live project, remote history, recoverable backup/export, dry run and owner approval are confirmed. CI PostgreSQL tests are not live Supabase verification.
 
 ## 1. Design principles
 
