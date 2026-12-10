@@ -112,7 +112,9 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_PHLEBOTOMY"
+        "WHO_PHLEBOTOMY_2010",
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NIGERIA_NCDC_IPC_2021"
       ],
       "rationale": "The request, identity, specimen requirements and laboratory instructions must be clear before collection.",
       "content_json": {
@@ -145,7 +147,9 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_PHLEBOTOMY"
+        "WHO_PHLEBOTOMY_2010",
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NIGERIA_NCDC_IPC_2021"
       ],
       "rationale": "Correct identification, labelling, documentation and transport are essential. Never guess unclear requests.",
       "content_json": {
@@ -182,7 +186,9 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_PHLEBOTOMY"
+        "WHO_PHLEBOTOMY_2010",
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NIGERIA_NCDC_IPC_2021"
       ],
       "rationale": "Tube additives and colour coding may vary; verify current laboratory instructions and local procedures.",
       "content_json": {
@@ -197,7 +203,9 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_PHLEBOTOMY"
+        "WHO_PHLEBOTOMY_2010",
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NIGERIA_NCDC_IPC_2021"
       ],
       "rationale": "Specimen errors require a controlled response; never relabel by guesswork or send compromised material as if valid.",
       "content_json": {
@@ -248,7 +256,9 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_PHLEBOTOMY"
+        "WHO_PHLEBOTOMY_2010",
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NIGERIA_NCDC_IPC_2021"
       ],
       "rationale": "The specimen must be correctly identified, labelled, contained and handled according to laboratory requirements before dispatch.",
       "content_json": {
