@@ -164,3 +164,6 @@ Create and verify a recoverable Docker-free export of the live Supabase database
 - No real desktop browser or physical Android device was available for end-to-end PWA verification. Repository-level checks are not device tests.
 - No external pilot participants were recruited or tested. Pilot remains pending after clinical approval, security verification and device QA.
 - Budget remains $0 / ₦0; no paid services or plan changes.
+
+
+- PR #60 first CI attempt failed at `validate:content-drafts` because the validator did not yet recognize structured case-bundle JSON. The validator was extended on the PR branch; a fresh CI run on the updated head is required before merge. Database migration job passed its SQL smoke tests on the initial PR run; this is disposable CI PostgreSQL, not live Supabase verification.
