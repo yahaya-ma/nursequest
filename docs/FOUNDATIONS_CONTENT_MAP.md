@@ -2,13 +2,23 @@
 
 **Status:** Draft planning and authoring package. Nothing in this document or the linked draft package is approved or published.
 
+## Current inventory snapshot — 10 December 2026
+
+- Planned curriculum: 12 levels across four regions.
+- Draft packages present: 3 of 12 (Purpose of Patient Assessment; Principles of Infection Prevention; Hand Hygiene and Personal Protective Equipment).
+- Current learner-visible draft questions: 36 (10 + 11 + 15).
+- Current format distribution: 11 MCQ, 9 multiple-select, 7 true/false, 6 matching and 3 ordering.
+- No calculation or image-identification questions are currently present in the packages.
+- No structured clinical case briefs are currently present.
+- All packages remain draft, not submitted for clinical review and not published. These counts describe repository content only; they do not represent clinically reviewed or approved material.
+
 ## First level: Purpose of Patient Assessment
 
 - World: The Foundations Realm
 - Region: Vital Signs and Patient Assessment
 - Level: Purpose of Patient Assessment
 - Draft package: `content/drafts/foundations-realm/vital-signs-patient-assessment/level-01-purpose-of-patient-assessment.json`
-- Content: one introductory lesson and seven required questions.
+- Content: one introductory lesson and ten required questions.
 - Formats represented: MCQ, matching, multiple-select, true/false and ordering.
 - Target audience: all four approved learner pathways, with language kept at foundational level.
 
@@ -46,7 +56,7 @@ Sources accessed 8 December 2026. The draft package stores source metadata and l
 ## Release gate
 
 - Draft only.
-- Seven learner-visible questions are stored in the public repository without answer keys or scoring rules.
+- Ten learner-visible questions are stored in the public repository without answer keys or scoring rules.
 - Private answer keys must be created through the authenticated content workbench and stored only in `question_answer_keys`.
 - The independent clinical review and publisher release workflow must be completed before any level or question is visible to learners.
 - A passing JSON validation script is not clinical approval.
@@ -58,7 +68,7 @@ Sources accessed 8 December 2026. The draft package stores source metadata and l
 - Region: Infection Prevention and Control
 - Level: Hand Hygiene and Personal Protective Equipment
 - Draft package: `content/drafts/foundations-realm/infection-prevention-control/level-02-hand-hygiene-and-ppe.json`
-- Content: one introductory lesson and twelve required questions.
+- Content: one introductory lesson and fifteen required questions.
 - Formats represented: MCQ, multiple-select, matching and true/false.
 - Primary Nigerian source: The Nigerian Manual of Infection Prevention and Control (Federal Ministry of Health / NCDC, September 2021).
 - Supporting sources: WHO Five Moments for Hand Hygiene (2021) and WHO Standard Precautions aide-memoire (2022).
@@ -80,7 +90,7 @@ Sources accessed 8 December 2026. The draft package stores source metadata and l
 - Region: Infection Prevention and Control
 - Level: Principles of Infection Prevention
 - Draft package: `content/drafts/foundations-realm/infection-prevention-control/level-01-principles-of-infection-prevention.json`
-- Content: one introductory lesson and eight required questions.
+- Content: one introductory lesson and eleven required questions.
 - Formats represented: MCQ, multiple-select, matching, ordering and true/false across this package and the Hand Hygiene package.
 - Primary source: The Nigerian Manual of Infection Prevention and Control (Federal Ministry of Health / NCDC, September 2021).
 - Supporting source: WHO Standard Precautions aide-memoire (2022).
