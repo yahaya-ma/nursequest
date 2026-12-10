@@ -150,3 +150,17 @@ Create and verify a recoverable Docker-free export of the live Supabase database
 - No live database changes, clinical publication, role assignment, paid services or budget changes.
 - Release gates remain: verified recoverable database export; owner-approved live migrations 016–017; live Auth/RLS isolation tests; real-browser and Android PWA verification; independent clinical review and publishing workflow; clinical cases; and pilot testing.
 - Budget remains $0 / ₦0.
+
+
+## 2026-12-10 execution update — PR #59 merged and Foundations drafts authored
+
+- PR #59 was marked ready only after its available checks passed; GitHub Actions CI run #186 completed successfully and the Vercel PR status check reported success. No human review was recorded. The PR was merged by squash; merge commit `d4ff76a5974b34f9e4dd26b2d60770e599ea84fd`.
+- Created a follow-on authoring branch with draft packages for all seven previously unfilled Foundations levels and eight fictional/composite case briefs.
+- Repository inventory now contains 12/12 level lesson packages, 95 standalone draft questions, 8 case briefs and 8 separate case decision questions (103 question items including case decisions).
+- All content remains draft, not submitted for clinical review and unpublished. No reviewer decisions, private answer keys, publisher action or clinical approval were fabricated.
+- Medication packages and medication-related cases require two distinct qualified reviewers. The dosage-calculation package contains safety principles only; medication arithmetic and dose instructions remain excluded pending specialist-reviewed sources and test cases.
+- No live Supabase migrations, SQL changes, role grants or production database operations were performed. Repository history states migrations 001–015 applied and 016–017 pending; a recoverable backup/export and owner-approved live migration preflight are still required.
+- Live Supabase RLS/Auth isolation, cross-user tests, staff role verification and case workbench persistence remain unverified. No direct Supabase admin connector or production credentials were available in this session.
+- No real desktop browser or physical Android device was available for end-to-end PWA verification. Repository-level checks are not device tests.
+- No external pilot participants were recruited or tested. Pilot remains pending after clinical approval, security verification and device QA.
+- Budget remains $0 / ₦0; no paid services or plan changes.
