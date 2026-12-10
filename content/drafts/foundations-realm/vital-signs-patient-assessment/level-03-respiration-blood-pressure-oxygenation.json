@@ -1,0 +1,527 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "vital-signs-patient-assessment",
+  "level_slug": "respiration-blood-pressure-oxygenation",
+  "level_title": "Respiration, Blood Pressure and Oxygenation",
+  "audience": [
+    "Nursing Students",
+    "Intern Nurses",
+    "Newly Qualified Nurses",
+    "Experienced Nurses"
+  ],
+  "jurisdiction": "Nigeria",
+  "content_scope": "Foundational assessment and measurement concepts for respiratory rate and pattern, blood pressure and peripheral oxygen saturation. No universal clinical thresholds, diagnosis, oxygen prescription or emergency treatment instructions are provided.",
+  "clinical_safety_note": "Educational draft only. Interpret findings using the patient's condition, baseline, prescribed monitoring plan and current facility policy. Escalate acute deterioration promptly. Do not use isolated readings or game scores to make clinical decisions. Practical assessment requires supervised practice and qualified clinical assessment.",
+  "references": [
+    {
+      "key": "OPENSTAX_VITAL_SIGNS_2023",
+      "title": "Fundamentals of Nursing — Section 7.2: How to Perform Vital Signs",
+      "issuing_organization": "OpenStax / Rice University",
+      "jurisdiction": "United States; general nursing education reference",
+      "source_url": "https://openstax.org/books/fundamentals-nursing/pages/7-2-how-to-perform-vital-signs",
+      "publication_date": "2023",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "respiratory assessment",
+        "blood pressure cuff selection and positioning",
+        "manual blood pressure measurement",
+        "pulse oximetry principles and limitations"
+      ],
+      "localisation_caution": "General educational reference, not Nigerian regulation or a substitute for current local protocols."
+    },
+    {
+      "key": "OPENRN_RESPIRATORY_ASSESSMENT_2021",
+      "title": "Nursing Skills — Chapter 10: Respiratory Assessment",
+      "issuing_organization": "Open Resources for Nursing / Chippewa Valley Technical College; hosted by NCBI Bookshelf",
+      "jurisdiction": "United States; general nursing education reference",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK593192/",
+      "publication_date": "2021",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "focused respiratory history",
+        "respiratory rate and pattern assessment",
+        "work of breathing",
+        "respiratory distress cues",
+        "documentation and escalation"
+      ],
+      "localisation_caution": "General educational reference, not Nigerian national policy."
+    }
+  ],
+  "lesson": {
+    "slug": "assessing-respiration-blood-pressure-and-oxygenation",
+    "item_type": "lesson",
+    "title": "Assessing Respiration, Blood Pressure and Oxygenation",
+    "rationale": "Reliable observations depend on correct technique, suitable equipment, awareness of measurement limitations and interpretation in the patient's clinical context.",
+    "reference_keys": [
+      "OPENSTAX_VITAL_SIGNS_2023",
+      "OPENRN_RESPIRATORY_ASSESSMENT_2021"
+    ],
+    "content_json": {
+      "schema_version": 1,
+      "title": "Assessing Respiration, Blood Pressure and Oxygenation",
+      "body": "Respiratory rate, blood pressure and oxygen saturation provide complementary information. Measure carefully, assess the patient rather than relying on a monitor alone, compare with baseline and document the method and relevant context.",
+      "sections": [
+        {
+          "heading": "Respiratory assessment",
+          "body": "Ask about breathlessness, cough, chest discomfort and relevant respiratory history. Observe respiratory rate, rhythm, depth, symmetry and work of breathing. Look for signs such as accessory muscle use, nasal flaring, unusual posture, altered colour or changes in alertness. Count respirations without prompting the patient to change their breathing; count for a full minute when rhythm is irregular or uncertain. Listen to the patient's report and assess the wider clinical picture."
+        },
+        {
+          "heading": "Recognising increased work of breathing",
+          "body": "New accessory muscle use, marked effort, inability to speak comfortably, altered mental status or rapidly worsening breathlessness may indicate deterioration. Do not delay escalation to complete routine observations when the patient appears acutely unwell. Follow the facility's emergency response and escalation policy."
+        },
+        {
+          "heading": "Blood pressure: preparation and positioning",
+          "body": "Use a validated device and a cuff appropriate to the patient's arm circumference. Position the patient comfortably; support the back and arm, keep the arm at heart level and avoid talking during measurement. Where feasible, allow quiet rest before measurement, keep feet supported and avoid measuring over clothing. Check for site restrictions and follow local policy."
+        },
+        {
+          "heading": "Manual blood pressure",
+          "body": "For manual measurement, place the cuff correctly with its bladder centred over the brachial artery. Use a stethoscope over the brachial artery and deflate the cuff gradually. The first clearly heard Korotkoff sound corresponds to systolic pressure; disappearance of the sounds is commonly used to identify diastolic pressure in adults. Follow the approved technique taught by the institution and document the result in mmHg."
+        },
+        {
+          "heading": "Oxygen saturation and pulse oximetry",
+          "body": "A pulse oximeter estimates peripheral oxygen saturation (SpO2) non-invasively. Ensure the probe is correctly positioned and the signal is stable; consider movement, cold extremities, poor peripheral perfusion, nail products and device limitations when interpreting a reading. Check whether the displayed pulse is consistent with the patient's observed pulse. A pulse oximeter does not measure ventilation or carbon dioxide and must not replace assessment of the patient."
+        },
+        {
+          "heading": "Interpret findings together",
+          "body": "Interpret respiratory observations, oxygen saturation, blood pressure, symptoms, mental status, baseline and prescribed monitoring plan together. A reassuring monitor value does not exclude clinical deterioration. Unexpected readings should be checked for measurement error when safe, but assessment and escalation must not be delayed in an acutely unwell patient."
+        },
+        {
+          "heading": "Documentation",
+          "body": "Record the values, units, time, position, relevant measurement method and contextual findings according to local policy. Document respiratory pattern and effort, oxygen delivery status if applicable, and any action or escalation taken. Do not invent a value, silently repeat a reading or substitute a device estimate for clinical assessment."
+        }
+      ],
+      "safety_note": "This lesson is not a procedure checklist or a substitute for local protocols. It intentionally gives no universal respiratory, blood pressure or oxygen saturation thresholds, oxygen targets or treatment directions. Practical measurement must be observed and assessed by a qualified clinical assessor."
+    }
+  },
+  "questions": [
+    {
+      "slug": "resp-observation-multiselect",
+      "item_type": "question",
+      "sort_order": 1,
+      "is_required": true,
+      "reference_keys": [
+        "OPENRN_RESPIRATORY_ASSESSMENT_2021"
+      ],
+      "rationale": "Respiratory assessment considers rate, rhythm, depth and effort, alongside the patient's overall condition.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which features should be included when observing a patient's breathing? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rate"
+          },
+          {
+            "id": "b",
+            "text": "Rhythm"
+          },
+          {
+            "id": "c",
+            "text": "Depth"
+          },
+          {
+            "id": "d",
+            "text": "Work of breathing"
+          },
+          {
+            "id": "e",
+            "text": "The colour of the bed linen"
+          }
+        ],
+        "explanation": "Respiratory assessment considers rate, rhythm, depth and effort, alongside the patient's overall condition."
+      }
+    },
+    {
+      "slug": "resp-count-truefalse",
+      "item_type": "question",
+      "sort_order": 2,
+      "is_required": true,
+      "reference_keys": [
+        "OPENRN_RESPIRATORY_ASSESSMENT_2021"
+      ],
+      "rationale": "A full-minute count helps capture irregular patterns rather than estimating from a shorter interval.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "When a respiratory rhythm is irregular or uncertain, counting for a full minute improves the completeness of the observation.",
+        "explanation": "A full-minute count helps capture irregular patterns rather than estimating from a shorter interval."
+      }
+    },
+    {
+      "slug": "resp-distress-mcq",
+      "item_type": "question",
+      "sort_order": 3,
+      "is_required": true,
+      "reference_keys": [
+        "OPENRN_RESPIRATORY_ASSESSMENT_2021"
+      ],
+      "rationale": "New increased work of breathing and altered mental status may signal acute deterioration. Do not delay escalation for routine tasks.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "During routine observations, a patient develops new marked accessory muscle use and appears increasingly confused. What is the priority?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Complete the remaining routine observations before responding"
+          },
+          {
+            "id": "b",
+            "text": "Promptly assess the patient and activate the local escalation or emergency response pathway"
+          },
+          {
+            "id": "c",
+            "text": "Ask the patient to walk to see whether symptoms improve"
+          },
+          {
+            "id": "d",
+            "text": "Wait for the next scheduled observation round"
+          }
+        ],
+        "explanation": "New increased work of breathing and altered mental status may signal acute deterioration. Do not delay escalation for routine tasks."
+      }
+    },
+    {
+      "slug": "resp-history-matching",
+      "item_type": "question",
+      "sort_order": 4,
+      "is_required": true,
+      "reference_keys": [
+        "OPENRN_RESPIRATORY_ASSESSMENT_2021"
+      ],
+      "rationale": "A focused respiratory history includes breathlessness, cough, sputum and chest discomfort, with follow-up questions about onset and context.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each reported symptom with the type of respiratory history information it provides.",
+        "left_items": [
+          {
+            "id": "dyspnoea",
+            "text": "Breathlessness"
+          },
+          {
+            "id": "cough",
+            "text": "Cough"
+          },
+          {
+            "id": "sputum",
+            "text": "Sputum production"
+          },
+          {
+            "id": "chest",
+            "text": "Chest discomfort"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "breath",
+            "text": "Sensation of difficult or uncomfortable breathing"
+          },
+          {
+            "id": "coughing",
+            "text": "Ask about onset, duration and triggers of coughing"
+          },
+          {
+            "id": "phlegm",
+            "text": "Ask whether material is produced and its characteristics"
+          },
+          {
+            "id": "pain",
+            "text": "Clarify location, onset and relationship to breathing"
+          }
+        ],
+        "explanation": "A focused respiratory history includes breathlessness, cough, sputum and chest discomfort, with follow-up questions about onset and context."
+      }
+    },
+    {
+      "slug": "bp-cuff-mcq",
+      "item_type": "question",
+      "sort_order": 5,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_2023"
+      ],
+      "rationale": "An undersized cuff can produce a falsely high blood pressure measurement. Select the cuff using the appropriate size guidance.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "A blood pressure cuff is too small for the patient's arm. What is the likely effect on the reading?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It may produce a falsely high reading"
+          },
+          {
+            "id": "b",
+            "text": "It always produces a falsely low reading"
+          },
+          {
+            "id": "c",
+            "text": "It has no effect"
+          },
+          {
+            "id": "d",
+            "text": "It measures oxygen saturation instead"
+          }
+        ],
+        "explanation": "An undersized cuff can produce a falsely high blood pressure measurement. Select the cuff using the appropriate size guidance."
+      }
+    },
+    {
+      "slug": "bp-position-multiselect",
+      "item_type": "question",
+      "sort_order": 6,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_2023"
+      ],
+      "rationale": "Position, appropriate cuff size and a quiet measurement environment support accuracy. Avoid measuring over clothing.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which actions support accurate routine blood pressure measurement? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Support the patient's arm at heart level"
+          },
+          {
+            "id": "b",
+            "text": "Use a cuff of appropriate size"
+          },
+          {
+            "id": "c",
+            "text": "Place the cuff over thick clothing"
+          },
+          {
+            "id": "d",
+            "text": "Keep the patient quiet during measurement"
+          },
+          {
+            "id": "e",
+            "text": "Support the patient's back and feet"
+          }
+        ],
+        "explanation": "Position, appropriate cuff size and a quiet measurement environment support accuracy. Avoid measuring over clothing."
+      }
+    },
+    {
+      "slug": "bp-ordering",
+      "item_type": "question",
+      "sort_order": 7,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_2023"
+      ],
+      "rationale": "Prepare the patient and equipment, position the arm and cuff correctly, obtain the measurement and document the result. Follow local protocol for contraindications and exceptions.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "ordering",
+        "prompt": "Arrange these preparation steps for a routine seated blood pressure measurement in a suitable adult patient.",
+        "items": [
+          {
+            "id": "check",
+            "text": "Check for contraindications and choose an appropriate arm and cuff"
+          },
+          {
+            "id": "position",
+            "text": "Position the patient with back and feet supported and arm at heart level"
+          },
+          {
+            "id": "place",
+            "text": "Place the correctly sized cuff on the bare upper arm as directed"
+          },
+          {
+            "id": "measure",
+            "text": "Obtain the reading using the approved device technique"
+          },
+          {
+            "id": "record",
+            "text": "Document the result, time and relevant context"
+          }
+        ],
+        "explanation": "Prepare the patient and equipment, position the arm and cuff correctly, obtain the measurement and document the result. Follow local protocol for contraindications and exceptions."
+      }
+    },
+    {
+      "slug": "bp-manual-mcq",
+      "item_type": "question",
+      "sort_order": 8,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_2023"
+      ],
+      "rationale": "The first clearly heard Korotkoff sound during gradual cuff deflation is used to identify systolic pressure in the standard adult method.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "During manual adult blood pressure measurement, which Korotkoff sound identifies the systolic pressure?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The first clearly heard sound as cuff pressure is released"
+          },
+          {
+            "id": "b",
+            "text": "The disappearance of all sounds"
+          },
+          {
+            "id": "c",
+            "text": "The loudest sound only"
+          },
+          {
+            "id": "d",
+            "text": "A sound heard before the cuff is inflated"
+          }
+        ],
+        "explanation": "The first clearly heard Korotkoff sound during gradual cuff deflation is used to identify systolic pressure in the standard adult method."
+      }
+    },
+    {
+      "slug": "spo2-limit-truefalse",
+      "item_type": "question",
+      "sort_order": 9,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_2023"
+      ],
+      "rationale": "Pulse oximetry is an estimate and does not replace assessment of work of breathing, mental status, symptoms and overall clinical condition.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "A pulse oximeter reading alone is sufficient to rule out respiratory deterioration when the patient appears acutely unwell.",
+        "explanation": "Pulse oximetry is an estimate and does not replace assessment of work of breathing, mental status, symptoms and overall clinical condition."
+      }
+    },
+    {
+      "slug": "spo2-artifact-multiselect",
+      "item_type": "question",
+      "sort_order": 10,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_2023"
+      ],
+      "rationale": "Movement, poor perfusion, nail products and incorrect probe placement can affect signal quality or accuracy. Confirm the probe and assess the patient.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which factors may interfere with a finger pulse oximeter reading? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Patient movement"
+          },
+          {
+            "id": "b",
+            "text": "Cold extremities or poor peripheral perfusion"
+          },
+          {
+            "id": "c",
+            "text": "Nail polish or artificial nails"
+          },
+          {
+            "id": "d",
+            "text": "A correctly positioned probe with a stable signal"
+          },
+          {
+            "id": "e",
+            "text": "A loose or poorly positioned probe"
+          }
+        ],
+        "explanation": "Movement, poor perfusion, nail products and incorrect probe placement can affect signal quality or accuracy. Confirm the probe and assess the patient."
+      }
+    },
+    {
+      "slug": "spo2-vs-ventilation-mcq",
+      "item_type": "question",
+      "sort_order": 11,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_2023"
+      ],
+      "rationale": "Pulse oximetry estimates peripheral oxygen saturation. It does not measure ventilation or carbon dioxide and cannot identify the cause of symptoms.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "Which statement best describes what a standard pulse oximeter measures?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It estimates peripheral oxygen saturation"
+          },
+          {
+            "id": "b",
+            "text": "It directly measures carbon dioxide removal"
+          },
+          {
+            "id": "c",
+            "text": "It diagnoses the cause of breathlessness"
+          },
+          {
+            "id": "d",
+            "text": "It measures blood pressure"
+          }
+        ],
+        "explanation": "Pulse oximetry estimates peripheral oxygen saturation. It does not measure ventilation or carbon dioxide and cannot identify the cause of symptoms."
+      }
+    },
+    {
+      "slug": "integrated-case-multiselect",
+      "item_type": "question",
+      "sort_order": 12,
+      "is_required": true,
+      "reference_keys": [
+        "OPENRN_RESPIRATORY_ASSESSMENT_2021"
+      ],
+      "rationale": "Clinical deterioration can occur despite an apparently unchanged monitor value. Assess the patient, escalate promptly, check measurement quality without delaying care and document.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "A patient reports worsening breathlessness. The displayed oxygen saturation appears unchanged from an earlier reading, but the patient is now using accessory muscles and is less alert. Which responses are appropriate? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Assess the patient promptly and do not rely on the monitor alone"
+          },
+          {
+            "id": "b",
+            "text": "Follow the local escalation or emergency response pathway"
+          },
+          {
+            "id": "c",
+            "text": "Check the probe and signal when this can be done without delaying care"
+          },
+          {
+            "id": "d",
+            "text": "Assume the unchanged reading proves the patient is stable"
+          },
+          {
+            "id": "e",
+            "text": "Document the assessment and actions taken"
+          }
+        ],
+        "explanation": "Clinical deterioration can occur despite an apparently unchanged monitor value. Assess the patient, escalate promptly, check measurement quality without delaying care and document."
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "additional_review_required_if": [
+      "Any numerical normal range, escalation threshold, oxygen target or treatment instruction is proposed",
+      "A reviewer identifies a high-risk interpretation or a paediatric or special-population recommendation"
+    ],
+    "review_checks": [
+      "Verify respiratory assessment and signs of deterioration against current Nigerian institutional guidance.",
+      "Verify blood pressure cuff sizing, patient positioning, contraindications and manual measurement technique against current guidance.",
+      "Verify pulse oximetry limitations and ensure the content does not imply that SpO2 measures ventilation or rules out deterioration.",
+      "Do not add universal numerical thresholds or oxygen targets without current jurisdiction-appropriate sources and qualified reviewer approval.",
+      "Verify every question, distractor, rationale and private answer key independently.",
+      "Confirm that the content separates knowledge assessment from observed practical competency assessment."
+    ]
+  }
+}
