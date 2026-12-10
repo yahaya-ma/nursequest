@@ -475,3 +475,14 @@
 - Added explicit exclusions for universal thresholds, oxygen targets, diagnosis and treatment directions pending current local guidance and qualified clinical review.
 - Updated the Foundations content map. The five current packages contain 60 draft questions across five formats; none are clinically reviewed or published.
 - Automated CI and draft-contract validation are pending. No live database, published content, or budget changes.
+
+
+## 2026-12-10 — Remaining Foundations levels and eight clinical case drafts
+
+- Added draft lesson/question packages for Aseptic Practice and Waste Management; Patient Identification and Preparation; Specimen Collection Fundamentals; Documentation and Patient Comfort; Principles of Medication Safety; Medication Orders and Safety Checks; and Dosage Calculation Foundations.
+- Added eight fictional/composite case briefs, each with a separate required decision-point question.
+- All twelve outlined Foundations levels now have a draft package. The repository contains 95 standalone questions plus 8 case decision questions (103 total question items), 12 lessons and 8 case briefs.
+- Medication Safety Fundamentals and medication-related cases require two distinct qualified clinical reviewers. No real drug doses or administration instructions were added. The dosage-calculation lesson covers safety foundations only; numerical medication calculation items remain excluded.
+- Updated the Foundations content map. Everything remains draft, not submitted for clinical review and unpublished.
+- PR #59 merged after GitHub Actions CI and Vercel check passed. Merge commit: `d4ff76a5974b34f9e4dd26b2d60770e599ea84fd`.
+- No live database changes, role grants, clinical approvals, publication, paid services or budget changes.
