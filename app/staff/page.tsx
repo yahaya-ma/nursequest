@@ -62,6 +62,7 @@ export default async function StaffContentPage({
   const references=(referencesResult.data??[]) as unknown as ReferenceRow[];
   const topics=(topicsResult.data??[]) as unknown as TopicRow[];
   const staff=(staffResult.data??[]) as unknown as StaffRow[];
+  const staffLoadError=staffResult.error?.message??null;
   const {data:myReviewDecisions}=roleMap.clinical_reviewer
     ? await supabase.from("content_review_decisions").select("content_version_id").eq("reviewer_id",user.id)
     : {data:[] as {content_version_id:string}[]};
@@ -246,11 +247,12 @@ export default async function StaffContentPage({
           </form>
         </article>
         <div className="staff-table">
+          {staffLoadError?<p className="form-error" role="alert">Could not load staff roles: {staffLoadError}</p>:null}
           {staff.map((member,index)=><div className="staff-table-row" key={member.user_id+member.role+index}>
             <div><strong>{member.display_name||member.email}</strong><p>{member.email} · {member.role.replaceAll("_"," ")}</p><code>{member.user_id}</code></div>
             <form action={revokeRoleAction}><input type="hidden" name="userId" value={member.user_id}/><input type="hidden" name="role" value={member.role}/><button className="secondary-button" type="submit">Revoke role</button></form>
           </div>)}
-          {!staff.length?<p className="muted">No staff roles have been granted.</p>:null}
+          {!staffLoadError&&!staff.length?<p className="muted">No staff roles have been granted.</p>:null}
         </div>
       </section>:null}
 
