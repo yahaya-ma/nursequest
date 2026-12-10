@@ -113,7 +113,9 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NMCN"
+        "NMCN_CODE",
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "NAFDAC_GPV_2021"
       ],
       "rationale": "Missing or conflicting order information must be clarified before administration; do not guess.",
       "content_json": {
@@ -146,7 +148,9 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_MED"
+        "NMCN_CODE",
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "NAFDAC_GPV_2021"
       ],
       "rationale": "Identity, allergy, order completeness and discrepancy resolution are core safety checks.",
       "content_json": {
@@ -183,7 +187,9 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_HIGH"
+        "NMCN_CODE",
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "NAFDAC_GPV_2021"
       ],
       "rationale": "Use the additional safeguards mandated by the facility's current high-alert policy; do not substitute informal memory for policy.",
       "content_json": {
@@ -198,7 +204,9 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "WHO_MED"
+        "NMCN_CODE",
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "NAFDAC_GPV_2021"
       ],
       "rationale": "Unresolved medication discrepancies must be clarified by the appropriate authorised professional before proceeding.",
       "content_json": {
@@ -249,7 +257,9 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NMCN"
+        "NMCN_CODE",
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "NAFDAC_GPV_2021"
       ],
       "rationale": "The sequence emphasises patient identity, order completeness, allergy review, discrepancy resolution and documentation/monitoring.",
       "content_json": {
