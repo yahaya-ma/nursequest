@@ -1,0 +1,521 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "vital-signs-patient-assessment",
+  "level_slug": "respiration-blood-pressure-and-oxygenation",
+  "level_title": "Respiration, Blood Pressure and Oxygenation",
+  "audience": [
+    "Nursing Students",
+    "Intern Nurses",
+    "Newly Qualified Nurses",
+    "Experienced Nurses"
+  ],
+  "jurisdiction": "Nigeria",
+  "content_scope": "Foundational measurement concepts for respiratory rate and effort, blood pressure technique and pulse oximetry. No diagnostic thresholds, treatment targets or escalation algorithms are established.",
+  "clinical_safety_note": "Educational draft only. Follow current local observation charts, equipment instructions, patient-specific targets and institutional escalation policy. Visible respiratory distress requires prompt clinical assessment and escalation. Do not rely on a single number or game score.",
+  "references": [
+    {
+      "key": "OPENSTAX_VITAL_SIGNS_7_2",
+      "title": "Fundamentals of Nursing — Section 7.2: How to Perform Vital Signs",
+      "issuing_organization": "OpenStax / Rice University",
+      "jurisdiction": "United States / general nursing education reference",
+      "source_url": "https://openstax.org/books/fundamentals-nursing/pages/7-2-how-to-perform-vital-signs",
+      "publication_date": "2023",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "respiratory rate measurement and observation",
+        "respiratory effort and signs of distress",
+        "blood pressure positioning and cuff selection",
+        "pulse oximetry measurement and limitations"
+      ],
+      "localisation_caution": "General education source; do not present US reference ranges or thresholds as Nigerian national standards."
+    },
+    {
+      "key": "OPENSTAX_PHYSIOLOGIC_INDICATORS",
+      "title": "Fundamentals of Nursing — Section 7.1: Indicators of Physiologic Functioning",
+      "issuing_organization": "OpenStax / Rice University",
+      "jurisdiction": "United States / general nursing education reference",
+      "source_url": "https://openstax.org/books/fundamentals-nursing/pages/7-1-indicators-of-physiologic-functioning",
+      "publication_date": "2023",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "interrelationship of vital signs",
+        "role of vital signs in clinical assessment"
+      ],
+      "localisation_caution": "General nursing education reference, not Nigerian regulation."
+    }
+  ],
+  "lesson": {
+    "slug": "measuring-respiration-blood-pressure-and-oxygenation",
+    "item_type": "lesson",
+    "title": "Measuring Respiration, Blood Pressure and Oxygenation",
+    "rationale": "Accurate observations require appropriate positioning, equipment, technique and interpretation alongside the patient's overall condition.",
+    "reference_keys": [
+      "OPENSTAX_VITAL_SIGNS_7_2",
+      "OPENSTAX_PHYSIOLOGIC_INDICATORS"
+    ],
+    "content_json": {
+      "schema_version": 1,
+      "title": "Measuring Respiration, Blood Pressure and Oxygenation",
+      "body": "Respiratory rate, blood pressure and oxygen saturation are related observations, but each measures a different aspect of physiological function. Technique and context matter: record what was actually measured, use the correct equipment, compare findings with the patient's baseline and follow the individual monitoring plan.",
+      "sections": [
+        {
+          "heading": "Respiratory rate and pattern",
+          "body": "Respiratory rate is the number of breathing cycles per minute. Observe chest or abdominal movement and count each complete rise-and-fall cycle. Assess rate together with rhythm, depth, symmetry and effort. Do not focus only on the numerical rate: noisy breathing, nasal flaring, accessory muscle use, retractions, inability to speak comfortably or a tripod posture may indicate respiratory difficulty."
+        },
+        {
+          "heading": "Observe without changing the pattern",
+          "body": "Patients may consciously or unconsciously alter their breathing when they know it is being counted. Use a calm, respectful approach and observe discreetly when appropriate. A full-minute count is a useful foundational method, especially if breathing is irregular or uncertain. Do not delay immediate assessment or escalation to complete a routine count when the patient appears distressed."
+        },
+        {
+          "heading": "Blood pressure: preparation and positioning",
+          "body": "Use an appropriate validated device and a cuff that fits the patient's arm. Where clinically appropriate, allow the patient to rest quietly, position them comfortably with back supported, feet supported and legs uncrossed, and support the arm at heart level. Apply the cuff to the bare upper arm with the bladder positioned over the brachial artery, following device and facility instructions."
+        },
+        {
+          "heading": "Cuff size and site restrictions",
+          "body": "A cuff that is too small or too large can distort the result. Check for restrictions on which arm may be used, including a fistula or relevant surgical history, and follow local policy. Do not place a cuff over clothing or use a site that is restricted for that patient."
+        },
+        {
+          "heading": "Understanding the blood pressure result",
+          "body": "Blood pressure is recorded as systolic over diastolic pressure in mmHg. The systolic value reflects pressure during ventricular contraction; the diastolic value reflects pressure during relaxation. A single reading does not establish a diagnosis. Interpret it in context, compare with prior measurements, and follow the local observation and escalation policy."
+        },
+        {
+          "heading": "Pulse oximetry",
+          "body": "A pulse oximeter estimates peripheral oxygen saturation (SpO2) using light transmitted through tissue. The displayed value is an estimate, not a direct measurement of oxygen content or ventilation. Check that the probe is appropriately positioned and that the reading is stable and plausible alongside the patient's appearance and respiratory assessment."
+        },
+        {
+          "heading": "Factors affecting pulse oximeter readings",
+          "body": "Movement, cold extremities, poor peripheral perfusion, nail polish or artificial nails may interfere with a finger probe reading. Address measurement issues using device instructions and local policy, consider an alternative approved sensor site when appropriate, and reassess. Never allow a reassuring number to override signs of clinical deterioration."
+        },
+        {
+          "heading": "Integrating observations",
+          "body": "Vital signs are interrelated. A change in one observation should prompt consideration of the whole patient, including respiratory effort, mental status, skin colour, symptoms, pulse and blood pressure. Compare with baseline and trends. Promptly report concerning changes using the facility's escalation pathway."
+        },
+        {
+          "heading": "Documentation and professional boundaries",
+          "body": "Document the actual respiratory rate and observed pattern/effort, blood pressure with arm/site and relevant positioning or device details, and SpO2 with measurement context and oxygen therapy status where applicable. Follow the local record and observation chart. Practical measurement skills require supervised practice and assessor sign-off; a quiz result is not proof of competence."
+        }
+      ],
+      "safety_note": "This lesson does not provide universal normal ranges, oxygen targets, blood pressure diagnostic cut-offs or emergency treatment instructions. Use current Nigerian institutional policy and patient-specific plans. Escalate new respiratory distress or other concerning clinical changes immediately through approved channels."
+    }
+  },
+  "questions": [
+    {
+      "slug": "respiratory-rate-cycle-mcq",
+      "item_type": "question",
+      "sort_order": 1,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_7_2"
+      ],
+      "rationale": "A respiratory cycle consists of one inspiration and one expiration.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "When counting respiratory rate, what is counted as one complete respiration?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One inspiration followed by one expiration"
+          },
+          {
+            "id": "b",
+            "text": "Two inspirations in succession"
+          },
+          {
+            "id": "c",
+            "text": "One cough"
+          },
+          {
+            "id": "d",
+            "text": "One movement of the pulse oximeter"
+          }
+        ],
+        "explanation": "One complete respiratory cycle includes inspiration and expiration. Count complete cycles and record the rate per minute."
+      }
+    },
+    {
+      "slug": "respiratory-observation-multiselect",
+      "item_type": "question",
+      "sort_order": 2,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_7_2"
+      ],
+      "rationale": "Respiratory assessment includes rate, rhythm, depth and visible effort, not rate alone.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which features should be considered during observation of a patient's breathing? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rate"
+          },
+          {
+            "id": "b",
+            "text": "Rhythm and depth"
+          },
+          {
+            "id": "c",
+            "text": "Work of breathing and accessory muscle use"
+          },
+          {
+            "id": "d",
+            "text": "Symmetry of chest movement"
+          },
+          {
+            "id": "e",
+            "text": "The colour of the patient's footwear"
+          }
+        ],
+        "explanation": "A respiratory assessment includes rate, rhythm, depth, symmetry and effort. Visible distress signs must be acted on according to local policy."
+      }
+    },
+    {
+      "slug": "respiratory-distress-cues-mcq",
+      "item_type": "question",
+      "sort_order": 3,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_7_2"
+      ],
+      "rationale": "Accessory muscle use, nasal flaring and tripod positioning can indicate increased work of breathing.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "During routine observations, a patient is leaning forward, using accessory muscles and has noisy breathing. What is the priority?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Promptly assess the patient and escalate using the facility's deterioration pathway"
+          },
+          {
+            "id": "b",
+            "text": "Finish all routine observations before responding"
+          },
+          {
+            "id": "c",
+            "text": "Record only the respiratory rate and leave"
+          },
+          {
+            "id": "d",
+            "text": "Assume the patient is anxious without further assessment"
+          }
+        ],
+        "explanation": "Visible signs of respiratory distress require prompt assessment and escalation. Do not delay action to complete routine observations or assume a cause."
+      }
+    },
+    {
+      "slug": "respiratory-counting-truefalse",
+      "item_type": "question",
+      "sort_order": 4,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_7_2"
+      ],
+      "rationale": "A full-minute count helps describe irregular or uncertain breathing accurately.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "A full-minute respiratory count is a useful foundational approach, particularly when the breathing pattern is irregular or uncertain.",
+        "explanation": "A full-minute count captures variation across the minute. The patient's immediate condition takes priority over routine measurement."
+      }
+    },
+    {
+      "slug": "bp-cuff-size-mcq",
+      "item_type": "question",
+      "sort_order": 5,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_7_2"
+      ],
+      "rationale": "An incorrectly sized cuff can produce a falsely high or falsely low blood pressure reading.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "Why is selecting an appropriately sized blood pressure cuff important?",
+        "options": [
+          {
+            "id": "a",
+            "text": "An incorrect cuff size can distort the measurement"
+          },
+          {
+            "id": "b",
+            "text": "Cuff size changes the patient's actual blood pressure immediately"
+          },
+          {
+            "id": "c",
+            "text": "Any cuff size gives the same result if inflated fully"
+          },
+          {
+            "id": "d",
+            "text": "Cuff size is relevant only for children"
+          }
+        ],
+        "explanation": "A cuff that is too small may produce a falsely high reading, while one that is too large may produce a falsely low reading. Use the correct size for the arm."
+      }
+    },
+    {
+      "slug": "bp-positioning-multiselect",
+      "item_type": "question",
+      "sort_order": 6,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_7_2"
+      ],
+      "rationale": "Patient positioning and arm support are important elements of accurate blood pressure measurement.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which positioning practices support a routine seated blood pressure measurement when clinically appropriate? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Support the patient's back"
+          },
+          {
+            "id": "b",
+            "text": "Keep both feet supported and legs uncrossed"
+          },
+          {
+            "id": "c",
+            "text": "Support the arm at heart level"
+          },
+          {
+            "id": "d",
+            "text": "Place the cuff over thick clothing"
+          },
+          {
+            "id": "e",
+            "text": "Use a cuff that fits the patient's arm"
+          }
+        ],
+        "explanation": "A supported back, feet on the floor, uncrossed legs, an arm supported at heart level and a correctly sized cuff support accurate measurement. Place the cuff on the bare arm."
+      }
+    },
+    {
+      "slug": "bp-restrictions-truefalse",
+      "item_type": "question",
+      "sort_order": 7,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_7_2"
+      ],
+      "rationale": "The nurse must identify patient-specific restrictions before selecting a blood pressure measurement site.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "Before measuring blood pressure, the nurse should check for patient-specific arm restrictions, such as a fistula or relevant surgical history.",
+        "explanation": "Some patients have restrictions on which arm may be used. Check the patient's history, care plan and facility policy before applying a cuff."
+      }
+    },
+    {
+      "slug": "bp-sequence-ordering",
+      "item_type": "question",
+      "sort_order": 8,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_7_2"
+      ],
+      "rationale": "A consistent preparation sequence reduces avoidable measurement error.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "ordering",
+        "prompt": "Arrange these foundational preparation actions for a routine seated blood pressure measurement.",
+        "items": [
+          {
+            "id": "check",
+            "text": "Check patient identity, condition and any site restrictions"
+          },
+          {
+            "id": "prepare",
+            "text": "Explain the measurement and prepare appropriate equipment"
+          },
+          {
+            "id": "position",
+            "text": "Position the patient and support the arm appropriately"
+          },
+          {
+            "id": "cuff",
+            "text": "Apply a correctly sized cuff to the bare arm as instructed"
+          },
+          {
+            "id": "measure",
+            "text": "Obtain the reading and document the result and relevant context"
+          }
+        ],
+        "explanation": "Check the patient and site, prepare equipment, position the patient, apply the cuff correctly, then measure and document. Adapt to the patient's condition and local policy."
+      }
+    },
+    {
+      "slug": "spo2-purpose-mcq",
+      "item_type": "question",
+      "sort_order": 9,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_7_2"
+      ],
+      "rationale": "Pulse oximetry provides an estimate of peripheral oxygen saturation.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "What does a pulse oximeter primarily estimate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Peripheral oxygen saturation (SpO2)"
+          },
+          {
+            "id": "b",
+            "text": "The exact amount of oxygen dissolved in arterial plasma"
+          },
+          {
+            "id": "c",
+            "text": "The patient's blood glucose concentration"
+          },
+          {
+            "id": "d",
+            "text": "The volume of air in the lungs"
+          }
+        ],
+        "explanation": "A pulse oximeter estimates the percentage of haemoglobin saturated with oxygen in peripheral blood. It is not a direct measurement of arterial oxygen tension or ventilation."
+      }
+    },
+    {
+      "slug": "spo2-limitations-multiselect",
+      "item_type": "question",
+      "sort_order": 10,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_7_2"
+      ],
+      "rationale": "Several physical and device factors can affect the accuracy of pulse oximetry.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which factors may interfere with a finger pulse oximeter reading? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Movement"
+          },
+          {
+            "id": "b",
+            "text": "Cold extremities or poor peripheral perfusion"
+          },
+          {
+            "id": "c",
+            "text": "Nail polish or artificial nails"
+          },
+          {
+            "id": "d",
+            "text": "A correctly positioned, stable probe on a suitable site"
+          },
+          {
+            "id": "e",
+            "text": "A damaged or poorly fitting probe"
+          }
+        ],
+        "explanation": "Movement, cold extremities, poor perfusion, nail polish/artificial nails and poor probe fit can interfere with readings. Check the patient and device; do not rely on a questionable number."
+      }
+    },
+    {
+      "slug": "spo2-clinical-context-case-mcq",
+      "item_type": "question",
+      "sort_order": 11,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_VITAL_SIGNS_7_2"
+      ],
+      "rationale": "Clinical appearance and work of breathing must be considered alongside the pulse oximeter display.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "A patient appears increasingly breathless and is using accessory muscles, but the pulse oximeter display appears unchanged. What should the nurse do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Assess the patient promptly and escalate based on the clinical picture and local policy"
+          },
+          {
+            "id": "b",
+            "text": "Ignore visible distress because the displayed number has not changed"
+          },
+          {
+            "id": "c",
+            "text": "Assume the device is always accurate"
+          },
+          {
+            "id": "d",
+            "text": "Wait until the next scheduled observation time"
+          }
+        ],
+        "explanation": "A pulse oximeter reading does not replace clinical assessment. Visible deterioration requires prompt assessment and escalation even if the displayed value appears unchanged."
+      }
+    },
+    {
+      "slug": "vital-signs-integration-matching",
+      "item_type": "question",
+      "sort_order": 12,
+      "is_required": true,
+      "reference_keys": [
+        "OPENSTAX_PHYSIOLOGIC_INDICATORS"
+      ],
+      "rationale": "Each measurement provides different information and must be interpreted as part of the whole assessment.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each observation with the primary information it provides.",
+        "left_items": [
+          {
+            "id": "rr",
+            "text": "Respiratory rate"
+          },
+          {
+            "id": "bp",
+            "text": "Blood pressure"
+          },
+          {
+            "id": "spo2",
+            "text": "Pulse oximetry"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "breaths",
+            "text": "Number of breathing cycles per minute"
+          },
+          {
+            "id": "pressure",
+            "text": "Arterial pressure expressed as systolic and diastolic values"
+          },
+          {
+            "id": "oxygen",
+            "text": "Estimate of peripheral haemoglobin oxygen saturation"
+          }
+        ],
+        "explanation": "Respiratory rate counts breathing cycles, blood pressure measures arterial pressure, and pulse oximetry estimates peripheral oxygen saturation. These observations complement rather than replace one another."
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "additional_review_required_if": [
+      "Any diagnostic cut-off, oxygen target, treatment threshold or emergency algorithm is proposed",
+      "Any high-risk patient group or specialist monitoring recommendation is added"
+    ],
+    "review_checks": [
+      "Verify respiratory observation technique and distress cues against current Nigerian nursing education and institutional policy.",
+      "Confirm that blood pressure positioning, cuff sizing and site restriction advice is current and accurately represented.",
+      "Verify pulse oximeter limitations and device instructions; do not imply that SpO2 alone establishes respiratory stability.",
+      "Remove or localise any non-Nigerian diagnostic thresholds or oxygen targets before publication.",
+      "Review all questions, distractors, explanations and private answer keys independently.",
+      "Ensure the content teaches recognition and escalation boundaries, not diagnosis or treatment beyond nursing scope.",
+      "Confirm practical skills are assessed by qualified clinical assessors and not by quiz scores."
+    ]
+  }
+}
