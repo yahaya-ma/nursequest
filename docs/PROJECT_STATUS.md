@@ -213,3 +213,13 @@ Create and verify a recoverable Docker-free export of the live Supabase database
 - No production database operations, private answer-key writes, staff-role grants, reviewer decisions or clinical publication occurred.
 - The existing staff workbench supports creation of draft quests, content items, clinical references and versioned lesson/question content, including private answer-key JSON and scoring rules; submission for independent review is a separate action.
 - Level 1 content has not yet been imported into the live content tables. The next operational dependency is verified staff access and the required existing Foundations map/level records, followed by authoring through the workbench.
+
+
+## 2026-12-10 — Secure bulk question importer
+
+- PR #66 merged to main as c1f367db4b85207947cec3e0f3231d4b31f55c59; Level 1 staff-only preview is now part of main.
+- Added a staff-only bulk question import path in a follow-up branch: migration 019 adds an atomic, role-checked RPC for 1–30 question records; the workbench server action resolves the three registered Level 1 references and calls the RPC.
+- The RPC reuses the existing content item/version functions and private answer-key table. Every imported version remains draft; no reviewer decision or publication is created.
+- CI passed on the previous stacked PR head, and Vercel preview reached READY. This new main-based branch is awaiting its own CI and preview verification.
+- No migration 019 has been applied to live Supabase and no question records or private answer keys have been bulk inserted.
+- Budget remains $0 / ₦0.
