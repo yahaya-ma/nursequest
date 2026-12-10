@@ -5,7 +5,7 @@
   "clinical_review_status": "not_submitted",
   "world_slug": "foundations-realm",
   "region_slug": "vital-signs-patient-assessment",
-  "level_slug": "respiration-blood-pressure-oxygenation",
+  "level_slug": "respiration-blood-pressure-and-oxygenation",
   "level_title": "Respiration, Blood Pressure and Oxygenation",
   "audience": [
     "Nursing Students",

@@ -109,3 +109,18 @@ Start with **Temperature and Pulse** (Vital Signs and Patient Assessment, Level 
 - It did not test the production database, learner application, answer-key evaluator, live publication workflow or PWA.
 - It did not clinically validate any statement, question, distractor, answer key or reference.
 - No application code, database migration, live database record or published clinical content was changed by this audit.
+
+
+## Addendum — Repository content expansion, 10 December 2026
+
+The earlier audit snapshot above predates PR #59 and the follow-on authoring branch. It is retained as historical evidence; the following is the updated repository inventory, not a clinical review.
+
+- All 12 planned level outlines now have a corresponding learner-visible draft package.
+- There are 12 draft lessons and 95 standalone draft questions.
+- Eight fictional/composite clinical case briefs were added, each with one separate required decision-point question. Counting case decision points, the total is 103 draft question items.
+- New level packages: Aseptic Practice and Waste Management (5 questions); Patient Identification and Preparation (5); Specimen Collection Fundamentals (5); Documentation and Patient Comfort (5); Principles of Medication Safety (5); Medication Orders and Safety Checks (5); Dosage Calculation Foundations (5).
+- The eight case themes are respiratory deterioration, blood pressure measurement technique, contamination of a key part, healthcare waste segregation, patient identity discrepancy, unlabelled specimen, medication reconciliation discrepancy and incomplete medication order.
+- Medication lessons and medication-related cases explicitly require two distinct qualified reviewers. The dosage calculation lesson is a safety-foundations lesson only; no medication arithmetic or dose instructions were added.
+- All packages remain draft, not submitted for clinical review and unpublished. No clinical approval is inferred from source links, automated checks or AI-assisted authoring.
+- The case packages are draft authoring bundles; they still need to be entered as a case brief plus separate question items through the authenticated staff workbench and validated against the live case workflow.
+- The repository content validator has not been run in a checked-out environment in this session. The files have been created through GitHub's contents API; a CI run is required to establish automated repository validation.

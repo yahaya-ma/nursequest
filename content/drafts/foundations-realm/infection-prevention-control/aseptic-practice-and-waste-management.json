@@ -1,0 +1,275 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "infection-prevention-control",
+  "level_slug": "aseptic-practice-and-waste-management",
+  "level_title": "Aseptic Practice and Waste Management",
+  "audience": [
+    "Nursing Students",
+    "Intern Nurses",
+    "Newly Qualified Nurses",
+    "Experienced Nurses"
+  ],
+  "jurisdiction": "Nigeria",
+  "content_scope": "Foundational principles of aseptic practice, clean and sterile technique concepts, environmental cleaning, safe sharps handling and healthcare waste segregation. This is knowledge education only; it does not teach invasive procedure steps or replace facility policy.",
+  "clinical_safety_note": "Do not use this lesson as a sterile procedure checklist, disinfection recipe or waste-colour code reference. Follow current facility policy and supervised training.",
+  "references": [
+    {
+      "key": "NIGERIA_NCDC_IPC_2021",
+      "title": "The Nigerian Manual of Infection Prevention and Control",
+      "issuing_organization": "Federal Ministry of Health and Nigeria Centre for Disease Control",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://ncdc.gov.ng/themes/common/docs/protocols/296_1649340294.pdf",
+      "publication_date": "2021-09",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "aseptic practice",
+        "environmental cleaning",
+        "healthcare waste segregation and management"
+      ],
+      "localisation_caution": "National Nigerian IPC reference; confirm whether a superseding version or facility policy applies."
+    },
+    {
+      "key": "WHO_INJECTION_TOOLKIT_2010",
+      "title": "WHO best practices for injections and related procedures toolkit",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK138665/",
+      "publication_date": "2010",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "safe preparation",
+        "aseptic technique principles",
+        "sharps safety"
+      ],
+      "localisation_caution": "International reference; follow current Nigerian institutional policy and product instructions."
+    }
+  ],
+  "lesson": {
+    "slug": "aseptic-practice-and-waste-management-lesson",
+    "item_type": "lesson",
+    "title": "Aseptic Practice and Waste Management",
+    "rationale": "Foundational principles of aseptic practice, clean and sterile technique concepts, environmental cleaning, safe sharps handling and healthcare waste segregation. This is knowledge education only; it does not teach invasive procedure steps or replace facility policy.",
+    "reference_keys": [
+      "NIGERIA_NCDC_IPC_2021",
+      "WHO_INJECTION_TOOLKIT_2010"
+    ],
+    "content_json": {
+      "schema_version": 1,
+      "title": "Aseptic Practice and Waste Management",
+      "body": "Foundational principles of aseptic practice, clean and sterile technique concepts, environmental cleaning, safe sharps handling and healthcare waste segregation. This is knowledge education only; it does not teach invasive procedure steps or replace facility policy.",
+      "sections": [
+        {
+          "heading": "Aseptic practice",
+          "body": "Aseptic practice aims to prevent harmful microorganisms from entering susceptible sites or contaminating key parts and equipment. Select the required level of asepsis using the procedure, patient risk, equipment instructions and facility policy."
+        },
+        {
+          "heading": "Clean and sterile concepts",
+          "body": "Clean technique reduces contamination and is appropriate for activities defined by local policy. Sterile technique maintains a sterile field and sterile equipment where required. Do not treat the terms as interchangeable."
+        },
+        {
+          "heading": "Protecting key parts and sites",
+          "body": "Identify key parts and key sites before care. Avoid touching them with non-sterile hands or equipment. If contamination is suspected, stop and replace or reprocess items according to policy rather than continuing."
+        },
+        {
+          "heading": "Environmental cleaning",
+          "body": "Cleaning removes soil and organic material; disinfection is a separate process using an approved product under its instructions. Correct product, dilution, contact time and surface compatibility matter. Do not improvise chemical mixtures."
+        },
+        {
+          "heading": "Healthcare waste and sharps",
+          "body": "Segregate waste at the point of generation using the facility's labelled containers and colour coding. Place sharps immediately into an approved puncture-resistant sharps container. Never recap, bend or manually remove used needles."
+        },
+        {
+          "heading": "Safety and accountability",
+          "body": "Use local waste streams and exposure pathways. Report spills, injuries, container overfilling and suspected contamination promptly. This lesson does not replace practical training or facility protocols."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "slug": "asepsis-purpose",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NIGERIA_NCDC_IPC_2021",
+        "WHO_INJECTION_TOOLKIT_2010"
+      ],
+      "rationale": "Aseptic practice protects susceptible sites and key parts from contamination; the required technique depends on the task and policy.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "What is the central purpose of aseptic practice?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To reduce the risk of introducing microorganisms into susceptible sites or key parts"
+          },
+          {
+            "id": "b",
+            "text": "To make every item sterile regardless of use"
+          },
+          {
+            "id": "c",
+            "text": "To replace hand hygiene"
+          },
+          {
+            "id": "d",
+            "text": "To eliminate the need for risk assessment"
+          }
+        ],
+        "explanation": "Aseptic practice protects susceptible sites and key parts from contamination; the required technique depends on the task and policy."
+      }
+    },
+    {
+      "slug": "asepsis-risk",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NIGERIA_NCDC_IPC_2021",
+        "WHO_INJECTION_TOOLKIT_2010"
+      ],
+      "rationale": "Technique selection depends on procedure, patient risk, intended equipment use and local policy—not convenience.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which factors should inform the level of aseptic technique selected? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The procedure and whether key parts or key sites are involved"
+          },
+          {
+            "id": "b",
+            "text": "Patient-specific infection risk"
+          },
+          {
+            "id": "c",
+            "text": "Manufacturer instructions and facility policy"
+          },
+          {
+            "id": "d",
+            "text": "The staff member's preferred shortcut"
+          },
+          {
+            "id": "e",
+            "text": "The intended use of the equipment"
+          }
+        ],
+        "explanation": "Technique selection depends on procedure, patient risk, intended equipment use and local policy—not convenience."
+      }
+    },
+    {
+      "slug": "asepsis-clean-sterile",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NIGERIA_NCDC_IPC_2021",
+        "WHO_INJECTION_TOOLKIT_2010"
+      ],
+      "rationale": "Clean and sterile techniques have different purposes and must be selected according to procedure requirements and policy.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "Clean technique and sterile technique are interchangeable terms and can be selected without considering the procedure.",
+        "explanation": "Clean and sterile techniques have different purposes and must be selected according to procedure requirements and policy."
+      }
+    },
+    {
+      "slug": "asepsis-terms",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NIGERIA_NCDC_IPC_2021",
+        "WHO_INJECTION_TOOLKIT_2010"
+      ],
+      "rationale": "These concepts are related but distinct. Follow approved products, contact times and facility waste streams.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each term to its best description.",
+        "explanation": "These concepts are related but distinct. Follow approved products, contact times and facility waste streams.",
+        "left_items": [
+          {
+            "id": "l1",
+            "text": "Cleaning"
+          },
+          {
+            "id": "l2",
+            "text": "Disinfection"
+          },
+          {
+            "id": "l3",
+            "text": "Sterile field"
+          },
+          {
+            "id": "l4",
+            "text": "Point-of-generation segregation"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "r1",
+            "text": "Removal of visible soil and organic material"
+          },
+          {
+            "id": "r2",
+            "text": "Use of an approved process/product to reduce microorganisms on an appropriate surface"
+          },
+          {
+            "id": "r3",
+            "text": "A designated area maintained to protect sterile items from contamination"
+          },
+          {
+            "id": "r4",
+            "text": "Separating waste into the correct stream where it is produced"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "asepsis-sharps",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NIGERIA_NCDC_IPC_2021",
+        "WHO_INJECTION_TOOLKIT_2010"
+      ],
+      "rationale": "The sharp should be disposed of immediately without recapping; complete hand hygiene and reporting/documentation as required. This is not a procedural technique guide.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "ordering",
+        "prompt": "Arrange the safe high-level response after using a single-use needle during an authorised procedure.",
+        "explanation": "The sharp should be disposed of immediately without recapping; complete hand hygiene and reporting/documentation as required. This is not a procedural technique guide.",
+        "items": [
+          {
+            "id": "s1",
+            "text": "Keep the sharp under control and do not recap it"
+          },
+          {
+            "id": "s2",
+            "text": "Dispose of it immediately into the approved sharps container"
+          },
+          {
+            "id": "s3",
+            "text": "Perform hand hygiene and complete required documentation or reporting"
+          }
+        ]
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "additional_review_required_if": [],
+    "review_checks": [
+      "Verify clean versus sterile terminology and scope against the current Nigerian IPC manual and facility policies.",
+      "Verify local healthcare waste colour coding; do not assume colour codes are universal.",
+      "Verify disinfectant product, dilution and contact-time statements against approved product instructions; no chemical recipes are included.",
+      "Review sharps and exposure statements against current national and facility policy.",
+      "Confirm that this remains knowledge education and does not imply procedural competence."
+    ]
+  }
+}

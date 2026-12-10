@@ -1,0 +1,107 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "medication-safety-fundamentals",
+  "case_slug": "case-07-medication-transition",
+  "title": "A Medication List Discrepancy",
+  "jurisdiction": "Nigeria",
+  "references": [
+    {
+      "key": "WHO_MEDICATION_WITHOUT_HARM_2024",
+      "title": "Medication without harm: Policy brief",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.who.int/publications/i/item/9789240062764/",
+      "publication_date": "2024-03-07",
+      "accessed_on": "2026-12-10"
+    },
+    {
+      "key": "WHO_HIGH_RISK_MED_2019",
+      "title": "Medication safety in high-risk situations",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.who.int/publications/i/item/medication-safety-in-high-risk-situations",
+      "publication_date": "2019-06-05",
+      "accessed_on": "2026-12-10"
+    }
+  ],
+  "case_brief": {
+    "item_type": "clinical_case",
+    "slug": "case-07-medication-transition",
+    "title": "A Medication List Discrepancy",
+    "content_json": {
+      "schema_version": 1,
+      "title": "A Medication List Discrepancy",
+      "case_summary": "A fictional patient arrives for admission with a home medication list that differs from the medicines listed in the transfer note. The patient is unsure which list is current.",
+      "patient_context": "Fictional adult admission; no real medicine names, doses or patient identifiers are used.",
+      "presenting_concern": "Medication discrepancy during transition of care.",
+      "history": [
+        "The patient has brought an older medication list.",
+        "The transfer note contains a different list."
+      ],
+      "assessment_findings": [
+        {
+          "label": "Home list",
+          "value": "Older list; current use not confirmed"
+        },
+        {
+          "label": "Transfer note",
+          "value": "Contains different medication entries"
+        },
+        {
+          "label": "Patient report",
+          "value": "Uncertain which entries are current"
+        }
+      ],
+      "case_safety_note": "Educational simulation only. No prescribing, dosing or administration advice."
+    }
+  },
+  "decision_points": [
+    {
+      "item_type": "question",
+      "slug": "case-07-medication-transition-decision-01",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MEDICATION_WITHOUT_HARM_2024"
+      ],
+      "rationale": "Transitions of care are a known medication-risk point. Compare sources, clarify discrepancies with the authorised team and document the reconciled plan.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "What is the safest next step?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Reconcile information from appropriate sources and clarify discrepancies with the authorised clinical team before acting"
+          },
+          {
+            "id": "b",
+            "text": "Select the newer-looking list without checking"
+          },
+          {
+            "id": "c",
+            "text": "Combine both lists and assume all entries remain active"
+          },
+          {
+            "id": "d",
+            "text": "Ask the patient to choose one list without support"
+          }
+        ],
+        "explanation": "Transitions of care are a known medication-risk point. Compare sources, clarify discrepancies with the authorised team and document the reconciled plan."
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 2,
+    "review_checks": [
+      "Confirm the scenario is fictional/composite and contains no patient-identifying details.",
+      "Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.",
+      "Confirm the action is within nursing scope and follows facility escalation policy.",
+      "Check that the case brief remains context only and each decision point is stored as a separate required question item.",
+      "Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included."
+    ]
+  }
+}

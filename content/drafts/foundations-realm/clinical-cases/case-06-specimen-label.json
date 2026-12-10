@@ -1,0 +1,94 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "basic-nursing-procedures",
+  "case_slug": "case-06-specimen-label",
+  "title": "The Unlabelled Specimen",
+  "jurisdiction": "Nigeria",
+  "references": [
+    {
+      "key": "WHO_PHLEBOTOMY_2010",
+      "title": "WHO Guidelines on Drawing Blood: Best Practices in Phlebotomy",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK138665/",
+      "publication_date": "2010",
+      "accessed_on": "2026-12-10"
+    }
+  ],
+  "case_brief": {
+    "item_type": "clinical_case",
+    "slug": "case-06-specimen-label",
+    "title": "The Unlabelled Specimen",
+    "content_json": {
+      "schema_version": 1,
+      "title": "The Unlabelled Specimen",
+      "case_summary": "A fictional specimen container reaches the nurse's tray without a label. The team believes it probably belongs to the patient just seen.",
+      "patient_context": "Fictional general clinical setting; no patient or facility details are real.",
+      "presenting_concern": "Unlabelled specimen with uncertain identity.",
+      "history": [
+        "More than one patient has had specimens collected during the shift.",
+        "The receiving laboratory requires specific identifiers."
+      ],
+      "assessment_findings": [
+        {
+          "label": "Specimen",
+          "value": "No patient label is present"
+        },
+        {
+          "label": "Collection sequence",
+          "value": "More than one patient was attended"
+        }
+      ],
+      "case_safety_note": "Educational simulation only; local laboratory labelling and rejection rules apply."
+    }
+  },
+  "decision_points": [
+    {
+      "item_type": "question",
+      "slug": "case-06-specimen-label-decision-01",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_PHLEBOTOMY_2010"
+      ],
+      "rationale": "Specimen identity cannot be reconstructed by guesswork. Follow laboratory policy for rejection and recollection, preserving patient safety and traceability.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "What is the safest action?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do not guess or label from memory; follow laboratory rejection and recollection policy"
+          },
+          {
+            "id": "b",
+            "text": "Write the most likely patient's name on the container"
+          },
+          {
+            "id": "c",
+            "text": "Send the specimen and explain later"
+          },
+          {
+            "id": "d",
+            "text": "Ask another staff member to guess its identity"
+          }
+        ],
+        "explanation": "Specimen identity cannot be reconstructed by guesswork. Follow laboratory policy for rejection and recollection, preserving patient safety and traceability."
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "review_checks": [
+      "Confirm the scenario is fictional/composite and contains no patient-identifying details.",
+      "Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.",
+      "Confirm the action is within nursing scope and follows facility escalation policy.",
+      "Check that the case brief remains context only and each decision point is stored as a separate required question item.",
+      "Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included."
+    ]
+  }
+}

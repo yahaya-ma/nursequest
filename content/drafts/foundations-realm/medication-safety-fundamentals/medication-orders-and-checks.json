@@ -1,0 +1,308 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "medication-safety-fundamentals",
+  "level_slug": "medication-orders-and-checks",
+  "level_title": "Medication Orders and Safety Checks",
+  "audience": [
+    "Nursing Students",
+    "Intern Nurses",
+    "Newly Qualified Nurses",
+    "Experienced Nurses"
+  ],
+  "jurisdiction": "Nigeria",
+  "content_scope": "Foundational recognition of complete versus unclear medication orders, identity/allergy verification, documentation, communication and escalation. No drug-specific dose, route, frequency or administration procedure is prescribed.",
+  "clinical_safety_note": "This content does not authorise independent prescribing or dose alteration. Clarify unclear orders with the authorised prescriber/pharmacist and follow facility policy.",
+  "references": [
+    {
+      "key": "NMCN_CODE",
+      "title": "Code of Professional Conduct for Nurses and Midwives in Nigeria",
+      "issuing_organization": "Nursing and Midwifery Council of Nigeria",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://www.nmcn.gov.ng/codec.html",
+      "publication_date": "Current web edition; date to verify",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "professional accountability",
+        "documentation",
+        "confidentiality",
+        "patient dignity"
+      ],
+      "localisation_caution": "Reviewer must verify that this remains the current official Code and the exact wording used."
+    },
+    {
+      "key": "WHO_MEDICATION_WITHOUT_HARM_2024",
+      "title": "Medication without harm: Policy brief",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.who.int/publications/i/item/9789240062764/",
+      "publication_date": "2024-03-07",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "medication safety systems",
+        "high-risk situations",
+        "polypharmacy",
+        "transitions of care"
+      ],
+      "localisation_caution": "International policy resource; not a Nigerian prescribing or administration protocol."
+    },
+    {
+      "key": "NAFDAC_GPV_2021",
+      "title": "NAFDAC Guidelines on Good Pharmacovigilance Practices",
+      "issuing_organization": "National Agency for Food and Drug Administration and Control",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://www.nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/PVG_GUIDELINES/NAFDAC-Guidelines-on-Good-Pharmacovigilance-2021.pdf",
+      "publication_date": "2021",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "medication errors",
+        "adverse drug reaction reporting",
+        "medication product safety"
+      ],
+      "localisation_caution": "Confirm current NAFDAC pharmacovigilance reporting route and current guideline status."
+    }
+  ],
+  "lesson": {
+    "slug": "medication-orders-and-checks-lesson",
+    "item_type": "lesson",
+    "title": "Medication Orders and Safety Checks",
+    "rationale": "Foundational recognition of complete versus unclear medication orders, identity/allergy verification, documentation, communication and escalation. No drug-specific dose, route, frequency or administration procedure is prescribed.",
+    "reference_keys": [
+      "NMCN_CODE",
+      "WHO_MEDICATION_WITHOUT_HARM_2024",
+      "NAFDAC_GPV_2021"
+    ],
+    "content_json": {
+      "schema_version": 1,
+      "title": "Medication Orders and Safety Checks",
+      "body": "Foundational recognition of complete versus unclear medication orders, identity/allergy verification, documentation, communication and escalation. No drug-specific dose, route, frequency or administration procedure is prescribed.",
+      "sections": [
+        {
+          "heading": "Reading an order safely",
+          "body": "A medication order must be clear, complete, authorised and consistent with applicable policy. Required fields and approved abbreviations are jurisdiction- and facility-specific. Do not infer missing information."
+        },
+        {
+          "heading": "Patient and medicine checks",
+          "body": "Verify the patient using approved identifiers and review allergies, relevant history, medicine name, formulation and the details required by the local medication policy."
+        },
+        {
+          "heading": "Clarifying uncertainty",
+          "body": "Ambiguous handwriting, missing units, conflicting instructions, unfamiliar medicines or discrepancies require a pause and clarification from the authorised prescriber or pharmacist as appropriate."
+        },
+        {
+          "heading": "Communication and handover",
+          "body": "Communicate medication changes and unresolved discrepancies through approved handover and reconciliation systems. Confirm that the receiving professional understands the plan."
+        },
+        {
+          "heading": "Documentation and monitoring",
+          "body": "Record administration or withholding, relevant checks, patient response and escalation according to policy. Monitor for expected and unexpected effects within scope."
+        },
+        {
+          "heading": "Error prevention",
+          "body": "Avoid assumptions, unsafe abbreviations, interruptions and workarounds. Use independent checks when mandated by local policy for high-alert medicines."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "slug": "order-unclear",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NMCN_CODE",
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "NAFDAC_GPV_2021"
+      ],
+      "rationale": "Missing or conflicting order information must be clarified before administration; do not guess.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "A medication order is missing a required unit or contains conflicting instructions. What should the nurse do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pause and obtain clarification from the authorised prescriber or appropriate professional"
+          },
+          {
+            "id": "b",
+            "text": "Estimate the intended value from a previous order"
+          },
+          {
+            "id": "c",
+            "text": "Ask another patient what is usually given"
+          },
+          {
+            "id": "d",
+            "text": "Proceed and document the uncertainty afterwards"
+          }
+        ],
+        "explanation": "Missing or conflicting order information must be clarified before administration; do not guess."
+      }
+    },
+    {
+      "slug": "order-checks",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NMCN_CODE",
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "NAFDAC_GPV_2021"
+      ],
+      "rationale": "Identity, allergy, order completeness and discrepancy resolution are core safety checks.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which checks are appropriate before acting on a medication order? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Confirm patient identity using approved identifiers"
+          },
+          {
+            "id": "b",
+            "text": "Review allergy information and relevant alerts"
+          },
+          {
+            "id": "c",
+            "text": "Check that the order is complete and authorised"
+          },
+          {
+            "id": "d",
+            "text": "Resolve discrepancies before proceeding"
+          },
+          {
+            "id": "e",
+            "text": "Assume a familiar medicine makes an incomplete order safe"
+          }
+        ],
+        "explanation": "Identity, allergy, order completeness and discrepancy resolution are core safety checks."
+      }
+    },
+    {
+      "slug": "high-alert-check",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NMCN_CODE",
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "NAFDAC_GPV_2021"
+      ],
+      "rationale": "Use the additional safeguards mandated by the facility's current high-alert policy; do not substitute informal memory for policy.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "An independent double-check should be performed whenever required by the current facility policy for a high-alert medicine.",
+        "explanation": "Use the additional safeguards mandated by the facility's current high-alert policy; do not substitute informal memory for policy."
+      }
+    },
+    {
+      "slug": "order-problem",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NMCN_CODE",
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "NAFDAC_GPV_2021"
+      ],
+      "rationale": "Unresolved medication discrepancies must be clarified by the appropriate authorised professional before proceeding.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each order issue with the appropriate safety response.",
+        "explanation": "Unresolved medication discrepancies must be clarified by the appropriate authorised professional before proceeding.",
+        "left_items": [
+          {
+            "id": "l1",
+            "text": "Missing information"
+          },
+          {
+            "id": "l2",
+            "text": "Allergy discrepancy"
+          },
+          {
+            "id": "l3",
+            "text": "Unfamiliar medicine"
+          },
+          {
+            "id": "l4",
+            "text": "Conflicting transition list"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "r1",
+            "text": "Pause and clarify with authorised prescriber"
+          },
+          {
+            "id": "r2",
+            "text": "Verify the history and seek appropriate clinical review before proceeding"
+          },
+          {
+            "id": "r3",
+            "text": "Consult an authorised pharmacist/prescriber and approved reference"
+          },
+          {
+            "id": "r4",
+            "text": "Reconcile the sources and document the resolved plan"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "med-order-sequence",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NMCN_CODE",
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "NAFDAC_GPV_2021"
+      ],
+      "rationale": "The sequence emphasises patient identity, order completeness, allergy review, discrepancy resolution and documentation/monitoring.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "ordering",
+        "prompt": "Arrange a safe high-level workflow for reviewing a medication order.",
+        "explanation": "The sequence emphasises patient identity, order completeness, allergy review, discrepancy resolution and documentation/monitoring.",
+        "items": [
+          {
+            "id": "s1",
+            "text": "Confirm the correct patient using approved identifiers"
+          },
+          {
+            "id": "s2",
+            "text": "Review the authorised order for completeness and consistency"
+          },
+          {
+            "id": "s3",
+            "text": "Check allergies and relevant patient-specific alerts"
+          },
+          {
+            "id": "s4",
+            "text": "Resolve discrepancies and apply required independent safeguards"
+          },
+          {
+            "id": "s5",
+            "text": "Document the action and monitor/report as required"
+          }
+        ]
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 2,
+    "additional_review_required_if": [
+      "Any medication dose, calculation, route-specific direction, high-alert medication example or high/critical-risk statement is introduced or changed."
+    ],
+    "review_checks": [
+      "Two independent qualified reviewers must verify every item and key.",
+      "Verify required order fields and accepted abbreviations against current Nigerian/facility policy.",
+      "Verify scope and escalation boundaries with NMCN guidance and local pharmacy/prescriber workflow.",
+      "Do not include any real medicine dosing instructions or route-specific procedures.",
+      "Confirm high-alert examples are not invented or inconsistent with the facility list."
+    ]
+  }
+}

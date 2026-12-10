@@ -1,0 +1,280 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "basic-nursing-procedures",
+  "level_slug": "patient-identification-and-preparation",
+  "level_title": "Patient Identification and Preparation",
+  "audience": [
+    "Nursing Students",
+    "Intern Nurses",
+    "Newly Qualified Nurses",
+    "Experienced Nurses"
+  ],
+  "jurisdiction": "Nigeria",
+  "content_scope": "Safe foundational preparation principles: identity verification using approved identifiers, communication, consent, privacy, explanation, environment and equipment readiness. No invasive procedure steps are taught.",
+  "clinical_safety_note": "This is a knowledge lesson, not a universal patient-identification policy. Use the identifiers and consent process required by the institution and applicable law.",
+  "references": [
+    {
+      "key": "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+      "title": "National Patient Safety and Care Quality Policy and Implementation Strategy",
+      "issuing_organization": "Federal Ministry of Health and Social Welfare, Nigeria",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://health.gov.ng/hospital-services-policy/",
+      "publication_date": "2024",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "patient safety systems",
+        "patient identification",
+        "communication and safe care"
+      ],
+      "localisation_caution": "Verify the linked final policy document and applicable institutional implementation requirements during clinical review."
+    },
+    {
+      "key": "NMCN_CODE",
+      "title": "Code of Professional Conduct for Nurses and Midwives in Nigeria",
+      "issuing_organization": "Nursing and Midwifery Council of Nigeria",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://www.nmcn.gov.ng/codec.html",
+      "publication_date": "Current web edition; date to verify",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "professional accountability",
+        "documentation",
+        "confidentiality",
+        "patient dignity"
+      ],
+      "localisation_caution": "Reviewer must verify that this remains the current official Code and the exact wording used."
+    }
+  ],
+  "lesson": {
+    "slug": "patient-identification-and-preparation-lesson",
+    "item_type": "lesson",
+    "title": "Patient Identification and Preparation",
+    "rationale": "Safe foundational preparation principles: identity verification using approved identifiers, communication, consent, privacy, explanation, environment and equipment readiness. No invasive procedure steps are taught.",
+    "reference_keys": [
+      "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+      "NMCN_CODE"
+    ],
+    "content_json": {
+      "schema_version": 1,
+      "title": "Patient Identification and Preparation",
+      "body": "Safe foundational preparation principles: identity verification using approved identifiers, communication, consent, privacy, explanation, environment and equipment readiness. No invasive procedure steps are taught.",
+      "sections": [
+        {
+          "heading": "Correct patient identification",
+          "body": "Use the identifiers required by the facility and compare them with the order, request or care record. Do not use bed or room number as an identifier. If details conflict or the patient cannot confirm identity, stop and follow the escalation policy."
+        },
+        {
+          "heading": "Communication and consent",
+          "body": "Introduce yourself, explain the planned activity in understandable language, invite questions and obtain consent in line with professional and legal requirements. Respect refusal and escalate uncertainty."
+        },
+        {
+          "heading": "Privacy and dignity",
+          "body": "Protect confidentiality, provide appropriate covering and use a private environment where possible. Share information only with people authorised and involved in care."
+        },
+        {
+          "heading": "Preparation and safety",
+          "body": "Check the purpose, order or request, equipment integrity, infection prevention requirements and environmental safety. Prepare only what is required and avoid leaving equipment unattended in unsafe locations."
+        },
+        {
+          "heading": "Patient-centred care",
+          "body": "Consider communication needs, language, disability, pain, anxiety, cultural preferences and support needs. Confirm understanding without coercion."
+        },
+        {
+          "heading": "Limits and escalation",
+          "body": "Pause when identity, consent, order, equipment or patient condition is uncertain. Seek clarification from the responsible clinician or supervisor."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "slug": "id-two-identifiers",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NMCN_CODE"
+      ],
+      "rationale": "Identity verification requires approved identifiers matched to the relevant order or record; bed and room numbers are not identifiers.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "Which approach best supports correct patient identification before care?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use the facility-approved identifiers and compare them with the care order or record"
+          },
+          {
+            "id": "b",
+            "text": "Ask another patient to confirm the bed number"
+          },
+          {
+            "id": "c",
+            "text": "Use the room number alone"
+          },
+          {
+            "id": "d",
+            "text": "Assume the wristband is correct without checking"
+          }
+        ],
+        "explanation": "Identity verification requires approved identifiers matched to the relevant order or record; bed and room numbers are not identifiers."
+      }
+    },
+    {
+      "slug": "prep-checks",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NMCN_CODE"
+      ],
+      "rationale": "Preparation includes identity, communication, the relevant order, equipment and infection-prevention checks. Conflicting information requires a pause.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which checks belong in safe patient preparation? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Confirm identity using approved identifiers"
+          },
+          {
+            "id": "b",
+            "text": "Explain the planned activity and address questions"
+          },
+          {
+            "id": "c",
+            "text": "Check the relevant order or request"
+          },
+          {
+            "id": "d",
+            "text": "Check equipment condition and required infection-prevention measures"
+          },
+          {
+            "id": "e",
+            "text": "Proceed despite conflicting identity information"
+          }
+        ],
+        "explanation": "Preparation includes identity, communication, the relevant order, equipment and infection-prevention checks. Conflicting information requires a pause."
+      }
+    },
+    {
+      "slug": "consent-refusal",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NMCN_CODE"
+      ],
+      "rationale": "The nurse should explain in an understandable way, invite questions and respect consent or refusal; uncertainty should be escalated.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "A patient who appears anxious should be rushed through an explanation so that the procedure is not delayed.",
+        "explanation": "The nurse should explain in an understandable way, invite questions and respect consent or refusal; uncertainty should be escalated."
+      }
+    },
+    {
+      "slug": "patient-centred-prep",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NMCN_CODE"
+      ],
+      "rationale": "Preparation protects the right patient, informed participation, dignity and equipment safety.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each preparation action with its purpose.",
+        "explanation": "Preparation protects the right patient, informed participation, dignity and equipment safety.",
+        "left_items": [
+          {
+            "id": "l1",
+            "text": "Identity verification"
+          },
+          {
+            "id": "l2",
+            "text": "Explanation and consent"
+          },
+          {
+            "id": "l3",
+            "text": "Privacy measures"
+          },
+          {
+            "id": "l4",
+            "text": "Equipment check"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "r1",
+            "text": "Ensure care is intended for the correct person"
+          },
+          {
+            "id": "r2",
+            "text": "Support informed participation and respect autonomy"
+          },
+          {
+            "id": "r3",
+            "text": "Protect dignity and confidentiality"
+          },
+          {
+            "id": "r4",
+            "text": "Confirm items are suitable and ready for intended use"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "identity-pause",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NMCN_CODE"
+      ],
+      "rationale": "Do not proceed while identity is uncertain. Resolve discrepancies using the approved process and document/escalate as required.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "ordering",
+        "prompt": "Arrange the response when a patient's stated identity conflicts with the wristband and request.",
+        "explanation": "Do not proceed while identity is uncertain. Resolve discrepancies using the approved process and document/escalate as required.",
+        "items": [
+          {
+            "id": "s1",
+            "text": "Stop before proceeding"
+          },
+          {
+            "id": "s2",
+            "text": "Recheck using the facility-approved identity process"
+          },
+          {
+            "id": "s3",
+            "text": "Seek clarification and escalate the discrepancy"
+          },
+          {
+            "id": "s4",
+            "text": "Proceed only after identity is resolved and documented as required"
+          }
+        ]
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "additional_review_required_if": [],
+    "review_checks": [
+      "Verify approved identifiers and any exceptions against current Nigerian national policy and the target facility's policy.",
+      "Verify consent, refusal, privacy and confidentiality wording against the current NMCN Code and applicable law.",
+      "Ensure no instruction implies that consent can be bypassed for routine convenience.",
+      "Check accessibility and language support examples.",
+      "Confirm the package does not teach an invasive procedure."
+    ]
+  }
+}
