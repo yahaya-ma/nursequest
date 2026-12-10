@@ -520,3 +520,20 @@
 - Verified with `supabase migration list --remote`: local and remote migration versions 001–017 match; no pending migrations remain.
 - This records migration application only. Live Auth signup/login, profile creation, API-level cross-user RLS isolation, image evaluator behavior and boss-battle behavior still require production smoke tests.
 - No staff roles were granted and no clinical content was published. Budget remains $0 / ₦0.
+
+
+## 2026-12-10 — Level 1 staff preview checkpoint
+
+- Added the staff-only Level 1 draft interaction preview in PR #66, with temporary controls for the five implemented question formats in the package.
+- Owner manual testing confirmed the MCQ, multiple-select, matching, true/false and ordering interactions work as expected.
+- CI run #220 passed both verification jobs, including TypeScript, lint, draft/PWA/clinical contract validators, production build, dependency audit and disposable PostgreSQL migration/RLS/submission/reward tests.
+- Confirmed that private answer-key storage, trusted evaluators and the independent review/publishing workflow already exist. No duplicate implementation was added.
+- Preview remains unmerged and production is unchanged. No answer keys, reviewer decisions or clinical approvals were fabricated.
+
+
+## 2026-12-10 — Staff workbench workflow verification
+
+- Inspected the live workbench server actions and forms. The current UI supports draft quest/item creation, reference registration, version creation with private answer keys/scoring rules, review submission, reviewer decisions and publishing actions.
+- Confirmed question answer-key validation is format-specific and grading is exact-match for multiple-select, matching and ordering; MCQ and true/false are also strict single-answer checks. Calculation tolerance is separately controlled.
+- No new import or grading code was added because the existing workflow already supports these operations and the current preview remains intentionally separate.
+- CI run #221 passed all verification jobs. Live user-role and data-entry actions have not been exercised in this session.
