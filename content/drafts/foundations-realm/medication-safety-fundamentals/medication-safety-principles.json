@@ -1,0 +1,310 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "medication-safety-fundamentals",
+  "level_slug": "medication-safety-principles",
+  "level_title": "Principles of Medication Safety",
+  "audience": [
+    "Nursing Students",
+    "Intern Nurses",
+    "Newly Qualified Nurses",
+    "Experienced Nurses"
+  ],
+  "jurisdiction": "Nigeria",
+  "content_scope": "Foundational medication-safety systems, professional accountability, medication reconciliation, patient partnership, error prevention, adverse-event reporting and high-alert risk awareness. No drug doses or administration instructions are provided.",
+  "clinical_safety_note": "Educational only. Follow current Nigerian law, NMCN scope, facility medication policy and supervision. Never use this lesson to select or calculate a drug dose.",
+  "references": [
+    {
+      "key": "WHO_MEDICATION_WITHOUT_HARM_2024",
+      "title": "Medication without harm: Policy brief",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.who.int/publications/i/item/9789240062764/",
+      "publication_date": "2024-03-07",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "medication safety systems",
+        "high-risk situations",
+        "polypharmacy",
+        "transitions of care"
+      ],
+      "localisation_caution": "International policy resource; not a Nigerian prescribing or administration protocol."
+    },
+    {
+      "key": "WHO_HIGH_RISK_MED_2019",
+      "title": "Medication safety in high-risk situations",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.who.int/publications/i/item/medication-safety-in-high-risk-situations",
+      "publication_date": "2019-06-05",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "high-alert medication risks",
+        "human and system factors",
+        "risk reduction"
+      ],
+      "localisation_caution": "International resource; local high-alert lists and safeguards must be verified."
+    },
+    {
+      "key": "NAFDAC_GPV_2021",
+      "title": "NAFDAC Guidelines on Good Pharmacovigilance Practices",
+      "issuing_organization": "National Agency for Food and Drug Administration and Control",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://www.nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/PVG_GUIDELINES/NAFDAC-Guidelines-on-Good-Pharmacovigilance-2021.pdf",
+      "publication_date": "2021",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "medication errors",
+        "adverse drug reaction reporting",
+        "medication product safety"
+      ],
+      "localisation_caution": "Confirm current NAFDAC pharmacovigilance reporting route and current guideline status."
+    },
+    {
+      "key": "NMCN_CODE",
+      "title": "Code of Professional Conduct for Nurses and Midwives in Nigeria",
+      "issuing_organization": "Nursing and Midwifery Council of Nigeria",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://www.nmcn.gov.ng/codec.html",
+      "publication_date": "Current web edition; date to verify",
+      "accessed_on": "2026-12-10",
+      "supports": [
+        "professional accountability",
+        "documentation",
+        "confidentiality",
+        "patient dignity"
+      ],
+      "localisation_caution": "Reviewer must verify that this remains the current official Code and the exact wording used."
+    }
+  ],
+  "lesson": {
+    "slug": "medication-safety-principles-lesson",
+    "item_type": "lesson",
+    "title": "Principles of Medication Safety",
+    "rationale": "Foundational medication-safety systems, professional accountability, medication reconciliation, patient partnership, error prevention, adverse-event reporting and high-alert risk awareness. No drug doses or administration instructions are provided.",
+    "reference_keys": [
+      "WHO_MEDICATION_WITHOUT_HARM_2024",
+      "WHO_HIGH_RISK_MED_2019",
+      "NAFDAC_GPV_2021",
+      "NMCN_CODE"
+    ],
+    "content_json": {
+      "schema_version": 1,
+      "title": "Principles of Medication Safety",
+      "body": "Foundational medication-safety systems, professional accountability, medication reconciliation, patient partnership, error prevention, adverse-event reporting and high-alert risk awareness. No drug doses or administration instructions are provided.",
+      "sections": [
+        {
+          "heading": "Medication-use system",
+          "body": "Medication safety spans prescribing, transcribing, dispensing, administration, monitoring and transitions of care. Errors can arise from individual, product, communication and system factors."
+        },
+        {
+          "heading": "Patient partnership",
+          "body": "Confirm identity, allergies and relevant history using the approved process. Encourage patients to share what they take and to ask questions. Never dismiss a reported allergy or prior adverse reaction."
+        },
+        {
+          "heading": "High-alert risk",
+          "body": "Some medicines or situations carry a heightened risk of serious harm if an error occurs. Apply the facility's current high-alert list and independent safeguards where required; do not rely on memory or informal lists."
+        },
+        {
+          "heading": "Medication reconciliation",
+          "body": "Transitions between home, hospital and care settings create risk when medication lists are incomplete or inconsistent. Compare sources, clarify discrepancies and document the reconciled plan through the authorised process."
+        },
+        {
+          "heading": "Errors and adverse reactions",
+          "body": "Respond to immediate patient needs, notify the responsible clinician, document facts and report through facility and applicable NAFDAC pharmacovigilance systems. Reporting supports learning and risk reduction."
+        },
+        {
+          "heading": "Professional boundaries",
+          "body": "Do not administer from an unclear, incomplete or conflicting order. Seek clarification and follow scope, supervision and institutional policy. Never bypass an unresolved safety check."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "slug": "med-system-stages",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MED"
+      ],
+      "rationale": "Medication-related harm can arise at multiple points across the medication-use system and requires system-level safeguards.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "Medication safety is best understood as applying to:",
+        "options": [
+          {
+            "id": "a",
+            "text": "The whole medication-use process, including prescribing, dispensing, administration, monitoring and transitions"
+          },
+          {
+            "id": "b",
+            "text": "Administration only"
+          },
+          {
+            "id": "c",
+            "text": "The pharmacy only"
+          },
+          {
+            "id": "d",
+            "text": "The patient alone"
+          }
+        ],
+        "explanation": "Medication-related harm can arise at multiple points across the medication-use system and requires system-level safeguards."
+      }
+    },
+    {
+      "slug": "med-risk-factors",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_HIGH"
+      ],
+      "rationale": "WHO describes medication risks as involving medicines, people and system/work-environment factors.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which factors can contribute to medication-related harm? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Communication failures"
+          },
+          {
+            "id": "b",
+            "text": "Look-alike or sound-alike product risks"
+          },
+          {
+            "id": "c",
+            "text": "Workload and environmental distractions"
+          },
+          {
+            "id": "d",
+            "text": "Incomplete medication histories during transitions"
+          },
+          {
+            "id": "e",
+            "text": "A belief that experienced staff never make errors"
+          }
+        ],
+        "explanation": "WHO describes medication risks as involving medicines, people and system/work-environment factors."
+      }
+    },
+    {
+      "slug": "med-error-report",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NAFDAC"
+      ],
+      "rationale": "Errors and suspected adverse reactions should be managed, documented and reported through facility and applicable pharmacovigilance pathways.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "A medication error or suspected adverse reaction should be hidden if no immediate harm is noticed.",
+        "explanation": "Errors and suspected adverse reactions should be managed, documented and reported through facility and applicable pharmacovigilance pathways."
+      }
+    },
+    {
+      "slug": "med-safety-domains",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MED"
+      ],
+      "rationale": "These are complementary safety practices across the medication-use process.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each medication-safety concept with its focus.",
+        "explanation": "These are complementary safety practices across the medication-use process.",
+        "left_items": [
+          {
+            "id": "l1",
+            "text": "Medication reconciliation"
+          },
+          {
+            "id": "l2",
+            "text": "High-alert safeguards"
+          },
+          {
+            "id": "l3",
+            "text": "Adverse reaction reporting"
+          },
+          {
+            "id": "l4",
+            "text": "Patient partnership"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "r1",
+            "text": "Compare medication information across care transitions and resolve discrepancies"
+          },
+          {
+            "id": "r2",
+            "text": "Apply additional risk controls for medicines or situations with greater potential harm"
+          },
+          {
+            "id": "r3",
+            "text": "Report suspected harm or safety signals through approved systems"
+          },
+          {
+            "id": "r4",
+            "text": "Involve the patient in identity, allergy and medication-history checks"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "unclear-med-order",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "NMCN"
+      ],
+      "rationale": "An unclear or conflicting order must be resolved before proceeding. Never guess or alter a prescription independently.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "ordering",
+        "prompt": "Arrange the safest response when a medication order is incomplete or appears inconsistent.",
+        "explanation": "An unclear or conflicting order must be resolved before proceeding. Never guess or alter a prescription independently.",
+        "items": [
+          {
+            "id": "s1",
+            "text": "Pause and do not administer on the basis of an unclear order"
+          },
+          {
+            "id": "s2",
+            "text": "Recheck the order and relevant patient information"
+          },
+          {
+            "id": "s3",
+            "text": "Contact the authorised prescriber or responsible clinician for clarification"
+          },
+          {
+            "id": "s4",
+            "text": "Proceed only when the order is clarified and all required checks are satisfied"
+          }
+        ]
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 2,
+    "additional_review_required_if": [
+      "Any medication dose, calculation, route-specific direction, high-alert medication example or high/critical-risk statement is introduced or changed."
+    ],
+    "review_checks": [
+      "Two independent qualified reviewers must verify all content and every answer key/distractor.",
+      "Verify NAFDAC reporting pathways and current national pharmacovigilance guidance.",
+      "Verify the current facility high-alert medication list before any examples are added.",
+      "Review the boundary between nursing accountability and prescriber/pharmacist responsibilities.",
+      "Ensure no drug-specific doses, routes or administration steps are included."
+    ]
+  }
+}
