@@ -225,7 +225,8 @@ if(files.length===0) {
     const file=relative(process.cwd(),path);
     try {
       const data=JSON.parse(await readFile(path,"utf8"));
-      if(data.case_brief) validateCasePackage(data,file);\n      else validatePackage(data,file);
+      if(data.case_brief) validateCasePackage(data,file);
+      else validatePackage(data,file);
     } catch(error) {
       errors.push(file+": invalid JSON or unreadable file ("+String(error)+")");
     }
