@@ -96,7 +96,8 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NPSP"
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NMCN_CODE"
       ],
       "rationale": "Identity verification requires approved identifiers matched to the relevant order or record; bed and room numbers are not identifiers.",
       "content_json": {
@@ -129,7 +130,8 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NPSP"
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NMCN_CODE"
       ],
       "rationale": "Preparation includes identity, communication, the relevant order, equipment and infection-prevention checks. Conflicting information requires a pause.",
       "content_json": {
@@ -166,7 +168,8 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NMCN"
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NMCN_CODE"
       ],
       "rationale": "The nurse should explain in an understandable way, invite questions and respect consent or refusal; uncertainty should be escalated.",
       "content_json": {
@@ -181,7 +184,8 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NPSP"
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NMCN_CODE"
       ],
       "rationale": "Preparation protects the right patient, informed participation, dignity and equipment safety.",
       "content_json": {
@@ -232,7 +236,8 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NPSP"
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NMCN_CODE"
       ],
       "rationale": "Do not proceed while identity is uncertain. Resolve discrepancies using the approved process and document/escalate as required.",
       "content_json": {
