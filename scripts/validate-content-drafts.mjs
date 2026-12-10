@@ -3,6 +3,8 @@ import { join, relative } from "node:path";
 
 const root=join(process.cwd(),"content","drafts");
 const supported=new Set(["mcq","true_false","multiple_select","matching","ordering","calculation","image_identification"]);
+const foundationRegions=new Set(["vital-signs-patient-assessment","infection-prevention-control","basic-nursing-procedures","medication-safety-fundamentals"]);
+const foundationLevels=new Set(["purpose-of-patient-assessment","temperature-and-pulse","respiration-blood-pressure-and-oxygenation","principles-of-infection-prevention","hand-hygiene-and-ppe","aseptic-practice-and-waste-management","patient-identification-and-preparation","specimen-collection-fundamentals","documentation-and-patient-comfort","medication-safety-principles","medication-orders-and-checks","dosage-calculation-foundations"]);
 const forbiddenKeys=new Set(["answer_key","answerKey","correct_answer","correctAnswer","scoring_rules","scoringRules"]);
 const errors=[];
 const packages=[];
@@ -36,7 +38,7 @@ function validatePackage(data,file) {
   if(data.status!=="draft"||data.publish_status!=="not_published"||data.clinical_review_status==="published") {
     errors.push(file+": draft package has an invalid publication/review status");
   }
-  if(!data.level_slug||!data.region_slug||!data.world_slug) errors.push(file+": curriculum location is incomplete");
+  if(data.world_slug!=="foundations-realm"||!foundationRegions.has(data.region_slug)||!foundationLevels.has(data.level_slug)) errors.push(file+": curriculum location does not match an approved Foundations Realm outline slug");
   requireText(data.level_title,"level title",file,3);
   if(!Array.isArray(data.references)||data.references.length===0) errors.push(file+": at least one clinical reference is required");
   const referenceKeys=new Set();
