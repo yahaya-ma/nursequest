@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import draft from "@/content/drafts/foundations-realm/vital-signs-patient-assessment/level-01-purpose-of-patient-assessment.json";
 import LevelOnePreview from "./level-one-preview";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +22,7 @@ export default async function LevelOneDraftPreviewPage() {
         <nav className="dashboard-nav"><Link href="/staff">Content workbench</Link><Link href="/dashboard">Dashboard</Link></nav>
       </header>
       <div className="staff-role-strip"><span className="staff-role-pill">STAFF-ONLY DRAFT PREVIEW</span><span className="staff-role-pill">NO XP · NO PUBLISHED CONTENT</span></div>
-      <LevelOnePreview />
+      <LevelOnePreview draft={draft} />
     </main>
   );
 }
