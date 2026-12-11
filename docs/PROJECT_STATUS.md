@@ -297,3 +297,10 @@ Create and verify a recoverable Docker-free export of the live Supabase database
 
 ### Next single action
 Verify the production deployment for commit `7bca8051b105165aef640d2556b7fed4ea9a835d`, then run the authenticated staff-workbench smoke test with disposable draft content. Do not publish test content.
+
+
+## 2026-12-11 — PR #72 production deployment verified
+
+- Vercel deployment `dpl_F51bkkoFFQ66HLvgTfkY4unqsH9u` for main commit `7bca8051b105165aef640d2556b7fed4ea9a835d` reached `READY` in the production environment.
+- Stable production aliases reported by Vercel: `https://nursequest-yahaya-ma.vercel.app`, `https://nursequest-rho.vercel.app` and `https://nursequest-git-main-yahaya-ma.vercel.app`.
+- This verifies deployment readiness only. Authenticated workbench navigation, live importer invocation, and learner end-to-end journeys still require browser verification.
