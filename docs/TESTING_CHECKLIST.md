@@ -259,15 +259,15 @@
 - [ ] Inspect the official Nigerian FMoH 2024 policy PDF directly before verifying national two-identifier wording.
 
 
-## Clinical error report review loop — CI pending
-- [ ] Disposable PostgreSQL migration applies cleanly after existing migration 202612120003.
-- [ ] Learner cannot resolve reports; reporter can read only own report.
-- [ ] Clinical reviewer can read report queue and transition submitted → under_review → resolved/dismissed.
-- [ ] Reviewer identity and timestamps are recorded; reporter cannot review their own report.
-- [ ] Closed reports cannot be reopened.
-- [ ] Authenticated users cannot directly UPDATE reports; anon cannot execute the resolution RPC.
-- [ ] Staff dashboard lists reports and documents the action taken.
-- [ ] Resolving a report does not automatically modify or publish content.
+## Clinical error report review loop — CI run #48881549720
+- [x] Disposable PostgreSQL migration applies cleanly after existing migration 202612120003.
+- [x] Learner cannot resolve reports; reporter can read own report.
+- [x] Clinical reviewer can read report queue and transition submitted → under_review → resolved/dismissed.
+- [x] Reviewer identity and timestamps are recorded; reporter cannot review their own report.
+- [x] Closed reports cannot be reopened.
+- [x] Authenticated users cannot directly UPDATE reports; anon cannot execute the resolution RPC.
+- [x] Staff dashboard lists reports and documents the action taken; TypeScript and production build passed.
+- [x] Resolving a report does not automatically modify or publish content.
 
 
 ## Medication reference mapping
