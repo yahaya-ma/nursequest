@@ -404,8 +404,23 @@ export async function importFoundationsAssessmentPackageAction(formData:FormData
       p_questions:preparedQuestions,
     });
     if(bundleResult.error) throw new Error(bundleResult.error.message);
-    const count=(bundleResult.data as {question_count?:number}|null)?.question_count??preparedQuestions.length;
-    successMessage="Imported 1 lesson and "+count+" scored questions as drafts. Private answer keys were supplied separately. Nothing was submitted, approved or published.";
+    const resultData=bundleResult.data as {
+      lesson_created_count?:number;
+      lesson_reused_count?:number;
+      question_count?:number;
+      question_created_count?:number;
+      question_reused_item_count?:number;
+      question_already_complete_count?:number;
+      question_version_created_count?:number;
+    }|null;
+    const count=resultData?.question_count??preparedQuestions.length;
+    const lessonSummary=resultData?.lesson_reused_count
+      ? "Reused the existing matching lesson"
+      : "Created one lesson";
+    const questionSummary=(resultData?.question_created_count??count)+" new question items; "+
+      (resultData?.question_reused_item_count??0)+" existing question items reused; "+
+      (resultData?.question_already_complete_count??0)+" were already complete";
+    successMessage=lessonSummary+" and processed "+count+" scored questions ("+questionSummary+"). New versions remain drafts. Private answer keys were supplied separately. Nothing was submitted, approved or published.";
   } catch(error) {
     back(error instanceof Error?error.message:"Assessment package import failed.");
   }
