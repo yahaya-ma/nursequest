@@ -488,3 +488,12 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Added CI runtime tests for 12-level mapping, repeated-call idempotence, preservation of the legacy quest, and reference upsert idempotence.
 - No production migration or content writes performed by this change.
 - Scored questions and case decisions still require separately authored private answer keys; source packages intentionally do not contain those keys. Medication packages require two independent qualified reviewers.
+
+
+## 2026-12-11 — Canonical Foundations package manifest
+
+- Added `content/drafts/foundations-realm/import-map.json` mapping all 12 level packages and eight case packages to production regions/levels.
+- Explicitly records the one approved slug alias for Purpose of Patient Assessment and the existing quest reuse strategy.
+- Added a validator that checks every mapped source file, curriculum metadata, package uniqueness, case-to-region mapping, reviewer minimums, and absence of private answer keys in public source packages.
+- The validator reports 12 lessons, 95 standalone questions, eight non-scored case briefs and eight separate case decision questions when all source packages pass.
+- Private answer keys remain a required secure import overlay; they are intentionally absent from the public repository.
