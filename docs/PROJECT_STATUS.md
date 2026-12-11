@@ -719,3 +719,11 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Removed the CHPRBN/NPHCDA 2024 CHEW National Standing Orders from the Temperature and Pulse lesson and its documentation question because it is not an RN scope authority.
 - Added the NMCN Code of Professional Conduct as the Nigerian nursing-professional source for documentation/accountability; Open RN/OpenStax remain general educational sources for measurement concepts.
 - Reviewer must confirm exact documentation clauses and local policy applicability. No clinical approval or answer key was created.
+
+
+## 2026-12-11 — Exact-head CI passed after content-source corrections
+- GitHub Actions run #48882004159 (run #432) passed both `verify` and `database-migrations` on branch head `26a0c14ab1bddb419330403a8e21c9585b80d102`.
+- The verify job passed TypeScript, lint, content-draft validation (including the NAFDAC 2024 reference remapping and stale lesson-key cleanup), PWA/import-map validators, private template generation (20 files), synthetic private overlay tests, all-20-package overlay compatibility tests, clinical-case/image validators, production build and dependency audit.
+- The disposable PostgreSQL 16 migration/runtime suite passed.
+- The tested head includes removal of the CHEW-specific CHPRBN reference from Temperature and Pulse and its replacement with NMCN as the Nigerian nursing-professional source. A later documentation-only commit added the detailed source-to-claim desk audit; it does not change code.
+- Additional public-source desk checks now cover Level 1, IPC and vital-signs/temperature-pulse-respiratory packages. All are preliminary; qualified clinical sign-off and private keys remain outstanding.
