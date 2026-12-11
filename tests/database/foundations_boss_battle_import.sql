@@ -156,7 +156,7 @@ BEGIN
  BEGIN
   PERFORM public.create_foundations_boss_battle_bundle(
    (SELECT id FROM ci_boss_import_ids WHERE kind='level'),
-   jsonb_set((SELECT payload FROM ci_boss_payloads WHERE kind='boss'),'{slug}','"ci-boss-rollback"'::jsonb),
+   jsonb_set(jsonb_set((SELECT payload FROM ci_boss_payloads WHERE kind='boss'),'{slug}','"ci-boss-rollback"'::jsonb),'{sort_order}','3'::jsonb),
    jsonb_set((SELECT payload FROM ci_boss_payloads WHERE kind='lesson'),'{slug}','"ci-rollback-briefing"'::jsonb),
    bad_questions
   );
