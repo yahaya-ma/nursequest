@@ -943,3 +943,10 @@
 
 - Confirmed backend boss-battle mechanics in migration 017, but no separate Foundations boss-battle package or mapped quest exists yet.
 - Added WHO 2011 pulse-oximetry device-interference reference and FDA skin-pigmentation accuracy caveat to draft learning content; fresh CI and clinical review remain outstanding.
+
+
+## 2026-12-11 — Added FMoH 2026 laboratory biosafety source
+
+- Added the current Nigerian National Guideline for Medical Laboratory on Biosafety and Biosecurity (March 2026) to Specimen Collection Fundamentals, especially transport, packaging, labelling and incident reporting.
+- Retained WHO 2010 phlebotomy as supplementary background and excluded venepuncture steps.
+- Recorded that the FMoH 2024 patient-safety policy and NMCN code require direct document/section verification before sign-off.
