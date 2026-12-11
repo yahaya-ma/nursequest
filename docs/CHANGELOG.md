@@ -714,3 +714,10 @@
 - Applied production migration 023 to add authenticated content-editor-only clinical case bundle authoring. Read-back confirmed SECURITY DEFINER, empty search_path, and EXECUTE grants limited to authenticated (not anon or PUBLIC).
 - Transaction-scoped authenticated non-editor negative test returned the expected authorization rejection and rolled back. The editor happy path and real REST/Auth learner visibility tests remain outstanding.
 - No content was authored, imported, reviewed or published by these migrations.
+
+
+## 2026-12-11 — Foundations clinical reviewer handover
+
+- Added `docs/FOUNDATIONS_CLINICAL_REVIEW_HANDOVER.md` covering all 12 level packages and eight case packages, source links, question counts, reviewer requirements, jurisdictional checks and sign-off criteria.
+- Reconciled the source package inventory against the live production hierarchy and documented the first-level slug mismatch that blocks safe bulk import.
+- Updated the Foundations content map and project status. No production data, answer keys, clinical decisions, publication states, roles, Auth settings or budget were changed.

@@ -1,3 +1,46 @@
+# Latest verified checkpoint — 2026-12-11 (clinical reviewer handover prepared)
+
+> This checkpoint supersedes older status entries below where they conflict.
+
+## Completed in this checkpoint
+- Re-fetched and parsed all 12 Foundations level JSON packages and all eight clinical case JSON packages from the repository.
+- Reconciled package inventory: 12 lessons, 95 standalone questions, eight fictional/composite case briefs and eight separate required decision questions (103 question items total; 123 learning items overall).
+- Confirmed five formats: MCQ, multiple-select, true/false, matching and ordering. Calculation and image-identification questions are intentionally absent pending specialist/source and asset requirements.
+- Created `docs/FOUNDATIONS_CLINICAL_REVIEW_HANDOVER.md` with package-by-package links, question counts, formats, reviewer minimums, source register, jurisdiction cautions, reviewer sign-off record and release criteria.
+- Updated `docs/FOUNDATIONS_CONTENT_MAP.md` with the production reconciliation and handover checkpoint.
+
+## Live production hierarchy — read-only verification
+- Foundations Realm world: published.
+- Four Foundations regions: published.
+- Twelve levels: all draft.
+- One quest: `patient-assessment-intro`, draft, attached to the first Vital Signs level.
+- Zero published levels and zero published quests; eleven levels have no quest.
+- No complete 12-package import has been performed. No clinical review decision or publication was created.
+
+## Exact reconciliation issue — do not import around it
+The first package declares level slug `purpose-of-patient-assessment`; the production level uses `vital-signs-patient-assessment` (the same slug as the region) and is titled “The Purpose of Patient Assessment”. This is the only package-to-production level slug exception identified. Resolve the canonical slug/mapping in a reviewed engineering change before importing. Do not create a duplicate level or silently mutate production identifiers.
+
+## Reviewer handover disposition
+- **Ready for reviewer assignment:** yes.
+- **Clinically reviewed/approved:** no.
+- **Production import complete:** no.
+- **Learner release/published:** no.
+- Medication Safety's three level packages and two medication cases require two distinct qualified reviewers each.
+- Practical skills require a separate qualified observed assessment; quiz scores are not competence evidence.
+
+## Remaining gates
+1. Assign named, credential-verified clinical reviewers to every package and two independent reviewers to all medication content.
+2. Complete source currency/localisation and question-level clinical review; return corrections and signed decisions.
+3. Resolve the first-level slug mapping, then perform the authenticated workbench import and reconcile all 12 levels, 12 quests, 123 learning items and protected answer keys.
+4. Complete separate-identity REST/API security checks, Auth leaked-password protection, full browser/device/PWA tests, backup/restore proof and pilot.
+5. Publish only after clinical approval and all release gates, using the authorized publisher workflow.
+
+**Budget:** $0 / ₦0. No paid services or plan upgrades used.
+
+**Next single action:** send the reviewer packet to the clinical review coordinator for credential-verified reviewer assignment and return of signed package-level decisions.
+
+---
+
 # Latest verified checkpoint — 2026-12-11 (pre-clinical-review readiness)
 
 > This checkpoint supersedes earlier entries below where they conflict.
