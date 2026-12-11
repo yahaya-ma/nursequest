@@ -839,3 +839,10 @@
 - Confirmed the cited source material supports the package's general assessment/process, data classification, validation/reassessment, adult consent/confidentiality and six-observation/monitoring-plan statements.
 - Flagged NICE CG50 as a 2007 UK guideline requiring current-status and local Nigerian relevance confirmation before publication.
 - No clinical approval, private answer key or publication was created.
+
+
+## 2026-12-11 — IPC source-to-claim and currency desk check
+
+- Checked the IPC packages against relevant sections of the Nigerian FMoH/NCDC IPC Manual 2021, including chain of infection, standard precautions, hand hygiene, PPE, transmission-based precautions, aseptic technique and waste management.
+- Flagged the manual's own three-year review cycle (due around September 2024) for confirmation with NCDC/FMoH before publication. The current NCDC guideline listing still includes the 2021 manual; no replacement general manual was identified in this desk search.
+- No clinical answer keys or approvals were created.
