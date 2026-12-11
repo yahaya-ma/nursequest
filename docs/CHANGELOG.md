@@ -1021,3 +1021,11 @@
 ## 2026-12-11 — Exact-head CI run #471 passed
 
 - Run #48884090482 passed both CI jobs after correction of the WHO injection toolkit URL and all preceding source/content changes.
+
+
+## 2026-12-11 — Clinical reviewer packet and source corrections
+- Added `docs/CLINICAL_REVIEW_PACKET_FOUNDATIONS_BOSS_AND_DOSAGE.md` with reviewer qualification criteria, independence/conflict checks, question-by-question key-authoring worksheets, two-person independent dosage calculation worksheets, source/policy checks and release exit criteria.
+- Corrected the Foundations Guardian IPC reference to WHO's 2022 Standard Precautions aide-memoire; the previous reference key incorrectly implied a 2022 source while linking to the 2009 comprehensive hand-hygiene guideline.
+- Added Open RN Nursing Skills (2nd edition, 2023), Chapter 5 Math Calculations, to dosage calculation content for general dimensional-analysis and calculation method only. The reference is explicitly not Nigerian clinical policy.
+- Current-head exact CI is pending after these package-reference and documentation changes. The earlier run #493 passed both jobs on the prior head only.
+- No private answer keys, clinical approvals or reviewer identities were created. Both packages remain draft and unpublished.
