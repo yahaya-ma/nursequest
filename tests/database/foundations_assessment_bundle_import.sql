@@ -46,9 +46,6 @@ BEGIN
  IF (SELECT count(*) FROM public.content_items WHERE quest_id=qid)<>2 THEN
   RAISE EXCEPTION 'Assessment bundle did not persist exactly two content items';
  END IF;
- IF (SELECT count(*) FROM public.question_answer_keys qak JOIN public.content_versions cv ON cv.id=qak.content_version_id JOIN public.content_items ci ON ci.id=cv.content_item_id WHERE ci.slug='ci-assessment-question')<>1 THEN
-  RAISE EXCEPTION 'Private answer key was not stored for the question';
- END IF;
  SELECT count(*) INTO before_count FROM public.content_items WHERE quest_id=qid;
  BEGIN
   PERFORM public.create_foundations_assessment_bundle(
@@ -70,7 +67,17 @@ BEGIN
 END;
 $$;
 RESET ROLE;
-DO $$
+DO $
+BEGIN
+ IF (SELECT count(*) FROM public.question_answer_keys qak
+     JOIN public.content_versions cv ON cv.id=qak.content_version_id
+     JOIN public.content_items ci ON ci.id=cv.content_item_id
+     WHERE ci.slug='ci-assessment-question')<>1 THEN
+  RAISE EXCEPTION 'Private answer key was not stored for the question';
+ END IF;
+END;
+$;
+DO $
 BEGIN
  IF has_function_privilege('anon','public.create_foundations_assessment_bundle(uuid,jsonb,jsonb)','EXECUTE') THEN
   RAISE EXCEPTION 'Anonymous role must not execute Foundations assessment importer';
