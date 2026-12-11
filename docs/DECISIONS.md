@@ -194,3 +194,12 @@
 **Result:** Migration 019 was applied successfully to project `siuwpuftfvvsiwsyqzaf`. A post-apply remote migration listing confirms local and remote versions 001–019 match.
 
 **Boundary:** The migration installs a role-checked transactional RPC; it does not grant staff roles, import question records, approve answer keys, create reviewer decisions or publish clinical content. Production RPC/UI behavior and API/RLS isolation remain separate verification tasks.
+
+
+## 2026-12-11 — Reuse the registered NMCN reference title
+
+**Decision:** Align the staff bulk-import action with the exact existing `NMCN Code of Professional Conduct` catalogue title rather than creating another duplicate reference or changing production reference records.
+
+**Result:** PR #69 merged after successful CI run #233. The branch preview deployment reached READY; merged-main production deployment still requires verification.
+
+**Boundary:** This code fix does not import or approve clinical questions. Existing and imported candidate question versions remain subject to independent clinical review.
