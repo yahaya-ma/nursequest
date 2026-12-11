@@ -362,3 +362,10 @@
 - [x] Medication-error incident reporting distinguished from suspected ADR pharmacovigilance reporting.
 - [x] Content-review two-reviewer requirement separated from bedside calculation verification.
 - [ ] Two distinct qualified reviewers to validate all medication content and private answer keys.
+
+
+## Foundations reference audit status matrix
+- [x] 12-level source audit status consolidated in `docs/FOUNDATIONS_REFERENCE_AUDIT.md`.
+- [ ] Complete remaining preliminary source checks for hand hygiene/PPE, aseptic practice/waste, patient identification/preparation and medication-order checks.
+- [ ] Complete specialist dosage-calculation content with two independent reviewers.
+- [ ] Complete independent clinical review for all levels and cases before any publication.
