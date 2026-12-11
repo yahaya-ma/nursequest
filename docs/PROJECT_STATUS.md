@@ -1,3 +1,25 @@
+## Verified milestone — reviewer handoff prepared; CI run 495 passed (2026-12-11)
+
+### Implemented
+- Added `docs/CLINICAL_REVIEWER_HANDOFF.md` with reviewer assignment requirements, exact local private-overlay template commands, validation commands, controlled import sequence and explicit safety stops.
+- Existing clinical review workbench remains the application review destination. It accepts submitted content versions; it does not expose repository-only draft JSON automatically.
+- Existing reviewer packet contains item-by-item key-authoring worksheets for the 10-question Foundations Guardian boss battle and independent calculation worksheets for all 10 dosage calculation items.
+- CI run #495 (GitHub Actions run ID `48889238021`) passed both jobs on code commit `f50b3296dbd1659cc21bc6b1175855a0b1bcf458`. The verification job passed TypeScript, lint, all listed clinical/content/private-overlay/case/image validators and tests, production build and dependency audit. The disposable PostgreSQL job passed ordered migrations, RLS/grant checks, assessment submission/reward tests and boss import regression coverage.
+- A documentation-only handoff commit followed the verified code commit; no application code changed in that follow-up.
+
+### Still required before reviewers can use the in-app queue
+- Qualified reviewers must complete and independently verify private answer keys/scoring rules. Empty templates are intentionally rejected by importers.
+- Two distinct qualified reviewers are required for Dosage Calculation Foundations; one independent qualified reviewer is required for Foundations Guardian.
+- Reviewers must resolve or explicitly remove items that depend on unavailable local SOP evidence (escalation, specimen workflow, documentation, medication checks, infusion/drop-rate context and rounding).
+- Both packages must be imported as draft content before the content editor can submit their versions into the Clinical review queue.
+- Production migration/import requires a verified recoverable backup and explicit owner approval. No production migration/import, review submission, approval or publication has occurred.
+- Vercel free-plan build-rate limit remains a deployment constraint; no paid upgrade is approved.
+
+**Budget:** $0 / ₦0.
+
+**Next single action:** obtain completed, independently verified private overlays from the qualified reviewers; then run the documented validation and controlled import sequence.
+---
+
 ## Verified milestone — atomic boss importer and dosage calculation draft (2026-12-11)
 
 <badge>CI run 492 passed</badge>
