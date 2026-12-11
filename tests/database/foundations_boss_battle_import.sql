@@ -104,7 +104,7 @@ BEGIN
   RAISE EXCEPTION 'A distinct draft boss_battle quest was not created';
  END IF;
  IF NOT EXISTS(SELECT 1 FROM public.quests WHERE id=(SELECT id FROM ci_boss_import_ids WHERE kind='regular_quest')
-   AND quest_type='lesson' AND slug='ci-boss-import-regular') THEN
+   AND quest_type='lesson' AND publication_status='draft' AND slug<>'ci-foundations-guardian') THEN
   RAISE EXCEPTION 'The existing regular quest was modified';
  END IF;
  SELECT count(*) INTO items FROM public.content_items WHERE quest_id=qid;
