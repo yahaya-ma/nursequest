@@ -663,3 +663,10 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Noted a difference in cited educational references' healthy SpO2 ranges (Open RN respiratory chapter 94–98%; OpenStax 95–100%). Current questions do not ask a normal-range threshold; any threshold content requires a locally approved current source and clinical review.
 - Checked medication-safety references: WHO 2024 policy brief and WHO 2019 high-risk-situations report support system/risk concepts; NMCN supports professional accountability. NAFDAC GVP 2021 review date has passed and it is not the primary bedside authority for medication-order checks. NAFDAC's 2024 adverse-reaction reporting guideline is more directly relevant to healthcare-professional reporting and should be considered by reviewers.
 - Medication-order safety still needs current local institutional policy and qualified review. No content or answer keys were modified.
+
+
+## 2026-12-11 — Basic Nursing Procedures source desk check
+- Checked patient preparation/specimen collection prompts against WHO *Guidelines on Drawing Blood* (2010) and the Nigerian FMoH/NCDC IPC Manual 2021 phlebotomy section (printed pp. 181–185).
+- Sources support patient identity matching to the request form, patient explanation/consent, label/request-form accuracy, safe sharps disposal, hand hygiene and leak-proof transport. WHO explicitly says tube colours/additives may vary and local laboratories should confirm order-of-draw recommendations.
+- FMoH's official page lists the 2024 National Patient Safety and Care Quality Policy, but the linked PDF was not fully inspected. Exact support for the package's two-identifier requirement and documentation claims remains unverified; reviewers must retrieve the PDF and cite exact pages or rely on current facility policy.
+- No package content or private keys were changed.
