@@ -617,3 +617,11 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Live production read-only spot-check: all 31 public tables have RLS enabled; anon/authenticated cannot directly read `question_answer_keys` or `user_roles`; zero authenticated-callable SECURITY DEFINER functions are executable by anon. Separate real-identity REST tests remain outstanding.
 - The Supabase security advisor still reports leaked-password protection disabled and 23 authenticated-callable SECURITY DEFINER warnings. The reviewed function bodies include per-user identity or staff-role checks for their intended actions; keep reviewing individually rather than blanket-revoking.
 - No production migrations or content imports were applied. Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Foundations package coverage audit
+- Recounted all 12 level packages and eight case packages directly from their JSON files: 95 standalone scored questions plus eight separate scored case decisions; eight non-scored case briefs.
+- The 12 levels contain 5–15 scored questions each. The current standalone bank uses five formats: MCQ, multiple-select, true/false, matching and ordering. Case decisions currently use MCQ.
+- Important content gap: the level named `dosage-calculation-foundations` currently contains five questions, but none uses the `calculation` evaluator format. The calculation evaluator exists in the platform, but this does not mean dosage-calculation teaching or assessment is complete. Adding numeric medication calculations requires a qualified medication-safety/pharmacology reviewer, jurisdiction-appropriate protocols, explicit units/tolerances and a second independent reviewer.
+- Image-identification and calculation formats are supported by the platform but are not present in the current 95 standalone questions. The MVP minimum of five formats is met without counting these absent formats.
+- No content was changed during this audit.
