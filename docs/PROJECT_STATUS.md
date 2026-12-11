@@ -677,3 +677,8 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Checked all eight fictional case briefs and their single scored decision prompts against their assigned source: Open RN respiratory assessment, OpenStax vital signs, Nigerian IPC Manual, FMoH Patient Safety policy listing, WHO phlebotomy, WHO Medication Without Harm 2024 and WHO high-risk medication safety 2019.
 - Cases 01–04 and 06–08 are directionally supported by their cited sources and avoid numeric emergency thresholds, drug doses or treatment instructions. Case 05's FMoH 2024 policy is listed on the official ministry page, but its linked PDF still needs direct inspection for exact patient-identifier requirements.
 - All case briefs are fictional and contain no real patient identifiers. This desk review does not constitute clinical approval or answer-key verification.
+
+
+## 2026-12-11 — Patient-safety source jurisdiction correction
+- Corrected the reference audit after checking a similarly titled ResearchGate result: it is an Ethiopian Ministry of Health guideline, not the Nigerian FMoH policy, and must not be used as a Nigerian source.
+- The official Nigerian FMoH page lists the 2024 National Patient Safety and Care Quality Policy, but its linked Google Drive PDF has not been directly inspected. Exact national support for two identifiers remains unverified until the official PDF is retrieved and checked.
