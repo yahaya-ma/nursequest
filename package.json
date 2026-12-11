@@ -19,7 +19,10 @@
     "test:private-answer-overlays": "node --test tests/scripts/validate-private-answer-key-overlays.test.mjs",
     "test:foundations-overlay-compatibility": "node --test tests/scripts/foundations-package-overlay-compatibility.test.mjs",
     "validate:foundations-boss-battle": "node scripts/validate-foundations-boss-battle.mjs",
-    "test:foundations-boss-battle": "node --test tests/scripts/validate-foundations-boss-battle.test.mjs"
+    "test:foundations-boss-battle": "node --test tests/scripts/validate-foundations-boss-battle.test.mjs",
+    "import:foundations-boss-battle": "node scripts/import-foundations-boss-battle.mjs",
+    "validate:dosage-calculations": "node scripts/validate-dosage-calculations.mjs",
+    "test:dosage-calculations": "node --test tests/scripts/validate-dosage-calculations.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
