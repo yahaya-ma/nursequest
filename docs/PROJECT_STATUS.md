@@ -255,3 +255,15 @@ Create and verify a recoverable Docker-free export of the live Supabase database
 - No question bundle was imported in this checkpoint. No answer keys, reviewer decisions, or question publications were created by the code fix.
 - Next: verify main deployment, create the missing version for the existing MCQ, then bulk-import the remaining nine questions using the existing protected importer. All imported versions must remain drafts pending independent clinical review.
 - Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Per-question bulk-import references (PR #70)
+
+- PR #70 merged after CI run #48777464536 passed on head commit `993d270c447cece312a9e5fb0a5af3fbfe1402d3`.
+- The staff importer now calls `create_content_question_bundle_v2`; every question must supply its own non-empty `reference_ids` array. The transactional RPC validates reference existence/uniqueness, duplicate slugs and sort orders, and creates draft content versions through the existing protected answer-key workflow.
+- The original migration 019 RPC remains intact for compatibility. Migration 020 is merged but **not yet applied to production Supabase**.
+- CI verification: TypeScript, lint, content/PWA/clinical-case/image-identification contract checks, production build, dependency audit and ordered PostgreSQL migration tests all passed.
+- Vercel production deployment for merge commit `813c34d354d07a83843deedab00caff5105be78d` was observed BUILDING at the time of this update; production readiness remains to be verified.
+- Reopened canonical Level 1 draft. Its 10-question bundle has no answer_key fields in the canonical JSON; answer keys must be authored and independently checked before import. The two ordering questions overlap materially and should be consolidated or differentiated before import.
+- No question records imported, no answer keys written, no clinical review decisions recorded, and no content published as part of PR #70.
+- Next: verify the merged-main production deployment; then review and approve migration 020 for production application before testing the new importer. Prepare per-question answer keys and source mappings separately. Budget remains $0 / ₦0.
