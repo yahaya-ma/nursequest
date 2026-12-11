@@ -44,9 +44,6 @@ begin
   else
    raise exception 'Foundations level % has unsupported publication status %',level_row.slug,level_row.publication_status;
   end if;
-  /* quest selection complete */
-  if false then
-  end if;
   mapped=mapped||jsonb_build_array(jsonb_build_object(
    'level_id',level_row.id,'level_slug',level_row.slug,
    'package_level_slug',case when level_row.slug='vital-signs-patient-assessment' then 'purpose-of-patient-assessment' else level_row.slug end,
