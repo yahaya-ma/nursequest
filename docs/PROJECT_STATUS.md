@@ -775,3 +775,10 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Clarified the medication event question: medication errors follow the facility incident-reporting process; suspected adverse drug reactions follow the applicable pharmacovigilance pathway, including NAFDAC. NAFDAC 2024 is not represented as a medication-error reporting manual.
 - Clarified the dosage calculation lesson: independent verification of a clinical calculation is required as facility policy dictates; two independent qualified reviewers are a separate NurseQuest content-publication requirement, not a clinical bedside check.
 - No medication dose or patient-specific calculation content was added. Private answer keys remain unauthored; two distinct qualified clinical reviewers are still mandatory.
+
+
+## 2026-12-11 — Consolidated Foundations source-audit matrix
+- Added a 12-level source-audit matrix in `docs/FOUNDATIONS_REFERENCE_AUDIT.md`, distinguishing completed desk checks from preliminary mappings and unresolved source-access/jurisdiction gates.
+- Completed source desk checks now cover patient assessment, temperature/pulse, respiratory/BP/oxygenation, infection-prevention principles, specimen collection, documentation/record integrity and medication safety.
+- Still preliminary: hand hygiene/PPE, aseptic practice/waste management, patient identification/preparation and medication-order checks. Dosage calculation remains incomplete because the level has no calculation-format questions.
+- The matrix explicitly states that desk checks are not clinical approval, answer-key completion or publication readiness.
