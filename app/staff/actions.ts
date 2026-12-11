@@ -392,17 +392,14 @@ export async function importFoundationsAssessmentPackageAction(formData:FormData
         reference_ids:idsForKeys(question.reference_keys,refs,"Question "+slug),
       };
     });
-    const lessonResult=await rpc.rpc("create_content_lesson_bundle",{
+    const bundleResult=await rpc.rpc("create_foundations_assessment_bundle",{
       p_quest_id:target[0].quest_id,
-      p_lessons:[{slug:requiredString(lesson.slug,"Lesson slug"),sort_order:1,item_type:"lesson",is_required:true,
-        content_json:lesson.content_json,rationale:requiredString(lesson.rationale,"Lesson rationale"),reference_ids:lessonRefs}],
+      p_lesson:{slug:requiredString(lesson.slug,"Lesson slug"),sort_order:1,item_type:"lesson",is_required:true,
+        content_json:lesson.content_json,rationale:requiredString(lesson.rationale,"Lesson rationale"),reference_ids:lessonRefs},
+      p_questions:preparedQuestions,
     });
-    if(lessonResult.error) throw new Error("Lesson import stopped: "+lessonResult.error.message);
-    const questionResult=await rpc.rpc("create_content_question_bundle_v2",{
-      p_quest_id:target[0].quest_id,p_questions:preparedQuestions,p_evaluator_version:"format-evaluators-v1",
-    });
-    if(questionResult.error) throw new Error("Lesson imported as draft, but question import failed: "+questionResult.error.message);
-    const count=(questionResult.data as {created_count?:number}|null)?.created_count??preparedQuestions.length;
+    if(bundleResult.error) throw new Error(bundleResult.error.message);
+    const count=(bundleResult.data as {question_count?:number}|null)?.question_count??preparedQuestions.length;
     back("Imported 1 lesson and "+count+" scored questions as drafts. Private answer keys were supplied separately. Nothing was submitted, approved or published.","success");
   } catch(error) {
     back(error instanceof Error?error.message:"Assessment package import failed.");
@@ -443,7 +440,10 @@ export async function importFoundationsClinicalCasePackageAction(formData:FormDa
     if(candidates.length===0) throw new Error("No approved draft quest exists for this case region.");
     const target=candidates[0];
     const refs=await resolvePackageReferences(rpc,packageRefs(pkg.references));
-    const caseRefs=idsForKeys(brief.reference_keys,refs,"Case brief");
+    const caseReferenceKeys=Array.isArray(brief.reference_keys)
+      ? brief.reference_keys
+      : [...new Set(decisions.flatMap((decision)=>Array.isArray(decision.reference_keys)?decision.reference_keys as string[]:[]))];
+    const caseRefs=idsForKeys(caseReferenceKeys,refs,"Case brief");
     const caseNumber=Number(String(pkg.case_slug).match(/case-(\d+)/)?.[1]);
     if(!Number.isInteger(caseNumber)||caseNumber<1||caseNumber>99) throw new Error("Case slug must contain a stable case number.");
     const baseSort=1000+caseNumber*20;
