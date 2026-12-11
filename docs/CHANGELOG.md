@@ -1,3 +1,11 @@
+## 2026-12-11 — Foundations boss-battle draft package and CI contract
+- Added a cumulative Foundations Guardian boss-battle briefing and 10 required scored questions across five formats.
+- Coverage integrates patient assessment/escalation, patient identification, standard precautions, specimen safety, aseptic contamination, documentation, device-reading limitations and reassessment.
+- Added a dedicated boss-package validator and regression tests; integrated the package into the whole clinical draft validator and CI.
+- Kept all content draft-only and learner-visible answer-free. No private keys, database imports, review decisions or publication were created.
+- The package maps to the existing Documentation and Patient Comfort level, but a separate boss-battle quest importer is still required; the existing regular quest is not reused or converted.
+- Clinical review remains outstanding, including confirmation of specimen workflow ordering and local-policy fit. Exact-head CI is pending.
+
 ## 2026-12-11 — Foundations private assessment and case importers: last passing CI checkpoint
 - GitHub Actions run #48871428045 passed both jobs on code head `8d18212705d7a421befd463f63b7689bfb775615`: clean dependency install, TypeScript, lint, content/PWA/import-map validators, generation of all 20 ignored private overlay templates, production build, dependency audit, clean migration application and database runtime regressions.
 - The database suite verified the initial atomic assessment importer, protected answer-key persistence, rollback on a failed question bundle and clinical-case authoring.
