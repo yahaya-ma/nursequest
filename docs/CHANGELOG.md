@@ -785,3 +785,10 @@
 - Documented the expected private answer-key data shapes for the five formats present in the current 95-question Foundations bank: MCQ, true/false, multiple-select, matching and ordering.
 - Clarified that the examples define evaluator data structure only; they do not supply clinical answers or authorize scoring-rule assumptions.
 - Confirmed the current 95-question package bank contains no dosage-calculation questions. No private key, scoring rule, clinical review decision or publication was created by this documentation update.
+
+
+## 2026-12-11 — Reconcile case-authoring migration history
+
+- Removed the duplicate `202612120004` migration file and restored the exact case-authoring SQL under its original production version `20261211155704` (byte-identical content).
+- This aligns the repository migration version with the already-applied production migration history and avoids a needless second production application of the same RPC definition.
+- The migration-order change requires a fresh clean PostgreSQL CI run. No production migration or database write was performed.
