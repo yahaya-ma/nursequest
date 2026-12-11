@@ -853,3 +853,10 @@
 - Checked Level 2–3 vital-signs claims against OpenStax 2024 and Open RN 2021/2023 chapters; recorded the difference between cited educational SpO2 ranges and the requirement for local approval before adding threshold questions.
 - Checked medication-safety source roles. WHO resources support system-level safety concepts; NAFDAC 2021 GVP has a passed review date and should not serve as bedside medication-order authority. NAFDAC 2024 adverse-reaction reporting guidance is more directly relevant to healthcare-professional reporting.
 - No question text, clinical answer keys or publication status was changed.
+
+
+## 2026-12-11 — Basic Nursing Procedures source desk check
+
+- Checked specimen-collection claims against the WHO phlebotomy guideline and Nigerian IPC manual. Confirmed the importance of matching patient identity to the laboratory request, label accuracy, sharps disposal, hand hygiene, safe packaging and local-lab verification of tube colour/order.
+- Flagged the FMoH 2024 Patient Safety policy PDF for retrieval and exact page mapping before approving two-identifier and documentation claims.
+- No clinical content or keys were changed.
