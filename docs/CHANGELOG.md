@@ -883,3 +883,10 @@
 - Report resolution is separate from content correction, clinical approval and publication.
 - Added a PostgreSQL regression test and CI integration. Verification is pending.
 - No production migration or report record was written.
+
+
+## 2026-12-11 — Medication source mapping corrected
+
+- Checked the official NAFDAC 2024 adverse-reaction reporting guideline (effective 14 October 2024; review due 13 October 2029) and mapped it to the medication adverse-reaction reporting question.
+- Removed the 2021 NAFDAC GVP citation from medication-order questions where it did not directly support the claims.
+- Clinical review and two independent medication reviewers remain mandatory; no keys or approval were created.
