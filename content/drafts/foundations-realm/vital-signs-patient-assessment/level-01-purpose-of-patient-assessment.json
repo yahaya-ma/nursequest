@@ -394,39 +394,40 @@
       "is_required": true
     },
     {
-      "slug": "assessment-source-ordering",
+      "slug": "ongoing-assessment-multiselect",
       "sort_order": 9,
       "reference_keys": [
-        "STATPEARLS_NURSING_PROCESS"
+        "STATPEARLS_NURSING_PROCESS",
+        "NMCN_CODE_OF_CONDUCT"
       ],
-      "rationale": "Organising assessment data supports a systematic nursing process.",
+      "rationale": "Nursing assessment is ongoing. Reassessment is needed when the patient's condition changes, after an intervention to evaluate the response, and when new relevant information becomes available.",
       "content_json": {
         "schema_version": 1,
-        "question_format": "ordering",
-        "prompt": "Arrange these broad nursing-process stages in their usual sequence.",
-        "items": [
+        "question_format": "multiple_select",
+        "prompt": "Which situations call for the nurse to reassess the patient as part of ongoing assessment? Select all that apply.",
+        "options": [
           {
-            "id": "assessment",
-            "text": "Assessment"
+            "id": "a",
+            "text": "The patient's condition changes."
           },
           {
-            "id": "diagnosis",
-            "text": "Nursing diagnosis/analysis"
+            "id": "b",
+            "text": "After a nursing intervention, to evaluate the patient's response."
           },
           {
-            "id": "planning",
-            "text": "Planning"
+            "id": "c",
+            "text": "New relevant assessment information becomes available."
           },
           {
-            "id": "implementation",
-            "text": "Implementation"
+            "id": "d",
+            "text": "Only when the patient is first admitted."
           },
           {
-            "id": "evaluation",
-            "text": "Evaluation"
+            "id": "e",
+            "text": "Whenever the nurse has spare time, regardless of the patient's monitoring plan."
           }
         ],
-        "explanation": "The nursing process is commonly organised as assessment, nursing diagnosis or analysis, planning, implementation and evaluation. It is iterative; reassessment may be needed throughout care."
+        "explanation": "Assessment continues throughout care. Reassess when the patient's condition changes, after an intervention, and when new information becomes available. Follow the patient's individual monitoring plan and local policy."
       },
       "item_type": "question",
       "is_required": true
