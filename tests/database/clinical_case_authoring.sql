@@ -55,7 +55,14 @@ BEGIN
    (SELECT id FROM ci_case_ids WHERE kind='quest'),'ci-invalid-case',3,
    '{"title":"Missing required fields"}'::jsonb,
    ARRAY[(SELECT id FROM ci_case_ids WHERE kind='reference')],
-   '[{"slug":"ci-invalid-decision","sort_order":4,"content_json":{},"answer_key":{"answer":"a"},"rationale":"This rationale is sufficiently long.","reference_ids":["' || (SELECT id::text FROM ci_case_ids WHERE kind='reference') || '"]}]'::jsonb);
+   jsonb_build_array(jsonb_build_object(
+    'slug','ci-invalid-decision',
+    'sort_order',4,
+    'content_json','{}'::jsonb,
+    'answer_key',jsonb_build_object('answer','a'),
+    'rationale','This rationale is sufficiently long.',
+    'reference_ids',jsonb_build_array((SELECT id FROM ci_case_ids WHERE kind='reference'))
+   )));
   RAISE EXCEPTION 'Expected malformed clinical case to be rejected';
  EXCEPTION WHEN raise_exception THEN
   IF SQLERRM<>'Clinical case brief is missing required structured fields' THEN RAISE; END IF;
