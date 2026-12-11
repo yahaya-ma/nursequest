@@ -55,9 +55,9 @@ begin
      or length(coalesce(v_boss_title,'')) not between 3 and 160
      or v_sort_order < 1
      or jsonb_typeof(v_completion_requirements) is distinct from 'object'
-     or p_boss->>'world_slug' <> 'foundations-realm'
-     or p_boss->>'region_slug' <> 'basic-nursing-procedures'
-     or p_boss->>'level_slug' <> 'documentation-and-patient-comfort' then
+     or p_boss->>'world_slug' is distinct from 'foundations-realm'
+     or p_boss->>'region_slug' is distinct from 'basic-nursing-procedures'
+     or p_boss->>'level_slug' is distinct from 'documentation-and-patient-comfort' then
     raise exception 'Boss definition does not match the approved Foundations curriculum mapping';
   end if;
 
