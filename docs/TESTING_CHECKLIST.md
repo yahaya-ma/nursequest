@@ -213,8 +213,9 @@
 
 ## Preliminary source jurisdiction/currency review — human review required
 - [x] Official source landing-page/metadata audit recorded in `docs/FOUNDATIONS_REFERENCE_AUDIT.md`.
-- [ ] Confirm NAFDAC 2021 GVP current regulatory status and use current 2024 adverse-reaction reporting guidance where applicable.
-- [ ] Confirm CHEW-only source is not used as RN scope/protocol authority.
+- [x] Confirm NAFDAC 2024 adverse-reaction reporting guideline is mapped to the medication error-reporting question.
+- [x] Confirm NAFDAC GVP 2021 is not cited in the current package set; do not reintroduce it without current-status confirmation.
+- [x] CHEW-only CHPRBN standing orders have been removed from the RN learning package.
 - [ ] Verify UK NICE guidance is supplementary and not misrepresented as Nigerian policy.
 - [ ] Check for newer Nigerian IPC guidance and attach exact source page/section for each clinical claim.
 
@@ -236,7 +237,8 @@
 - [x] Desk-check temperature/pulse/BP/respiratory/SpO2 technique claims against OpenStax and Open RN educational chapters.
 - [x] Record the Open RN vs OpenStax SpO2 reference-range difference; current questions do not test a normal-range threshold.
 - [ ] Confirm current Nigerian/facility protocols before adding normal vital-sign thresholds or escalation rules.
-- [ ] Confirm NAFDAC GVP 2021 current status; consider NAFDAC 2024 adverse-reaction reporting guidance for HCP reporting content.
+- [x] NAFDAC 2024 reporting guideline is already mapped for suspected adverse-reaction reporting.
+- [x] NAFDAC GVP 2021 is not cited in the current Foundations package set.
 - [ ] Supply and review current facility medication administration/high-alert policies for medication-order questions.
 
 
@@ -288,3 +290,10 @@
 - [x] Removed CHEW-specific CHPRBN standing orders from the registered-nurse learning package.
 - [x] Added NMCN Code as Nigerian nursing-professional reference for documentation/accountability.
 - [ ] Reviewer to confirm exact documentation clauses and local facility policy.
+
+
+## Clinical reference mapping corrections — CI run #48881941719
+- [x] Medication adverse-reaction reporting uses NAFDAC 2024 guidance (effective 14 October 2024; review due 13 October 2029).
+- [x] Non-supporting NAFDAC GVP 2021 citations and stale lesson-level reference keys removed from medication-order packages.
+- [x] CHEW-specific CHPRBN standing orders removed from RN learning content and replaced with NMCN professional nursing reference where relevant.
+- [x] CI run #48881941719 passed the content-draft validator and full verification after these corrections.
