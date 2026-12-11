@@ -768,3 +768,13 @@
 - Repeated identical imports now produce no duplicate items or versions. Any conflict rolls back the complete lesson/question transaction.
 - Expanded the PostgreSQL regression test for Level 1-style reuse, idempotency, private-key persistence and rollback. GitHub Actions verification is pending for these latest changes.
 - No production migration, content import, answer-key write, review submission or publication was performed.
+
+
+## 2026-12-11 — Exact-head CI passed for Foundations import hardening
+
+- GitHub Actions run #48873010832 (run #369) passed both `verify` and `database-migrations` on PR #91 head `bf3ed035b8a7febadff1875f912177323f930a7e`.
+- The run verified TypeScript, lint, all clinical/PWA/import-map/private-template/case/image validators, production build, dependency audit, ordered disposable PostgreSQL migrations and the expanded assessment-bundle regression suite.
+- Database regression coverage confirms exact Level 1 lesson reuse, first-version creation for the existing unversioned MCQ, protected answer-key persistence, strict existing-content matching, idempotent repeated imports and full rollback on conflicts.
+- The eight explicit clinical-case level mappings passed the automated import-map validator.
+- Vercel still has no deployment for the exact current PR #90/#91 heads due the free-plan daily deployment limit. Both PRs remain draft and unmerged.
+- No production migration, content import, answer-key write, clinical review decision or publication was performed.
