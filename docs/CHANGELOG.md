@@ -778,3 +778,10 @@
 - The eight explicit clinical-case level mappings passed the automated import-map validator.
 - Vercel still has no deployment for the exact current PR #90/#91 heads due the free-plan daily deployment limit. Both PRs remain draft and unmerged.
 - No production migration, content import, answer-key write, clinical review decision or publication was performed.
+
+
+## 2026-12-11 — Private answer-key authoring guidance
+
+- Documented the expected private answer-key data shapes for the five formats present in the current 95-question Foundations bank: MCQ, true/false, multiple-select, matching and ordering.
+- Clarified that the examples define evaluator data structure only; they do not supply clinical answers or authorize scoring-rule assumptions.
+- Confirmed the current 95-question package bank contains no dosage-calculation questions. No private key, scoring rule, clinical review decision or publication was created by this documentation update.
