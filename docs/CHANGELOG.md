@@ -1,3 +1,10 @@
+## 2026-12-11 — Reviewer handoff prepared; exact code CI passed
+- Added `docs/CLINICAL_REVIEWER_HANDOFF.md` with reviewer assignments, private-overlay preparation/validation commands, import sequence and release safety gates.
+- Verified GitHub Actions run #495 (run ID `48889238021`) passed both `verify` and `database-migrations` on code commit `f50b3296dbd1659cc21bc6b1175855a0b1bcf458`.
+- The verification job passed TypeScript, lint, clinical/package/private-overlay/case/image checks and tests, production build and dependency audit. The disposable PostgreSQL job passed migrations, RLS/grants, assessment/reward runtime tests and boss import transaction regression.
+- A documentation-only commit followed; no application code changed.
+- No private answer keys or reviewer decisions were fabricated. Packages remain unimported, unsubmitted and unpublished. Production migration/import still requires a verified backup and explicit owner approval.
+
 ## 2026-12-11 — Atomic boss importer and dosage calculation CI verified
 - Implemented and verified the atomic, role-checked boss quest importer with database transaction, idempotency, rollback and authorization regression tests.
 - Added authenticated editor CLI orchestration, separate manifest mapping and private answer-key overlay support.
