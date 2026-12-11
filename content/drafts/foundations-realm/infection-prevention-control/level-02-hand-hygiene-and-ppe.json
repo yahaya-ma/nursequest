@@ -68,8 +68,7 @@
     "reference_keys": [
       "NCDC_NIGERIAN_IPC_MANUAL_2021",
       "WHO_FIVE_MOMENTS_2021",
-      "WHO_STANDARD_PRECAUTIONS_2022",
-      "NCDC_NIGERIAN_IPC_MANUAL_2021"
+      "WHO_STANDARD_PRECAUTIONS_2022"
     ],
     "content_json": {
       "schema_version": 1,
