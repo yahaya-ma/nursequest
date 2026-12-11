@@ -336,3 +336,10 @@
 - [ ] Create and map one Foundations boss-battle quest/package; backend mechanics exist, but no Foundations boss-battle content is present in the current 12 level/eight case package manifest.
 - [ ] Fresh CI for the latest WHO/FDA pulse-oximetry content/reference changes.
 - [ ] Qualified clinical review for all content, private keys and source mapping.
+
+
+## Specimen collection reference currency
+- [x] Add FMoH National Guideline for Medical Laboratory on Biosafety and Biosecurity, First Edition March 2026, for Nigerian specimen/laboratory biosafety and transport.
+- [x] Map FMoH 2026 guidance to specimen labelling, errors and dispatch content.
+- [ ] Confirm receiving-laboratory SOPs for specimen-specific collection, storage and transport requirements.
+- [ ] Inspect the actual FMoH 2024 Patient Safety Policy and NMCN Code clauses before approving patient-identification/documentation claims.
