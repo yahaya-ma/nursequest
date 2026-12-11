@@ -282,3 +282,9 @@
 - [x] Remove stale lesson-level NAFDAC_GPV_2021 keys found by CI.
 - [x] Current staff page includes `reportsResult` in Promise.all destructuring after CI's TypeScript finding.
 - [ ] Obtain a fresh CI run on the exact latest PR head and confirm TypeScript, content validation, whole-catalogue overlay compatibility, production build and database migration/runtime suite all pass.
+
+
+## Temperature and Pulse jurisdiction correction
+- [x] Removed CHEW-specific CHPRBN standing orders from the registered-nurse learning package.
+- [x] Added NMCN Code as Nigerian nursing-professional reference for documentation/accountability.
+- [ ] Reviewer to confirm exact documentation clauses and local facility policy.
