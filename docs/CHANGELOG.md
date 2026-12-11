@@ -727,3 +727,6 @@
 
 
 - Added a machine-readable Foundations import map and CI validator for the 12 level packages and eight clinical case packages, including the explicit Level 1 slug alias and reviewer requirements.
+
+
+- Added an end-to-end staff action for importing a single Foundations lesson package with automatic level/quest mapping and clinical-reference resolution. Scored questions remain gated on private answer keys.
