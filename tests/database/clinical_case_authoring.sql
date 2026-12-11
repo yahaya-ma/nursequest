@@ -5,10 +5,17 @@ INSERT INTO public.user_roles(user_id,role)
 VALUES ('00000000-0000-4000-8000-000000000006','content_editor');
 CREATE TEMP TABLE ci_case_ids(kind text primary key,id uuid not null);
 GRANT ALL ON ci_case_ids TO authenticated;
+
+-- The governance test publishes temperature-and-pulse earlier in this CI run.
+-- Give this test its own isolated draft level instead of reopening published content.
+INSERT INTO public.levels(region_id,slug,title,description,sort_order,difficulty,unlock_requirements,publication_status)
+SELECT r.id,'ci-clinical-case-authoring-level','CI clinical case authoring level',
+       'Disposable draft level for the clinical case authoring regression.',99,1,'{}'::jsonb,'draft'
+FROM public.regions r WHERE r.slug='vital-signs-patient-assessment';
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000006',false);
 INSERT INTO ci_case_ids VALUES ('quest',public.create_content_quest(
- (SELECT id FROM public.levels WHERE slug='temperature-and-pulse'),
+ (SELECT id FROM public.levels WHERE slug='ci-clinical-case-authoring-level'),
  'ci-case-authoring-quest','CI case authoring fixture','Disposable case authoring test quest.',
  'practice',90,'{}'::uuid[]));
 INSERT INTO ci_case_ids VALUES ('reference',public.create_clinical_reference(
