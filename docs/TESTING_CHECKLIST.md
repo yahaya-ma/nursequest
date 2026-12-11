@@ -310,3 +310,10 @@
 - [x] PostgreSQL migration/runtime regression suite.
 - [x] Run #48882004159 passed both jobs on code head `26a0c14ab1bddb419330403a8e21c9585b80d102`.
 - [ ] Fresh CI is required only if subsequent code changes are made; latest follow-up is documentation-only.
+
+
+## Final source-correction and report-workflow CI — run #48882004159
+- [x] Both `verify` and `database-migrations` passed on branch head `26a0c14ab1bddb419330403a8e21c9585b80d102`.
+- [x] Validated whole-catalogue private-overlay compatibility across all 12 level and eight case packages without authoring answer keys.
+- [x] Verified NAFDAC 2024 source mapping, stale 2021 lesson reference removal, and CHEW source removal from RN content.
+- [x] Verified clinical error report migration and staff queue code in the same clean CI suite.
