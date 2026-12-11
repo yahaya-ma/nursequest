@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const manifestPath=resolve("content/drafts/foundations-realm/import-map.json");
+const manifestPath=resolve("content/import-maps/foundations-realm.json");
 const manifest=JSON.parse(await readFile(manifestPath,"utf8"));
 const errors=[];
 const seenProduction=new Set();
