@@ -1,6 +1,8 @@
 # Foundations Realm — Content map and source register
 
-**Status:** Draft planning and authoring package. Nothing in this document or the linked draft package is approved or published.
+**Audit date:** 2026-12-11
+
+**Status:** Draft planning and authoring package. Nothing in this document or the linked draft packages is approved or published.
 
 ## Current inventory snapshot — 10 December 2026 (supersedes earlier snapshot below)
 
