@@ -713,3 +713,9 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - CI run #48881649299 (run #423) exposed a real content validation failure after the NAFDAC source remapping: the removed 2021 reference key remained in each medication package's lesson-level `reference_keys`. Removed those stale lesson-level references in follow-up commits.
 - Run #423's database-migrations job passed; its verify job failed at the content-draft validator before reaching the new compatibility test. The stale keys are fixed in the current branch, but the exact latest head still needs a fresh CI run. Do not mark this checkpoint fully verified until it passes.
 - Earlier run #48881486011 (run #418) had a TypeScript failure because `reportsResult` was missing from the staff page's Promise.all destructuring at that tested commit. The current branch file includes `reportsResult` in the destructuring; that correction is present in later commits, but a fresh CI pass is still required.
+
+
+## 2026-12-11 — Removed CHEW-only source from Temperature and Pulse package
+- Removed the CHPRBN/NPHCDA 2024 CHEW National Standing Orders from the Temperature and Pulse lesson and its documentation question because it is not an RN scope authority.
+- Added the NMCN Code of Professional Conduct as the Nigerian nursing-professional source for documentation/accountability; Open RN/OpenStax remain general educational sources for measurement concepts.
+- Reviewer must confirm exact documentation clauses and local policy applicability. No clinical approval or answer key was created.
