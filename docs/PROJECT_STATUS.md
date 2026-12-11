@@ -1,5 +1,19 @@
 # Project Status
 
+
+> **Latest verified checkpoint — 2026-12-11 (live Supabase + main deployment).** This checkpoint supersedes older status statements below where they conflict. Main is at `e1b7df2a44c39858339b0c2f13a17439efb0b015` (PR #76 merged); main CI run #269 passed. Vercel Production deployment `dpl_4XSSTBDW9365fov36q6LtgJeeTrg` is `READY` for that commit, with the stable alias `https://nursequest-yahaya-ma.vercel.app`. The dedicated NurseQuest Supabase project `siuwpuftfvvsiwsyqzaf` is `ACTIVE_HEALTHY`; live migration history 001–020 is present.
+>
+> **Live catalogue state:** 8 worlds (1 published, 7 draft), 4 published regions, 12 draft levels, 1 draft quest, 2 lesson versions (one reviewed and one published), and 1 question item with no content version/private answer key. The published lesson is not learner-accessible through the map because its parent level and quest remain draft. Do not describe Foundations Realm content as complete or launch-ready.
+>
+> **Live staff roles:** active administrator and content-editor roles for the owner account; active clinical-reviewer roles for two distinct accounts. The owner-authored lesson cannot be reviewed by the owner; the review RPC enforces author/reviewer separation. This verifies role rows, not the professional qualifications or real-world availability of reviewers. No publisher or assessor role was observed.
+>
+> **Security observations:** RLS is enabled on all inspected public tables. `question_answer_keys` and `user_roles` have no client-facing policies, consistent with denying direct client access. Supabase security advisories report two publicly executable SECURITY DEFINER functions (`handle_new_user`, `rls_auto_enable`), 24 SECURITY DEFINER functions executable by authenticated users, and disabled leaked-password protection. These require permission/configuration review; no blanket revocation or production change has been made. Security-definer RPC bodies inspected for staff grants, review decisions, publishing, question import and answer submission include caller/role/state checks, but full API-level authorization testing remains outstanding.
+>
+> **Still unverified:** live signup/login/session lifecycle, learner A/B isolation through the Supabase API, denied answer-key/draft-content access through separate Auth identities, authenticated importer smoke test, clinical-error-report submission, end-to-end learner quest flow, Android PWA install/offline behavior, and qualified clinical review/publication. No live content import or publication was performed during this checkpoint. No backup/restore test was performed in this session.
+>
+> **Budget:** $0 / ₦0. No paid services or upgrades enabled. Next action: complete an authenticated production smoke test with disposable test identities and synthetic draft content; keep all test content unpublished.
+
+
 **Last updated:** 2026-12-10  
 **Current phase:** Phase 4 — Foundations Realm draft authoring complete; independent clinical review and publication remain open. Phase 0 live-production verification also remains open.  
 **Status:** Main is at `698a0b258dfdd83efb9153133c9d407704d6b165`. PR #59 and PR #61 merged; PR #60 was superseded and closed; PR #62 merged the pilot plan and release-gate documentation. PR #61 CI run #195 and PR #62 CI run #48559696754 completed successfully. Main CI run #48559354350 also passed.  
