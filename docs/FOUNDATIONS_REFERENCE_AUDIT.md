@@ -183,3 +183,12 @@ The official-gazette copy of Nigeria's National Health Act 2014 was checked thro
 - Section 29(1) requires controls against unauthorised access to health records; Section 29(2) makes falsification, unauthorised changes/destruction, failure to create/change when properly required, false information, unauthorised copying and unauthorised access offences.
 
 The Documentation and Patient Comfort package now cites the Act for record creation, confidentiality, protection and record integrity. Its correction/late-entry wording was narrowed: follow the facility's approved process; do not falsify or alter/create/destroy a record without authority; preserve traceability under the local record-management procedure. The Act does not itself specify every clinical charting convention (e.g. exact timing, approved abbreviations, late-entry format or correction method); those must be verified against current facility SOPs and the FMoH 2024 policy.
+
+### Medication safety — WHO and NAFDAC source-to-claim desk check
+
+The official WHO publication pages were opened:
+- WHO *Medication without harm: Policy brief* (7 March 2024) describes the four domains (patients/public, health/care workers, medicines as products, systems/practices) and three action areas: high-risk situations, polypharmacy and transitions of care. This supports the package's system-level medication safety, transitions and patient-partnership framing, not drug-specific orders or doses.
+- WHO *Medication safety in high-risk situations* (5 June 2019) identifies medicines (including high-alert medicines), provider/patient factors and work-environment/system factors as contributors to high-risk situations. This supports the risk-factor question and high-alert framing, not a Nigerian facility's actual high-alert list.
+- NAFDAC's 2024 adverse-reaction reporting guideline supports detection and reporting of suspected adverse reactions by healthcare professionals through the National Pharmacovigilance Centre. It is not a medication-error incident-reporting manual.
+
+The medication-error question was clarified to distinguish the two routes: medication errors go through the facility incident-reporting process; suspected adverse drug reactions go through the applicable pharmacovigilance pathway, including NAFDAC. The question does not provide dosing or treatment instructions. Private answer keys remain absent and the entire medication pathway still requires two distinct qualified reviewers.
