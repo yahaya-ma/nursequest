@@ -4,9 +4,11 @@ import { createClient } from "@supabase/supabase-js";
 import { validateBossPackage } from "./validate-foundations-boss-battle.mjs";
 import { validateOverlay } from "./validate-private-answer-key-overlays.mjs";
 
-const packagePath=resolve(process.argv[2]??"content/drafts/foundations-realm/boss-battle/foundations-boss-battle.json");
-const overlayPath=resolve(process.argv[3]??"content/private/foundations-realm/foundations-boss-battle.private-overlay.json");
-const dryRun=process.argv.includes("--dry-run");
+const args=process.argv.slice(2);
+const pathArgs=args.filter(arg=>!arg.startsWith("--"));
+const packagePath=resolve(pathArgs[0]??"content/drafts/foundations-realm/boss-battle/foundations-boss-battle.json");
+const overlayPath=resolve(pathArgs[1]??"content/private/foundations-realm/foundations-boss-battle.private-overlay.json");
+const dryRun=args.includes("--dry-run");
 
 function fail(message){console.error("✖ "+message);process.exitCode=1;}
 async function main(){
