@@ -889,3 +889,11 @@
 - Checked the official NAFDAC 2024 adverse-reaction reporting guideline (effective 14 October 2024; review due 13 October 2029) and mapped it to the medication adverse-reaction reporting question.
 - Removed the 2021 NAFDAC GVP citation from medication-order questions where it did not directly support the claims.
 - Clinical review and two independent medication reviewers remain mandatory; no keys or approval were created.
+
+
+## 2026-12-11 — Whole-catalogue overlay compatibility test; follow-up CI fixes
+
+- Added CI coverage loading all 20 Foundations packages to ensure the private-overlay validator recognizes every scored item and format without generating real answer keys.
+- CI run #423 exposed stale lesson-level NAFDAC 2021 reference keys after citation remapping; removed the stale keys.
+- Earlier run #418 exposed a missing `reportsResult` Promise.all binding in the staff page; current branch includes the binding.
+- Latest-head CI must pass before considering these changes verified.
