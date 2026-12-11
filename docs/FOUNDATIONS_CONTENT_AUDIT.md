@@ -47,10 +47,10 @@ The 95 standalone questions currently use five formats:
 | Format | Count |
 |---|---:|
 | Single-answer MCQ | 26 |
-| Multiple-select | 23 |
+| Multiple-select | 24 |
 | True/false | 18 |
 | Matching | 16 |
-| Ordering | 12 |
+| Ordering | 11 |
 | Calculation | 0 |
 | Image identification | 0 |
 | **Total** | **95** |
@@ -90,7 +90,7 @@ These checks establish structure and configured contract compliance only. They d
 2. **Production import:** The Level 1 audit previously found an existing MCQ item with no content version/private answer key and nine additional Level 1 questions not yet imported. The complete Level 1 bundle has not been verified in production.
 3. **Clinical review:** No package should be treated as clinically reviewed or publishable until the required independent qualified human review decisions are recorded.
 4. **Reference audit:** Structural mapping exists, but every source still needs claim-level verification for relevance, current status, jurisdiction and exact support. UK NICE guidance must remain clearly labelled as UK guidance, not Nigerian national policy.
-5. **Question quality:** Review for ambiguous stems, distractor quality, duplicate concepts, correct-answer uniqueness, scope of nursing practice, explanation accuracy and alignment with lesson objectives. The Level 1 package previously flagged two overlapping ordering questions; differentiate or consolidate them before import.
+5. **Question quality:** Review for ambiguous stems, distractor quality, duplicate concepts, correct-answer uniqueness, scope of nursing practice, explanation accuracy and alignment with lesson objectives. The Level 1 package previously contained two materially overlapping nursing-process ordering questions. One has now been replaced with a distinct multiple-select item on when ongoing reassessment is required. This remains draft content and still needs a private answer key and independent clinical review. Two case decision questions also share the generic stem “What should the nurse do?”; their scenarios and options differ, but the stems should be made more specific during case review.
 6. **Calculations and images:** Neither format is represented in the 95 standalone questions. Do not add medication dose calculations merely to fill a format quota. Any future image must have verified redistribution rights and complete attribution metadata.
 7. **Boss battle:** The application has a boss-battle feature, but this audit does not establish that a clinically reviewed, complete Foundations Realm boss-battle content set is authored and released.
 8. **Publishing:** The 12 packages and 8 cases remain drafts. No public launch claim should imply that the Foundations Realm is complete.
@@ -112,3 +112,10 @@ These checks establish structure and configured contract compliance only. They d
 **Not ready for public launch.** The content foundation is substantially authored and structurally organised, but private answer keys, production import, independent clinical review, publication, claim-level source verification and learner-facing release testing remain outstanding.
 
 **Budget:** $0 / ₦0. No paid content or image services are required or approved by this audit.
+
+
+## Follow-up content edit — 11 December 2026
+
+- Replaced the redundant Level 1 `assessment-source-ordering` item with `ongoing-assessment-multiselect`, testing reassessment after a change in condition, following an intervention and when new relevant information becomes available.
+- The Level 1 question count remains 10. The standalone bank remains 95 questions. Updated format distribution: 26 MCQ, 24 multiple-select, 18 true/false, 16 matching and 11 ordering; calculation and image identification remain 0.
+- The new question is still a draft. Its private answer key must be created and checked through the protected staff workflow; no answer key, review decision or publication was created by this edit.
