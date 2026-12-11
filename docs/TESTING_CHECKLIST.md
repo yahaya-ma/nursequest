@@ -297,3 +297,16 @@
 - [x] Non-supporting NAFDAC GVP 2021 citations and stale lesson-level reference keys removed from medication-order packages.
 - [x] CHEW-specific CHPRBN standing orders removed from RN learning content and replaced with NMCN professional nursing reference where relevant.
 - [x] CI run #48881941719 passed the content-draft validator and full verification after these corrections.
+
+
+## CI run #432 — passed
+- [x] TypeScript and lint.
+- [x] Content drafts, PWA shell and Foundations import map validators.
+- [x] Generate all 20 private overlay templates in CI.
+- [x] Synthetic private-overlay validator tests.
+- [x] Whole-catalogue compatibility test across 12 level and eight case packages.
+- [x] Clinical case and image identification validators.
+- [x] Production build and high-severity dependency audit.
+- [x] PostgreSQL migration/runtime regression suite.
+- [x] Run #48882004159 passed both jobs on code head `26a0c14ab1bddb419330403a8e21c9585b80d102`.
+- [ ] Fresh CI is required only if subsequent code changes are made; latest follow-up is documentation-only.
