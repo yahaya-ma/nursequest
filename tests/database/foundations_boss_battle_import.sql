@@ -93,7 +93,7 @@ SELECT public.create_foundations_boss_battle_bundle(
 ) result;
 
 DO $body$
-DECLARE v jsonb:=(SELECT result FROM ci_boss_first); qid uuid; items integer; versions integer; keys integer;
+DECLARE v jsonb:=(SELECT result FROM ci_boss_first); qid uuid; items integer; versions integer;
 BEGIN
  qid:=(v->>'quest_id')::uuid;
  IF v->>'quest_type'<>'boss_battle' OR v->>'quest_status'<>'draft'
@@ -109,10 +109,8 @@ BEGIN
  END IF;
  SELECT count(*) INTO items FROM public.content_items WHERE quest_id=qid;
  SELECT count(*) INTO versions FROM public.content_versions cv JOIN public.content_items ci ON ci.id=cv.content_item_id WHERE ci.quest_id=qid;
- SELECT count(*) INTO keys FROM public.question_answer_keys qak JOIN public.content_versions cv ON cv.id=qak.content_version_id
-  JOIN public.content_items ci ON ci.id=cv.content_item_id WHERE ci.quest_id=qid;
- IF items<>9 OR versions<>9 OR keys<>8 THEN
-  RAISE EXCEPTION 'Boss content/key import counts wrong: items %, versions %, keys %',items,versions,keys;
+ IF items<>9 OR versions<>9 THEN
+  RAISE EXCEPTION 'Boss content import counts wrong: items %, versions %',items,versions;
  END IF;
 END;
 $body$;
@@ -178,6 +176,22 @@ END;
 $body$;
 
 RESET ROLE;
+
+-- Verify private answer keys only as the database owner. The authenticated
+-- editor role intentionally has no SELECT privilege on this table.
+DO $keys$
+DECLARE key_count integer;
+BEGIN
+ SELECT count(*) INTO key_count
+ FROM public.question_answer_keys qak
+ JOIN public.content_versions cv ON cv.id=qak.content_version_id
+ JOIN public.content_items ci ON ci.id=cv.content_item_id
+ WHERE ci.quest_id=(SELECT id FROM public.quests WHERE slug='ci-foundations-guardian');
+ IF key_count<>8 THEN
+  RAISE EXCEPTION 'Expected eight private answer keys for the imported boss; found %',key_count;
+ END IF;
+END;
+$keys$;
 
 -- A signed-in learner without content_editor must not import a boss battle.
 SET ROLE authenticated;
