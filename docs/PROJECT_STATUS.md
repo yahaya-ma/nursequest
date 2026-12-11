@@ -690,3 +690,10 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Added a clinical-reviewer/administrator report queue to the staff dashboard and a server action to update report status. Resolving a report does not automatically edit, approve or publish content; corrections must use the separate content version/review workflow.
 - Added disposable PostgreSQL regression tests for learner denial, reviewer access, under-review/resolved transitions, audit metadata, terminal-state protection and privilege boundaries. Added the test to CI. Exact-head CI is pending.
 - No production migration or report record was written. Production remains at its existing migration history until approved release gates are met.
+
+
+## 2026-12-11 — Medication source mapping correction
+- Opened the official NAFDAC 2024 Nigerian adverse-reaction reporting guideline PDF. It states effective date 14 October 2024 and review date 13 October 2029, and includes healthcare-professional pharmacovigilance responsibilities and reporting guidance.
+- Updated Principles of Medication Safety to cite the 2024 NAFDAC source specifically for suspected adverse-reaction reporting.
+- Removed the 2021 NAFDAC GVP citation from medication-order completeness/identity/allergy questions because it did not directly support those claims; removed it from that package's reference list. The separate 2021 GVP document's review date has passed, so its current status remains to be confirmed before future use.
+- This corrects source mapping only; medication content still requires two distinct qualified reviewers and no answer keys were created.
