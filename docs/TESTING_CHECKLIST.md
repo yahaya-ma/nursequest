@@ -324,3 +324,9 @@
 - [x] Checked BP cuff sizing/position and pulse-oximetry limitations against OpenStax 2023.
 - [x] Added WHO 2011 pulse-oximeter manual for probe fit/signal/interference details.
 - [ ] Reviewer to confirm local Nigerian escalation pathways and verify that no anesthesia-only thresholds/treatments are applied to general ward patients.
+
+
+## Pulse oximetry skin-pigmentation content
+- [x] FDA device-safety source checked; current page documents ongoing accuracy concerns and contributing factors.
+- [x] Lesson and artifact question include a cautious skin-pigmentation accuracy caveat.
+- [ ] Qualified reviewer to verify exact wording and applicability; FDA 2025 performance guidance is draft, not final.
