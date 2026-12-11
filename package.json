@@ -14,7 +14,9 @@
     "validate:image-identification": "node scripts/validate-image-identification-contract.mjs",
     "validate:foundations-import-map": "node scripts/validate-foundations-import-map.mjs",
     "generate:private-answer-key-template": "node scripts/generate-private-answer-key-template.mjs",
-    "generate:foundations-private-overlays": "node scripts/generate-private-answer-key-template.mjs --all"
+    "generate:foundations-private-overlays": "node scripts/generate-private-answer-key-template.mjs --all",
+    "validate:private-answer-overlays": "node scripts/validate-private-answer-key-overlays.mjs",
+    "test:private-answer-overlays": "node --test tests/scripts/validate-private-answer-key-overlays.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
