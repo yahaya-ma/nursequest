@@ -343,3 +343,9 @@
 - [x] Map FMoH 2026 guidance to specimen labelling, errors and dispatch content.
 - [ ] Confirm receiving-laboratory SOPs for specimen-specific collection, storage and transport requirements.
 - [ ] Inspect the actual FMoH 2024 Patient Safety Policy and NMCN Code clauses before approving patient-identification/documentation claims.
+
+
+## NMCN / documentation source precision
+- [x] Verify accessible official NMCN Code text and update source metadata to directly supported provisions.
+- [x] Remove NMCN citation from Temperature and Pulse's route documentation item.
+- [ ] Verify detailed charting rules against the full FMoH Patient Safety Policy or approved facility SOP; the Ministry's linked PDF is not yet readable in the audit.
