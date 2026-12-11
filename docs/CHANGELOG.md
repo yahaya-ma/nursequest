@@ -609,3 +609,12 @@
 - Inspected role grant/revoke, review, publication, bulk import and question submission function definitions. Relevant paths include caller/role/state checks; API-level cross-user and privilege-denial tests remain outstanding.
 - PR #76 merged as main commit e1b7df2a44c39858339b0c2f13a17439efb0b015; main CI run #269 passed. Vercel production deployment dpl_4XSSTBDW9365fov36q6LtgJeeTrg reached READY with the stable NurseQuest alias.
 - No live question imports, answer-key writes, clinical approvals or publication changes were made. No backup/restore test was performed in this checkpoint. Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Trigger-function permission hardening merged
+
+- Merged PR #78 as `c8bf9600fe0bd62acf5eb45fd90989e8b1f09e72`, adding migration 021 to revoke PUBLIC, anon and authenticated EXECUTE from the trigger-only `handle_new_user()` and `rls_auto_enable()` functions when present.
+- PR CI run #271 passed database-migrations and verify, including TypeScript, lint, all configured draft/PWA/case/image validators, production build and dependency audit.
+- Migration 021 is in the repository only; it has not been applied to production. Live Supabase migration history remains 001–020 and its security advisor still reports the two trigger-function execution warnings.
+- The 24 authenticated SECURITY DEFINER findings require per-function authorization review, not blanket revocation. Leaked-password protection remains disabled. No live database changes, Auth settings, clinical content imports or publications were made.
+- Budget remains $0 / ₦0.
