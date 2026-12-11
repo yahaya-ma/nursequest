@@ -910,3 +910,10 @@
 - CI run #48881941719 (run #429) passed both jobs after removing stale lesson-level NAFDAC_GPV_2021 keys, using NAFDAC 2024 for adverse-reaction reporting, and removing CHEW-only standing orders from RN learning content.
 - The earlier run #48881649299 (run #423) caught the stale lesson-level keys; they were corrected and the next full verification passed.
 - Current NAFDAC 2021 GVP status remains a caution only if future content proposes to use it; it is not cited in the current package set.
+
+
+## 2026-12-11 — Exact-head CI passed after clinical reference corrections
+
+- GitHub Actions run #48882004159 (run #432) passed both CI jobs, including all content/import validators, 20-package private-overlay compatibility tests, production build, dependency audit and disposable PostgreSQL migration/runtime tests.
+- The verified code includes current NAFDAC 2024 ADR-reporting citation mapping and removal of the CHEW-only CHPRBN source from the RN Temperature and Pulse package.
+- Added a further source-to-claim desk audit for vital-signs and respiratory assessment. Documentation-only audit updates followed the tested head.
