@@ -349,3 +349,9 @@
 - [x] Verify accessible official NMCN Code text and update source metadata to directly supported provisions.
 - [x] Remove NMCN citation from Temperature and Pulse's route documentation item.
 - [ ] Verify detailed charting rules against the full FMoH Patient Safety Policy or approved facility SOP; the Ministry's linked PDF is not yet readable in the audit.
+
+
+## Documentation / record integrity source review
+- [x] National Health Act 2014 checked: sections 25–29 mapped to record creation, confidentiality, access, protection and falsification/unauthorised alteration.
+- [x] Documentation lesson correction wording narrowed to Act-supported record-integrity concepts.
+- [ ] Reviewer to verify exact local SOP for timing, late-entry format, approved abbreviations and correction method.
