@@ -759,3 +759,12 @@
 - Hardened the private clinical-case importer so every case package declares an exact production level as well as its region. Cases can no longer silently attach to whichever quest happens to be first in a region containing multiple levels.
 - Extended the Foundations import-map validator to require that each case destination level exists in the approved 12-level mapping for the same region.
 - GitHub Actions verification is pending for this follow-up change. No production migration, import, clinical review or publication was performed.
+
+
+## 2026-12-11 — Idempotent full-package import and Level 1 reconciliation
+
+- Corrected a Level 1 import blocker discovered by comparing the live production quest inventory with its source package: the lesson already exists as a published matching version, and the first required MCQ already exists as an unversioned item.
+- Updated the atomic assessment-bundle RPC to reuse an existing lesson only when its content and required references match; create a first version for a matching unversioned question; reuse already-complete questions only when learner content, private key, scoring rules, evaluator and required references match; and reject conflicts for manual reconciliation.
+- Repeated identical imports now produce no duplicate items or versions. Any conflict rolls back the complete lesson/question transaction.
+- Expanded the PostgreSQL regression test for Level 1-style reuse, idempotency, private-key persistence and rollback. GitHub Actions verification is pending for these latest changes.
+- No production migration, content import, answer-key write, review submission or publication was performed.
