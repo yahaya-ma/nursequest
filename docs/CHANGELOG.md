@@ -1,3 +1,12 @@
+## 2026-12-11 — Atomic boss battle import and specialist dosage content
+- Added a role-checked PostgreSQL RPC that creates a separate Foundations boss quest and imports its briefing, questions, private keys and references atomically.
+- Added database regression coverage for distinct quest creation, preserving the regular quest, idempotency, rollback, and editor authorization.
+- Added an authenticated CLI import workflow using the content editor's own session; no service-role key, auto-review or auto-publication.
+- Added the boss package to the manifest and private-overlay template/validator workflow.
+- Expanded Dosage Calculation Foundations to 15 questions, including 10 simulation-only calculation exercises, worked examples, unit metadata and safety/stop rules.
+- Added dedicated dosage validation and regression tests. Medication content remains draft and requires two independent qualified reviewers.
+- CI and exact-head database verification are pending; no production migration or content import was applied.
+
 ## 2026-12-11 — Boss-battle regression test correction
 - Initial CI passed TypeScript, lint, content validation, the dedicated boss validator and database-migrations/security tests.
 - CI exposed an incorrect negative test fixture that left a second multiple-select item in the package. Corrected the fixture to remove all items of that format; the validator was unchanged.
