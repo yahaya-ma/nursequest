@@ -563,3 +563,13 @@
 - No question bundle was imported in this checkpoint. No answer keys, reviewer decisions, or question publications were created by the code fix.
 - Next: verify main deployment, create the missing version for the existing MCQ, then bulk-import the remaining nine questions using the existing protected importer. All imported versions must remain drafts pending independent clinical review.
 - Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Per-question bulk-import reference attribution
+
+- Merged PR #70 after all CI jobs passed on commit `993d270c447cece312a9e5fb0a5af3fbfe1402d3`.
+- Added migration 020 with a transactional v2 bulk-question RPC requiring each question to provide its own clinical reference IDs. It validates each reference set and preserves protected answer-key creation through the existing version RPC.
+- Updated the staff workbench to call the v2 RPC and document the per-question `reference_ids` field.
+- CI passed: typecheck, lint, all configured content/PWA contract validators, production build, dependency audit and ordered database migrations.
+- Migration 020 is merged but has not been applied to production. No question content was imported or published by this change.
+- Budget remains $0 / ₦0.
