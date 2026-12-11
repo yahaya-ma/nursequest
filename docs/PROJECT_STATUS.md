@@ -649,3 +649,10 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - NMCN supports the package's adult consent, confidentiality, autonomy and nursing-process principles; StatPearls/Open RN support assessment sequence, subjective/objective data, validation and reassessment; NICE supports the six listed adult acute-hospital observations and individualized monitoring-plan factors.
 - NICE CG50's recommendation set dates from 2007. The package clearly labels it UK guidance and local Nigerian policy takes precedence, but a qualified reviewer must confirm current status and whether a newer Nigerian source should replace/supplement it.
 - This was a source-to-claim desk check, not clinical approval. No private keys or review decisions were created.
+
+
+## 2026-12-11 — IPC package source-to-claim desk check
+- Checked the three Infection Prevention and Control level packages against the Nigerian Manual of Infection Prevention and Control, FMoH/NCDC (September 2021), including chain of infection (pp. 18–20), Standard Precautions (pp. 28–29), patient zone/Five Moments (pp. 29–32), hand-hygiene durations and methods (pp. 34–39), PPE/gown selection (pp. 63–64), Transmission-based Precautions (pp. 126–127), aseptic technique (pp. 148–153) and healthcare waste management (pp. 120–125).
+- The source-to-claim desk check found the package prompts directionally aligned with cited manual sections. It did not validate every distractor or answer key.
+- Important currency flag: the 2021 manual says IPC policies should be reviewed every three years or when new evidence/local developments indicate (printed p. 3), so its review cycle was due around September 2024. NCDC's public guideline listing still includes the 2021 manual and no replacement general manual was found in this desk search. Obtain current status confirmation from NCDC/FMoH/IPC authority before clinical sign-off; do not assume withdrawal.
+- No content, private answer key or review decision was changed.
