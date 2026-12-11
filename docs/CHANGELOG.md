@@ -874,3 +874,12 @@
 
 - Explicitly excluded a similarly titled Ethiopian Ministry of Health 2024 guideline found on ResearchGate; it is not Nigerian policy.
 - Kept the official Nigerian FMoH 2024 Patient Safety policy as a pending source until its linked PDF can be directly inspected. No two-identifier claim is marked verified from that document.
+
+
+## 2026-12-11 — Complete clinical error report review loop
+
+- Added migration 202612120005 with reviewer/admin-only report resolution, reviewed_by/reviewed_at audit fields, resolution metadata, self-review prevention and terminal closed-state protection.
+- Added a staff dashboard report inbox and server action. Reports can be moved to under review, resolved or dismissed with documented notes.
+- Report resolution is separate from content correction, clinical approval and publication.
+- Added a PostgreSQL regression test and CI integration. Verification is pending.
+- No production migration or report record was written.
