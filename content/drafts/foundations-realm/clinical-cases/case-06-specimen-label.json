@@ -17,6 +17,15 @@
       "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK138665/",
       "publication_date": "2010",
       "accessed_on": "2026-12-10"
+    },
+    {
+      "key": "FMOH_NATIONAL_LAB_BIOSAFETY_2026",
+      "title": "National Guideline for Medical Laboratory on Biosafety and Biosecurity",
+      "issuing_organization": "Federal Ministry of Health and Social Welfare, Department of Hospital Services, Medical Laboratory Services Division",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://www.health.gov.ng/wp-content/uploads/2026/10/National-Guideline-for-Integration-of-Medical-Laboratory-On-Biosafety-and-Biosecurity.pdf",
+      "publication_date": "2026-03",
+      "accessed_on": "2026-12-11"
     }
   ],
   "case_brief": {
@@ -52,7 +61,8 @@
       "slug": "case-06-specimen-label-decision-01",
       "is_required": true,
       "reference_keys": [
-        "WHO_PHLEBOTOMY_2010"
+        "WHO_PHLEBOTOMY_2010",
+        "FMOH_NATIONAL_LAB_BIOSAFETY_2026"
       ],
       "rationale": "Specimen identity cannot be reconstructed by guesswork. Follow laboratory policy for rejection and recollection, preserving patient safety and traceability.",
       "content_json": {
