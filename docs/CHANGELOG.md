@@ -917,3 +917,10 @@
 - GitHub Actions run #48882004159 (run #432) passed both CI jobs, including all content/import validators, 20-package private-overlay compatibility tests, production build, dependency audit and disposable PostgreSQL migration/runtime tests.
 - The verified code includes current NAFDAC 2024 ADR-reporting citation mapping and removal of the CHEW-only CHPRBN source from the RN Temperature and Pulse package.
 - Added a further source-to-claim desk audit for vital-signs and respiratory assessment. Documentation-only audit updates followed the tested head.
+
+
+## 2026-12-11 — Final combined source and report workflow CI passed
+
+- GitHub Actions run #48882004159 (run #432) passed both jobs on branch head `26a0c14ab1bddb419330403a8e21c9585b80d102`.
+- The run covered the whole-catalogue private-overlay compatibility test, corrected NAFDAC and RN source mappings, clinical error report migration/UI, TypeScript, lint, all validators, production build, dependency audit and the complete disposable PostgreSQL migration/runtime suite.
+- Follow-up commits update documentation only; no production migration or clinical content approval occurred.
