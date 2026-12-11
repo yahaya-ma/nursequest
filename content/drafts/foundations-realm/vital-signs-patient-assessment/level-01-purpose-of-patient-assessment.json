@@ -62,6 +62,21 @@
         "monitoring frequency and escalation principles"
       ],
       "localisation_caution": "This is UK guidance. It is used as an international evidence reference only. Do not present NEWS2 thresholds or UK response pathways as Nigerian national policy; local Nigerian institutional protocols take precedence."
+    },
+    {
+      "key": "OPENRN_NURSING_FUNDAMENTALS_2024",
+      "title": "Nursing Fundamentals, 2nd edition — Chapter 4: Nursing Process",
+      "issuing_organization": "Open Resources for Nursing (Open RN), Chippewa Valley Technical College",
+      "jurisdiction": "United States (Wisconsin); general nursing education reference",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK610818/",
+      "publication_date": "2024",
+      "accessed_on": "2026-12-11",
+      "supports": [
+        "assessment data sources including interview, physical examination, and laboratory or diagnostic results",
+        "validation of assessment cues and inconsistent information",
+        "ongoing assessment and reassessment"
+      ],
+      "localisation_caution": "This is a United States educational resource based on a Wisconsin curriculum. Use only its general assessment and data-collection principles; do not present US/Wisconsin scope-of-practice rules or facility procedures as Nigerian standards."
     }
   ],
   "lesson": {
@@ -188,7 +203,8 @@
       "sort_order": 3,
       "is_required": true,
       "reference_keys": [
-        "STATPEARLS_NURSING_PROCESS"
+        "STATPEARLS_NURSING_PROCESS",
+        "OPENRN_NURSING_FUNDAMENTALS_2024"
       ],
       "rationale": "Assessment draws on more than one source; the nurse must collect and validate relevant information.",
       "content_json": {
@@ -363,7 +379,8 @@
       "slug": "assessment-validation-mcq",
       "sort_order": 8,
       "reference_keys": [
-        "STATPEARLS_NURSING_PROCESS"
+        "STATPEARLS_NURSING_PROCESS",
+        "OPENRN_NURSING_FUNDAMENTALS_2024"
       ],
       "rationale": "Unexpected or inconsistent assessment data should be checked before they are used to guide care.",
       "content_json": {
@@ -398,7 +415,8 @@
       "sort_order": 9,
       "reference_keys": [
         "STATPEARLS_NURSING_PROCESS",
-        "NMCN_CODE_OF_CONDUCT"
+        "NMCN_CODE_OF_CONDUCT",
+        "OPENRN_NURSING_FUNDAMENTALS_2024"
       ],
       "rationale": "Nursing assessment is ongoing. Reassessment is needed when the patient's condition changes, after an intervention to evaluate the response, and when new relevant information becomes available.",
       "content_json": {
@@ -460,7 +478,8 @@
       "Confirm that the nursing-process terminology aligns with the current NMCN-approved curriculum and local teaching standards.",
       "Confirm that the NICE CG50 observations are clearly labelled as UK adult acute-hospital guidance and are not presented as Nigerian national policy.",
       "Check that all patient-centred, consent and confidentiality statements are appropriately qualified for emergencies and applicable law.",
-      "Verify every answer key and distractor independently before publication."
+      "Verify every answer key and distractor independently before publication.",
+      "Confirm the Open RN source is used only for general assessment principles and not as Nigerian scope-of-practice or facility policy."
     ]
   }
 }
