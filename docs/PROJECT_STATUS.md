@@ -497,3 +497,11 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Added a validator that checks every mapped source file, curriculum metadata, package uniqueness, case-to-region mapping, reviewer minimums, and absence of private answer keys in public source packages.
 - The validator reports 12 lessons, 95 standalone questions, eight non-scored case briefs and eight separate case decision questions when all source packages pass.
 - Private answer keys remain a required secure import overlay; they are intentionally absent from the public repository.
+
+
+## 2026-12-11 — End-to-end lesson package import
+
+- Added a staff action that accepts one complete Foundations level package, runs the idempotent 12-level quest map, registers/reuses its clinical references by exact source URL, resolves package reference keys to database IDs, and imports its lesson into the mapped draft quest.
+- The import is deliberately limited to the lesson in the public package. Scored questions remain unimported until a separate private answer-key/scoring-rule overlay is supplied and validated.
+- Added a CI database test for the lesson bundle RPC: draft version persisted, clinical reference linked, and no answer-key row created for a lesson.
+- No production migration or content import was performed.
