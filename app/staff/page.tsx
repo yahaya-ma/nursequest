@@ -5,7 +5,7 @@ import { signOut } from "@/app/auth/actions";
 import {
   createQuestAction,createItemAction,createReferenceAction,createVersionAction,
   submitForReviewAction,recordReviewAction,publishVersionAction,publishLevelAction,
-  grantRoleAction,revokeRoleAction,bulkImportQuestionsAction,bulkImportLessonsAction,
+  grantRoleAction,revokeRoleAction,bulkImportQuestionsAction,bulkImportLessonsAction,ensureFoundationsQuestMapAction,bulkImportClinicalReferencesAction,
 } from "./actions";
 
 type LevelRow={id:string;slug:string;title:string;regions:{title:string}|{title:string}[]|null};
@@ -111,6 +111,19 @@ export default async function StaffContentPage({
         <section className="progress-section" id="content-builder">
           <div className="section-heading"><div><p className="eyebrow">CONTENT EDITOR</p><h2>Build a draft quest</h2></div></div>
           <div className="staff-grid">
+            <article className="staff-card staff-card-wide">
+              <h3>Map all Foundations quests</h3>
+              <p className="muted">Creates a single draft learning quest for each of the 12 approved Foundations levels. Reuses the existing Level 1 quest, preserves existing draft data, and refuses ambiguous levels or multiple existing quests.</p>
+              <form action={ensureFoundationsQuestMapAction}><button className="primary-button" type="submit">Create / verify 12-level quest map</button></form>
+            </article>
+            <article className="staff-card staff-card-wide">
+              <h3>Bulk register Foundations references</h3>
+              <p className="muted">Paste the references array from one or more Foundations draft packages. Matching is by exact HTTPS source URL. Existing rows are reused; legacy duplicates are not deleted or overwritten.</p>
+              <form action={bulkImportClinicalReferencesAction} className="staff-form">
+                <label>Reference bundle JSON<textarea name="referencesJson" rows={8} required placeholder={'[{"key":"NMCN_CODE","title":"Code of Professional Conduct for Nurses and Midwives in Nigeria","issuing_organization":"Nursing and Midwifery Council of Nigeria","jurisdiction":"Nigeria","source_url":"https://www.nmcn.gov.ng/codec.html"}]'}/></label>
+                <button className="primary-button" type="submit">Register / map reference keys</button>
+              </form>
+            </article>
             <article className="staff-card">
               <h3>Create quest</h3>
               <form action={createQuestAction} className="staff-form">
