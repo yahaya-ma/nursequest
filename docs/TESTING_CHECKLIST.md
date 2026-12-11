@@ -238,3 +238,10 @@
 - [ ] Confirm current Nigerian/facility protocols before adding normal vital-sign thresholds or escalation rules.
 - [ ] Confirm NAFDAC GVP 2021 current status; consider NAFDAC 2024 adverse-reaction reporting guidance for HCP reporting content.
 - [ ] Supply and review current facility medication administration/high-alert policies for medication-order questions.
+
+
+## Basic Nursing Procedures source review — sign-off outstanding
+- [x] Desk-check specimen collection, label verification, sharps disposal, hand hygiene and transport against WHO phlebotomy and Nigerian IPC manual.
+- [x] Confirm tube colours/additives/order of draw are not treated as universal and require local laboratory confirmation.
+- [ ] Retrieve and inspect FMoH National Patient Safety and Care Quality Policy 2024 PDF; map exact two-identifier and documentation claims to page/section.
+- [ ] Confirm local facility identifier policy and specimen collection SOPs before clinical approval.
