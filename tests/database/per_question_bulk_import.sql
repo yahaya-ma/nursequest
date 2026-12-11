@@ -58,7 +58,7 @@ SELECT public.create_content_question_bundle_v2(
 
 RESET ROLE;
 
-DO $
+DO $body$
 DECLARE
   v_quest_id uuid := (SELECT id FROM ci_bulk_import_ids WHERE kind='quest');
   count_items integer;
@@ -94,12 +94,12 @@ BEGIN
       count_items,count_versions,count_draft,count_keys,count_a,count_b;
   END IF;
 END;
-$$;
+$body$;
 
 -- Duplicate sort orders must reject the whole bundle before creating any rows.
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
-DO $
+DO $body$
 DECLARE
   before_count integer;
   after_count integer;
@@ -127,6 +127,6 @@ BEGIN
     RAISE EXCEPTION 'Rejected bundle created content items unexpectedly';
   END IF;
 END;
-$$;
+$body$;
 
 RESET ROLE;
