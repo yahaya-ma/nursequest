@@ -12,7 +12,9 @@
 - [ ] Complete production draft import and exact content/reference/key reconciliation after deployment and owner approval.
 - [ ] Complete qualified independent clinical review and publication gates.
 
- > CI run #48873010832 verifies the explicit case-level mapping and Level 1 idempotent-reuse follow-ups as well as the code and disposable PostgreSQL migrations. It does not verify production Vercel deployment or live Auth/REST behavior. It does not verify production Supabase API behavior, Vercel deployment, clinical correctness, real reviewer qualifications or publication readiness.
+ > CI run #48873010832 verifies the explicit case-level mapping and Level 1 idempotent-reuse follow-ups as well as the code and disposable PostgreSQL migrations. It does not verify production Vercel deployment or live Auth/REST behavior.
+> Follow-up after run #48873010832: the case-authoring migration file was moved from duplicate version `202612120004` to its original production version `20261211155704`; SQL content is byte-identical. The new migration ordering still requires a fresh clean PostgreSQL CI run before merge.
+ It does not verify production Supabase API behavior, Vercel deployment, clinical correctness, real reviewer qualifications or publication readiness.
 
 # Testing Checklist
 
@@ -179,3 +181,8 @@
 - [x] Read-only Supabase security check returned complete coverage; it reported leaked-password protection disabled and 23 authenticated-callable SECURITY DEFINER functions for targeted review.
 - [x] Confirmed there is no Vercel deployment for the exact current PR #90 or PR #91 head. An earlier READY preview is from an older PR #91 commit and does not satisfy the current exact-head deployment gate.
 - [ ] Obtain exact-current-head GitHub CI and Vercel status before merging either stacked PR.
+
+
+## Case-authoring migration version reconciliation — pending fresh CI
+- [x] Repository migration file restored to original production version `20261211155704`; its SQL content is byte-identical to the migration already recorded in production.
+- [ ] Re-run the complete ordered migration suite on the new file order; do not merge until the fresh clean-database job passes.
