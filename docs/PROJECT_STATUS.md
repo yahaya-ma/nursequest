@@ -578,3 +578,13 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Vercel status for PR #90 is still failing due the free-plan build-rate limit. Do not merge until the required deployment status is available and passes.
 - No production migration 024 or content imports were applied. Production still has its previous content inventory and empty review queue.
 - Public source packages contain 95 standalone questions and eight separate case decision questions but intentionally omit private answer keys/scoring rules. Those scored items cannot enter review until a private key overlay is authored and validated.
+
+
+## 2026-12-11 — Clinical-case destination mapping hardening (pending CI)
+
+- Inspected PR #91 and found that its case importer selected the first quest in a region. Because each Foundations region contains multiple levels, this was an ambiguous destination and could attach a case to the wrong level.
+- Updated the canonical import map to declare an explicit `production_level_slug` for all eight case packages, using the first foundational level in each region as the designated case host.
+- Updated the staff importer to require exactly one quest matching both the declared region and level. Updated the import-map validator to reject missing or cross-region destination mappings.
+- Changes are committed on `feat/foundations-private-content-import`; CI has not yet verified this follow-up. No production migration, content import, answer-key write, review submission, clinical approval or publication was performed.
+- Existing PR #90 and #91 remain draft and must not be merged around the Vercel free-plan rate-limit status. Budget remains $0 / ₦0.
+- Next action: run CI on the updated PR #91 head, inspect results, then continue with production-safe readiness work.
