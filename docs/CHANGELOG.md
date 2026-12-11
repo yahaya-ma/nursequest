@@ -752,3 +752,10 @@
 
 - PR #89 merged: secure bulk lesson import RPC and staff workbench action, with all CI jobs and Vercel deployment passing.
 - PR #90: added idempotent Foundations quest mapping, source-URL clinical reference reuse, canonical package import manifest/validator, and a staff action for end-to-end single lesson package import. GitHub CI run 48868669352 passed; Vercel deployment remains blocked by free-plan build-rate limit.
+
+
+## 2026-12-11 — Explicit clinical-case destination mapping
+
+- Hardened the private clinical-case importer so every case package declares an exact production level as well as its region. Cases can no longer silently attach to whichever quest happens to be first in a region containing multiple levels.
+- Extended the Foundations import-map validator to require that each case destination level exists in the approved 12-level mapping for the same region.
+- GitHub Actions verification is pending for this follow-up change. No production migration, import, clinical review or publication was performed.
