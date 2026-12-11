@@ -219,3 +219,59 @@ export async function bulkImportClinicalReferencesAction(formData:FormData) {
   const result=data as {mapped_count?:number};
   back("Mapped "+(result?.mapped_count??"")+" clinical reference keys to existing or newly registered reference records. No existing reference metadata was overwritten.","success");
 }
+
+
+export async function importFoundationsLessonPackageAction(formData:FormData) {
+  let pkg:Record<string,unknown>;
+  try {
+    pkg=JSON.parse(field(formData,"packageJson")) as Record<string,unknown>;
+    if(!pkg||pkg.status!=="draft"||pkg.publish_status!=="not_published"||
+       pkg.world_slug!=="foundations-realm"||!pkg.lesson||!Array.isArray(pkg.references)) {
+      throw new Error("Paste one complete, unpublished Foundations level package JSON file.");
+    }
+  } catch(error) {
+    back(error instanceof Error?error.message:"Package JSON is invalid.");
+  }
+  const lesson=pkg.lesson as Record<string,unknown>;
+  const refs=pkg.references as Record<string,unknown>[];
+  if(lesson.item_type!=="lesson"||!Array.isArray(lesson.reference_keys)||
+     !lesson.content_json||typeof lesson.content_json!=="object") {
+    back("The package lesson is missing its content or reference keys.");
+  }
+  const supabase=await createClient();
+  const {data:{user},error:authError}=await supabase.auth.getUser();
+  if(authError||!user) back("Sign in to continue.");
+  const rpcClient=supabase as unknown as {
+    rpc:(name:string,args?:Record<string,unknown>)=>Promise<{data:unknown;error:{message:string}|null}>
+  };
+  const mapped=await rpcClient.rpc("ensure_foundations_quest_map",{});
+  if(mapped.error) back(mapped.error.message);
+  const mapData=mapped.data as {quests?:{package_level_slug:string;region_slug:string;quest_id:string}[]};
+  const target=(mapData.quests??[]).filter((item)=>
+    item.package_level_slug===pkg.level_slug&&item.region_slug===pkg.region_slug
+  );
+  if(target.length!==1) back("The package does not resolve to exactly one approved production quest.");
+  const references=await rpcClient.rpc("upsert_foundations_clinical_references",{p_references:refs});
+  if(references.error) back(references.error.message);
+  const refData=references.data as {references?:{key:string;clinical_reference_id:string}[]};
+  const refMap=new Map((refData.references??[]).map((item)=>[item.key,item.clinical_reference_id]));
+  const referenceIds=(lesson.reference_keys as string[]).map((key)=>refMap.get(key));
+  if(referenceIds.some((id)=>!id)||referenceIds.length===0) {
+    back("One or more lesson reference keys could not be resolved. No lesson was imported.");
+  }
+  const imported=await rpcClient.rpc("create_content_lesson_bundle",{
+    p_quest_id:target[0].quest_id,
+    p_lessons:[{
+      slug:lesson.slug,
+      sort_order:1,
+      item_type:"lesson",
+      is_required:true,
+      content_json:lesson.content_json,
+      rationale:lesson.rationale,
+      reference_ids:referenceIds,
+    }],
+  });
+  if(imported.error) back(imported.error.message);
+  const questionCount=Array.isArray(pkg.questions)?pkg.questions.length:0;
+  back("Imported the lesson into its mapped draft quest and resolved "+referenceIds.length+" clinical references. "+questionCount+" scored questions remain outside the database until their private answer keys and scoring rules are supplied. Nothing was submitted or published.","success");
+}
