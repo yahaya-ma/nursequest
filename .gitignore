@@ -11,3 +11,5 @@ coverage/
 .DS_Store
 .vercel/
 *.tsbuildinfo
+# Private assessment answer keys and scoring overlays must never be committed.
+content/private/
