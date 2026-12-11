@@ -5,7 +5,7 @@ import { signOut } from "@/app/auth/actions";
 import {
   createQuestAction,createItemAction,createReferenceAction,createVersionAction,
   submitForReviewAction,recordReviewAction,publishVersionAction,publishLevelAction,
-  grantRoleAction,revokeRoleAction,bulkImportQuestionsAction,
+  grantRoleAction,revokeRoleAction,bulkImportQuestionsAction,bulkImportLessonsAction,
 } from "./actions";
 
 type LevelRow={id:string;slug:string;title:string;regions:{title:string}|{title:string}[]|null};
@@ -146,6 +146,15 @@ export default async function StaffContentPage({
                 <label>Draft quest<select name="questId" required defaultValue=""><option value="" disabled>Select a quest</option>{quests.map((quest)=><option value={quest.id} key={quest.id}>{quest.title} · {relationTitle(quest.levels)}</option>)}</select></label>
                 <label>Question bundle JSON<textarea name="questionsJson" rows={14} required placeholder={'Paste the complete question bundle JSON array here. Each record includes slug, sort_order, content_json, answer_key, rationale and question-specific reference_ids.'}/></label>
                 <button className="primary-button" type="submit">Import question bundle securely</button>
+              </form>
+            </article>
+            <article className="staff-card staff-card-wide">
+              <h3>Bulk import draft lessons</h3>
+              <p className="muted">Imports lessons and their clinical references atomically. Each record needs slug, sort_order, content_json, rationale and reference_ids (UUIDs). Imported versions remain drafts and are never submitted or published automatically.</p>
+              <form action={bulkImportLessonsAction} className="staff-form">
+                <label>Draft quest<select name="questId" required defaultValue=""><option value="" disabled>Select a quest</option>{quests.map((quest)=><option value={quest.id} key={quest.id}>{quest.title} · {relationTitle(quest.levels)}</option>)}</select></label>
+                <label>Lesson bundle JSON<textarea name="lessonsJson" rows={12} required placeholder={'[{"slug":"lesson-slug","sort_order":1,"content_json":{"title":"Lesson title","body":"Lesson text"},"rationale":"Why this lesson matters.","reference_ids":["reference-uuid"]}]'}/></label>
+                <button className="primary-button" type="submit">Import lesson bundle securely</button>
               </form>
             </article>
             <article className="staff-card">
