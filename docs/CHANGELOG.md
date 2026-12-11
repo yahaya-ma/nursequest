@@ -1,3 +1,8 @@
+## 2026-12-11 — Boss-battle regression test correction
+- Initial CI passed TypeScript, lint, content validation, the dedicated boss validator and database-migrations/security tests.
+- CI exposed an incorrect negative test fixture that left a second multiple-select item in the package. Corrected the fixture to remove all items of that format; the validator was unchanged.
+- Fresh exact-head CI is pending. Production build and dependency audit were not reached in the initial run.
+
 ## 2026-12-11 — Foundations boss-battle draft package and CI contract
 - Added a cumulative Foundations Guardian boss-battle briefing and 10 required scored questions across five formats.
 - Coverage integrates patient assessment/escalation, patient identification, standard precautions, specimen safety, aseptic contamination, documentation, device-reading limitations and reassessment.
