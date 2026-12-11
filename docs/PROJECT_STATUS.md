@@ -5,7 +5,7 @@
 - GitHub Actions run #48873010832 (run #369) completed successfully on PR #91 branch head `bf3ed035b8a7febadff1875f912177323f930a7e`. Both `database-migrations` and `verify` jobs passed.
 - Verification included clean dependency installation, TypeScript, lint, clinical content/PWA/import-map/private-template/case/image validators, production build, high-severity dependency audit, ordered migration application to disposable PostgreSQL 16, and database runtime tests.
 - The new explicit case-level mapping and Level 1 idempotent reuse regression tests passed. The importer now reuses the exact existing published Level 1 lesson, creates the first version for the existing unversioned MCQ, rejects conflicting items, rolls back partial writes, and is idempotent on repeated identical imports.
-- The current repository branch has subsequent documentation-only checkpoint updates after the verified run; no code changes were made after the tested code commit.
+- After that run, the case-authoring migration file was moved from duplicate version `202612120004` to its original production version `20261211155704`; the SQL content is byte-identical to the already-applied production migration. This changes clean-migration ordering, so a fresh disposable PostgreSQL CI run is still required before merge. The remaining branch updates are documentation-only.
 - Vercel has no deployment for the exact current PR #90 or PR #91 heads. The earlier READY preview belongs to an older PR #91 commit and is not evidence for the current head. The free-plan deployment-rate limit remains a release blocker. Do not upgrade, bypass the limit, or merge around the missing exact-head deployment status.
 
 ## Production Supabase — latest read-only verification
