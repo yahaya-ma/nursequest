@@ -10,7 +10,7 @@
 
 ## Production Supabase — latest read-only verification
 - The NurseQuest project is ACTIVE_HEALTHY. Remote migration history contains versions 001–023, including production migrations 022 (published clinical-reference policy fix) and 023 (role-checked clinical-case authoring RPC).
-- Repository migrations 202612120002 (quest map/reference upsert) and 202612120003 (assessment bundle importer) are not applied to production. Migration 202612120004 redefines the case-authoring RPC already installed by production migration 023; reconcile before applying the branch.
+- Repository migrations 202612120002 (quest map/reference upsert) and 202612120003 (assessment bundle importer) are not applied to production. The case-authoring migration is stored under its original production version `20261211155704`, matching the already-applied remote migration history; it is not a new production migration.
 - Read-only inventory: 8 worlds (1 published), 4 regions, 12 levels (0 published), 1 quest, 2 content items, 2 content versions, 0 private answer keys and 2 review-decision rows.
 - The existing Level 1 lesson `why-nurses-assess-patients` has a published version whose learner-visible content exactly matches the public package; its references include the package sources plus one additional NICE source. The existing required MCQ `assessment-purpose-mcq` is an unversioned item at sort order 2. The tested importer safely handles both without duplicates.
 - No new production migration, content import, answer-key write, review submission, approval or publication was performed in this continuation.
