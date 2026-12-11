@@ -267,3 +267,15 @@ Create and verify a recoverable Docker-free export of the live Supabase database
 - Reopened canonical Level 1 draft. Its 10-question bundle has no answer_key fields in the canonical JSON; answer keys must be authored and independently checked before import. The two ordering questions overlap materially and should be consolidated or differentiated before import.
 - No question records imported, no answer keys written, no clinical review decisions recorded, and no content published as part of PR #70.
 - Next: verify the merged-main production deployment; then review and approve migration 020 for production application before testing the new importer. Prepare per-question answer keys and source mappings separately. Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Runtime verification for per-question bulk import (PR #71)
+
+- Added a CI-only PostgreSQL runtime test for `create_content_question_bundle_v2`.
+- Verified two questions can be imported with distinct question-specific clinical references; each receives only its assigned reference.
+- Verified two private answer-key rows are created, both versions remain drafts, and duplicate sort orders are rejected without creating additional items.
+- The test initially exposed fixture issues (a level already published by an earlier test, incorrect privilege context for inspecting private answer keys, and SQL dollar-quote delimiters). These were corrected and rerun.
+- PR #71 merged after CI run #48778708694 passed, including both database-migrations and full verify jobs.
+- Vercel production deployment for merge commit `3faba88bff864d3cf5676e6cc705b6ee272d5d3d` was BUILDING at the time of this update.
+- Migration 020 remains unapplied to production Supabase. No live questions imported, no clinical reviews recorded and no new content published.
+- Next: verify production deployment; obtain explicit owner approval before applying migration 020 to production; then perform a controlled authenticated smoke test with a disposable draft quest. Budget remains $0 / ₦0.
