@@ -57,8 +57,7 @@
     "rationale": "Foundational recognition of complete versus unclear medication orders, identity/allergy verification, documentation, communication and escalation. No drug-specific dose, route, frequency or administration procedure is prescribed.",
     "reference_keys": [
       "NMCN_CODE",
-      "WHO_MEDICATION_WITHOUT_HARM_2024",
-      "NAFDAC_GPV_2021"
+      "WHO_MEDICATION_WITHOUT_HARM_2024"
     ],
     "content_json": {
       "schema_version": 1,
