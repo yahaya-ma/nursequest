@@ -328,7 +328,8 @@
         "unit": "mg",
         "explanation": "Convert grams to milligrams using the stated conversion factor. Keep the unit beside the value and check that g cancels.",
         "training_values_only": true,
-        "scenario_title": "Unit conversion: grams to milligrams"
+        "scenario_title": "Unit conversion: grams to milligrams",
+        "unit_label": "mg"
       }
     },
     {
@@ -348,7 +349,8 @@
         "unit": "mcg",
         "explanation": "Convert mg to mcg using the stated conversion factor. Do not confuse mg with mcg; retain the unit at every step.",
         "training_values_only": true,
-        "scenario_title": "Unit conversion: milligrams to micrograms"
+        "scenario_title": "Unit conversion: milligrams to micrograms",
+        "unit_label": "mcg"
       }
     },
     {
@@ -368,7 +370,8 @@
         "unit": "tablets",
         "explanation": "Divide the target quantity by the amount in one tablet. Check that mg cancels and the remaining unit is tablets. This is not a real prescription.",
         "training_values_only": true,
-        "scenario_title": "Tablet quantity from a fictional training label"
+        "scenario_title": "Tablet quantity from a fictional training label",
+        "unit_label": "tablets"
       }
     },
     {
@@ -388,7 +391,8 @@
         "unit": "mL",
         "explanation": "First express the concentration as quantity per volume, then divide the target quantity by that concentration. Check that mg cancels and mL remains.",
         "training_values_only": true,
-        "scenario_title": "Liquid volume from a fictional concentration"
+        "scenario_title": "Liquid volume from a fictional concentration",
+        "unit_label": "mL"
       }
     },
     {
@@ -408,7 +412,8 @@
         "unit": "mg/mL",
         "explanation": "Divide total quantity by total volume. Keep mg and mL visible so the final unit is mg/mL.",
         "training_values_only": true,
-        "scenario_title": "Concentration per millilitre"
+        "scenario_title": "Concentration per millilitre",
+        "unit_label": "mg/mL"
       }
     },
     {
@@ -428,7 +433,8 @@
         "unit": "mL/hour",
         "explanation": "Divide total volume by time. Check that the time unit in the answer matches the requested unit. Actual infusion settings require authorised orders and local checks.",
         "training_values_only": true,
-        "scenario_title": "Hourly flow-rate arithmetic"
+        "scenario_title": "Hourly flow-rate arithmetic",
+        "unit_label": "mL/hour"
       }
     },
     {
@@ -448,7 +454,8 @@
         "unit": "minutes",
         "explanation": "Multiply hours by 60 minutes per hour. The hour unit cancels, leaving minutes.",
         "training_values_only": true,
-        "scenario_title": "Convert hours to minutes"
+        "scenario_title": "Convert hours to minutes",
+        "unit_label": "minutes"
       }
     },
     {
@@ -468,7 +475,8 @@
         "unit": "mL",
         "explanation": "Multiply the repeated volume by the number of equal portions. Confirm that the unit remains mL.",
         "training_values_only": true,
-        "scenario_title": "Total volume across equal simulated quantities"
+        "scenario_title": "Total volume across equal simulated quantities",
+        "unit_label": "mL"
       }
     },
     {
@@ -488,7 +496,8 @@
         "unit": "drops/min",
         "explanation": "Use (volume in mL × supplied drops/mL) ÷ time in minutes. Use only the factor stated in the exercise. Real giving sets and rounding rules must be verified against the actual product and local policy.",
         "training_values_only": true,
-        "scenario_title": "Drop-rate arithmetic with an explicitly supplied training factor"
+        "scenario_title": "Drop-rate arithmetic with an explicitly supplied training factor",
+        "unit_label": "drops/min"
       }
     },
     {
@@ -508,7 +517,8 @@
         "unit": "mg",
         "explanation": "Convert micrograms to milligrams using 1 mg = 1,000 mcg. Check that mcg cancels and mg remains.",
         "training_values_only": true,
-        "scenario_title": "Unit conversion: micrograms to milligrams"
+        "scenario_title": "Unit conversion: micrograms to milligrams",
+        "unit_label": "mg"
       }
     }
   ],
