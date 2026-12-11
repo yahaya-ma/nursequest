@@ -860,3 +860,11 @@
 - Checked specimen-collection claims against the WHO phlebotomy guideline and Nigerian IPC manual. Confirmed the importance of matching patient identity to the laboratory request, label accuracy, sharps disposal, hand hygiene, safe packaging and local-lab verification of tube colour/order.
 - Flagged the FMoH 2024 Patient Safety policy PDF for retrieval and exact page mapping before approving two-identifier and documentation claims.
 - No clinical content or keys were changed.
+
+
+## 2026-12-11 — Eight clinical-case source desk review
+
+- Performed a source-to-claim desk check for all eight case briefs and scored decision prompts.
+- Confirmed the cited sources support the broad safety principles for respiratory deterioration, BP technique, aseptic contamination, waste segregation, specimen identity, medication transitions and incomplete orders.
+- Flagged the FMoH 2024 Patient Safety PDF for direct inspection before signing off the patient-identity discrepancy case.
+- No case content, private answer key or review decision was changed.
