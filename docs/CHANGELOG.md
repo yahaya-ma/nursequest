@@ -1,3 +1,12 @@
+## 2026-12-11 — Protected Foundations assessment and case import implementation
+- Added staff-workbench actions for complete level-package imports using a separate private answer-key/scoring overlay keyed by exact question slug.
+- Added an atomic database wrapper so a level lesson and its scored questions are created together as draft content or rolled back together.
+- Added clinical-case package import: each case brief is a non-scored `clinical_case` item and each decision point is a separate scored question with its own private answer key and references.
+- Added a local-only private overlay template generator and ignored `content/private/` to prevent accidental commits of private keys.
+- Enforced two-reviewer metadata for medication-related level and case packages.
+- Added database regression tests for assessment bundle persistence, private-key storage, atomic rollback and case authoring.
+- No production migrations, content imports, review submissions, approvals or publications were performed. GitHub CI and deployment checks are pending; Vercel reports the free-plan daily deployment limit.
+
 ## 2026-12-11 — Authorized clinical-case authoring RPC happy-path verified
 - Live production test executed the `create_clinical_case_bundle` SECURITY DEFINER RPC as the existing content-editor role, using a synthetic case brief and a synthetic MCQ decision point attached to the existing draft quest.
 - The RPC returned the expected case item/version and one decision item/version, all with draft status. The test ran inside an explicit transaction and was rolled back.
