@@ -583,21 +583,20 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Public source packages contain 95 standalone questions and eight separate case decision questions but intentionally omit private answer keys/scoring rules. Those scored items cannot enter review until a private key overlay is authored and validated.
 
 
-## 2026-12-11 — Clinical-case destination mapping hardening (pending CI)
+## 2026-12-11 — Clinical-case destination mapping hardening (CI verified)
 
 - Inspected PR #91 and found that its case importer selected the first quest in a region. Because each Foundations region contains multiple levels, this was an ambiguous destination and could attach a case to the wrong level.
 - Updated the canonical import map to declare an explicit `production_level_slug` for all eight case packages, using the first foundational level in each region as the designated case host.
 - Updated the staff importer to require exactly one quest matching both the declared region and level. Updated the import-map validator to reject missing or cross-region destination mappings.
-- Changes are committed on `feat/foundations-private-content-import`; CI has not yet verified this follow-up. No production migration, content import, answer-key write, review submission, clinical approval or publication was performed.
-- Existing PR #90 and #91 remain draft and must not be merged around the Vercel free-plan rate-limit status. Budget remains $0 / ₦0.
-- Next action: run CI on the updated PR #91 head, inspect results, then continue with production-safe readiness work.
+- GitHub Actions run #48873010832 passed the import-map validator and all other checks on the updated PR #91 head. Manual verification also confirmed all eight case destinations match their declared region and level.
+- No production migration, content import, answer-key write, review submission, clinical approval or publication was performed. PR #90 and #91 remain draft because the exact-head Vercel deployment gate is still unavailable. Budget remains $0 / ₦0.
 
 
-## 2026-12-11 — Level 1 full-package import reconciliation (pending CI)
+## 2026-12-11 — Level 1 full-package import reconciliation (CI verified)
 
 - Read-only production comparison confirmed the existing `why-nurses-assess-patients` lesson's latest published `content_json` exactly matches the public Level 1 package. Its production references include the package references plus an additional NICE reference; existing references are preserved.
 - The existing `assessment-purpose-mcq` content item is already at sort order 2 but has no content version or private answer key. The previous full-package importer would have failed on duplicate lesson/question slugs and sort orders.
 - Reworked `create_foundations_assessment_bundle` to reuse exact matching lesson/question items, create a first version for an existing unversioned question, verify exact key/scoring/evaluator/reference matches for previously imported questions, reject mismatches, and make repeated imports no-ops. The database operation remains atomic.
 - Updated the staff success message to distinguish newly created items from reused items. Expanded the disposable PostgreSQL test for existing-item reuse, repeat-import idempotency, protected answer keys and rollback.
-- These follow-up commits are on `feat/foundations-private-content-import`; latest CI verification is pending. Production remains unchanged: no migrations beyond 023, no imported questions, zero private answer keys, no new review decisions or publications.
-- Next action: obtain a passing CI run on the latest branch head, then continue read-only production/security verification. Budget remains $0 / ₦0.
+- GitHub Actions run #48873010832 passed the disposable PostgreSQL regression suite for existing-item reuse, idempotent re-import, private-key persistence and conflict rollback. Production remains unchanged: no migrations beyond 023, no imported questions, zero private answer keys, no new review decisions or publications.
+- Budget remains $0 / ₦0.
