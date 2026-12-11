@@ -49,6 +49,21 @@
         "documentation and escalation"
       ],
       "localisation_caution": "General educational reference, not Nigerian national policy."
+    },
+    {
+      "key": "WHO_PULSE_OXIMETRY_TRAINING_MANUAL_2011",
+      "title": "Pulse Oximetry Training Manual",
+      "issuing_organization": "World Health Organization / WHO Patient Safety",
+      "jurisdiction": "International; anesthesia-focused educational manual",
+      "source_url": "https://cdn.who.int/media/docs/default-source/patient-safety/pulse-oximetry/who-ps-pulse-oxymetry-training-manual-en.pdf",
+      "publication_date": "2011",
+      "accessed_on": "2026-12-11",
+      "supports": [
+        "pulse oximeter measures peripheral oxygen saturation and pulse rate",
+        "probe positioning and fit",
+        "movement, poor perfusion and cold extremities as signal-interference factors",
+        "pulse oximetry does not directly measure ventilation or carbon dioxide"
+      ]
     }
   ],
   "lesson": {
@@ -58,7 +73,8 @@
     "rationale": "Reliable observations depend on correct technique, suitable equipment, awareness of measurement limitations and interpretation in the patient's clinical context.",
     "reference_keys": [
       "OPENSTAX_VITAL_SIGNS_2023",
-      "OPENRN_RESPIRATORY_ASSESSMENT_2021"
+      "OPENRN_RESPIRATORY_ASSESSMENT_2021",
+      "WHO_PULSE_OXIMETRY_TRAINING_MANUAL_2011"
     ],
     "content_json": {
       "schema_version": 1,
@@ -388,7 +404,8 @@
       "sort_order": 9,
       "is_required": true,
       "reference_keys": [
-        "OPENSTAX_VITAL_SIGNS_2023"
+        "OPENSTAX_VITAL_SIGNS_2023",
+        "WHO_PULSE_OXIMETRY_TRAINING_MANUAL_2011"
       ],
       "rationale": "Pulse oximetry is an estimate and does not replace assessment of work of breathing, mental status, symptoms and overall clinical condition.",
       "content_json": {
@@ -404,7 +421,8 @@
       "sort_order": 10,
       "is_required": true,
       "reference_keys": [
-        "OPENSTAX_VITAL_SIGNS_2023"
+        "OPENSTAX_VITAL_SIGNS_2023",
+        "WHO_PULSE_OXIMETRY_TRAINING_MANUAL_2011"
       ],
       "rationale": "Movement, poor perfusion, nail products and incorrect probe placement can affect signal quality or accuracy. Confirm the probe and assess the patient.",
       "content_json": {
@@ -442,7 +460,8 @@
       "sort_order": 11,
       "is_required": true,
       "reference_keys": [
-        "OPENSTAX_VITAL_SIGNS_2023"
+        "OPENSTAX_VITAL_SIGNS_2023",
+        "WHO_PULSE_OXIMETRY_TRAINING_MANUAL_2011"
       ],
       "rationale": "Pulse oximetry estimates peripheral oxygen saturation. It does not measure ventilation or carbon dioxide and cannot identify the cause of symptoms.",
       "content_json": {
@@ -476,7 +495,8 @@
       "sort_order": 12,
       "is_required": true,
       "reference_keys": [
-        "OPENRN_RESPIRATORY_ASSESSMENT_2021"
+        "OPENRN_RESPIRATORY_ASSESSMENT_2021",
+        "WHO_PULSE_OXIMETRY_TRAINING_MANUAL_2011"
       ],
       "rationale": "Clinical deterioration can occur despite an apparently unchanged monitor value. Assess the patient, escalate promptly, check measurement quality without delaying care and document.",
       "content_json": {
