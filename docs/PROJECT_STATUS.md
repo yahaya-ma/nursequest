@@ -1,3 +1,9 @@
+## CI correction — 2026-12-11
+- Initial PR #92 run #48886562681 passed TypeScript, lint, whole clinical draft validation, the dedicated boss validator and the full disposable PostgreSQL migration/security job.
+- The boss contract test correctly exposed a flaw in its own negative fixture: it changed only one of two multiple-select items, so the expected format-coverage error was not triggered. The validator was not weakened.
+- Updated the fixture to remove every multiple-select item before asserting missing-format detection. The exact new head is `2b94673cf69b73f509f05d075c64219a0ebe153d`; fresh exact-head CI is pending.
+- The first run's verify job stopped at the failing test, so production build and dependency audit were not reached. Do not mark the overall verification complete.
+
 # Latest project checkpoint — 2026-12-11 (Foundations boss battle draft authored; CI pending)
 
 ## Current implementation milestone
