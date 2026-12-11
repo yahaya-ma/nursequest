@@ -3,7 +3,7 @@
 ## Verified repository state
 - PR #90 remains open/draft on `feat/foundations-package-mapping`; PR #91 remains open/draft on `feat/foundations-private-content-import`, stacked on PR #90.
 - The last fully passing PR #91 CI run was #48871428045 on code head `8d18212705d7a421befd463f63b7689bfb775615`. Both `database-migrations` and `verify` jobs passed, including disposable PostgreSQL migration tests, TypeScript, lint, content/PWA/import-map/private-template/case/image validators, production build and high-severity dependency audit.
-- Subsequent changes add explicit case destination levels and idempotent Level 1 existing-item reuse. These latest changes are committed on PR #91 head `5b5a7c8e01ac91745b8eef1f50de020e6a6fb896`; no CI run has yet been returned for that exact head. Do not mark those follow-up changes verified.
+- Subsequent changes add explicit case destination levels and idempotent Level 1 existing-item reuse. These latest code changes are committed as `5b5a7c8e01ac91745b8eef1f50de020e6a6fb896`; the current PR #91 branch head is `e9c674cd7634c36cf256902db47f41761a7f19b7` after documentation-only commits. No CI run has yet been returned for the current head. Do not mark those follow-up changes verified.
 - Vercel has no deployment for the exact current PR #90 or PR #91 heads. The earlier READY preview belongs to an older PR #91 commit and is not evidence for the current head. Free-plan deployment-rate limit remains a release blocker. Do not upgrade, bypass the limit, or merge around a failing/missing required status.
 
 ## Production Supabase — latest read-only verification
