@@ -10,7 +10,7 @@
 
 ## Production Supabase — latest read-only verification
 - Project `NurseQuest` is ACTIVE_HEALTHY on PostgreSQL 17.12. Remote migration history contains 001–020 and 20261211142443, 20261211155648, 20261211155704 (23 recorded migrations).
-- Repository migrations 202612120002 (quest map/reference upsert) and 202612120003 (assessment bundle importer) are not applied to production. The case-authoring migration uses its original production version `20261211155704`, matching remote history.
+- Repository migrations 202612120002 (quest map/reference upsert), 202612120003 (assessment bundle importer) and 202612120005 (clinical error report review workflow) are not applied to production. The case-authoring migration uses its original production version `20261211155704`, matching remote history.
 - Read-only inventory: 8 worlds (1 published), 4 regions, 12 levels (0 published), 1 quest, 2 content items, 2 content versions, 0 private answer keys and 2 review-decision rows.
 - The existing Level 1 lesson `why-nurses-assess-patients` has a published version whose learner-visible content exactly matches the public package; its references include package sources plus one additional NICE source. The existing required MCQ `assessment-purpose-mcq` is an unversioned item at sort order 2. The tested importer safely handles both without duplicates.
 - Live access-control spot-check: all 31 public tables have RLS enabled; anon/authenticated cannot directly SELECT `question_answer_keys` or `user_roles`; zero anon-executable SECURITY DEFINER functions were found among authenticated-callable public functions.
