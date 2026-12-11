@@ -64,6 +64,21 @@
         "movement, poor perfusion and cold extremities as signal-interference factors",
         "pulse oximetry does not directly measure ventilation or carbon dioxide"
       ]
+    },
+    {
+      "key": "FDA_PULSE_OXIMETER_ACCURACY",
+      "title": "Pulse Oximeters",
+      "issuing_organization": "U.S. Food and Drug Administration",
+      "jurisdiction": "United States; device-safety evidence, not Nigerian policy",
+      "source_url": "https://www.fda.gov/medical-devices/products-and-medical-procedures/pulse-oximeters",
+      "publication_date": "Updated 2025-01-07",
+      "accessed_on": "2026-12-11",
+      "supports": [
+        "limitations of pulse oximetry",
+        "potential effect of skin pigmentation on accuracy",
+        "poor circulation, skin temperature and fingernail polish as accuracy factors",
+        "do not rely only on a pulse oximeter"
+      ]
     }
   ],
   "lesson": {
@@ -74,7 +89,8 @@
     "reference_keys": [
       "OPENSTAX_VITAL_SIGNS_2023",
       "OPENRN_RESPIRATORY_ASSESSMENT_2021",
-      "WHO_PULSE_OXIMETRY_TRAINING_MANUAL_2011"
+      "WHO_PULSE_OXIMETRY_TRAINING_MANUAL_2011",
+      "FDA_PULSE_OXIMETER_ACCURACY"
     ],
     "content_json": {
       "schema_version": 1,
@@ -99,7 +115,7 @@
         },
         {
           "heading": "Oxygen saturation and pulse oximetry",
-          "body": "A pulse oximeter estimates peripheral oxygen saturation (SpO2) non-invasively. Ensure the probe is correctly positioned and the signal is stable; consider movement, cold extremities, poor peripheral perfusion, nail products and device limitations when interpreting a reading. Check whether the displayed pulse is consistent with the patient's observed pulse. A pulse oximeter does not measure ventilation or carbon dioxide and must not replace assessment of the patient."
+          "body": "A pulse oximeter estimates peripheral oxygen saturation (SpO2) non-invasively. Ensure the probe is correctly positioned and the signal is stable; consider movement, cold extremities, poor peripheral perfusion, nail products, skin pigmentation and device limitations when interpreting a reading. FDA notes ongoing concerns that pulse oximeters may be less accurate in people with darker skin pigmentation; interpret readings alongside symptoms, examination, trends and the patient's clinical condition. Check whether the displayed pulse is consistent with the patient's observed pulse. A pulse oximeter does not measure ventilation or carbon dioxide and must not replace assessment of the patient."
         },
         {
           "heading": "Interpret findings together",
@@ -422,9 +438,10 @@
       "is_required": true,
       "reference_keys": [
         "OPENSTAX_VITAL_SIGNS_2023",
-        "WHO_PULSE_OXIMETRY_TRAINING_MANUAL_2011"
+        "WHO_PULSE_OXIMETRY_TRAINING_MANUAL_2011",
+        "FDA_PULSE_OXIMETER_ACCURACY"
       ],
-      "rationale": "Movement, poor perfusion, nail products and incorrect probe placement can affect signal quality or accuracy. Confirm the probe and assess the patient.",
+      "rationale": "Movement, poor perfusion, cold extremities, nail products, probe fit/position and skin pigmentation can affect signal quality or accuracy. FDA notes ongoing concerns about reduced accuracy in people with darker skin pigmentation. Confirm the probe and assess the patient; do not rely on the displayed value alone.",
       "content_json": {
         "schema_version": 1,
         "question_format": "multiple_select",
@@ -449,9 +466,13 @@
           {
             "id": "e",
             "text": "A loose or poorly positioned probe"
+          },
+          {
+            "id": "f",
+            "text": "Skin pigmentation may affect the accuracy of some pulse oximeters"
           }
         ],
-        "explanation": "Movement, poor perfusion, nail products and incorrect probe placement can affect signal quality or accuracy. Confirm the probe and assess the patient."
+        "explanation": "Movement, poor perfusion, cold extremities, nail products, probe fit/position and skin pigmentation can affect signal quality or accuracy. FDA notes ongoing concerns about reduced accuracy in people with darker skin pigmentation. Confirm the probe and assess the patient; do not rely on the displayed value alone."
       }
     },
     {
