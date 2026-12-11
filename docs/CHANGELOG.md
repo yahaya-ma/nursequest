@@ -792,3 +792,11 @@
 - Removed the duplicate `202612120004` migration file and restored the exact case-authoring SQL under its original production version `20261211155704` (byte-identical content).
 - This aligns the repository migration version with the already-applied production migration history and avoids a needless second production application of the same RPC definition.
 - The migration-order change requires a fresh clean PostgreSQL CI run. No production migration or database write was performed.
+
+
+## 2026-12-11 — Migration-history reconciliation CI passed
+
+- Restored the case-authoring migration to its original production version `20261211155704`, byte-identical to the already-applied production migration, and removed the duplicate `202612120004` file.
+- GitHub Actions run #48873797252 (run #379) passed both `database-migrations` and `verify` on the corrected branch head. The clean PostgreSQL 16 migration sequence and database regression suite passed after the migration reorder.
+- TypeScript, lint, all content/PWA/import-map/private-template/case/image validators, production build and dependency audit also passed.
+- No production migration, content import, answer-key write, clinical review decision or publication was performed.
