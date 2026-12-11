@@ -67,7 +67,7 @@ BEGIN
 END;
 $$;
 RESET ROLE;
-DO $
+DO $assert$
 BEGIN
  IF (SELECT count(*) FROM public.question_answer_keys qak
      JOIN public.content_versions cv ON cv.id=qak.content_version_id
@@ -76,8 +76,8 @@ BEGIN
   RAISE EXCEPTION 'Private answer key was not stored for the question';
  END IF;
 END;
-$;
-DO $
+$assert$;
+DO $priv$
 BEGIN
  IF has_function_privilege('anon','public.create_foundations_assessment_bundle(uuid,jsonb,jsonb)','EXECUTE') THEN
   RAISE EXCEPTION 'Anonymous role must not execute Foundations assessment importer';
@@ -86,4 +86,4 @@ BEGIN
   RAISE EXCEPTION 'Authenticated role must execute the role-checked Foundations importer';
  END IF;
 END;
-$$;
+$priv$;
