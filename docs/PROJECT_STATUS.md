@@ -735,3 +735,9 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Explicit scope caution: the WHO manual is anaesthesia-focused. Only basic device-function and signal-interference teaching points may be used; do not transplant its anaesthesia-specific thresholds, alarm settings, oxygen administration, hand-ventilation or ABCDE treatment instructions into general ward teaching.
 - Package contains no universal respiratory/BP/SpO2 thresholds or oxygen treatment directions. Clinical reviewers must confirm local Nigerian policy and all escalation content before approval.
 - Source desk check is not clinical sign-off; no private keys or review decisions were created.
+
+
+## 2026-12-11 — Pulse oximetry skin-pigmentation accuracy added
+- Added the FDA's current pulse-oximeter device-safety page as a US device-safety evidence source (not Nigerian policy). It documents ongoing concerns about accuracy in darker skin pigmentation and identifies skin pigmentation, poor circulation, skin temperature and nail polish as accuracy factors; the FDA's January 2025 performance guidance is still a draft.
+- Added cautious teaching to the Respiratory/BP/Oxygenation lesson and a corresponding distractor/selection option in the pulse-oximeter artifact question. The content avoids universal saturation thresholds or treatment directions.
+- This is draft educational content only. A qualified clinical reviewer must verify wording, current evidence and applicability; the private answer key remains unauthored.
