@@ -13,7 +13,7 @@ INSERT INTO ci_bulk_import_ids VALUES(
     (SELECT id FROM public.levels WHERE slug='vital-signs-patient-assessment'),
     'ci-per-question-reference-quest','Per-question reference import fixture',
     'CI-only draft quest for testing reference-specific bulk import.',
-    'practice',1,
+    'practice',90,
     ARRAY[(SELECT id FROM public.learning_topics WHERE slug='ci-foundations-topic')]
   )
 );
