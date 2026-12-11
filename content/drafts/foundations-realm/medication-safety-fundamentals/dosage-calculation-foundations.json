@@ -63,6 +63,21 @@
         "patient dignity"
       ],
       "localisation_caution": "Reviewer must verify that this remains the current official Code and the exact wording used."
+    },
+    {
+      "key": "OPENRN_MATH_CALCULATIONS_2023",
+      "title": "Nursing Skills, 2nd edition — Chapter 5: Math Calculations",
+      "issuing_organization": "Open Resources for Nursing / NCBI Bookshelf",
+      "jurisdiction": "United States; general nursing education reference",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK596732/",
+      "publication_date": "2023",
+      "accessed_on": "2026-12-11",
+      "supports": [
+        "metric unit conversion",
+        "dimensional analysis",
+        "general calculation structure for tablets, liquid concentrations and infusion arithmetic"
+      ],
+      "localisation_caution": "Use only for general mathematical method and unit reasoning. It is not Nigerian prescribing, administration, rounding or infusion policy; current Nigerian facility SOPs and qualified clinical review take precedence."
     }
   ],
   "lesson": {
@@ -73,7 +88,8 @@
     "reference_keys": [
       "WHO_MEDICATION_WITHOUT_HARM_2024",
       "WHO_HIGH_RISK_MED_2019",
-      "NMCN_CODE"
+      "NMCN_CODE",
+      "OPENRN_MATH_CALCULATIONS_2023"
     ],
     "content_json": {
       "schema_version": 1,
@@ -318,7 +334,8 @@
       "reference_keys": [
         "WHO_MEDICATION_WITHOUT_HARM_2024",
         "WHO_HIGH_RISK_MED_2019",
-        "NMCN_CODE"
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
       ],
       "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
       "content_json": {
@@ -339,7 +356,8 @@
       "reference_keys": [
         "WHO_MEDICATION_WITHOUT_HARM_2024",
         "WHO_HIGH_RISK_MED_2019",
-        "NMCN_CODE"
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
       ],
       "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
       "content_json": {
@@ -360,7 +378,8 @@
       "reference_keys": [
         "WHO_MEDICATION_WITHOUT_HARM_2024",
         "WHO_HIGH_RISK_MED_2019",
-        "NMCN_CODE"
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
       ],
       "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
       "content_json": {
@@ -381,7 +400,8 @@
       "reference_keys": [
         "WHO_MEDICATION_WITHOUT_HARM_2024",
         "WHO_HIGH_RISK_MED_2019",
-        "NMCN_CODE"
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
       ],
       "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
       "content_json": {
@@ -402,7 +422,8 @@
       "reference_keys": [
         "WHO_MEDICATION_WITHOUT_HARM_2024",
         "WHO_HIGH_RISK_MED_2019",
-        "NMCN_CODE"
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
       ],
       "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
       "content_json": {
@@ -423,7 +444,8 @@
       "reference_keys": [
         "WHO_MEDICATION_WITHOUT_HARM_2024",
         "WHO_HIGH_RISK_MED_2019",
-        "NMCN_CODE"
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
       ],
       "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
       "content_json": {
@@ -444,7 +466,8 @@
       "reference_keys": [
         "WHO_MEDICATION_WITHOUT_HARM_2024",
         "WHO_HIGH_RISK_MED_2019",
-        "NMCN_CODE"
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
       ],
       "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
       "content_json": {
@@ -465,7 +488,8 @@
       "reference_keys": [
         "WHO_MEDICATION_WITHOUT_HARM_2024",
         "WHO_HIGH_RISK_MED_2019",
-        "NMCN_CODE"
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
       ],
       "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
       "content_json": {
@@ -486,7 +510,8 @@
       "reference_keys": [
         "WHO_MEDICATION_WITHOUT_HARM_2024",
         "WHO_HIGH_RISK_MED_2019",
-        "NMCN_CODE"
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
       ],
       "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
       "content_json": {
@@ -507,7 +532,8 @@
       "reference_keys": [
         "WHO_MEDICATION_WITHOUT_HARM_2024",
         "WHO_HIGH_RISK_MED_2019",
-        "NMCN_CODE"
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
       ],
       "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
       "content_json": {
