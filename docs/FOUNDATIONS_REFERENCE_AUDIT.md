@@ -19,7 +19,7 @@
 | WHO — Medication safety in high-risk situations (2019) | High-risk medication concepts | Official WHO technical document addresses medication, provider/patient and system contributors to high-risk situations: https://www.who.int/publications/i/item/medication-safety-in-high-risk-situations | Use as background for risk concepts, not as a drug-specific dosing or prescribing standard. |
 | Federal Ministry of Health and Social Welfare — National Patient Safety and Care Quality Policy & Implementation Strategy (2024) | Nigerian patient-safety context | The official ministry hospital-services policy page currently lists the 2024 policy: https://health.gov.ng/hospital-services-policy/ | Retrieve the actual policy document and cite exact sections for any patient-safety claims. |
 | OpenStax / Open RN / NCBI Bookshelf educational chapters | Vital signs, assessment and nursing fundamentals | These are educational resources hosted by universities/NCBI, not Nigerian regulatory or facility policy. | Use for general explanatory background only. Check edition/version, exact pages and consistency with Nigerian scope, current evidence and facility protocols. |
-| NICE CG50 — recognising/responding to deterioration | Adult acute-care assessment/escalation context | NICE is a UK guideline and jurisdiction is England: https://www.nice.org.uk/guidance/cg50/chapter/recommendations | Use only as supplementary evidence. Do not present UK escalation thresholds or pathways as Nigerian national policy. Verify every threshold and escalation statement against applicable Nigerian/facility protocols. |
+| NICE CG50 — recognising/responding to deterioration | Adult acute-care assessment/escalation context | NICE is a UK guideline and jurisdiction is England. The CG50 recommendation set dates from 2007, although the current NICE page and PDF remain accessible: https://www.nice.org.uk/guidance/cg50/chapter/recommendations | Use only as supplementary evidence and confirm current guideline status before relying on it. Do not present UK escalation thresholds or pathways as Nigerian national policy. Verify every threshold and escalation statement against applicable Nigerian/facility protocols; prefer current Nigerian/FMoH guidance where available. |
 
 ## Priority remediation before clinical review
 
@@ -38,3 +38,16 @@
 - It did not establish the current regulatory status of the 2021 NAFDAC GVP guideline.
 - It does not authorize answer-key creation, clinical review submission, approval or publication.
 - All Foundations packages remain draft/unreviewed/unpublished.
+
+## Package-level spot-check completed
+
+### Level 1 — Purpose of Patient Assessment
+
+A source-to-claim desk check was completed for the four references assigned to this package:
+
+- The current NMCN Code page supports patient-centred care, informed consent, confidentiality (with stated exceptions), respect for autonomy/refusal, and use of the nursing process. The question set is confined to adult consent and general confidentiality concepts; any wider legal interpretation still requires reviewer confirmation.
+- StatPearls' Nursing Process chapter identifies assessment as the first step, distinguishes subjective and objective data, describes the five-step nursing process, and notes reassessment after interventions.
+- Open RN's 2024 Nursing Fundamentals chapter supports validating client information and using assessment data to guide client-centred care. Its US-specific scope/practice examples are not used as Nigerian policy.
+- NICE CG50 supports the six listed adult acute-hospital observations and a written individualised monitoring plan considering diagnosis, comorbidities and agreed treatment plan. The package correctly labels this as UK guidance and says local Nigerian policy takes precedence. CG50's recommendation set dates from 2007, so current status and suitability should be confirmed before publication.
+
+This is a source-to-claim desk check, not a clinical sign-off. It does not include private answer keys, reviewer decisions or approval.
