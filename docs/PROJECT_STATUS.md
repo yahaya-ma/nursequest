@@ -898,3 +898,14 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - The verified head includes the WHO 2022 hand-hygiene source mappings, National Health Act 2014 record-integrity mapping, medication reporting wording correction, NMCN metadata cleanup, FMoH 2026 laboratory biosafety source, and corrected official WHO injection toolkit URL.
 - Both CI jobs passed; the verify job included TypeScript, lint, all content/import/PWA/private-overlay tests, production build and dependency audit; the database job passed the disposable PostgreSQL migration/runtime suite.
 - Subsequent commits are documentation-only audit/status notes.
+
+
+## 2026-12-11 — Clinical reviewer preparation for Foundations Guardian and dosage calculations
+- Re-inspected PR #92 at head `6f58cf25cfe71055597e1e7f0153d7112b7c5c90`. GitHub Actions run #493 (`48888441480`) passed both `verify` and `database-migrations`; Vercel remains blocked by the free-plan build-rate limit.
+- Rechecked the Foundations Guardian package: 10 required questions across five formats; one independent reviewer required. Rechecked dosage package: 15 questions, including 10 calculation items; two distinct independent medication-calculation reviewers required. Both remain draft, not submitted and unpublished.
+- Corrected the boss package's misleading WHO reference metadata: replaced the old WHO 2009 hand-hygiene guideline key with the WHO 2022 Standard Precautions aide-memoire reference.
+- Added Open RN Nursing Skills (2nd edition, 2023), Chapter 5 Math Calculations, as a general educational source for dimensional analysis and calculation method only. It is not Nigerian prescribing, rounding, infusion or administration policy.
+- Added a reviewer packet with reviewer qualification criteria, independence/conflict checks, question-by-question private-key schema worksheets, independent numerical calculation worksheets, source/policy checks and explicit exit criteria.
+- Pre-review desk audit identified local SOP evidence still needed for escalation, specimen workflow, documentation, medication checks, infusion/drop-rate context and rounding. Reviewers must resolve these gaps or recommend removal/revision; no universal local policy is inferred.
+- No private answer keys were authored, no reviewer identities/credentials or approvals were fabricated, and no production migration/import/submission/publication occurred.
+- Next action: obtain the names and verified professional qualifications of one independent Foundations reviewer and two distinct medication-calculation reviewers, then grant appropriately scoped reviewer access.
