@@ -1,7 +1,7 @@
 -- Database-level two-identity RLS regression test.
 -- This exercises authenticated role + JWT subject claims in PostgreSQL.
 -- It is not a substitute for a live Supabase REST/API test with real Auth tokens.
-\\set ON_ERROR_STOP on
+\set ON_ERROR_STOP on
 
 insert into auth.users(id,email,raw_user_meta_data)
 values
