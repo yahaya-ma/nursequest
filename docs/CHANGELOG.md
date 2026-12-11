@@ -724,3 +724,6 @@
 ## 2026-12-11
 
 - Added idempotent Foundations quest mapping and clinical-reference registration to the staff workbench, with CI runtime tests. The Level 1 package slug alias is mapped explicitly to the existing production level; existing references are reused by exact URL.
+
+
+- Added a machine-readable Foundations import map and CI validator for the 12 level packages and eight clinical case packages, including the explicit Level 1 slug alias and reviewer requirements.
