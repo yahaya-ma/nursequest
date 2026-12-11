@@ -682,3 +682,11 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 ## 2026-12-11 — Patient-safety source jurisdiction correction
 - Corrected the reference audit after checking a similarly titled ResearchGate result: it is an Ethiopian Ministry of Health guideline, not the Nigerian FMoH policy, and must not be used as a Nigerian source.
 - The official Nigerian FMoH page lists the 2024 National Patient Safety and Care Quality Policy, but its linked Google Drive PDF has not been directly inspected. Exact national support for two identifiers remains unverified until the official PDF is retrieved and checked.
+
+
+## 2026-12-11 — Clinical error report review loop implemented (CI pending)
+- The learner report form and secure insert/read-own RLS policies already existed. The missing piece was a staff reviewer inbox and safe resolution workflow.
+- Added migration 202612120005: reviewer/admin-only SECURITY DEFINER RPC; reviewer identity/timestamp audit fields; notes required; transitions from submitted to under_review/resolved/dismissed; terminal resolved/dismissed reports cannot be reopened; a reporter cannot review their own report; no direct authenticated UPDATE grant.
+- Added a clinical-reviewer/administrator report queue to the staff dashboard and a server action to update report status. Resolving a report does not automatically edit, approve or publish content; corrections must use the separate content version/review workflow.
+- Added disposable PostgreSQL regression tests for learner denial, reviewer access, under-review/resolved transitions, audit metadata, terminal-state protection and privilege boundaries. Added the test to CI. Exact-head CI is pending.
+- No production migration or report record was written. Production remains at its existing migration history until approved release gates are met.
