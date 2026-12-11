@@ -317,7 +317,7 @@ function overlayMap(value:unknown,expectedSlugs:string[]):Map<string,JsonRecord>
 async function authenticatedRpc() {
   const supabase=await createClient();
   const {data:{user},error}=await supabase.auth.getUser();
-  if(error||!user) back("Sign in to continue.");
+  if(error||!user) throw new Error("Sign in to continue.");
   return supabase as unknown as {
     rpc:(name:string,args?:Record<string,unknown>)=>Promise<{data:unknown;error:{message:string}|null}>
   };
