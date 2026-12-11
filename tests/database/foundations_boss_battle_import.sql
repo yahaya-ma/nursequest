@@ -12,25 +12,35 @@ ON CONFLICT DO NOTHING;
 
 CREATE TEMP TABLE ci_boss_import_ids(kind text primary key,id uuid not null);
 GRANT ALL ON ci_boss_import_ids TO authenticated;
-INSERT INTO public.levels(region_id,slug,title,description,sort_order,difficulty,unlock_requirements,publication_status)
-SELECT r.id,'ci-boss-import-level','CI Boss Import Level',
- 'Disposable level used to test atomic Foundations boss battle import.',97,1,'{}'::jsonb,'draft'
-FROM public.regions r WHERE r.slug='basic-nursing-procedures';
-
--- A regular quest must remain untouched when a separate boss quest is created.
+-- Use the actual approved production mapping so the importer tests the
+-- same strict world/region/level guard used by the CLI.
 INSERT INTO ci_boss_import_ids
-SELECT 'regular_quest',q.id FROM public.quests q
-JOIN public.levels l ON l.id=q.level_id WHERE false;
+SELECT 'level',l.id
+FROM public.levels l
+JOIN public.regions r ON r.id=l.region_id
+JOIN public.worlds w ON w.id=r.world_id
+WHERE w.slug='foundations-realm'
+  AND r.slug='basic-nursing-procedures'
+  AND l.slug='documentation-and-patient-comfort';
+
+-- Preserve the existing regular quest. If the fixture has none, add a regular
+-- draft quest at sort order 1; the boss is always a separate sort-order-2 row.
 INSERT INTO public.quests(level_id,slug,title,description,quest_type,sort_order,publication_status)
 SELECT l.id,'ci-boss-import-regular','Existing regular quest','Must remain a regular quest.','lesson',1,'draft'
-FROM public.levels l WHERE l.slug='ci-boss-import-level';
+FROM public.levels l
+WHERE l.slug='documentation-and-patient-comfort'
+  AND NOT EXISTS(SELECT 1 FROM public.quests q WHERE q.level_id=l.id);
+
+INSERT INTO ci_boss_import_ids
+SELECT 'regular_quest',q.id
+FROM public.quests q
+WHERE q.level_id=(SELECT id FROM ci_boss_import_ids WHERE kind='level')
+  AND q.quest_type<>'boss_battle'
+ORDER BY q.sort_order
+LIMIT 1;
 
 CREATE TEMP TABLE ci_boss_payloads(kind text primary key,payload jsonb not null);
 GRANT ALL ON ci_boss_payloads TO authenticated;
-INSERT INTO ci_boss_import_ids
-SELECT 'level',id FROM public.levels WHERE slug='ci-boss-import-level';
-INSERT INTO ci_boss_import_ids
-SELECT 'regular_quest',id FROM public.quests WHERE slug='ci-boss-import-regular';
 
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000021',false);
