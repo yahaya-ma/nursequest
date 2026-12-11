@@ -70,7 +70,7 @@ begin
   ref_key:=ref->>'key'; ref_url:=ref->>'source_url';
   if ref_key is null or ref_key !~ '^[A-Z0-9_]{3,100}$' or ref_key=any(seen_keys)
    or length(coalesce(ref->>'title',''))<5 or length(coalesce(ref->>'issuing_organization',''))<2
-   or length(coalesce(ref->>'jurisdiction',''))<2 or ref_url !~ '^https://[^/@]+' then
+   or length(coalesce(ref->>'jurisdiction',''))<2 or ref_url is null or ref_url !~ '^https://[^/@]+' then
    raise exception 'Clinical reference bundle contains invalid or duplicate metadata'; end if;
   seen_keys:=array_append(seen_keys,ref_key);
  end loop;
@@ -83,7 +83,7 @@ begin
    ref_notes:=concat_ws(E'\n',nullif(ref->>'notes',''),
     case when jsonb_typeof(ref->'supports')='array' then 'Supports: '||array_to_string(array(select jsonb_array_elements_text(ref->'supports')),', ') end,
     nullif(ref->>'localisation_caution',''),
-    case when ref->>'accessed_on' is not null then 'Accessed: '||ref->>'accessed_on' end);
+    case when ref->>'accessed_on' is not null then 'Accessed: '||(ref->>'accessed_on') end);
    insert into public.clinical_references(title,issuing_organization,jurisdiction,source_url,publication_date,updated_date,notes)
    values(ref->>'title',ref->>'issuing_organization',ref->>'jurisdiction',ref_url,ref_date,ref_updated,coalesce(ref_notes,''))
    returning id into ref_id;
