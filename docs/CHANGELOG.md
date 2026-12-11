@@ -591,3 +591,10 @@
 - Production Vercel deployment for the merge commit was still BUILDING at the time of this entry.
 - No live question content was imported, no answer keys were written, and no clinical review or publication state was changed by this milestone.
 - Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — PR #72 production deployment ready
+
+- Vercel reports the production deployment for merge commit `7bca8051b105165aef640d2556b7fed4ea9a835d` as `READY`.
+- The production deployment includes the role-aware sticky staff workbench section navigation.
+- This is a deployment check, not an authenticated browser smoke test.
