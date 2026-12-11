@@ -224,3 +224,9 @@
 - [x] Desk-check adult consent, autonomy and confidentiality statements against the current NMCN Code page.
 - [x] Desk-check the six observations and individualized monitoring-plan factors against NICE CG50.
 - [ ] Qualified Nigerian reviewer to confirm current NICE CG50 status and local applicability, or replace/supplement with current Nigerian guidance before approval.
+
+
+## IPC source-to-claim desk check — qualified sign-off outstanding
+- [x] Located the cited Nigerian manual sections for chain of infection, Standard Precautions, hand hygiene, PPE/gown selection, Transmission-based Precautions, aseptic technique and waste management.
+- [ ] Confirm with NCDC/FMoH/IPC authority whether the 2021 manual has been reviewed or superseded since its stated three-year review cycle.
+- [ ] Reviewer to check every distractor, answer key and rationale against exact page/table and current facility policy.
