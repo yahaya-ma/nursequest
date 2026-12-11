@@ -1,3 +1,26 @@
+## Implementation checkpoint — atomic boss import and specialist dosage draft (2026-12-11)
+
+### Implemented in the working branch; exact-head CI still pending
+- Added `public.create_foundations_boss_battle_bundle(uuid,jsonb,jsonb,jsonb)` in migration `202612120004_foundations_boss_battle_import.sql`. It role-checks the content editor, locks the mapped draft level, creates a distinct `boss_battle` quest, delegates lesson/questions/private keys/references to the existing assessment bundle importer, and runs as one PostgreSQL transaction.
+- The importer rejects a conflicting quest instead of mutating the existing regular quest. Identical re-imports reuse the same quest and content; failed content/key/reference validation rolls back the quest and all child rows.
+- Added `tests/database/foundations_boss_battle_import.sql` for distinct quest creation, preservation of the regular quest, private key persistence, idempotent re-import, rollback, and role/execute privileges.
+- Added authenticated CLI import orchestration using a content-editor login and anon key; it resolves curriculum mappings, upserts references, validates the private overlay, and calls the atomic RPC. It never uses service_role and never submits or publishes content.
+- Added a separate boss package entry in the import manifest, private overlay generation/validation support, and a CI count of 21 packages (12 levels, 8 cases, 1 boss battle).
+- Expanded Dosage Calculation Foundations from 5 to 15 questions, including 10 simulation-only calculation items, unit metadata, worked examples, rounding/stop rules, and high-risk verification guidance. The package remains draft and requires two distinct qualified medication-calculation reviewers.
+- Added dosage package validation and regression tests to CI.
+
+### Verification still required
+- The migration and database regression SQL have been committed but have not yet been executed by exact-head CI.
+- The boss import CLI has not been run against Supabase; no production migration or content import has been applied.
+- The dosage validator and full content validator have not yet passed on the current head.
+- No answer keys were authored; the private boss overlay is intentionally generated as an empty local template until qualified reviewers author and verify keys.
+- No clinical review, approval, publication, or live deployment has occurred. Vercel may remain rate-limited by its free build quota.
+
+**Budget:** $0 / ₦0. No paid services approved.
+
+**Next action:** run exact-head CI, repair any test or migration failures, then obtain the two independent medication-calculation reviews before any answer keys or publication.
+---
+
 ## CI correction — 2026-12-11
 - Initial PR #92 run #48886562681 passed TypeScript, lint, whole clinical draft validation, the dedicated boss validator and the full disposable PostgreSQL migration/security job.
 - The boss contract test correctly exposed a flaw in its own negative fixture: it changed only one of two multiple-select items, so the expected format-coverage error was not triggered. The validator was not weakened.
