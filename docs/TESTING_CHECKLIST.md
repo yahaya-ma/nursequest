@@ -275,3 +275,10 @@
 - [x] Removed non-supporting NAFDAC 2021 GVP citations from medication-order verification questions.
 - [ ] Confirm the separate 2021 GVP guideline's current regulatory status before using it in any new content.
 - [ ] Qualified reviewers must verify every medication claim and private answer key.
+
+
+## Latest-head verification gate
+- [x] Add test covering all 12 level packages and eight case packages against the private-overlay validator.
+- [x] Remove stale lesson-level NAFDAC_GPV_2021 keys found by CI.
+- [x] Current staff page includes `reportsResult` in Promise.all destructuring after CI's TypeScript finding.
+- [ ] Obtain a fresh CI run on the exact latest PR head and confirm TypeScript, content validation, whole-catalogue overlay compatibility, production build and database migration/runtime suite all pass.
