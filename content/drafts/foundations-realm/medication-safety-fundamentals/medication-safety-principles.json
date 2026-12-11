@@ -206,12 +206,12 @@
         "NMCN_CODE",
         "NAFDAC_ADVERSE_REACTION_REPORTING_2024"
       ],
-      "rationale": "Errors and suspected adverse reactions should be managed, documented and reported through facility and applicable pharmacovigilance pathways.",
+      "rationale": "Do not conceal either event. Manage the patient's immediate needs and report medication errors through the facility's incident-reporting process. Report suspected adverse drug reactions through the applicable pharmacovigilance pathway, including NAFDAC's National Pharmacovigilance Centre, in line with current guidance.",
       "content_json": {
         "schema_version": 1,
         "question_format": "true_false",
-        "prompt": "A medication error or suspected adverse reaction should be hidden if no immediate harm is noticed.",
-        "explanation": "Errors and suspected adverse reactions should be managed, documented and reported through facility and applicable pharmacovigilance pathways."
+        "prompt": "A medication error or suspected adverse drug reaction should be concealed if no immediate harm is noticed.",
+        "explanation": "Do not conceal either event. Manage the patient's immediate needs and report medication errors through the facility's incident-reporting process. Report suspected adverse drug reactions through the applicable pharmacovigilance pathway, including NAFDAC's National Pharmacovigilance Centre, in line with current guidance."
       }
     },
     {
