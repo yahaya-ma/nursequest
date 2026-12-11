@@ -1,3 +1,12 @@
+## 2026-12-11 — Image-attribution validation hardening (PR #84)
+- Required image-identification drafts to include explicit creator/attribution metadata, matching the existing question content contract.
+- Rejected HTTPS image URLs containing embedded username/password credentials.
+- CI run #285 passed TypeScript, lint, clinical draft validation, PWA/case/image contracts, production build, dependency audit and database-migration tests.
+- Vercel check passed; PR #84 squash-merged as `ee856366c5915ef27a6802b0271d10f331958034`.
+- No clinical content, answer keys, review decisions, production data, migrations or publication states changed.
+- Read-only production inventory rechecked: migration 022 remains unapplied; 0 private answer keys; 0 published levels and 0 published quests. Leaked-password protection remains disabled; 22 authenticated SECURITY DEFINER RPC advisories remain for targeted review.
+- Budget remains $0 / ₦0.
+
 # Changelog
 
 ## 2026-12-08 — Phase 0 scaffold created
