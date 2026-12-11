@@ -29,6 +29,10 @@ jobs:
         run: npm run lint
       - name: Validate clinical content drafts
         run: npm run validate:content-drafts
+      - name: Validate Foundations boss battle
+        run: npm run validate:foundations-boss-battle
+      - name: Test Foundations boss battle contract
+        run: npm run test:foundations-boss-battle
       - name: Validate PWA shell
         run: npm run validate:pwa-shell
       - name: Validate Foundations import map
