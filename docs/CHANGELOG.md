@@ -963,3 +963,10 @@
 
 - Added Nigeria's National Health Act 2014 for record creation, confidentiality, lawful access and record-integrity provisions (ss. 25–29).
 - Narrowed correction wording to avoid implying that the Act sets detailed charting conventions; those remain facility-SOP requirements.
+
+
+## 2026-12-11 — Medication safety source and wording corrections
+
+- Desk-checked WHO 2024 and WHO 2019 medication safety source scope.
+- Distinguished facility medication-error incident reporting from NAFDAC pharmacovigilance reporting for suspected adverse drug reactions.
+- Clarified that content review's two-reviewer rule is separate from clinical independent calculation verification.
