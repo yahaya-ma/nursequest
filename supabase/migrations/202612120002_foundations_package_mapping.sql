@@ -24,20 +24,30 @@ begin
   ) order by r.sort_order,l.sort_order
  loop
   expected_count:=expected_count+1;
-  if level_row.publication_status is distinct from 'draft' then raise exception 'Foundations level % is not draft',level_row.slug; end if;
   select count(*) into existing_count from public.quests q where q.level_id=level_row.id;
-  if existing_count>1 then raise exception 'Level % already has multiple quests; manual reconciliation required',level_row.slug;
-  elsif existing_count=1 then
+  if level_row.publication_status='draft' then
+   if existing_count>1 then raise exception 'Level % already has multiple quests; manual reconciliation required',level_row.slug;
+   elsif existing_count=1 then
+    select q.id,q.slug,q.title,q.publication_status into quest_row from public.quests q where q.level_id=level_row.id;
+    if quest_row.publication_status is distinct from 'draft' then raise exception 'Draft level % has a non-draft quest',level_row.slug; end if;
+   else
+    insert into public.quests(level_id,slug,title,description,quest_type,sort_order,publication_status)
+    values(level_row.id,'foundations-'||level_row.slug||'-quest','Learn: '||level_row.title,
+     coalesce(nullif(level_row.description,''),'Foundations Realm learning quest for '||level_row.title||'.'),
+     'lesson',1,'draft')
+    returning id,slug,title,publication_status into quest_row;
+   end if;
+  elsif level_row.publication_status='published' then
+   if existing_count<>1 then raise exception 'Published level % must have exactly one published quest for read-only mapping',level_row.slug; end if;
    select q.id,q.slug,q.title,q.publication_status into quest_row from public.quests q where q.level_id=level_row.id;
-   if quest_row.publication_status is distinct from 'draft' then raise exception 'Existing quest for level % is not draft',level_row.slug; end if;
+   if quest_row.publication_status is distinct from 'published' then raise exception 'Published level % has a non-published quest',level_row.slug; end if;
   else
-   insert into public.quests(level_id,slug,title,description,quest_type,sort_order,publication_status)
-   values(level_row.id,'foundations-'||level_row.slug||'-quest','Learn: '||level_row.title,
-    coalesce(nullif(level_row.description,''),'Foundations Realm learning quest for '||level_row.title||'.'),
-    'lesson',1,'draft')
-   returning id,slug,title,publication_status into quest_row;
+   raise exception 'Foundations level % has unsupported publication status %',level_row.slug,level_row.publication_status;
   end if;
-  mapped:=mapped||jsonb_build_array(jsonb_build_object(
+  /* quest selection complete */
+  if false then
+  end if;
+  mapped=mapped||jsonb_build_array(jsonb_build_object(
    'level_id',level_row.id,'level_slug',level_row.slug,
    'package_level_slug',case when level_row.slug='vital-signs-patient-assessment' then 'purpose-of-patient-assessment' else level_row.slug end,
    'region_slug',level_row.region_slug,'quest_id',quest_row.id,'quest_slug',quest_row.slug,
