@@ -163,4 +163,14 @@ WHO Guidelines on Drawing Blood (2010) remains an older international phlebotomy
 
 ### Patient identification and Documentation/Comfort packages — outstanding source access
 
-The FMoH National Patient Safety and Care Quality Policy & Implementation Strategy 2024 is listed on the official Ministry Hospital Services Policy page, but the linked Google Drive document did not expose readable policy text during this audit. Its existence is verified; the specific patient-identification/documentation claims have not yet been source-to-claim checked against the actual policy text. The NMCN Code URL was also not accessible in the public browser during this audit. These packages remain drafts and require a qualified Nigerian reviewer to inspect the full documents and identify exact clauses before approval.
+The FMoH National Patient Safety and Care Quality Policy & Implementation Strategy 2024 is listed on the official Ministry Hospital Services Policy page, but the linked Google Drive document did not expose readable policy text during this audit. Its existence is verified; the specific patient-identification/documentation claims have not yet been source-to-claim checked against the actual policy text. The current NMCN Code page is accessible at https://mail.nmcn.gov.ng/codec.html. The visible Code text supports professional accountability, informed consent, patient autonomy/refusal, confidentiality of patient information/records and evidence-based practice. It does not, in the visible text checked, set out the detailed charting rules (timeliness, factual wording, correction/late-entry audit trails) asserted in the Documentation and Patient Comfort lesson. The Temperature and Pulse package's NMCN citation was removed because it did not directly support its route/documentation claim; OpenStax/Open RN remain the cited educational sources there. These packages remain drafts and require a qualified Nigerian reviewer to inspect the complete Code and the FMoH policy and identify exact clauses before approval.
+
+### NMCN Code — accessible official page checked
+
+The accessible NMCN Code page at https://mail.nmcn.gov.ng/codec.html confirms:
+- professional accountability for care and actions/omissions;
+- informed consent for nursing interventions, patient autonomy and respect for refusal (with legal/emergency qualifications);
+- confidentiality of patient information and records, with stated exceptions;
+- patient rights to information and evidence-based nursing practice.
+
+Package metadata was narrowed to these directly visible provisions. The Code is not being represented as a detailed clinical-record charting standard. Detailed requirements for factual/timely entries, correction/late-entry audit trails and standardised record formats still need an exact source clause from the FMoH 2024 Patient Safety Policy, an applicable Nigerian facility SOP, or another authoritative records standard. The Temperature and Pulse package's NMCN citation was removed because it did not directly support its specific measurement-route documentation question.
