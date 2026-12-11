@@ -5,7 +5,7 @@ import { signOut } from "@/app/auth/actions";
 import {
   createQuestAction,createItemAction,createReferenceAction,createVersionAction,
   submitForReviewAction,recordReviewAction,publishVersionAction,publishLevelAction,
-  grantRoleAction,revokeRoleAction,bulkImportQuestionsAction,bulkImportLessonsAction,ensureFoundationsQuestMapAction,bulkImportClinicalReferencesAction,importFoundationsLessonPackageAction,
+  grantRoleAction,revokeRoleAction,bulkImportQuestionsAction,bulkImportLessonsAction,ensureFoundationsQuestMapAction,bulkImportClinicalReferencesAction,importFoundationsLessonPackageAction,importFoundationsAssessmentPackageAction,importFoundationsClinicalCasePackageAction,
 } from "./actions";
 
 type LevelRow={id:string;slug:string;title:string;regions:{title:string}|{title:string}[]|null};
@@ -147,6 +147,24 @@ export default async function StaffContentPage({
               <form action={importFoundationsLessonPackageAction} className="staff-form">
                 <label>Foundations level package JSON<textarea name="packageJson" rows={12} required placeholder="Paste one complete content/drafts/foundations-realm level package JSON file."/></label>
                 <button className="primary-button" type="submit">Map and import lesson package</button>
+              </form>
+            </article>
+            <article className="staff-card staff-card-wide">
+              <h3>Import complete Foundations assessment package</h3>
+              <p className="muted">Imports the lesson and its scored questions using a separate private answer-key overlay. The overlay must contain exactly one key per question slug. Keep it out of the public repository and never paste learner-visible answers into it. Imported records remain drafts.</p>
+              <form action={importFoundationsAssessmentPackageAction} className="staff-form">
+                <label>Foundations level package JSON<textarea name="packageJson" rows={10} required placeholder="Paste the complete level package JSON, including its lesson, questions and references."/></label>
+                <label>Private answer-key overlay JSON<textarea name="privateOverlay" rows={8} required placeholder={'{"answer_keys":{"exact-question-slug":{"answer_key":{"answer":"..."},"scoring_rules":{}}}}'}/></label>
+                <button className="primary-button" type="submit">Import lesson and scored questions securely</button>
+              </form>
+            </article>
+            <article className="staff-card staff-card-wide">
+              <h3>Import a Foundations clinical-case package</h3>
+              <p className="muted">Stores the case brief as a non-scored clinical_case item and each decision point as a separate scored question. Every decision point requires its own private answer key and source mapping. Medication-related cases must declare two independent qualified reviewers.</p>
+              <form action={importFoundationsClinicalCasePackageAction} className="staff-form">
+                <label>Clinical-case package JSON<textarea name="casePackageJson" rows={10} required placeholder="Paste one complete clinical-case package JSON."/></label>
+                <label>Private decision-point answer-key overlay JSON<textarea name="privateOverlay" rows={8} required placeholder={'{"answer_keys":{"exact-decision-slug":{"answer_key":{"answer":"..."},"scoring_rules":{}}}}'}/></label>
+                <button className="primary-button" type="submit">Import case and decision points securely</button>
               </form>
             </article>
             <article className="staff-card">
