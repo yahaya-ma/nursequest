@@ -384,3 +384,17 @@ Verify the production deployment for commit `7bca8051b105165aef640d2556b7fed4ea9
 
 ### Next single action
 Obtain a Vercel preview for the exact PR #87 head `93c9a20c470e589b50c1f3a5b5837ab54680e3c2` after the free deployment limit permits it, then inspect the preview before considering merge. Do not apply migrations 022 or 023 without explicit owner approval.
+
+
+## 2026-12-11 — Production HTTP smoke check and release gates
+
+- Rechecked main-branch CI after the documentation checkpoint: runs #48815783262 (PROJECT_STATUS) and #48815791006 (CHANGELOG) both passed database-migrations and verify.
+- Read-only production HTTP smoke checks through Vercel returned HTTP 200 for the homepage, /login, /signup and /manifest.webmanifest. This confirms route responses and manifest delivery only; it does not verify browser-side authentication, form submission, Supabase Auth, learning progression, or real device installation.
+- Latest production deployment observed: READY, commit `aaaee8669397a834cfc92b7000057f0e4d9c1840`. It predates the latest docs-only main commits and PR #87; do not claim the PR #87 RPC is deployed.
+- PR #86 and PR #87 both have passing GitHub database-migrations and verify checks. Both have failing Vercel commit statuses due to the free-plan deployment rate limit (retry in 24 hours); no current-head preview is available. Neither PR is merged.
+- PR #86 remains blocked by the deployment status; PR #87 remains draft pending preview and final review. Do not bypass or dismiss required deployment gates or purchase an upgrade.
+- No production database migration, Auth setting, answer-key import, clinical review or content publication was changed.
+- Budget remains $0 / ₦0.
+
+### Next single action
+After the Vercel rate-limit window resets, request/verify previews for the exact PR #86 and #87 heads, then merge only after their required checks and review gates pass.
