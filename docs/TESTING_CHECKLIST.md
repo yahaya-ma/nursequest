@@ -245,3 +245,10 @@
 - [x] Confirm tube colours/additives/order of draw are not treated as universal and require local laboratory confirmation.
 - [ ] Retrieve and inspect FMoH National Patient Safety and Care Quality Policy 2024 PDF; map exact two-identifier and documentation claims to page/section.
 - [ ] Confirm local facility identifier policy and specimen collection SOPs before clinical approval.
+
+
+## Clinical-case source review — sign-off outstanding
+- [x] Desk-check all eight case briefs and scored decision prompts against their assigned references.
+- [x] Confirm cases are fictional and do not contain real patient identifiers, specific medication doses or treatment instructions.
+- [ ] Inspect FMoH 2024 Patient Safety PDF and verify exact identity/identifier policy for Case 05.
+- [ ] Qualified reviewers to verify each case, rationale, decision key and local escalation/policy language.
