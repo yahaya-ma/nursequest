@@ -788,3 +788,9 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Added WHO's 2022 Standard Precautions aide-memoire to the duration, method, visible-soiling and glove-use questions in Hand Hygiene and PPE.
 - WHO 2022 directly supports 20–30 seconds for alcohol handrub, 40–60 seconds for soap-and-water handwashing, preferred ABHR when hands are not visibly soiled, soap-and-water when visibly soiled, and that gloves do not replace hand hygiene or carry across patients.
 - This supplements the Nigerian 2021 IPC manual but does not resolve its due review-cycle confirmation.
+
+
+## 2026-12-11 — Corrected WHO injection toolkit reference
+- Found and corrected a source metadata mismatch in Aseptic Practice and Waste Management: the package cited the WHO 2010 phlebotomy book URL under the title of the separate injection-safety toolkit.
+- The reference now points to WHO's official publication page for the 2010 *Best Practices for Injections and Related Procedures Toolkit*, which covers injection safety, aseptic precautions, sharps-injury prevention and waste management.
+- The package remains high-level and does not teach injection or venepuncture steps.
