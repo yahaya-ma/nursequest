@@ -366,6 +366,7 @@ export async function importFoundationsAssessmentPackageAction(formData:FormData
   const lesson=pkg.lesson as JsonRecord;
   if(lesson.item_type!=="lesson"||!isRecord(lesson.content_json)) back("Package lesson content is invalid.");
   let rpc:Awaited<ReturnType<typeof authenticatedRpc>>;
+  let successMessage="";
   try {
     rpc=await authenticatedRpc();
     const mapped=await rpc.rpc("ensure_foundations_quest_map",{});
@@ -382,7 +383,7 @@ export async function importFoundationsAssessmentPackageAction(formData:FormData
       if(!answer) throw new Error("Private answer key missing for "+slug+".");
       return {
         slug,
-        sort_order:Number.isInteger(question.sort_order)?question.sort_order:index+1,
+        sort_order:Number.isInteger(question.sort_order)?Number(question.sort_order)+1:index+2,
         item_type:"question",
         is_required:question.is_required!==false,
         content_json:question.content_json,
@@ -400,10 +401,11 @@ export async function importFoundationsAssessmentPackageAction(formData:FormData
     });
     if(bundleResult.error) throw new Error(bundleResult.error.message);
     const count=(bundleResult.data as {question_count?:number}|null)?.question_count??preparedQuestions.length;
-    back("Imported 1 lesson and "+count+" scored questions as drafts. Private answer keys were supplied separately. Nothing was submitted, approved or published.","success");
+    successMessage="Imported 1 lesson and "+count+" scored questions as drafts. Private answer keys were supplied separately. Nothing was submitted, approved or published.";
   } catch(error) {
     back(error instanceof Error?error.message:"Assessment package import failed.");
   }
+  back(successMessage,"success");
 }
 
 export async function importFoundationsClinicalCasePackageAction(formData:FormData) {
@@ -431,6 +433,7 @@ export async function importFoundationsClinicalCasePackageAction(formData:FormDa
     String(pkg.case_slug).includes("medication")||decisions.some((q)=>String(q.slug).includes("medication"));
   const requiredReviewers=isRecord(pkg.review_requirements)?Number(pkg.review_requirements.required_reviewers):0;
   if(medicationRelated&&requiredReviewers<2) back("Medication-related cases must declare at least two independent qualified reviewers.");
+  let successMessage="";
   try {
     const rpc=await authenticatedRpc();
     const mapped=await rpc.rpc("ensure_foundations_quest_map",{});
@@ -468,6 +471,7 @@ export async function importFoundationsClinicalCasePackageAction(formData:FormDa
       p_evaluator_version:"format-evaluators-v1",
     });
     if(result.error) throw new Error(result.error.message);
-    back("Imported one non-scored case brief and "+prepared.length+" separately scored decision questions as drafts. Independent clinical review is still required; nothing was published.","success");
+    successMessage="Imported one non-scored case brief and "+prepared.length+" separately scored decision questions as drafts. Independent clinical review is still required; nothing was published.";
   } catch(error) { back(error instanceof Error?error.message:"Clinical-case package import failed."); }
+  back(successMessage,"success");
 }
