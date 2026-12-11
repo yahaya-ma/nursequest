@@ -124,3 +124,15 @@ This is a source-mapping correction, not clinical approval. The question wording
 ### Temperature and Pulse package — CHEW reference removed
 
 The Temperature and Pulse package previously cited the 2024 CHPRBN/NPHCDA National Standing Orders for CHEWs for general temperature/pulse measurement and documentation claims. Because that document is explicitly for CHEWs rather than registered nurses, it was removed from the package's source list and lesson/question mappings. The NMCN Code of Professional Conduct page was added as the Nigerian nursing-professional reference for documentation/accountability. Open RN and OpenStax remain the general educational sources for measurement technique and vital-sign concepts. This is a source-jurisdiction correction; a qualified reviewer must still confirm that every documentation claim is supported by the cited NMCN Code and local policy.
+
+### Vital Signs / Temperature and Pulse / Respiratory Assessment — source-to-claim desk check
+
+The public OpenStax Fundamentals of Nursing section 7.2 and Open RN Nursing Skills chapters were opened and checked directly:
+
+- OpenStax section 7.2 covers temperature measurement routes, route documentation, patient factors affecting method selection, pulse sites, pulse characteristics, respiratory assessment, BP technique and oxygenation. Its text specifically notes that route should be documented because body sites vary and that patient age, cognitive function, consciousness, health status and agency policy influence method selection.
+- Open RN Nursing Skills 2nd edition (2023), Chapter 1 General Survey, describes subjective/objective assessment data, documentation, pulse characteristics (rate/rhythm/force/equality), 60-second pulse counting especially with irregular rhythm, radial pulse technique, and reassessment/reporting of deviations.
+- Open RN Nursing Skills (2021), Chapter 10 Respiratory Assessment, covers focused respiratory subjective/objective assessment, work of breathing/accessory muscle use, age/context considerations and recognition/reporting of deviations.
+- The current Temperature and Pulse package does not teach a universal numeric adult pulse or temperature range. This is appropriate caution: the opened Open RN and OpenStax texts present differing numeric adult respiratory-rate limits (Open RN gives 10–20/min; OpenStax gives 12–20/min), reinforcing that numeric ranges should not be lifted without local policy, patient context and reviewer verification.
+- The package's general technique/documentation claims are directionally supported by these educational sources. However, Open RN/OpenStax are US educational resources, not Nigerian regulatory guidance. The NMCN Code was added as the Nigerian nursing-professional source for accountability/documentation, but its exact relevant clause could not be re-opened through the public browser during this audit; reviewer must verify the exact clause and local facility policy before approval.
+
+This desk check does not validate every question option, answer key, clinical threshold or local procedure. No private answer keys or clinical approvals were created.
