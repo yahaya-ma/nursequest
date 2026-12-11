@@ -25,7 +25,7 @@ INSERT INTO ci_assessment_ids VALUES ('reference',public.create_clinical_referen
 INSERT INTO ci_assessment_ids VALUES ('lesson',public.create_content_item(
  (SELECT id FROM ci_assessment_ids WHERE kind='quest'),
  'ci-assessment-lesson','lesson',1,true));
-PERFORM public.create_content_version(
+SELECT public.create_content_version(
  (SELECT id FROM ci_assessment_ids WHERE kind='lesson'),
  '{"schema_version":1,"title":"CI assessment lesson","body":"Test-only lesson body."}'::jsonb,
  'This test fixture validates safe reuse of an existing lesson.',
