@@ -868,3 +868,9 @@
 - Confirmed the cited sources support the broad safety principles for respiratory deterioration, BP technique, aseptic contamination, waste segregation, specimen identity, medication transitions and incomplete orders.
 - Flagged the FMoH 2024 Patient Safety PDF for direct inspection before signing off the patient-identity discrepancy case.
 - No case content, private answer key or review decision was changed.
+
+
+## 2026-12-11 — Patient-safety source jurisdiction correction
+
+- Explicitly excluded a similarly titled Ethiopian Ministry of Health 2024 guideline found on ResearchGate; it is not Nigerian policy.
+- Kept the official Nigerian FMoH 2024 Patient Safety policy as a pending source until its linked PDF can be directly inspected. No two-identifier claim is marked verified from that document.
