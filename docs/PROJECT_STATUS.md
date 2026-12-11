@@ -768,3 +768,10 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Sections 25–29 cover record creation/availability, confidentiality, lawful access/disclosure, protection against unauthorised access, and offences involving falsification or unauthorised alteration/destruction of health records.
 - Added the Act to Documentation and Patient Comfort and narrowed correction/late-entry wording to avoid claiming the Act specifies all charting conventions. Exact correction format, timing and approved abbreviations remain facility-SOP matters.
 - No clinical approval or answer key was created.
+
+
+## 2026-12-11 — Medication source audit and reporting distinction
+- Opened official WHO publication pages for Medication Without Harm (7 March 2024) and Medication Safety in High-Risk Situations (5 June 2019). Their scope supports systems-level risk, high-alert medication factors, transitions, polypharmacy and patient/provider/work-environment contributors; they do not prescribe Nigerian drug-specific orders or doses.
+- Clarified the medication event question: medication errors follow the facility incident-reporting process; suspected adverse drug reactions follow the applicable pharmacovigilance pathway, including NAFDAC. NAFDAC 2024 is not represented as a medication-error reporting manual.
+- Clarified the dosage calculation lesson: independent verification of a clinical calculation is required as facility policy dictates; two independent qualified reviewers are a separate NurseQuest content-publication requirement, not a clinical bedside check.
+- No medication dose or patient-specific calculation content was added. Private answer keys remain unauthored; two distinct qualified clinical reviewers are still mandatory.
