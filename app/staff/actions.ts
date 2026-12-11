@@ -121,6 +121,14 @@ export async function publishVersionAction(formData:FormData) {
   },"Reviewed content version published.");
 }
 
+export async function resolveClinicalErrorReportAction(formData:FormData) {
+  await runRpc("resolve_clinical_error_report",{
+    p_report_id:field(formData,"reportId"),
+    p_status:field(formData,"status"),
+    p_resolution_notes:field(formData,"resolutionNotes"),
+  },"Clinical error report status updated.");
+}
+
 export async function publishLevelAction(formData:FormData) {
   await runRpc("publish_level_bundle",{
     p_level_id:field(formData,"levelId"),
