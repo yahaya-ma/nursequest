@@ -47,7 +47,7 @@ export default async function StaffContentPage({
   const isStaff=Object.values(roleMap).some(Boolean);
   if(!isStaff) redirect("/dashboard");
 
-  const [levelsResult,questsResult,itemsResult,versionsResult,referencesResult,topicsResult,staffResult]=await Promise.all([
+  const [levelsResult,questsResult,itemsResult,versionsResult,referencesResult,topicsResult,staffResult,reportsResult]=await Promise.all([
     supabase.from("levels").select("id,slug,title,regions(title)").eq("publication_status","draft").order("sort_order"),
     supabase.from("quests").select("id,slug,title,levels(title)").eq("publication_status","draft").order("sort_order"),
     supabase.from("content_items").select("id,slug,item_type,quests(title)").order("created_at",{ascending:false}).limit(100),
