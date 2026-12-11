@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-11  
 **Current phase:** Phase 4 — Foundations Realm content operations, answer-key preparation, independent clinical review and publication. Phase 0 live-production security verification remains open.  
-**Current main commit:** `2c1257707fe174fc0a460c701982251f5f126095` (PR #74).  
+**Last verified application code commit:** `2c1257707fe174fc0a460c701982251f5f126095` (PR #74; production deployment READY).  
 **Latest verified milestone:** PR #73 content audit merged; PR #74 Level 1 question differentiation merged. PR #74 head CI run #264 passed both `database-migrations` and `verify`; main push CI run #265 also passed both jobs. Vercel production deployment `dpl_37yjSz9uZ1e24MZuMnvMYGat3VuF` is `READY` for this exact main commit.  
 **Content inventory:** 12 draft level packages, 95 standalone questions, 8 fictional/composite case briefs and 8 separate case decision questions (103 scored question items including case decisions). Revised standalone format distribution: 26 MCQ, 24 multiple-select, 18 true/false, 16 matching, 11 ordering, 0 calculation and 0 image-identification. All packages remain draft and not submitted for independent clinical review. Medication packages and medication-related cases require two distinct qualified reviewers.  
 **Level 1:** The 10-question package wording is corrected and structurally validated. The live content audit still shows one existing published lesson version, one existing MCQ item without a content version/private key, and nine additional questions not yet imported. No complete Level 1 question bundle or private answer keys have been verified in production.  
