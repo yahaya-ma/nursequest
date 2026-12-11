@@ -761,3 +761,10 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Located the accessible official NMCN Code page at `https://mail.nmcn.gov.ng/codec.html`. Its visible text supports professional accountability, informed consent, patient autonomy/refusal, confidentiality of patient information/records, patient rights to information and evidence-based practice.
 - Updated NMCN reference metadata to those directly visible provisions and removed it from Temperature and Pulse because it did not directly support the specific measurement-route documentation claim.
 - The Code does not, in the visible text checked, establish detailed charting rules for factual/timely entries, correction/late-entry audit trails or standardised record formats. The FMoH 2024 Patient Safety Policy is listed by the Ministry but its linked Google Drive document remains unreadable through the public browser. Detailed documentation claims remain subject to exact-source and facility-SOP verification.
+
+
+## 2026-12-11 — National Health Act source added to documentation lesson
+- Opened the Federal Republic of Nigeria National Health Act 2014 in the Official Gazette copy hosted by FAOLEX.
+- Sections 25–29 cover record creation/availability, confidentiality, lawful access/disclosure, protection against unauthorised access, and offences involving falsification or unauthorised alteration/destruction of health records.
+- Added the Act to Documentation and Patient Comfort and narrowed correction/late-entry wording to avoid claiming the Act specifies all charting conventions. Exact correction format, timing and approved abbreviations remain facility-SOP matters.
+- No clinical approval or answer key was created.
