@@ -100,8 +100,15 @@ export default async function StaffContentPage({
         {roles.filter((role)=>roleMap[role]).map((role)=><span className="staff-role-pill" key={role}>{role.replaceAll("_"," ")}</span>)}
       </section>
 
+      <nav className="staff-workflow-nav" aria-label="Workbench sections">
+        {roleMap.content_editor?<><a href="#content-builder">Build content</a><a href="#clinical-references">References</a><a href="#submission-queue">My drafts</a></>:null}
+        {roleMap.clinical_reviewer?<a href="#clinical-review">Clinical review</a>:null}
+        {roleMap.publisher||roleMap.administrator?<a href="#publishing">Publishing</a>:null}
+        {roleMap.administrator?<a href="#staff-access">Staff access</a>:null}
+      </nav>
+
       {roleMap.content_editor?<>
-        <section className="progress-section">
+        <section className="progress-section" id="content-builder">
           <div className="section-heading"><div><p className="eyebrow">CONTENT EDITOR</p><h2>Build a draft quest</h2></div></div>
           <div className="staff-grid">
             <article className="staff-card">
@@ -170,7 +177,7 @@ export default async function StaffContentPage({
             </article>
           </div>
         </section>
-        <section className="progress-section">
+        <section className="progress-section" id="clinical-references">
           <div className="section-heading"><div><p className="eyebrow">REGISTERED SOURCES</p><h2>Clinical references</h2></div></div>
           <div className="staff-table">
             {references.map((reference)=><div className="staff-table-row" key={reference.id}>
@@ -180,7 +187,7 @@ export default async function StaffContentPage({
             {!references.length?<p className="muted">No clinical references registered yet.</p>:null}
           </div>
         </section>
-        <section className="progress-section">
+        <section className="progress-section" id="submission-queue">
           <div className="section-heading"><div><p className="eyebrow">DRAFT VERSIONS</p><h2>Submit for review</h2></div></div>
           <div className="staff-table">
             {versions.filter((version)=>version.status==="draft"&&version.created_by===user.id).map((version)=>{
@@ -195,7 +202,7 @@ export default async function StaffContentPage({
         </section>
       </>:null}
 
-      {roleMap.clinical_reviewer?<section className="progress-section">
+      {roleMap.clinical_reviewer?<section className="progress-section" id="clinical-review">
         <div className="section-heading"><div><p className="eyebrow">INDEPENDENT CLINICAL REVIEW</p><h2>Review queue</h2></div></div>
         <div className="staff-table">
           {reviewableVersions.map((version)=>{
@@ -223,7 +230,7 @@ export default async function StaffContentPage({
         </div>
       </section>:null}
 
-      {roleMap.publisher||roleMap.administrator?<section className="progress-section">
+      {roleMap.publisher||roleMap.administrator?<section className="progress-section" id="publishing">
         <div className="section-heading"><div><p className="eyebrow">PUBLISHER</p><h2>Reviewed versions</h2></div></div>
         <div className="staff-table">
           {versions.filter((version)=>version.status==="reviewed").map((version)=>{
@@ -245,7 +252,7 @@ export default async function StaffContentPage({
         </article>
       </section>:null}
 
-      {roleMap.administrator?<section className="progress-section">
+      {roleMap.administrator?<section className="progress-section" id="staff-access">
         <div className="section-heading"><div><p className="eyebrow">ADMINISTRATOR</p><h2>Staff access</h2></div></div>
         <article className="staff-card">
           <h3>Grant a staff role</h3>
