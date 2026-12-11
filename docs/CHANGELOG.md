@@ -667,3 +667,8 @@
 - Corrected malformed JSON fixture construction using JSONB builder functions and repaired SQL dollar-quote delimiters in database-owner assertions.
 - CI run #48815471591 passed database-migrations and verify on commit `93c9a20c470e589b50c1f3a5b5837ab54680e3c2`.
 - No production database changes, clinical review decisions, answer-key imports or content publication. Migration 023 remains unapplied in production; PR #87 remains unmerged pending a current-head Vercel preview.
+
+
+## 2026-12-11 — Production HTTP smoke check
+- Homepage, login, signup and PWA manifest returned HTTP 200 through the current production alias. This is an HTTP route smoke check only, not authenticated browser/device or end-to-end verification.
+- Main documentation CI runs #48815783262 and #48815791006 passed. PR #86 and #87 GitHub CI passed, but both Vercel statuses remain rate-limited; neither PR was merged and no production migrations/content were changed.
