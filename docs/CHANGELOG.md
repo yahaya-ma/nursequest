@@ -924,3 +924,10 @@
 - GitHub Actions run #48882004159 (run #432) passed both jobs on branch head `26a0c14ab1bddb419330403a8e21c9585b80d102`.
 - The run covered the whole-catalogue private-overlay compatibility test, corrected NAFDAC and RN source mappings, clinical error report migration/UI, TypeScript, lint, all validators, production build, dependency audit and the complete disposable PostgreSQL migration/runtime suite.
 - Follow-up commits update documentation only; no production migration or clinical content approval occurred.
+
+
+## 2026-12-11 — Respiratory/BP/oxygenation source mapping expanded
+
+- Added WHO 2011 pulse oximetry training manual as a source for device function, probe fit/signal and artifact limitations, with an explicit restriction against using its anesthesia-specific treatment thresholds or protocols in general ward content.
+- Recorded source-to-claim desk check against Open RN and OpenStax.
+- No clinical approval or private answer key was created.
