@@ -413,3 +413,14 @@ After the Vercel rate-limit window resets, request/verify previews for the exact
 
 ### Next single action
 When Vercel's free deployment window permits, verify exact-head previews for PR #86 and #87. In parallel, continue safe implementation work; do not merge around failed required checks or apply production migrations 022/023 without explicit owner approval.
+
+
+## 2026-12-11 — Fresh production Supabase read-only audit
+
+- Re-read remote migration history: production is at migration 021 (`20261211142443 restrict_trigger_function_execution`). Migrations 022 and 023 are not applied.
+- Re-read production publication inventory: 8 worlds (1 published, 7 draft), 4 regions (all published), 12 levels (all draft), 1 quest (draft), and 2 content versions (1 published, 1 reviewed).
+- Reconfirmed the learner SELECT policy `clinical_references_read_published` is malformed: it compares `content_version_references.clinical_reference_id` to `content_versions.id`, rather than to `clinical_references.id`. The production policy also does not verify the full published parent hierarchy. Migration 022 is the prepared correction and remains unapplied pending explicit owner approval.
+- This policy defect is a production release blocker. Do not expose clinical-reference-backed content to learners until the corrected policy is applied and verified.
+- No production writes, migrations, role changes, content publication or Auth setting changes were performed during this audit.
+- Current production Vercel deployment remains READY at the previously recorded main commit; it does not include PR #86/#87 changes. Vercel preview statuses for both PR heads remain failed due the free-plan build-rate limit.
+- Budget remains $0 / ₦0.
