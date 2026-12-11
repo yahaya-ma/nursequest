@@ -209,3 +209,11 @@
 - [ ] Add actual calculation-format questions only after specialist content design, jurisdiction-specific source review, explicit unit/tolerance rules and two independent qualified reviewers.
 - [ ] Test numeric answer handling, units, tolerance boundaries, invalid tolerance rejection and learner feedback with synthetic fixtures before clinical content review.
 - [ ] Do not represent the dosage-calculation level as complete until the above gates pass.
+
+
+## Preliminary source jurisdiction/currency review — human review required
+- [x] Official source landing-page/metadata audit recorded in `docs/FOUNDATIONS_REFERENCE_AUDIT.md`.
+- [ ] Confirm NAFDAC 2021 GVP current regulatory status and use current 2024 adverse-reaction reporting guidance where applicable.
+- [ ] Confirm CHEW-only source is not used as RN scope/protocol authority.
+- [ ] Verify UK NICE guidance is supplementary and not misrepresented as Nigerian policy.
+- [ ] Check for newer Nigerian IPC guidance and attach exact source page/section for each clinical claim.
