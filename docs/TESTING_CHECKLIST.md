@@ -217,3 +217,10 @@
 - [ ] Confirm CHEW-only source is not used as RN scope/protocol authority.
 - [ ] Verify UK NICE guidance is supplementary and not misrepresented as Nigerian policy.
 - [ ] Check for newer Nigerian IPC guidance and attach exact source page/section for each clinical claim.
+
+
+## Level 1 source-to-claim review — reviewer sign-off outstanding
+- [x] Desk-check the assessment/process claims against the cited StatPearls and Open RN chapters.
+- [x] Desk-check adult consent, autonomy and confidentiality statements against the current NMCN Code page.
+- [x] Desk-check the six observations and individualized monitoring-plan factors against NICE CG50.
+- [ ] Qualified Nigerian reviewer to confirm current NICE CG50 status and local applicability, or replace/supplement with current Nigerian guidance before approval.
