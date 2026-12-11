@@ -1,9 +1,9 @@
-## 2026-12-11 — Foundations private assessment and case importers CI verified
-- GitHub Actions run #48871192223 passed both jobs on the importer branch: clean dependency install, TypeScript, lint, content/PWA/import-map validators, generation of all 20 ignored private overlay templates, production build, dependency audit, clean migration application and database runtime regressions.
-- The database suite verified the atomic lesson/question assessment importer, protected answer-key persistence, rollback on a failed question bundle and clinical-case authoring.
-- A first test attempt exposed a private-table assertion running under an authenticated role; it was moved to the database-owner test context. A missing clinical-case regression file was added. The final full CI run passed.
-- PR #91 remains open/draft against PR #90's feature branch because Vercel's free-plan daily deployment limit is still blocking the required deployment check.
-- No production migrations, answer-key imports, clinical review decisions or content publications were performed. The empty template generator does not author clinical answers.
+## 2026-12-11 — Foundations private assessment and case importers: last passing CI checkpoint
+- GitHub Actions run #48871428045 passed both jobs on code head `8d18212705d7a421befd463f63b7689bfb775615`: clean dependency install, TypeScript, lint, content/PWA/import-map validators, generation of all 20 ignored private overlay templates, production build, dependency audit, clean migration application and database runtime regressions.
+- The database suite verified the initial atomic assessment importer, protected answer-key persistence, rollback on a failed question bundle and clinical-case authoring.
+- Follow-up code after that passing run now adds explicit case destination levels and idempotent Level 1 existing-item reuse. Those changes are committed but still require a fresh exact-head CI run; do not treat them as verified yet.
+- PR #91 remains open/draft against PR #90's feature branch. Vercel has no deployment for the exact current PR heads; the free-plan daily deployment limit remains a release blocker.
+- No new production migrations, answer-key imports, clinical review decisions or content publications were performed. The empty template generator does not author clinical answers.
 
 ## 2026-12-11 — Protected Foundations assessment and case import implementation
 - Added staff-workbench actions for complete level-package imports using a separate private answer-key/scoring overlay keyed by exact question slug.
