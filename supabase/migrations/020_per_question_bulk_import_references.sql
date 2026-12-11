@@ -66,8 +66,8 @@ begin
        or jsonb_typeof(q->'content_json')<>'object'
        or jsonb_typeof(q->'answer_key')<>'object'
        or length(coalesce(q->>'rationale',''))<10
-       or jsonb_typeof(q->'reference_ids')<>'array'
-       or jsonb_array_length(q->'reference_ids')<1 then
+       or jsonb_typeof(q->'reference_ids') is distinct from 'array'
+       or coalesce(jsonb_array_length(q->'reference_ids'),0)<1 then
       raise exception 'A question record has invalid fields or no question-specific references';
     end if;
 
