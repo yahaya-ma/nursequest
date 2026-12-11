@@ -782,3 +782,9 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Completed source desk checks now cover patient assessment, temperature/pulse, respiratory/BP/oxygenation, infection-prevention principles, specimen collection, documentation/record integrity and medication safety.
 - Still preliminary: hand hygiene/PPE, aseptic practice/waste management, patient identification/preparation and medication-order checks. Dosage calculation remains incomplete because the level has no calculation-format questions.
 - The matrix explicitly states that desk checks are not clinical approval, answer-key completion or publication readiness.
+
+
+## 2026-12-11 — WHO 2022 hand-hygiene source mapping
+- Added WHO's 2022 Standard Precautions aide-memoire to the duration, method, visible-soiling and glove-use questions in Hand Hygiene and PPE.
+- WHO 2022 directly supports 20–30 seconds for alcohol handrub, 40–60 seconds for soap-and-water handwashing, preferred ABHR when hands are not visibly soiled, soap-and-water when visibly soiled, and that gloves do not replace hand hygiene or carry across patients.
+- This supplements the Nigerian 2021 IPC manual but does not resolve its due review-cycle confirmation.
