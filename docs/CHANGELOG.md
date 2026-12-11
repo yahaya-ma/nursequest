@@ -1,3 +1,9 @@
+## 2026-12-11 — Authorized clinical-case authoring RPC happy-path verified
+- Live production test executed the `create_clinical_case_bundle` SECURITY DEFINER RPC as the existing content-editor role, using a synthetic case brief and a synthetic MCQ decision point attached to the existing draft quest.
+- The RPC returned the expected case item/version and one decision item/version, all with draft status. The test ran inside an explicit transaction and was rolled back.
+- A post-rollback read confirmed zero smoke-test content items, zero smoke-test versions and zero smoke-test private answer keys remained. No production learner content or publication state changed.
+- This closes the previously outstanding RPC happy-path verification. It does **not** verify the web workbench UI, import of all 12 levels/8 cases, or real Supabase REST/API isolation across separate Auth identities.
+
 ## 2026-12-11 — Pre-clinical-review readiness checkpoint
 - Rechecked main-branch documentation CI: PROJECT_STATUS and CHANGELOG commits both passed GitHub Actions.
 - Reconciled the Foundations content inventory: 12 draft level packages, 95 standalone draft questions, 8 fictional/composite case briefs and 8 separately scored decision questions.
