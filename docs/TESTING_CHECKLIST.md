@@ -127,3 +127,18 @@
 - [x] Read-only audit confirmed production hierarchy has 8 worlds (1 published), 4 published regions, 12 draft levels, 1 draft quest and 2 content versions (1 published, 1 reviewed). The single published version is not sufficient to make the Foundations Realm learner-ready.
 - [x] Read-only audit confirmed learner clinical-reference policy currently compares reference FK to content-version ID; this is a release-blocking policy defect tracked by migration 022.
 - [ ] Do not mark content delivery or clinical references ready until the policy fix is applied and the full parent publication hierarchy plus live learner API access are verified.
+
+
+## 2026-12-11 — Foundations package import pipeline
+
+- [x] CI: canonical import map validation for 12 level packages and eight case packages.
+- [x] CI: database migration applies and tests quest mapping/reference registration idempotence.
+- [x] CI: lesson bundle import persists draft lesson and reference link without public answer-key data.
+- [x] CI: TypeScript, lint, content validators, PWA validator, case contract, image-identification contract, production build and dependency audit pass (run 48868669352).
+- [ ] Vercel exact-head preview for PR #90 — blocked by free-plan build-rate limit; do not merge until required status passes.
+- [ ] Apply migration 024 to production after deployment gate and explicit owner approval.
+- [ ] Import the 12 lessons to production and verify draft inventory.
+- [ ] Author and validate private answer-key/scoring-rule overlays for scored questions and case decisions.
+- [ ] Import the 95 standalone questions and eight case decision questions; import eight case briefs as separate non-scored items.
+- [ ] Submit selected versions for independent clinical review and verify real reviewer account sees review packets.
+- [ ] Complete qualified review (two independent reviewers for medication content) before any publication.
