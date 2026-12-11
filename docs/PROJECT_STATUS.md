@@ -279,3 +279,21 @@ Create and verify a recoverable Docker-free export of the live Supabase database
 - Vercel production deployment for merge commit `3faba88bff864d3cf5676e6cc705b6ee272d5d3d` was BUILDING at the time of this update.
 - Migration 020 remains unapplied to production Supabase. No live questions imported, no clinical reviews recorded and no new content published.
 - Next: verify production deployment; obtain explicit owner approval before applying migration 020 to production; then perform a controlled authenticated smoke test with a disposable draft quest. Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Production migration 020 and workbench navigation checkpoint
+
+- Production Supabase migration history was rechecked by the owner: local and remote versions 001–020 match with no pending migrations.
+- The owner queried PostgreSQL function metadata for `public.create_content_question_bundle_v2`: the function exists, `SECURITY DEFINER` is true, authenticated EXECUTE is true and anon EXECUTE is false.
+- A fresh custom-format production database dump was created before migration 020 at `C:\\Users\\surface\\Desktop\\nursequest-pre-020-20261211-135405.dump` (551,857 bytes). `pg_restore --list` successfully read the archive. This confirms archive readability, not a complete managed-Supabase disaster-recovery restore.
+- The owner applied migration 020 using `npx.cmd supabase db push --remote`; the CLI reported successful application. No production question bundle, answer keys, clinical review decisions or publication were created by applying the migration.
+- PR #72 merged to main as `7bca8051b105165aef640d2556b7fed4ea9a835d`. It adds role-aware sticky section navigation to the staff workbench. GitHub Actions run #48792374843 passed both `database-migrations` and `verify`, including TypeScript, lint, content/PWA/case/image validators, production build and dependency audit.
+- Vercel production deployment for commit `7bca8051b105165aef640d2556b7fed4ea9a835d` was observed in BUILDING state at this checkpoint; READY status and production route behavior are not yet verified.
+- The screenshot review shows the workbench is still a long administrative workflow. Navigation is improved, but a true end-to-end authenticated importer smoke test has not yet been performed.
+- Canonical Level 1 package remains a draft and contains learner-visible content only; private answer keys are intentionally absent from the public repository. Existing live Level 1 content audit remains: one published lesson version, one MCQ item without a content version/private key, and nine additional questions not yet imported. Do not describe Level 1 as complete.
+- Outstanding hard gates: authenticated live importer smoke test using disposable synthetic draft content; live Auth/RLS cross-user isolation; complete import and independent clinical review of Foundations content; production deployment verification; desktop and real Android PWA tests; pilot.
+- Security follow-up: a database password was exposed in a prior chat/terminal paste. Rotate it in Supabase before any further credential-dependent database operation. Never share the replacement credential.
+- Budget remains $0 / ₦0. No paid services, upgrades or integrations were enabled.
+
+### Next single action
+Verify the production deployment for commit `7bca8051b105165aef640d2556b7fed4ea9a835d`, then run the authenticated staff-workbench smoke test with disposable draft content. Do not publish test content.
