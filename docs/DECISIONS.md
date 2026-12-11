@@ -232,3 +232,12 @@
 **Reason:** The workbench contains multiple lifecycle stages on one page. Section navigation improves discoverability and mobile usability with a small, low-risk change while preserving the existing reviewed security model.
 
 **Verification:** PR #72 passed database-migrations and verify CI jobs and was merged to main. Production deployment and authenticated live workflow remain separate verification gates.
+
+
+## 2026-12-11 — Foundations import mapping and reference reuse
+
+**Decision:** Map packages to the existing 12 production level records by the approved region/level slug pairs. Reuse the existing Level 1 quest rather than creating a duplicate. Resolve clinical references by exact HTTPS source URL and preserve legacy duplicate rows pending a separate dependency audit.
+
+**Reason:** The package's Level 1 slug differs from the production curriculum slug. Explicit mapping avoids duplicate levels and unsafe identifier mutation. Reference reuse avoids creating duplicate clinical reference records.
+
+**Verification plan:** CI applies the migration and tests repeated quest-map/reference-upsert calls, exactly 12 levels and quests, no duplicate quests per level, and preservation of the existing Level 1 quest.
