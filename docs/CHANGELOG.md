@@ -970,3 +970,9 @@
 - Desk-checked WHO 2024 and WHO 2019 medication safety source scope.
 - Distinguished facility medication-error incident reporting from NAFDAC pharmacovigilance reporting for suspected adverse drug reactions.
 - Clarified that content review's two-reviewer rule is separate from clinical independent calculation verification.
+
+
+## 2026-12-11 — Consolidated Foundations reference audit matrix
+
+- Added a 12-level matrix distinguishing completed source desk checks, preliminary mappings and outstanding source/reviewer gates.
+- Explicitly recorded dosage-calculation content as incomplete and all Foundations content as draft/unreviewed/unpublished.
