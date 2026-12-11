@@ -252,3 +252,8 @@
 - [x] Confirm cases are fictional and do not contain real patient identifiers, specific medication doses or treatment instructions.
 - [ ] Inspect FMoH 2024 Patient Safety PDF and verify exact identity/identifier policy for Case 05.
 - [ ] Qualified reviewers to verify each case, rationale, decision key and local escalation/policy language.
+
+
+## Patient identification source jurisdiction correction
+- [x] Excluded the similarly titled Ethiopian 2024 patient-safety guideline from Nigerian source authority.
+- [ ] Inspect the official Nigerian FMoH 2024 policy PDF directly before verifying national two-identifier wording.
