@@ -1,0 +1,53 @@
+# Private Foundations Answer-Key Workflow
+
+Private answer keys and scoring rules are deliberately excluded from `content/drafts/` and the public repository.
+
+## Generate an empty package-specific template
+
+From the repository root, run this for one level package:
+
+```powershell
+New-Item -ItemType Directory -Force content/private | Out-Null
+node scripts/generate-private-answer-key-template.mjs "content/drafts/foundations-realm/vital-signs-patient-assessment/level-01-purpose-of-patient-assessment.json" > "content/private/level-01-purpose-of-patient-assessment.json"
+```
+
+For a clinical case, pass its case package path instead. The generator creates one empty entry for each question or decision-point slug. It does not infer answers.
+
+## Complete the overlay
+
+The generated file has this structure:
+
+```json
+{
+  "schema_version": 1,
+  "package_slug": "package-slug",
+  "answer_keys": {
+    "exact-question-slug": {
+      "answer_key": {},
+      "scoring_rules": {}
+    }
+  }
+}
+```
+
+A qualified content author must complete every `answer_key` using the source package, its cited references and the selected evaluator's required answer schema. Scoring rules must be explicit where the evaluator requires them. Empty answer keys are rejected.
+
+## Import through the authenticated staff workbench
+
+- Open **Content workbench** using an account with the content-editor role.
+- Paste the unchanged public package JSON into the relevant package field.
+- Paste its matching private overlay JSON into the private overlay field.
+- Import one level package or one clinical-case package at a time.
+- Confirm the success message and inspect the draft inventory before proceeding to another package.
+
+The level-package importer creates its lesson and all scored questions in one database transaction. A failed question import rolls back the entire lesson/question bundle. Clinical case briefs and their decision-point questions are also created atomically by the case-bundle RPC. Clinical-reference registration and quest mapping are separate idempotent preparation steps and may remain if a later content transaction fails.
+
+## Security and review rules
+
+- `content/private/` is gitignored. Never force-add it, commit it, upload it to a public issue, or paste its contents into public project documentation.
+- Do not send private keys to learners or store them in learner-visible `content_json`.
+- The import process creates draft content only. It does not submit, approve or publish.
+- Medication-related packages must declare two independent qualified reviewers. Both reviewers must be real, distinct, qualified humans.
+- The answer key and scoring rules must be included in the protected reviewer packet so reviewers can check the scoring logic as well as the visible question.
+- An empty template is not evidence that an answer has been authored or clinically verified.
+- Do not fabricate missing answers from intuition or use an AI-generated key as clinical approval.
