@@ -1,3 +1,19 @@
+## Protected Foundations import pipeline — CI run #48871192223
+- [x] Clean locked dependency installation (`npm ci`) on `feat/foundations-private-content-import`.
+- [x] TypeScript and lint on the importer branch.
+- [x] Clinical draft, PWA, Foundations import-map, private-overlay generator, clinical-case and image-identification validators.
+- [x] Generate all 20 empty private answer-key overlay templates in the CI workspace; `content/private/` remains gitignored.
+- [x] Production build and high-severity dependency audit.
+- [x] Apply all repository migrations in order to disposable PostgreSQL 16 in CI.
+- [x] Atomic assessment bundle regression: one lesson and scored question persist as draft, private answer key is stored in the protected table, and a failed question causes the lesson write to roll back.
+- [x] Clinical-case bundle regression: case brief remains a non-scored item and decision point is a separate question with private key.
+- [ ] Obtain a passing Vercel deployment status for the exact PR head; currently blocked by the free-plan daily deployment limit.
+- [ ] Test the importer through the live authenticated staff workbench and actual Supabase REST/Auth identities.
+- [ ] Complete production draft import and exact content/reference/key reconciliation after deployment and owner approval.
+- [ ] Complete qualified independent clinical review and publication gates.
+
+> CI run #48871192223 verifies the code and disposable PostgreSQL migrations only. It does not verify production Supabase API behavior, Vercel deployment, clinical correctness, real reviewer qualifications or publication readiness.
+
 # Testing Checklist
 
 ## Phase 0 — Initialization
