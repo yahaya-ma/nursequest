@@ -1,3 +1,30 @@
+# Latest verified checkpoint — 2026-12-11 (protected import implementation submitted for CI)
+
+## Implementation added in PR #91
+- Added staff workbench controls for importing a complete Foundations level package plus a separate private answer-key/scoring overlay.
+- Added a SECURITY DEFINER, content-editor-only RPC wrapper that calls the existing lesson and per-question import RPCs in one transaction; any failed question import rolls back the lesson as well.
+- Added a clinical-case importer that stores the brief separately from scored decision-point questions and uses the existing role-checked case bundle RPC.
+- Added a local template generator for exact package slugs. Private overlay files under `content/private/` are gitignored; empty templates are deliberately rejected by the importer.
+- Medication-related level and case imports reject packages that do not declare at least two independent qualified reviewers.
+- Added database regression tests for atomic bundle import, private answer-key persistence, rollback and case authoring.
+
+## Verification status
+- PR #91 created against PR #90's feature branch; changes are committed in branch `feat/foundations-private-content-import`.
+- Vercel exact-head deployment is blocked by the free-plan daily deployment limit. No paid upgrade or bypass was used.
+- GitHub Actions run for the latest PR #91 head has not yet been returned by the repository workflow lookup. Do not mark TypeScript, lint, production build or database regression tests as passed until a completed CI run is read back.
+- No production migrations or content imports were performed by PR #91. No answer keys were authored or invented.
+- Existing PR #90 remains open and draft; PR #91 is also open and draft. Do not merge around required checks.
+
+## Content and clinical gates still outstanding
+- Private answer-key/scoring overlays for 95 standalone questions and eight case decision questions must be authored and clinically checked. The generator only creates empty templates; it does not supply answers.
+- The 12 lesson packages, 95 questions, eight case briefs and eight decision questions still require full package-to-database import and reconciliation.
+- Qualified independent clinical review remains required; medication content and the two medication cases require two distinct qualified reviewers.
+- No content is approved or learner-ready merely because it imports as draft.
+- Live Supabase REST/Auth tests using separate identities, complete learner E2E, Android PWA/offline tests, backup/restore evidence, clinical error-report verification and the 20–30-person pilot remain outstanding.
+
+**Budget:** $0 / ₦0. No paid service or plan upgrade approved.
+
+**Next action:** obtain and inspect the completed CI results for PR #91; fix every failure before merging it into PR #90's feature branch.
 # Latest verified checkpoint — 2026-12-11 (pre-clinical-review readiness)
 
 > This checkpoint supersedes earlier entries below where they conflict.
