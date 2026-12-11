@@ -741,3 +741,10 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Added the FDA's current pulse-oximeter device-safety page as a US device-safety evidence source (not Nigerian policy). It documents ongoing concerns about accuracy in darker skin pigmentation and identifies skin pigmentation, poor circulation, skin temperature and nail polish as accuracy factors; the FDA's January 2025 performance guidance is still a draft.
 - Added cautious teaching to the Respiratory/BP/Oxygenation lesson and a corresponding distractor/selection option in the pulse-oximeter artifact question. The content avoids universal saturation thresholds or treatment directions.
 - This is draft educational content only. A qualified clinical reviewer must verify wording, current evidence and applicability; the private answer key remains unauthored.
+
+
+## 2026-12-11 — Boss battle and current pulse-oximetry content status
+- Backend boss-battle mechanics exist in migration 017: incorrect answers award no question XP and boss-battle completion requires every required published question to be answered correctly. However, the current Foundations package manifest contains only 12 level packages and eight clinical-case packages; no separate Foundations boss-battle content package/quest has been authored or mapped. The MVP boss-battle content requirement is therefore still outstanding.
+- Latest completed exact-head CI run #48882205093 (run #433) passed both jobs on head `ac96ac79602104fa8f526b186ec33ac9bb37a86c`. This verifies the code at that head, not subsequent pulse-oximetry reference/content changes.
+- Subsequent code updates add WHO 2011 pulse-oximetry device-interference source metadata and a cautious FDA skin-pigmentation accuracy caveat plus a new option in the artifact question. These updates require a fresh exact-head CI pass and qualified clinical review.
+- The current exact PR head's Vercel status is still failure due to the free-plan build-rate limit; no exact-head deployment exists. Do not merge or promote while the deployment gate remains blocked.
