@@ -478,3 +478,13 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Existing question and clinical-case RPCs remain the authoring path for scored questions and case briefs/decision points. Question answer keys remain private and must be supplied separately.
 - Not yet verified: migration execution on a disposable database, TypeScript/lint/build CI, production migration, full Foundations package import, review-queue population, and reviewer UI/API test.
 - No production database writes or deployments were performed in this milestone.
+
+
+## 2026-12-11 — Foundations package mapping
+
+- Added an idempotent staff-only quest-map RPC for the exact 12 Foundations curriculum levels. It preserves the existing Level 1 quest, maps the package alias `purpose-of-patient-assessment` to the production level slug `vital-signs-patient-assessment`, and refuses ambiguous levels or non-draft hierarchy.
+- Added an idempotent clinical-reference upsert RPC keyed by exact HTTPS source URL. Existing records are reused; legacy duplicate rows are not deleted or overwritten.
+- Added staff-workbench controls for quest mapping and reference registration.
+- Added CI runtime tests for 12-level mapping, repeated-call idempotence, preservation of the legacy quest, and reference upsert idempotence.
+- No production migration or content writes performed by this change.
+- Scored questions and case decisions still require separately authored private answer keys; source packages intentionally do not contain those keys. Medication packages require two independent qualified reviewers.
