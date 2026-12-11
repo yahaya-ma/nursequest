@@ -831,3 +831,11 @@
 - Flagged NAFDAC GVP 2021's passed 20 January 2026 review date and newer official 2024 pharmacovigilance guidance for regulatory confirmation.
 - Flagged CHEW standing orders as cadre-specific and NICE CG50 as UK jurisdiction; neither should be silently treated as Nigerian RN practice policy.
 - Audit is preliminary only; no clinical claim was approved and no content was modified.
+
+
+## 2026-12-11 — Level 1 source-to-claim desk check
+
+- Checked the Level 1 Purpose of Patient Assessment package against NMCN, StatPearls, Open RN 2024 and NICE CG50 source text.
+- Confirmed the cited source material supports the package's general assessment/process, data classification, validation/reassessment, adult consent/confidentiality and six-observation/monitoring-plan statements.
+- Flagged NICE CG50 as a 2007 UK guideline requiring current-status and local Nigerian relevance confirmation before publication.
+- No clinical approval, private answer key or publication was created.
