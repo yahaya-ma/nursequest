@@ -1,0 +1,40 @@
+# Foundations Realm — Preliminary Clinical Reference Audit
+
+**Status:** Preliminary desk audit only; not clinical approval.  
+**Audit date:** 2026-12-11  
+**Scope:** Public reference metadata and source-jurisdiction suitability for the current 12 level packages and eight case packages.  
+**Release rule:** A qualified clinical reviewer must still verify every question, rationale, answer key, source passage and jurisdictional application before publication.
+
+## Source-by-source findings
+
+| Source | Current public package use | Desk-audit finding | Required reviewer action |
+|---|---|---|---|
+| Nursing and Midwifery Council of Nigeria — Code of Professional Conduct | Professional accountability and Nigerian nursing practice | The official NMCN page is currently accessible and describes professional accountability and evidence-based practice: https://nmcn.gov.ng/codec.html | Confirm the exact clauses support the linked claims and check for any newer Council edition or circular before approval. |
+| Federal Ministry of Health / Nigeria Centre for Disease Control — Nigerian Manual of Infection Prevention and Control | Nigerian IPC context | Official source identifies the manual as published September 2021: https://ncdc.gov.ng/themes/common/docs/protocols/296_1649340294.pdf | Check for newer national revisions, add the exact section/page for each claim, and reconcile with current facility IPC policy. |
+| WHO — Standard precautions aide-memoire (2022) | IPC principles | Current official WHO publication describes minimum IPC practices for all health workers, all patients and all settings: https://www.who.int/publications/i/item/WHO-UHL-IHS-IPC-2022.1 | Use as an international baseline alongside Nigerian guidance; cite exact sections. |
+| WHO — Five Moments for Hand Hygiene | Hand hygiene | WHO maintains an official Five Moments resource: https://www.who.int/publications/m/item/five-moments-for-hand-hygiene. The underlying comprehensive WHO hand-hygiene guideline dates to 2009: https://www.who.int/publications/i/item/9789241597906 | Preserve the healthcare Five Moments framework; check local facility implementation, hand-rub availability and current IPC guidance. Do not confuse it with WHO's separate 2025 community hand-hygiene guidance. |
+| CHPRBN / NPHCDA — National Standing Orders for CHEWs (2024) | Temperature/pulse package reference | The official CHPRBN site explicitly identifies these as standing orders for community health practitioners/CHEWs in primary healthcare: https://chprbn.gov.ng/standingorders/. This is a different regulated cadre from registered nurses. | Do not use CHEW standing orders as the authority for RN scope, independent RN clinical decisions or hospital protocols. Retain only where a claim is explicitly about community-health context and a reviewer confirms relevance. Prefer NMCN/FMoH/NCDC or applicable hospital guidance for RN practice. |
+| NAFDAC — Good Pharmacovigilance Practice Guidelines (2021) | Medication-safety package | The official PDF states an effective date of 21 January 2021 and review date of 20 January 2026: https://www.nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/PVG_GUIDELINES/NAFDAC-Guidelines-on-Good-Pharmacovigilance-2021.pdf. That review date has passed. NAFDAC's official portal still lists the 2021 guideline as published, but also lists newer 2024 guidance: https://nafdac.gov.ng/our-services/pharmacovigilance-post-market-surveillance/pharmacovigilance-post-market-surveillance-guidelines/ | Do not assume automatic withdrawal or continued validity. Confirm current regulatory status with NAFDAC before publication. For healthcare-professional adverse-reaction reporting, review the 2024 Nigerian Guidelines for Detecting and Reporting Adverse Reactions: https://www.nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/PVG_GUIDELINES/Nigerian-Guidelines-for-Detecting-and-Reporting-of-Adverse-Reactions-for-Pharmaceutical-Products-and-Medical-Devices.pdf. |
+| WHO — Medication Without Harm policy brief (2024) | Medication-safety strategy | Official WHO policy brief published 7 March 2024: https://www.who.int/publications/i/item/9789240062764. It is a strategic/policy resource, not a bedside medication-order protocol. | Use for systems-level medication-safety concepts; pair clinical workflow claims with current Nigerian policy and institutional medication procedures. |
+| WHO — Medication safety in high-risk situations (2019) | High-risk medication concepts | Official WHO technical document addresses medication, provider/patient and system contributors to high-risk situations: https://www.who.int/publications/i/item/medication-safety-in-high-risk-situations | Use as background for risk concepts, not as a drug-specific dosing or prescribing standard. |
+| Federal Ministry of Health and Social Welfare — National Patient Safety and Care Quality Policy & Implementation Strategy (2024) | Nigerian patient-safety context | The official ministry hospital-services policy page currently lists the 2024 policy: https://health.gov.ng/hospital-services-policy/ | Retrieve the actual policy document and cite exact sections for any patient-safety claims. |
+| OpenStax / Open RN / NCBI Bookshelf educational chapters | Vital signs, assessment and nursing fundamentals | These are educational resources hosted by universities/NCBI, not Nigerian regulatory or facility policy. | Use for general explanatory background only. Check edition/version, exact pages and consistency with Nigerian scope, current evidence and facility protocols. |
+| NICE CG50 — recognising/responding to deterioration | Adult acute-care assessment/escalation context | NICE is a UK guideline and jurisdiction is England: https://www.nice.org.uk/guidance/cg50/chapter/recommendations | Use only as supplementary evidence. Do not present UK escalation thresholds or pathways as Nigerian national policy. Verify every threshold and escalation statement against applicable Nigerian/facility protocols. |
+
+## Priority remediation before clinical review
+
+1. Resolve the NAFDAC 2021 pharmacovigilance review-date question and map current 2024 reporting guidance to relevant medication-safety content where applicable.
+2. Review every use of CHPRBN CHEW standing orders; confirm the content does not incorrectly transfer CHEW scope or protocols to registered nurses.
+3. For NICE CG50, label UK jurisdiction clearly and verify that no UK-only escalation rule is presented as Nigerian policy.
+4. Retrieve and cite exact sections/pages from the Nigerian Patient Safety and Care Quality Policy 2024 where it supports a claim.
+5. Check whether a newer Nigerian IPC manual or facility-specific standard supersedes any 2021 manual content.
+6. Attach precise page/section references to every clinically material question and rationale; a source URL alone is insufficient.
+7. Ensure medication-related content receives two distinct qualified clinical reviewers.
+
+## Explicit limitations
+
+- This desk audit checked public source metadata and official source landing pages; it did not clinically adjudicate the 95 standalone questions or eight case decisions.
+- It did not confirm that each package's individual claims are correctly supported by its assigned reference keys.
+- It did not establish the current regulatory status of the 2021 NAFDAC GVP guideline.
+- It does not authorize answer-key creation, clinical review submission, approval or publication.
+- All Foundations packages remain draft/unreviewed/unpublished.
