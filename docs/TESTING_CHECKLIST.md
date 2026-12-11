@@ -330,3 +330,9 @@
 - [x] FDA device-safety source checked; current page documents ongoing accuracy concerns and contributing factors.
 - [x] Lesson and artifact question include a cautious skin-pigmentation accuracy caveat.
 - [ ] Qualified reviewer to verify exact wording and applicability; FDA 2025 performance guidance is draft, not final.
+
+
+## Remaining MVP content gates
+- [ ] Create and map one Foundations boss-battle quest/package; backend mechanics exist, but no Foundations boss-battle content is present in the current 12 level/eight case package manifest.
+- [ ] Fresh CI for the latest WHO/FDA pulse-oximetry content/reference changes.
+- [ ] Qualified clinical review for all content, private keys and source mapping.
