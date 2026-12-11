@@ -5,7 +5,7 @@ import { signOut } from "@/app/auth/actions";
 import {
   createQuestAction,createItemAction,createReferenceAction,createVersionAction,
   submitForReviewAction,recordReviewAction,publishVersionAction,publishLevelAction,
-  grantRoleAction,revokeRoleAction,bulkImportQuestionsAction,bulkImportLessonsAction,ensureFoundationsQuestMapAction,bulkImportClinicalReferencesAction,importFoundationsLessonPackageAction,importFoundationsAssessmentPackageAction,importFoundationsClinicalCasePackageAction,
+  grantRoleAction,revokeRoleAction,resolveClinicalErrorReportAction,bulkImportQuestionsAction,bulkImportLessonsAction,ensureFoundationsQuestMapAction,bulkImportClinicalReferencesAction,importFoundationsLessonPackageAction,importFoundationsAssessmentPackageAction,importFoundationsClinicalCasePackageAction,
 } from "./actions";
 
 type LevelRow={id:string;slug:string;title:string;regions:{title:string}|{title:string}[]|null};
@@ -15,6 +15,7 @@ type VersionRow={id:string;version_number:number;status:string;created_by:string
 type ReferenceRow={id:string;title:string;issuing_organization:string;jurisdiction:string;source_url:string};
 type TopicRow={id:string;slug:string;title:string};
 type StaffRow={user_id:string;email:string;display_name:string;role:string;granted_at:string};
+type ClinicalErrorReportRow={id:string;reporter_id:string;content_version_id:string|null;category:string;description:string;status:string;resolution_notes:string|null;reviewed_by:string|null;reviewed_at:string|null;resolved_by:string|null;resolved_at:string|null;created_at:string};
 type ReviewPacket={
   content_json:Record<string,unknown>;
   rationale:string;
@@ -54,6 +55,7 @@ export default async function StaffContentPage({
     supabase.from("clinical_references").select("id,title,issuing_organization,jurisdiction,source_url").order("created_at",{ascending:false}).limit(100),
     supabase.from("learning_topics").select("id,slug,title").order("title"),
     roleMap.administrator?supabase.rpc("list_staff_roles"):Promise.resolve({data:[] as StaffRow[],error:null}),
+    supabase.from("clinical_error_reports").select("id,reporter_id,content_version_id,category,description,status,resolution_notes,reviewed_by,reviewed_at,resolved_by,resolved_at,created_at").order("created_at",{ascending:false}).limit(100),
   ]);
   const levels=(levelsResult.data??[]) as unknown as LevelRow[];
   const quests=(questsResult.data??[]) as unknown as QuestRow[];
@@ -62,6 +64,8 @@ export default async function StaffContentPage({
   const references=(referencesResult.data??[]) as unknown as ReferenceRow[];
   const topics=(topicsResult.data??[]) as unknown as TopicRow[];
   const staff=(staffResult.data??[]) as unknown as StaffRow[];
+  const reports=(reportsResult.data??[]) as unknown as ClinicalErrorReportRow[];
+  const reportsLoadError=reportsResult.error?.message??null;
   const staffLoadError=staffResult.error?.message??null;
   const {data:myReviewDecisions}=roleMap.clinical_reviewer
     ? await supabase.from("content_review_decisions").select("content_version_id").eq("reviewer_id",user.id)
@@ -275,6 +279,33 @@ export default async function StaffContentPage({
             </article>;
           })}
           {!reviewableVersions.length?<p className="muted">No versions are available for your independent review.</p>:null}
+        </div>
+      </section>:null}
+
+      {roleMap.clinical_reviewer||roleMap.administrator?<section className="progress-section" id="clinical-error-reports">
+        <div className="section-heading"><div><p className="eyebrow">PATIENT SAFETY</p><h2>Clinical error reports</h2></div></div>
+        <p className="muted">Review learner reports about unsafe, inaccurate or unclear content. A report resolution does not automatically change or publish the reported content; create and review a corrected version through the normal content workflow.</p>
+        <div className="staff-table">
+          {reportsLoadError?<p className="form-error" role="alert">Could not load clinical error reports: {reportsLoadError}</p>:null}
+          {reports.map((report)=><article className="staff-review-card" key={report.id}>
+            <div>
+              <span className="mission-status">{report.status.replaceAll("_"," ").toUpperCase()}</span>
+              <h3>{report.category.replaceAll("_"," ")}</h3>
+              <p>{report.description}</p>
+              <p className="muted">Submitted {new Date(report.created_at).toLocaleString()} · Reporter {report.reporter_id.slice(0,8)}…</p>
+              {report.content_version_id?<p>Content version: <code>{report.content_version_id}</code></p>:<p className="muted">No content version was attached.</p>}
+              {report.reviewed_at?<p className="muted">Last reviewed {new Date(report.reviewed_at).toLocaleString()} by {report.reviewed_by?.slice(0,8)}…</p>:null}
+              {report.resolution_notes?<p><strong>Review/resolution notes:</strong> {report.resolution_notes}</p>:null}
+              {report.resolved_at?<p className="muted">Closed {new Date(report.resolved_at).toLocaleString()} by {report.resolved_by?.slice(0,8)}…</p>:null}
+            </div>
+            {report.status==="submitted"||report.status==="under_review"?<form action={resolveClinicalErrorReportAction} className="staff-form">
+              <input type="hidden" name="reportId" value={report.id}/>
+              <label>Update status<select name="status" defaultValue={report.status==="submitted"?"under_review":"resolved"}><option value="under_review">Under review</option><option value="resolved">Resolved</option><option value="dismissed">Dismissed</option></select></label>
+              <label>Review/resolution notes<textarea name="resolutionNotes" rows={3} minLength={10} maxLength={4000} required placeholder="Document what was checked and the action taken. Do not include patient-identifying information."/></label>
+              <button className="primary-button" type="submit">Save report review</button>
+            </form>:null}
+          </article>)}
+          {!reportsLoadError&&!reports.length?<p className="muted">No clinical error reports have been submitted.</p>:null}
         </div>
       </section>:null}
 
