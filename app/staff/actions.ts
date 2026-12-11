@@ -167,3 +167,28 @@ export async function bulkImportQuestionsAction(formData:FormData) {
   const result=data as {created_count?:number};
   back("Imported "+(result?.created_count??"the")+" question records. Each question keeps its own clinical references; all remain drafts and require independent clinical review.","success");
 }
+
+export async function bulkImportLessonsAction(formData:FormData) {
+  let lessons:unknown;
+  try {
+    lessons=JSON.parse(field(formData,"lessonsJson"));
+    if(!Array.isArray(lessons)||lessons.length<1||lessons.length>30) {
+      throw new Error("Lesson bundle must be a JSON array containing 1–30 lessons.");
+    }
+  } catch(error) {
+    back(error instanceof Error?error.message:"Lesson bundle must be valid JSON.");
+  }
+  const supabase=await createClient();
+  const {data:{user},error:authError}=await supabase.auth.getUser();
+  if(authError||!user) back("Sign in to continue.");
+  const rpcClient=supabase as unknown as {
+    rpc:(rpcName:string,rpcArgs:Record<string,unknown>)=>Promise<{data:unknown;error:{message:string}|null}>
+  };
+  const {data,error}=await rpcClient.rpc("create_content_lesson_bundle",{
+    p_quest_id:field(formData,"questId"),
+    p_lessons:lessons,
+  });
+  if(error) back(error.message);
+  const result=data as {created_count?:number};
+  back("Imported "+(result?.created_count??"the")+" lesson records. All remain drafts and require independent clinical review.","success");
+}
