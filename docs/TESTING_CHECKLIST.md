@@ -163,3 +163,11 @@
 ## Explicit case destination mapping — pending CI
 - [ ] Verify every case package declares a production level that exists in the approved 12-level map and belongs to the same region.
 - [ ] Verify the clinical-case staff action resolves exactly one quest using both region and level; ambiguous or missing mappings must fail before case creation.
+
+
+## Full-package importer reconciliation — pending CI
+- [ ] Existing matching lesson is reused without a duplicate version or content item.
+- [ ] Existing matching question item without a version receives its first version and protected answer key.
+- [ ] Existing completed question is reused only when content, private answer key, scoring rules, evaluator and required references match.
+- [ ] Conflicting existing content aborts the entire bundle without partial lesson/question writes.
+- [ ] Repeating an identical package import creates no duplicate items or versions.
