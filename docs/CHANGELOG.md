@@ -876,13 +876,12 @@
 - Kept the official Nigerian FMoH 2024 Patient Safety policy as a pending source until its linked PDF can be directly inspected. No two-identifier claim is marked verified from that document.
 
 
-## 2026-12-11 — Complete clinical error report review loop
+## 2026-12-11 — Clinical error report workflow verified
 
-- Added migration 202612120005 with reviewer/admin-only report resolution, reviewed_by/reviewed_at audit fields, resolution metadata, self-review prevention and terminal closed-state protection.
-- Added a staff dashboard report inbox and server action. Reports can be moved to under review, resolved or dismissed with documented notes.
-- Report resolution is separate from content correction, clinical approval and publication.
-- Added a PostgreSQL regression test and CI integration. Verification is pending.
-- No production migration or report record was written.
+- GitHub Actions run #48881549720 (run #419) passed both jobs on code head `9f10cc7853b5a9e190593b60b33457c5ad860f82`.
+- Verified the new migration and PostgreSQL regression tests for reviewer authorization, report status transitions, self-review prevention, audit metadata, terminal closure and privilege boundaries.
+- TypeScript, lint, all validators, production build and dependency audit passed after fixing a missing report-query result destructuring entry found by the first TypeScript run.
+- No production migration or report resolution was performed.
 
 
 ## 2026-12-11 — Medication source mapping corrected
