@@ -1,3 +1,15 @@
+## 2026-12-11 — Production migration and security verification checkpoint
+
+- Re-read live Supabase migration history: migrations 022 (published clinical-reference policy correction) and 023 (role-checked clinical-case authoring RPC) are applied.
+- Read back the learner reference SELECT policy and confirmed it uses the clinical-reference primary key and gates visibility on publication of the linked content version, quest, level, region and world.
+- Read back selected function ACLs: the case-authoring RPC denies anon and permits authenticated execution; trigger functions `handle_new_user` and `rls_auto_enable` deny anon/authenticated execution.
+- A transaction-scoped non-editor authorization probe rejected the case-authoring RPC as expected and rolled back. An authorized-editor happy-path attempt did not provide sufficient returned assertion output and remains unverified.
+- Live content inventory remains 8 worlds (1 published), 4 regions (all published), 12 levels (none published), 1 quest (draft), 2 content items (1 with a published version), and 0 private answer keys. No content was imported or published.
+- Supabase advisor reports leaked-password protection disabled and 23 authenticated SECURITY DEFINER functions. No blanket permission changes were made.
+- PR #86 and #87 remain open; PR #87 remains draft. The exact PR-head Vercel statuses still fail due the free-plan deployment-rate limit. A READY deployment on an earlier branch commit is not a substitute for exact-head verification.
+- Remaining hard gates: real Auth-token API isolation tests, authorized-editor RPC happy-path verification, leaked-password protection, backup/restore evidence, qualified clinical review, approved content import/publication, Android/offline tests and pilot.
+- Budget remains $0 / ₦0.
+
 ## 2026-12-11 — Clinical-reference policy regression guard (PR #85)
 - Added a database CI assertion requiring the correct clinical-reference foreign-key comparison and full published hierarchy gating.
 - PR CI run #289 passed both verification and database-migrations jobs.
