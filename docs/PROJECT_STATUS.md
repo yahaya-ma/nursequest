@@ -705,3 +705,11 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Disposable PostgreSQL 16 applied the full migration sequence including 202612120005 and passed the clinical-error-report workflow regression test, alongside all existing database runtime tests.
 - The first UI CI attempt exposed a missing `reportsResult` destructuring entry; corrected in the next commit. The final run passed. Subsequent branch updates are documentation-only.
 - This verifies code against disposable CI PostgreSQL, not production. Migration 202612120005 has not been applied to the live Supabase project.
+
+
+## 2026-12-11 — Whole-catalogue overlay compatibility test and CI correction
+- Added an automated compatibility test that loads all 12 mapped level packages and eight clinical-case packages, checks their scored record structure, and confirms every format is recognized by the private-overlay validator without authoring or fabricating any answer keys.
+- Added the test to package scripts and the CI workflow.
+- CI run #48881649299 (run #423) exposed a real content validation failure after the NAFDAC source remapping: the removed 2021 reference key remained in each medication package's lesson-level `reference_keys`. Removed those stale lesson-level references in follow-up commits.
+- Run #423's database-migrations job passed; its verify job failed at the content-draft validator before reaching the new compatibility test. The stale keys are fixed in the current branch, but the exact latest head still needs a fresh CI run. Do not mark this checkpoint fully verified until it passes.
+- Earlier run #48881486011 (run #418) had a TypeScript failure because `reportsResult` was missing from the staff page's Promise.all destructuring at that tested commit. The current branch file includes `reportsResult` in the destructuring; that correction is present in later commits, but a fresh CI pass is still required.
