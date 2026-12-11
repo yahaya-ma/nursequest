@@ -635,3 +635,11 @@
 - Confirmed `is_published_learning_item(uuid)` is called by SELECT policies on `content_items` and `content_versions`; it must not be revoked or converted to invoker mode without a policy redesign and regression tests. Its exposed return value is a boolean publication check.
 - Confirmed selected learner RPCs explicitly require `auth.uid()`, and the review-packet/staff-role listing functions explicitly enforce staff roles. This is targeted source inspection, not complete API authorization verification of all 22 callable functions.
 - No production permissions or data were changed.
+
+
+## 2026-12-11 — PR #81 and PR #82 verified and merged
+- Merged PR #81 documentation checkpoint as `3d36f9fc2eba9ceaf33042e73b954806dfb8893d` after CI run #279 passed database-migrations and verify jobs, including TypeScript, lint, clinical draft validation, PWA/case/image contracts, production build and dependency audit; Vercel check passed.
+- Merged PR #82 as `582fec3f9d2f3256e19789ed9200ce1f7d8dc009`, removing a duplicate reference key from the Nigerian IPC hand-hygiene lesson without changing learner-facing content; CI run #280 and Vercel check passed.
+- Audited 12 non-case Foundations draft packages: 95 standalone questions across MCQ, multiple-select, true/false, matching and ordering; no calculation or image-identification items in that set. Eight case briefs and eight separate case decision questions remain draft.
+- Reconfirmed live Supabase migration history ends at 021; migration 022 remains unapplied pending explicit owner approval.
+- No production data, answer keys, clinical review decisions or publication states changed. No paid services or budget changes.
