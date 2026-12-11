@@ -931,3 +931,9 @@
 - Added WHO 2011 pulse oximetry training manual as a source for device function, probe fit/signal and artifact limitations, with an explicit restriction against using its anesthesia-specific treatment thresholds or protocols in general ward content.
 - Recorded source-to-claim desk check against Open RN and OpenStax.
 - No clinical approval or private answer key was created.
+
+
+## 2026-12-11 — Pulse oximetry skin-pigmentation caveat
+
+- Added a cautious skin-pigmentation accuracy caveat to the pulse-oximetry lesson and its artifact question, citing the FDA's current device-safety page as US device evidence rather than Nigerian policy.
+- FDA's 2025 performance guidance remains draft; reviewer must verify the wording and current evidence.
