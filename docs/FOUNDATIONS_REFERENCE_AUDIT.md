@@ -211,3 +211,7 @@ The medication-error question was clarified to distinguish the two routes: medic
 | Dosage Calculation Foundations | Safety concepts only; no numeric calculation items | Incomplete: requires specialist-authored calculation-format questions, jurisdiction-appropriate references, unit/tolerance rules and two independent reviewers |
 
 **Important:** This matrix records source desk-review progress only. It does not indicate clinical approval, answer-key completion, publication readiness or demonstrated clinical competence. All 12 level packages and eight case packages remain draft/unreviewed/unpublished.
+
+### Hand Hygiene and PPE — additional WHO 2022 source mapping
+
+The official WHO Standard Precautions aide-memoire (2022) was checked. It explicitly supports alcohol-based handrub as preferred when hands are not visibly soiled, soap-and-water handwashing when visibly soiled, and the complete procedure durations (20–30 seconds for handrub; 40–60 seconds for handwashing). It also reiterates that gloves do not replace hand hygiene and that gloves should be removed after patient care and not used for more than one patient. The corresponding questions now cite WHO 2022 in addition to the Nigerian manual. The NCDC/FMoH 2021 manual remains the Nigerian context source, but its three-year review cycle still needs confirmation.
