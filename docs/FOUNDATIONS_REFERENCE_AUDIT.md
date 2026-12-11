@@ -148,3 +148,9 @@ The Open RN 2021 respiratory-assessment chapter and OpenStax 2023 vital-signs se
 - The pulse-oximeter artifact question includes movement, cold/poor perfusion, nail products and probe position/fit; these are supported by OpenStax and the WHO device manual. A separate current FDA safety page also warns against relying on oximeter readings alone and lists factors affecting accuracy, including poor circulation, skin temperature, nail polish and skin pigmentation: https://www.fda.gov/medical-devices/products-and-medical-procedures/pulse-oximeters.
 
 This is a source-to-claim desk check only. It does not verify every option, private answer key, local threshold or escalation pathway and is not clinical approval.
+
+### Pulse oximetry and skin pigmentation — current FDA device-safety note
+
+The FDA's current Pulse Oximeters page was opened. It identifies ongoing concerns that devices may be less accurate in individuals with darker skin pigmentation and lists skin pigmentation, poor circulation, skin temperature and fingernail polish among factors that can affect accuracy. It also states that users should not rely only on a pulse oximeter. The FDA's January 2025 performance-testing document remains a draft guidance, not a final rule. Source: https://www.fda.gov/medical-devices/products-and-medical-procedures/pulse-oximeters.
+
+The Respiration/BP/Oxygenation lesson now includes a cautious statement that skin pigmentation may affect accuracy and that readings must be interpreted alongside symptoms, examination, trends and clinical condition. Its pulse-oximeter artifact multiple-select item now includes skin pigmentation as a possible accuracy factor. The FDA source is explicitly labelled as US device-safety evidence, not Nigerian policy. A qualified reviewer must verify the wording against current evidence, consider the patient's context and confirm it does not overstate the limitations of every device.
