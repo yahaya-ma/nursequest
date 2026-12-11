@@ -56,7 +56,9 @@ SELECT public.create_content_question_bundle_v2(
   'format-evaluators-v1'
 );
 
-DO $$
+RESET ROLE;
+
+DO $
 DECLARE
   v_quest_id uuid := (SELECT id FROM ci_bulk_import_ids WHERE kind='quest');
   count_items integer;
@@ -95,7 +97,9 @@ END;
 $$;
 
 -- Duplicate sort orders must reject the whole bundle before creating any rows.
-DO $$
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
+DO $
 DECLARE
   before_count integer;
   after_count integer;
