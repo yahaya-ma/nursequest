@@ -808,3 +808,11 @@
 - Added synthetic non-clinical regression tests for all supported formats and invalid overlay cases; wired the tests into GitHub Actions.
 - Added an authoring workflow command. Validation is structural only and is not clinical approval; the database retains authoritative server-side answer-key validation.
 - No real clinical answers, private overlays, production content or review decisions were created.
+
+
+## 2026-12-11 — Private overlay validator and live RLS checks verified
+
+- GitHub Actions run #48879393895 (run #388) passed both jobs, including the new synthetic private-overlay tests, full disposable PostgreSQL migration/runtime suite, TypeScript, lint, all validators, production build and dependency audit.
+- Read-only live Supabase spot-check confirmed RLS on all 31 public tables, no direct anon/authenticated SELECT access to private answer keys or staff-role grants, and zero anon-executable SECURITY DEFINER functions among those callable by authenticated users.
+- Real learner A/B and staff-role REST isolation tests remain outstanding. Leaked-password protection remains disabled and requires a separate Auth configuration decision.
+- No production migration, content import, private clinical answer, review decision or publication was performed.
