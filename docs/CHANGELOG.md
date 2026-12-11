@@ -824,3 +824,10 @@
 - The 95-question bank uses five formats: MCQ, multiple-select, true/false, matching and ordering. The current case decisions use MCQ.
 - Identified a substantive gap: the level named Dosage Calculation Foundations currently has five questions but none uses the calculation evaluator. The platform supports numeric calculation evaluation, but medication-calculation teaching/assessment is not yet complete.
 - Recorded a specialist content design, jurisdictional source, unit/tolerance and two-reviewer gate before adding medication calculation items. No clinical content was changed.
+
+
+## 2026-12-11 — Preliminary Foundations clinical reference desk audit
+- Added a scoped reference audit documenting source jurisdiction, apparent currency, suitability and reviewer actions for NMCN, NCDC/FMoH, WHO, CHPRBN, NAFDAC, OpenStax/Open RN and NICE.
+- Flagged NAFDAC GVP 2021's passed 20 January 2026 review date and newer official 2024 pharmacovigilance guidance for regulatory confirmation.
+- Flagged CHEW standing orders as cadre-specific and NICE CG50 as UK jurisdiction; neither should be silently treated as Nigerian RN practice policy.
+- Audit is preliminary only; no clinical claim was approved and no content was modified.
