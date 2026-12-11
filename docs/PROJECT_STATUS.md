@@ -2,9 +2,9 @@
 
 ## Verified repository state
 - PR #90 remains open/draft on `feat/foundations-package-mapping`; PR #91 remains open/draft on `feat/foundations-private-content-import`, stacked on PR #90.
-- GitHub Actions run #48879778506 (run #391) passed both `verify` and `database-migrations` on code/documentation head `c7d2349acd77c6f8e9363b3abb91c995546411ac`. The latest code change was already verified by run #48879393895 (run #388) on `5628ba123a7d81b5892d93be6707fd3b1622d821`; subsequent commits are documentation-only.
+- Latest GitHub Actions run #48881549720 (run #419) passed both `verify` and `database-migrations` on clinical error report code head `9f10cc7853b5a9e190593b60b33457c5ad860f82`. It includes the report-review migration and staff inbox, and verifies TypeScript, lint, validators, production build, dependency audit and the complete disposable PostgreSQL migration/runtime suite. Subsequent commits are documentation-only.
 - Run #388 verified the local private answer-key overlay validator and synthetic tests for all supported formats, missing/extra slugs, option IDs, multiple-select uniqueness, matching maps, ordering permutations, calculation units and tolerance limits. It also passed TypeScript, lint, all content/PWA/import-map/private-template/case/image validators, production build, dependency audit, disposable PostgreSQL migrations and database runtime regression tests.
-- Run #391 subsequently passed after the package coverage and preliminary reference-audit documentation updates.
+- Run #391 previously passed after the package coverage and preliminary reference-audit documentation updates.
 - PR #90's current code head also has a passing CI run (#48868933801, run #343).
 - Vercel has no deployment for the exact current PR #90 or PR #91 heads. The Vercel status remains blocked by the free-plan build-rate limit. Do not upgrade, bypass the limit, or merge around the missing exact-head deployment status.
 
