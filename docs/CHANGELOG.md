@@ -730,3 +730,9 @@
 
 
 - Added an end-to-end staff action for importing a single Foundations lesson package with automatic level/quest mapping and clinical-reference resolution. Scored questions remain gated on private answer keys.
+
+
+## 2026-12-11
+
+- PR #89 merged: secure bulk lesson import RPC and staff workbench action, with all CI jobs and Vercel deployment passing.
+- PR #90: added idempotent Foundations quest mapping, source-URL clinical reference reuse, canonical package import manifest/validator, and a staff action for end-to-end single lesson package import. GitHub CI run 48868669352 passed; Vercel deployment remains blocked by free-plan build-rate limit.
