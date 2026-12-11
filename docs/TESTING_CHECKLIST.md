@@ -379,3 +379,9 @@
 ## Aseptic practice source metadata
 - [x] Correct WHO injection toolkit reference to the official publication page.
 - [ ] Qualified reviewer to verify each aseptic/sharps/waste question against exact WHO/NCDC sections and local waste policy.
+
+
+## CI run #471 — passed
+- [x] Exact-head run #48884090482 passed `verify` and `database-migrations` on `1402fda76f7614b824cb9ec343a1d9991ee3863f`.
+- [x] WHO injection toolkit URL correction included.
+- [x] WHO hand hygiene, NHA, NAFDAC, FMoH 2026, private-overlay and full catalogue compatibility checks passed.
