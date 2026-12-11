@@ -1,35 +1,36 @@
-# Latest verified checkpoint — 2026-12-11 (PR #91 CI verified)
+# Latest project checkpoint — 2026-12-11 (follow-up implementation pending CI)
 
-## Latest automated verification — GitHub Actions run #48871192223
-- Both jobs passed on head `97a330caa2f5d56da12eda3fbdb002b2c5ff1d73`: `database-migrations` and `verify`.
-- Clean locked dependency installation, TypeScript, lint, all clinical/PWA/import-map validators, generation of all 20 private overlay templates, production build and `npm audit --audit-level=high` passed.
-- Disposable PostgreSQL 16 CI applied every migration in order and passed the database runtime suite, including the atomic Foundations assessment bundle test, private answer-key persistence, rollback assertion and clinical-case authoring regression.
-- This is CI verification, not a live production Supabase REST/Auth test or a production Vercel deployment.
+## Verified repository state
+- PR #90 remains open/draft on `feat/foundations-package-mapping`; PR #91 remains open/draft on `feat/foundations-private-content-import`, stacked on PR #90.
+- The last fully passing PR #91 CI run was #48871428045 on code head `8d18212705d7a421befd463f63b7689bfb775615`. Both `database-migrations` and `verify` jobs passed, including disposable PostgreSQL migration tests, TypeScript, lint, content/PWA/import-map/private-template/case/image validators, production build and high-severity dependency audit.
+- Subsequent changes add explicit case destination levels and idempotent Level 1 existing-item reuse. These latest changes are committed on PR #91 head `5b5a7c8e01ac91745b8eef1f50de020e6a6fb896`; no CI run has yet been returned for that exact head. Do not mark those follow-up changes verified.
+- Vercel has no deployment for the exact current PR #90 or PR #91 heads. The earlier READY preview belongs to an older PR #91 commit and is not evidence for the current head. Free-plan deployment-rate limit remains a release blocker. Do not upgrade, bypass the limit, or merge around a failing/missing required status.
 
-## Current branch and release gates
-- PR #91 adds the private assessment overlay importer, atomic lesson/question bundle RPC, clinical-case package importer, local-only template generator, CI tests and two-reviewer metadata gates.
-- PR #91 remains open/draft against PR #90's feature branch. Vercel status is still failing because the free-plan daily deployment limit has been reached. Do not merge while a required deployment check is failing.
-- PR #90 remains open/draft. No production migration or content import was performed by these PRs.
-- The new migration for the assessment bundle importer and the case authoring migration have passed clean CI migration application. They have not been applied to production by this continuation.
+## Production Supabase — latest read-only verification
+- The NurseQuest project is ACTIVE_HEALTHY. Remote migration history contains versions 001–023, including production migrations 022 (published clinical-reference policy fix) and 023 (role-checked clinical-case authoring RPC).
+- The repository's pending Foundations import migrations 202612120002 (quest map/reference upsert) and 202612120003 (assessment bundle importer) are not applied. Migration 202612120004 redefines the case authoring RPC already installed by production migration 023; reconcile the migration plan before applying the branch.
+- Read-only inventory: 8 worlds (1 published), 4 regions, 12 levels (0 published), 1 quest, 2 content items, 2 content versions, 0 private answer keys and 2 review-decision rows.
+- The existing Level 1 lesson `why-nurses-assess-patients` has a published version whose learner-visible content exactly matches the public package; its references include the package sources plus one additional NICE source. The existing required MCQ `assessment-purpose-mcq` is an unversioned item at sort order 2. The new importer now explicitly reuses these exact existing items rather than creating duplicates; this follow-up is pending CI.
+- No new production migration, content import, answer-key write, review submission, approval or publication was performed in this continuation.
 
-## Clinical content status — unchanged
-- Repository inventory: 12 lesson packages, 95 standalone questions, eight non-scored case briefs and eight separately scored case decision questions.
-- Public packages still contain no private answer keys or scoring rules. The generator creates 20 empty private templates only; no answer was authored or inferred.
-- The staff importers are implemented and CI-verified, but no complete Foundations package has yet been imported into production.
-- All Foundations content remains draft/unreviewed/unpublished. Qualified independent clinical review and publisher release remain mandatory. Medication-region content and medication-related cases require two independent qualified reviewers through the existing database governance rule.
-- No clinical competence is inferred from question scores or import status.
+## Foundations content and clinical status
+- Repository inventory: 12 level lesson packages, 95 standalone scored questions, eight non-scored clinical-case briefs and eight separately scored case decision questions.
+- All public packages were manually checked against the import map: 12/12 level package metadata matched, 95 standalone questions were present, and public packages contained no private answer-key/scoring-rule fields.
+- All eight case packages now declare an explicit production level in the correct region; all eight mappings and reviewer minimums were manually checked. The updated automated validator still needs a passing exact-head CI run.
+- Private answer-key overlays remain empty templates only. No answer keys or scoring rules have been invented. The 95 questions and eight case decisions cannot be imported as scored assessments until their private overlays are authored and checked by qualified humans.
+- All Foundations content remains draft/unreviewed/unpublished. Medication Safety Fundamentals and medication-related cases require two distinct qualified reviewers. Game scores are not proof of procedural competence.
 
-## Remaining work
-- Obtain a Vercel deployment check without upgrading or bypassing the free-plan restriction; retry only when the quota window permits.
-- Complete the protected answer-key overlays for all 95 standalone questions and eight case decisions using qualified human authorship and review. The answer keys must not be fabricated or generated from rationales alone.
-- Use the staff workbench to import the 12 level packages and eight case packages, then reconcile exact item/version/reference/private-key counts.
-- Submit draft versions for independent review, resolve feedback, and publish only after the full hierarchy and all database gates are satisfied.
+## Remaining release gates
+- Obtain a passing GitHub CI run for the exact current PR #91 head.
+- Obtain a Vercel deployment status for the exact PR heads without paid upgrade or quota bypass.
+- Complete private answer-key/scoring overlays through qualified human authorship; import and reconcile all 12 level packages and eight case packages only after required approvals.
+- Complete independent clinical review, including two distinct qualified reviewers for medication content, then publisher review.
 - Complete real separate-identity Supabase REST/Auth tests, learner end-to-end testing, Android PWA/offline testing, backup/restore evidence, clinical error-report verification and the 20–30-person pilot.
+- Supabase security advisor currently reports leaked-password protection disabled and 23 authenticated-callable SECURITY DEFINER functions. These require targeted review; do not blanket-revoke functions that are intentional and authorization-checked.
 
-**Budget:** $0 / ₦0. No paid services or upgrades were approved.
+**Budget:** $0 / ₦0. No paid services or upgrades approved.
 
-**Next action:** prepare the private answer-key overlays through the documented protected workflow; keep all content unpublished until qualified review is complete.
-
+**Next action:** obtain exact-head CI verification for PR #91, fix any failures, then continue gated release work.
 ---
 
 # Latest verified checkpoint — 2026-12-11 (protected import implementation submitted for CI)
