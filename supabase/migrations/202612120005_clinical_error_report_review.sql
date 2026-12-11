@@ -17,6 +17,7 @@ as $$
 declare
   actor_id uuid := (select auth.uid());
   current_status text;
+  report_author_id uuid;
   clean_notes text := btrim(coalesce(p_resolution_notes,''));
 begin
   if actor_id is null
@@ -31,13 +32,17 @@ begin
     raise exception 'Provide a valid report, status and 10–4,000 character review note';
   end if;
 
-  select r.status into current_status
+  select r.status,r.reporter_id into current_status,report_author_id
   from public.clinical_error_reports r
   where r.id=p_report_id
   for update;
 
   if not found then
     raise exception 'Clinical error report not found';
+  end if;
+
+  if report_author_id=actor_id then
+    raise exception 'A reporter cannot review their own clinical error report';
   end if;
 
   if current_status in ('resolved','dismissed') then
