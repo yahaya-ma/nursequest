@@ -398,3 +398,18 @@ Obtain a Vercel preview for the exact PR #87 head `93c9a20c470e589b50c1f3a5b5837
 
 ### Next single action
 After the Vercel rate-limit window resets, request/verify previews for the exact PR #86 and #87 heads, then merge only after their required checks and review gates pass.
+
+
+## 2026-12-11 — Clinical-case authoring regression hardening (PR #87)
+
+- Reviewed the latest PR #87 database migration failure. CI exposed duplicated SQL appended after the migration's closing `COMMIT`; removed the trailing duplicate and retained the in-function decision-slug collision guard.
+- Added a regression case proving a decision point cannot reuse its parent clinical case slug and that rejected bundles create no partial content rows.
+- Latest PR #87 head: `55fc7a61906cd06fd382771fd989b44b26a09e81`.
+- GitHub Actions run #48817691053 passed both `database-migrations` and `verify` on that exact head. The verify job included TypeScript, lint, draft-content validation, PWA shell validation, clinical-case and image-identification contract checks, production build and dependency audit. Database tests ran against disposable PostgreSQL, not production Supabase.
+- PR #87 remains open/draft and PR #86 remains open. Current-head Vercel previews are unavailable; Vercel commit statuses continue to report the free-plan deployment rate limit. No paid upgrade or quota bypass was used.
+- No production migrations, Auth settings, learner content, private answer keys, clinical review decisions or publication states were changed.
+- Foundations content remains draft: 12 level packages, 95 standalone questions and 8 case briefs; calculations and image-identification items are still absent from the authored question bank. Medication calculation content must not be improvised: its package explicitly requires two qualified reviewers and approved numeric source material.
+- Budget remains $0 / ₦0.
+
+### Next single action
+When Vercel's free deployment window permits, verify exact-head previews for PR #86 and #87. In parallel, continue safe implementation work; do not merge around failed required checks or apply production migrations 022/023 without explicit owner approval.
