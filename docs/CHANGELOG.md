@@ -672,3 +672,12 @@
 ## 2026-12-11 — Production HTTP smoke check
 - Homepage, login, signup and PWA manifest returned HTTP 200 through the current production alias. This is an HTTP route smoke check only, not authenticated browser/device or end-to-end verification.
 - Main documentation CI runs #48815783262 and #48815791006 passed. PR #86 and #87 GitHub CI passed, but both Vercel statuses remain rate-limited; neither PR was merged and no production migrations/content were changed.
+
+
+## 2026-12-11 — Clinical-case authoring regression hardening
+
+- Corrected a duplicated trailing SQL fragment in migration 023 after the disposable PostgreSQL CI job exposed it.
+- Added a regression assertion for parent-case/decision-point slug collisions and transaction atomicity.
+- Latest PR #87 head `55fc7a61906cd06fd382771fd989b44b26a09e81` passed GitHub Actions run #48817691053: database-migrations and verify jobs both successful.
+- No production database, clinical content publication, answer keys, Auth settings or review decisions were changed.
+- Preview deployment remains blocked by the Vercel free-plan deployment rate limit; no paid upgrade was made.
