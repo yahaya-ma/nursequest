@@ -107,11 +107,12 @@ function validatePackage(data,file) {
         const image=content.image;
         try {
           const url=new URL(image?.url);
-          if(url.protocol!=="https:") errors.push(file+": "+question.slug+" image URL must use HTTPS");
+          if(url.protocol!=="https:"||url.username||url.password) errors.push(file+": "+question.slug+" image URL must use HTTPS without embedded credentials");
         } catch { errors.push(file+": "+question.slug+" requires a valid HTTPS image URL"); }
         requireText(image?.alt_text,"image alternative text",file,8);
         requireText(image?.source,"image source",file,3);
         requireText(image?.license,"image licence",file,2);
+        requireText(image?.attribution,"image creator/attribution",file,5);
         break;
       }
       case "multiple_select": {
