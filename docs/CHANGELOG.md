@@ -937,3 +937,9 @@
 
 - Added a cautious skin-pigmentation accuracy caveat to the pulse-oximetry lesson and its artifact question, citing the FDA's current device-safety page as US device evidence rather than Nigerian policy.
 - FDA's 2025 performance guidance remains draft; reviewer must verify the wording and current evidence.
+
+
+## 2026-12-11 — Boss battle gap recorded; pulse-oximetry caveat expanded
+
+- Confirmed backend boss-battle mechanics in migration 017, but no separate Foundations boss-battle package or mapped quest exists yet.
+- Added WHO 2011 pulse-oximetry device-interference reference and FDA skin-pigmentation accuracy caveat to draft learning content; fresh CI and clinical review remain outstanding.
