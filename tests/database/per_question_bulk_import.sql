@@ -10,7 +10,7 @@ SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002'
 INSERT INTO ci_bulk_import_ids VALUES(
   'quest',
   public.create_content_quest(
-    (SELECT id FROM public.levels WHERE slug='vital-signs-patient-assessment'),
+    (SELECT id FROM public.levels WHERE publication_status='draft' ORDER BY slug LIMIT 1),
     'ci-per-question-reference-quest','Per-question reference import fixture',
     'CI-only draft quest for testing reference-specific bulk import.',
     'practice',90,
