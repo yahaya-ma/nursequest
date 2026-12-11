@@ -5,7 +5,7 @@ import { signOut } from "@/app/auth/actions";
 import {
   createQuestAction,createItemAction,createReferenceAction,createVersionAction,
   submitForReviewAction,recordReviewAction,publishVersionAction,publishLevelAction,
-  grantRoleAction,revokeRoleAction,bulkImportQuestionsAction,bulkImportLessonsAction,ensureFoundationsQuestMapAction,bulkImportClinicalReferencesAction,
+  grantRoleAction,revokeRoleAction,bulkImportQuestionsAction,bulkImportLessonsAction,ensureFoundationsQuestMapAction,bulkImportClinicalReferencesAction,importFoundationsLessonPackageAction,
 } from "./actions";
 
 type LevelRow={id:string;slug:string;title:string;regions:{title:string}|{title:string}[]|null};
@@ -140,6 +140,14 @@ export default async function StaffContentPage({
                 <summary>Available learning topics and IDs</summary>
                 {topics.map((topic)=><p key={topic.id}><strong>{topic.title}</strong><code>{topic.id}</code></p>)}
               </details>
+            </article>
+            <article className="staff-card staff-card-wide">
+              <h3>Import one Foundations lesson package</h3>
+              <p className="muted">Paste the complete JSON for one level package from the repository. The importer maps its package slug to the existing production level, creates/reuses its draft quest, resolves reference keys by source URL, and imports the lesson. Scored questions are deliberately held back until their private answer keys are supplied.</p>
+              <form action={importFoundationsLessonPackageAction} className="staff-form">
+                <label>Foundations level package JSON<textarea name="packageJson" rows={12} required placeholder="Paste one complete content/drafts/foundations-realm level package JSON file."/></label>
+                <button className="primary-button" type="submit">Map and import lesson package</button>
+              </form>
             </article>
             <article className="staff-card">
               <h3>Create content item</h3>
