@@ -68,3 +68,21 @@ The Nigerian Manual of Infection Prevention and Control (Federal Ministry of Hea
 **Currency caution:** The same 2021 manual states that IPC policies should be reviewed every three years or when new scientific evidence or national/local developments indicate (printed page 3). Its review cycle therefore fell due around September 2024. NCDC's current public guidelines listing still includes the 2021 manual, and this desk search did not identify a replacement general manual. This is not proof that the manual has been withdrawn; obtain confirmation from NCDC/FMoH or the relevant IPC authority before publication.
 
 The package prompts and cited sections are directionally aligned at a desk-review level. This is not a clinical sign-off, does not validate every distractor or answer key, and does not replace a qualified reviewer checking the complete source pages and local facility practice.
+
+### Vital Signs and Patient Assessment — Levels 2–3
+
+- OpenStax *Fundamentals of Nursing*, Section 7.2 (2024) directly covers temperature measurement routes and documentation, method selection factors, pulse assessment and characteristics, correct BP cuff sizing/positioning/manual Korotkoff measurement, and pulse-oximetry limitations/artifacts: https://openstax.org/books/fundamentals-nursing/pages/7-2-how-to-perform-vital-signs.
+- Open RN *Nursing Skills*, 2nd edition (2023), Chapter 1 supports pulse rate versus auscultated heart rate, pulse characteristics and a full 60-second count when rhythm is irregular: https://www.ncbi.nlm.nih.gov/books/NBK596717/.
+- Open RN *Nursing Skills*, Chapter 10 (2021), supports respiratory rate, depth, rhythm, work of breathing, accessory muscle use and respiratory-history elements: https://www.ncbi.nlm.nih.gov/books/NBK593192/.
+- The reviewed Level 2/3 question prompts are framed around measurement technique, documentation, assessment cues and device limitations. They do not ask learners to apply normal SpO2 thresholds. This is important because the cited Open RN respiratory chapter lists 94–98% while OpenStax lists 95–100% for healthy individuals; threshold teaching should not be added without an agreed, current jurisdictional source and patient-specific caveats.
+- OpenStax/Open RN are US educational resources. Their general measurement principles may be useful, but local device instructions, Nigerian facility policy, age/clinical context and qualified review govern practice.
+
+### Medication Safety — Levels 10–12
+
+- WHO's 2024 *Medication Without Harm* policy brief supports system-level medication-safety concepts and the domains of high-risk situations, polypharmacy and transitions of care: https://www.who.int/publications/i/item/9789240062764.
+- WHO's 2019 *Medication safety in high-risk situations* report supports the interaction of medication, provider/patient and system/work-environment factors: https://www.who.int/publications/i/item/medication-safety-in-high-risk-situations.
+- NMCN's Code page supports professional accountability and the duty to protect patients; the exact medication-order and administration claims still need a current Nigerian/facility medication policy.
+- NAFDAC's 2021 Good Pharmacovigilance Practice guideline is a regulatory pharmacovigilance resource, but its stated review date (20 January 2026) has passed. It should not be treated as the primary bedside authority for medication-order checks or nurse administration procedures.
+- NAFDAC's official 2024 *Guidelines for Detecting and Reporting Adverse Reactions for Pharmaceutical Products and Medical Devices* explicitly encourage healthcare professionals to report suspected adverse reactions: https://www.nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/PVG_GUIDELINES/Nigerian-Guidelines-for-Detecting-and-Reporting-of-Adverse-Reactions-for-Pharmaceutical-Products-and-Medical-Devices.pdf. Consider adding this as a more directly relevant pharmacovigilance reference after checking the exact claims and mapping.
+- The medication-order questions repeatedly defer to authorised prescribers, approved identifiers, allergy records, current facility high-alert policies and institutional procedures. Those local documents must be supplied and checked before clinical approval; general WHO policy briefs do not replace them.
+
