@@ -1,3 +1,41 @@
+## Verified milestone — atomic boss importer and dosage calculation draft (2026-12-11)
+
+<badge>CI run 492 passed</badge>
+
+### Implemented
+- Added `public.create_foundations_boss_battle_bundle(uuid,jsonb,jsonb,jsonb)` in migration `202612120004_foundations_boss_battle_import.sql`. The RPC enforces content-editor authorization, locks the approved draft curriculum level, creates a distinct boss quest, and imports the briefing/questions/keys/references through the existing assessment bundle function in the same PostgreSQL transaction.
+- Import is idempotent for identical content and rejects conflicting quest definitions without changing the regular quest.
+- Added `tests/database/foundations_boss_battle_import.sql` covering mapped-level restrictions, regular-quest preservation, private key storage, idempotent re-import, rollback after invalid keys, and non-editor/anon access restrictions.
+- Added authenticated CLI orchestration that signs in as a content editor using the anon key, maps references, validates private overlays and calls the atomic RPC. It never uses a service-role key, submits for review or publishes.
+- Added a separate boss-battle entry to the Foundations import map, generated private-overlay support, and compatibility coverage for all 21 mapped packages.
+- Expanded Dosage Calculation Foundations to 15 questions, including 10 simulation-only calculation exercises, worked examples, explicit units, dimensional analysis, conversion, quantity/concentration and flow-rate arithmetic, rounding governance, stop rules and independent verification.
+- Added dosage-specific content validation and regression tests. Medication calculation content requires two distinct qualified reviewers.
+
+### Verification — GitHub Actions CI run 492
+- TypeScript: passed.
+- ESLint: passed.
+- Whole clinical draft validation: passed.
+- Boss-battle package validator and regression tests: passed.
+- Dosage calculation validator and regression tests: passed.
+- PWA shell and Foundations import-map validation: passed.
+- Private overlay generation and all 21 package compatibility checks: passed.
+- Clinical-case and image-identification contract checks: passed.
+- Production build: passed.
+- `npm audit --audit-level=high`: passed.
+- Disposable PostgreSQL migration application and full database regression suite: passed, including the new boss import transaction tests.
+
+### Explicitly not done
+- Migration `202612120004` has not been applied to the live NurseQuest Supabase project. Production deployment still requires owner approval and a verified recoverable backup.
+- No live content import was run.
+- No private answer keys were invented or committed. The local private overlays are templates until qualified reviewers author and independently verify them.
+- Boss and dosage content remain draft, not submitted and unpublished. No clinical approval or publication was recorded.
+- Vercel reports a free build-rate limit; no paid upgrade was purchased or approved.
+
+**Budget:** $0 / ₦0.
+
+**Next single action:** arrange qualified clinical review and private answer-key authoring—one independent reviewer for the boss battle and two distinct medication-calculation reviewers for the dosage package—before review submission or publication.
+---
+
 ## Implementation checkpoint — atomic boss import and specialist dosage draft (2026-12-11)
 
 ### Implemented in the working branch; exact-head CI still pending
