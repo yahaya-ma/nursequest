@@ -155,27 +155,15 @@ export async function bulkImportQuestionsAction(formData:FormData) {
   const supabase=await createClient();
   const {data:{user},error:authError}=await supabase.auth.getUser();
   if(authError||!user) back("Sign in to continue.");
-  const requiredTitles=[
-    "NMCN Code of Professional Conduct",
-    "The Nursing Process",
-    "Acutely ill adults in hospital: recognising and responding to deterioration",
-  ];
-  const {data:referenceRows,error:referenceError}=await supabase
-    .from("clinical_references").select("id,title,created_at")
-    .in("title",requiredTitles).order("created_at",{ascending:true});
-  if(referenceError) back("Could not load registered clinical references: "+referenceError.message);
-  const referenceIds=requiredTitles.map((title)=>
-    referenceRows?.find((reference)=>reference.title===title)?.id
-  );
-  if(referenceIds.some((id)=>!id)) back("Register the three required clinical references before importing this question bundle.");
   const rpcClient=supabase as unknown as {
     rpc:(rpcName:string,rpcArgs:Record<string,unknown>)=>Promise<{data:unknown;error:{message:string}|null}>
   };
-  const {data,error}=await rpcClient.rpc("create_content_question_bundle",{
-    p_quest_id:field(formData,"questId"),p_questions:questions,p_reference_ids:referenceIds,
+  const {data,error}=await rpcClient.rpc("create_content_question_bundle_v2",{
+    p_quest_id:field(formData,"questId"),
+    p_questions:questions,
     p_evaluator_version:"format-evaluators-v1",
   });
   if(error) back(error.message);
   const result=data as {created_count?:number};
-  back("Imported "+(result?.created_count??"the")+" question records. All remain drafts and require independent clinical review.","success");
+  back("Imported "+(result?.created_count??"the")+" question records. Each question keeps its own clinical references; all remain drafts and require independent clinical review.","success");
 }
