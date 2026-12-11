@@ -1,3 +1,12 @@
+## 2026-12-11 — Clinical-reference policy regression guard (PR #85)
+- Added a database CI assertion requiring the correct clinical-reference foreign-key comparison and full published hierarchy gating.
+- PR CI run #289 passed both verification and database-migrations jobs.
+- PR #85 squash-merged as `f5eb223c7c4ce3ea85fd6a22ccccb118ea2b2e37`; post-merge CI run #290 passed, including production build, dependency audit and database migration tests.
+- Vercel production deployment reached READY and carries the stable production aliases.
+- No production migration or clinical publication occurred. Migration 022 remains unapplied pending explicit owner approval; the live policy defect remains open.
+- Read-only Supabase check confirms migration history 001–021, leaked-password protection disabled, and 22 authenticated SECURITY DEFINER function advisories requiring targeted review.
+- Budget remains $0 / ₦0.
+
 ## 2026-12-11 — Image-attribution validation hardening (PR #84)
 - Required image-identification drafts to include explicit creator/attribution metadata, matching the existing question content contract.
 - Rejected HTTPS image URLs containing embedded username/password credentials.
