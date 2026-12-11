@@ -355,3 +355,10 @@
 - [x] National Health Act 2014 checked: sections 25–29 mapped to record creation, confidentiality, access, protection and falsification/unauthorised alteration.
 - [x] Documentation lesson correction wording narrowed to Act-supported record-integrity concepts.
 - [ ] Reviewer to verify exact local SOP for timing, late-entry format, approved abbreviations and correction method.
+
+
+## Medication safety source/wording review
+- [x] WHO Medication Without Harm 2024 and WHO high-risk situations 2019 checked for scope.
+- [x] Medication-error incident reporting distinguished from suspected ADR pharmacovigilance reporting.
+- [x] Content-review two-reviewer requirement separated from bedside calculation verification.
+- [ ] Two distinct qualified reviewers to validate all medication content and private answer keys.
