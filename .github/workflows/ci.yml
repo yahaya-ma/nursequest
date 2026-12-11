@@ -178,3 +178,4 @@ jobs:
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/clinical_content_governance.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/per_question_bulk_import.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/staff_role_management.sql
+          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_package_mapping.sql
