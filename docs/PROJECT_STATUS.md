@@ -671,3 +671,9 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Sources support patient identity matching to the request form, patient explanation/consent, label/request-form accuracy, safe sharps disposal, hand hygiene and leak-proof transport. WHO explicitly says tube colours/additives may vary and local laboratories should confirm order-of-draw recommendations.
 - FMoH's official page lists the 2024 National Patient Safety and Care Quality Policy, but the linked PDF was not fully inspected. Exact support for the package's two-identifier requirement and documentation claims remains unverified; reviewers must retrieve the PDF and cite exact pages or rely on current facility policy.
 - No package content or private keys were changed.
+
+
+## 2026-12-11 — Eight clinical-case source desk check
+- Checked all eight fictional case briefs and their single scored decision prompts against their assigned source: Open RN respiratory assessment, OpenStax vital signs, Nigerian IPC Manual, FMoH Patient Safety policy listing, WHO phlebotomy, WHO Medication Without Harm 2024 and WHO high-risk medication safety 2019.
+- Cases 01–04 and 06–08 are directionally supported by their cited sources and avoid numeric emergency thresholds, drug doses or treatment instructions. Case 05's FMoH 2024 policy is listed on the official ministry page, but its linked PDF still needs direct inspection for exact patient-identifier requirements.
+- All case briefs are fictional and contain no real patient identifiers. This desk review does not constitute clinical approval or answer-key verification.
