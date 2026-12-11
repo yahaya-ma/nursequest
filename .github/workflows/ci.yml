@@ -132,6 +132,24 @@ jobs:
             IF has_table_privilege('authenticated', 'public.user_roles', 'SELECT') THEN
               RAISE EXCEPTION 'Authenticated role must not read role grants directly';
             END IF;
+            -- Migration 022 must bind the clinical reference FK to the reference row,
+            -- and gate learner reads on the complete published content hierarchy.
+            IF NOT EXISTS (
+              SELECT 1
+              FROM pg_policies p
+              WHERE p.schemaname='public'
+                AND p.tablename='clinical_references'
+                AND p.policyname='clinical_references_read_published'
+                AND p.cmd='SELECT'
+                AND p.qual LIKE '%clinical_references.id%'
+                AND p.qual LIKE '%publication_status%'
+                AND p.qual LIKE '%worlds%'
+                AND p.qual LIKE '%regions%'
+                AND p.qual LIKE '%levels%'
+                AND p.qual LIKE '%quests%'
+            ) THEN
+              RAISE EXCEPTION 'Published clinical-reference policy is missing the correct FK or full publication hierarchy; migration 022 regression';
+            END IF;
           END;
           $$;
           INSERT INTO auth.users(id, raw_user_meta_data)
