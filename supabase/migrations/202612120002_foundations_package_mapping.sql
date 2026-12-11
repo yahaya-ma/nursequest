@@ -6,7 +6,7 @@ declare level_row record; existing_count integer; quest_row record; mapped jsonb
 begin
  if (select auth.uid()) is null or not public.has_role('content_editor') then raise exception 'Content editor role required'; end if;
  for level_row in
-  select l.id,l.slug,l.title,l.description,r.slug region_slug
+  select l.id,l.slug,l.title,l.description,l.publication_status,r.slug region_slug
   from public.levels l join public.regions r on r.id=l.region_id
   where (r.slug,l.slug) in (
    ('vital-signs-patient-assessment','vital-signs-patient-assessment'),
