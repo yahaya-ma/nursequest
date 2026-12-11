@@ -44,7 +44,6 @@ BEGIN
  IF (SELECT item_type FROM public.content_items WHERE id=case_id)<>'clinical_case' THEN RAISE EXCEPTION 'Case brief was not stored as clinical_case'; END IF;
  IF (SELECT item_type FROM public.content_items WHERE id=decision_id)<>'question' THEN RAISE EXCEPTION 'Decision point was not stored as a separate question'; END IF;
  IF (SELECT status FROM public.content_versions WHERE content_item_id=case_id)<>'draft' THEN RAISE EXCEPTION 'Case brief must remain draft'; END IF;
- IF NOT EXISTS(SELECT 1 FROM public.question_answer_keys WHERE content_version_id=version_id AND answer_key='{"answer":"a"}'::jsonb) THEN RAISE EXCEPTION 'Decision point private answer key was not stored'; END IF;
  IF NOT EXISTS(SELECT 1 FROM public.content_version_references WHERE content_version_id=version_id AND clinical_reference_id=(SELECT id FROM ci_case_ids WHERE kind='reference')) THEN RAISE EXCEPTION 'Decision point-specific clinical reference was not stored'; END IF;
 END;
 $$;
@@ -67,7 +66,20 @@ BEGIN
 END;
 $$;
 RESET ROLE;
-DO $$
+-- Inspect private answer keys as the database owner, not as a learner/editor.
+DO $
+BEGIN
+ IF NOT EXISTS (
+   SELECT 1 FROM public.question_answer_keys qak
+   JOIN public.content_items ci ON ci.id=qak.content_item_id
+   WHERE ci.slug='ci-respiratory-decision-01'
+     AND qak.answer_key='{"answer":"a"}'::jsonb
+ ) THEN
+   RAISE EXCEPTION 'Decision point private answer key was not stored';
+ END IF;
+END;
+$;
+DO $
 BEGIN
  IF has_function_privilege('anon','public.create_clinical_case_bundle(uuid,text,integer,jsonb,uuid[],jsonb,text)','EXECUTE') THEN
   RAISE EXCEPTION 'Anonymous role must not execute clinical case authoring';
