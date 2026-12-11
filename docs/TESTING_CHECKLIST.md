@@ -118,3 +118,12 @@
 - [ ] Complete accessibility, functional, privacy and security checks before recruiting pilot participants.
 - [ ] Conduct the 20–30-person pilot using `docs/PILOT_PLAN.md`; collect consented, minimal feedback and log defects.
 - [ ] Resolve all critical/high-severity defects and review pilot findings before public launch.
+
+
+## Fresh production audit — 2026-12-11
+- [ ] Apply migration 022 only after explicit owner approval; it fixes the malformed learner clinical-reference policy. Verify policy definition and learner-visible reference behavior afterward.
+- [ ] Apply migration 023 only after explicit owner approval; it adds the clinical-case authoring RPC. Verify authenticated editor authorization and draft-only atomic bundle creation against the production project only after approval.
+- [x] Read-only audit confirmed production migration history through 021; 022/023 remain unapplied.
+- [x] Read-only audit confirmed production hierarchy has 8 worlds (1 published), 4 published regions, 12 draft levels, 1 draft quest and 2 content versions (1 published, 1 reviewed). The single published version is not sufficient to make the Foundations Realm learner-ready.
+- [x] Read-only audit confirmed learner clinical-reference policy currently compares reference FK to content-version ID; this is a release-blocking policy defect tracked by migration 022.
+- [ ] Do not mark content delivery or clinical references ready until the policy fix is applied and the full parent publication hierarchy plus live learner API access are verified.
