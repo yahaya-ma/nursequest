@@ -755,3 +755,9 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Added it to the Specimen Collection Fundamentals package and mapped it to the lesson and label/error/dispatch questions. WHO Phlebotomy 2010 remains supplementary; the 2026 Nigerian guideline takes precedence for Nigerian laboratory biosafety/transport requirements.
 - The package still excludes venepuncture steps and defers to receiving-laboratory SOPs. This is source mapping only, not clinical approval.
 - The FMoH 2024 Patient Safety Policy is listed on the Ministry site, but the linked Google Drive document was not readable in the audit. NMCN Code page also could not be reopened. Patient-identification/documentation claims remain pending exact clause verification by a qualified Nigerian reviewer.
+
+
+## 2026-12-11 — NMCN source verification and citation scope correction
+- Located the accessible official NMCN Code page at `https://mail.nmcn.gov.ng/codec.html`. Its visible text supports professional accountability, informed consent, patient autonomy/refusal, confidentiality of patient information/records, patient rights to information and evidence-based practice.
+- Updated NMCN reference metadata to those directly visible provisions and removed it from Temperature and Pulse because it did not directly support the specific measurement-route documentation claim.
+- The Code does not, in the visible text checked, establish detailed charting rules for factual/timely entries, correction/late-entry audit trails or standardised record formats. The FMoH 2024 Patient Safety Policy is listed by the Ministry but its linked Google Drive document remains unreadable through the public browser. Detailed documentation claims remain subject to exact-source and facility-SOP verification.
