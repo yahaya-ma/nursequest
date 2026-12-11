@@ -28,7 +28,13 @@ BEGIN
   (SELECT id FROM ci_case_ids WHERE kind='quest'),'ci-respiratory-case',1,
   '{"schema_version":1,"title":"CI respiratory case","case_summary":"A fictional adult patient has a new change in breathing pattern.","patient_context":"Fictional adult inpatient; no real patient is represented.","presenting_concern":"New breathlessness requiring prompt assessment.","history":["The patient reports a change from baseline."],"assessment_findings":[{"label":"Respiratory effort","value":"New increased effort"}],"case_safety_note":"Educational simulation only; follow local escalation policy."}'::jsonb,
   ARRAY[(SELECT id FROM ci_case_ids WHERE kind='reference')],
-  '[{"item_type":"question","slug":"ci-respiratory-decision-01","sort_order":2,"is_required":true,"rationale":"Prompt assessment and escalation are required when new deterioration is identified.","reference_ids":["' || (SELECT id::text FROM ci_case_ids WHERE kind='reference') || '"],"content_json":{"schema_version":1,"question_format":"mcq","prompt":"What is the safest immediate response?","options":[{"id":"a","text":"Assess and escalate using local policy"},{"id":"b","text":"Wait until the next routine round"}],"explanation":"New deterioration requires prompt assessment."},"answer_key":{"answer":"a"}}]'::jsonb);
+  jsonb_build_array(jsonb_build_object(
+   'item_type','question','slug','ci-respiratory-decision-01','sort_order',2,'is_required',true,
+   'rationale','Prompt assessment and escalation are required when new deterioration is identified.',
+   'reference_ids',jsonb_build_array((SELECT id FROM ci_case_ids WHERE kind='reference')),
+   'content_json','{"schema_version":1,"question_format":"mcq","prompt":"What is the safest immediate response?","options":[{"id":"a","text":"Assess and escalate using local policy"},{"id":"b","text":"Wait until the next routine round"}],"explanation":"New deterioration requires prompt assessment."}'::jsonb,
+   'answer_key','{"answer":"a"}'::jsonb
+  )));
  IF result->>'case_status'<>'draft' OR (result->>'decision_point_count')::integer<>1 THEN
   RAISE EXCEPTION 'Case bundle result did not report expected draft items';
  END IF;
