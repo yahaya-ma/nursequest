@@ -48,6 +48,20 @@
         "communication and safe care"
       ],
       "localisation_caution": "Verify the linked final policy document and applicable institutional implementation requirements during clinical review."
+    },
+    {
+      "key": "NIGERIA_NATIONAL_HEALTH_ACT_2014",
+      "title": "National Health Act, 2014 (Act No. 8 of 2014)",
+      "issuing_organization": "Federal Republic of Nigeria",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://faolex.fao.org/docs/pdf/nig162642.pdf",
+      "publication_date": "2014-10-31",
+      "accessed_on": "2026-12-11",
+      "supports": [
+        "Section 25: creation and availability of a health record for every user",
+        "Sections 26–27: confidentiality and lawful access/disclosure of health records",
+        "Section 29: protection of records and prohibition of falsification or unauthorised alteration/destruction"
+      ]
     }
   ],
   "lesson": {
@@ -57,7 +71,8 @@
     "rationale": "Professional principles for clear, timely, factual, attributable and confidential documentation, alongside dignity, comfort, communication and escalation. This does not prescribe a specific facility charting system.",
     "reference_keys": [
       "NMCN_CODE",
-      "NIGERIA_PATIENT_SAFETY_POLICY_2024"
+      "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+      "NIGERIA_NATIONAL_HEALTH_ACT_2014"
     ],
     "content_json": {
       "schema_version": 1,
@@ -74,7 +89,7 @@
         },
         {
           "heading": "Corrections and late entries",
-          "body": "Follow the institution's approved process for correcting errors or adding late entries. Preserve the original audit trail; never erase, backdate or falsify records."
+          "body": "Follow the institution's approved process for correcting errors or adding late entries. Do not falsify a record or alter, create or destroy a record without authority. Preserve traceability in accordance with the facility's record-management procedure and the National Health Act."
         },
         {
           "heading": "Confidentiality",
@@ -98,7 +113,8 @@
       "is_required": true,
       "reference_keys": [
         "NMCN_CODE",
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024"
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NIGERIA_NATIONAL_HEALTH_ACT_2014"
       ],
       "rationale": "Professional documentation is timely, factual, attributable and distinguishes subjective from objective information.",
       "content_json": {
@@ -132,7 +148,8 @@
       "is_required": true,
       "reference_keys": [
         "NMCN_CODE",
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024"
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NIGERIA_NATIONAL_HEALTH_ACT_2014"
       ],
       "rationale": "Records must remain accurate and traceable. Corrections should follow approved processes and preserve the audit trail.",
       "content_json": {
@@ -170,7 +187,8 @@
       "is_required": true,
       "reference_keys": [
         "NMCN_CODE",
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024"
+        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
+        "NIGERIA_NATIONAL_HEALTH_ACT_2014"
       ],
       "rationale": "Documentation supports continuity but does not replace immediate verbal escalation or emergency response when indicated.",
       "content_json": {
