@@ -573,3 +573,11 @@
 - CI passed: typecheck, lint, all configured content/PWA contract validators, production build, dependency audit and ordered database migrations.
 - Migration 020 is merged but has not been applied to production. No question content was imported or published by this change.
 - Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Runtime tests for per-question bulk import
+
+- Merged PR #71 after all CI jobs passed.
+- Added a PostgreSQL runtime test proving question-specific reference assignment, protected answer-key creation, draft-only import status and duplicate sort-order rejection without partial writes.
+- The test runs after the existing clinical content governance test in CI.
+- No production migration was applied and no clinical questions were imported or published.
