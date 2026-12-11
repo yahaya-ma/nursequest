@@ -17,7 +17,9 @@
     "generate:foundations-private-overlays": "node scripts/generate-private-answer-key-template.mjs --all",
     "validate:private-answer-overlays": "node scripts/validate-private-answer-key-overlays.mjs",
     "test:private-answer-overlays": "node --test tests/scripts/validate-private-answer-key-overlays.test.mjs",
-    "test:foundations-overlay-compatibility": "node --test tests/scripts/foundations-package-overlay-compatibility.test.mjs"
+    "test:foundations-overlay-compatibility": "node --test tests/scripts/foundations-package-overlay-compatibility.test.mjs",
+    "validate:foundations-boss-battle": "node scripts/validate-foundations-boss-battle.mjs",
+    "test:foundations-boss-battle": "node --test tests/scripts/validate-foundations-boss-battle.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
