@@ -203,3 +203,14 @@
 **Result:** PR #69 merged after successful CI run #233. The branch preview deployment reached READY; merged-main production deployment still requires verification.
 
 **Boundary:** This code fix does not import or approve clinical questions. Existing and imported candidate question versions remain subject to independent clinical review.
+
+
+## 2026-12-11 — Preserve question-specific clinical references in bulk imports
+
+**Decision:** New staff bulk imports use `create_content_question_bundle_v2` and require each question record to declare its own `reference_ids`. Do not attach a generic set of references to every question.
+
+**Rationale:** The Level 1 questions draw on different sources. Automatically attaching the NICE UK adult acute-care guideline to unrelated ethics or nursing-process questions would misrepresent the evidence basis.
+
+**Implementation:** PR #70 merged after all CI jobs passed. Migration 020 adds the v2 transactional RPC; the original migration 019 RPC remains for compatibility. Imported content remains draft and private answer keys continue through the protected version-creation function.
+
+**Boundary:** Merge and CI do not apply migration 020 to production, import questions, validate clinical correctness, or approve/publish content. Production migration application and controlled live testing remain separate steps.
