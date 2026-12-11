@@ -800,3 +800,11 @@
 - GitHub Actions run #48873797252 (run #379) passed both `database-migrations` and `verify` on the corrected branch head. The clean PostgreSQL 16 migration sequence and database regression suite passed after the migration reorder.
 - TypeScript, lint, all content/PWA/import-map/private-template/case/image validators, production build and dependency audit also passed.
 - No production migration, content import, answer-key write, clinical review decision or publication was performed.
+
+
+## 2026-12-11 — Local private answer-key overlay validation
+
+- Added a local-only validator that checks each completed private overlay against its exact public package: package identity, missing/extra scored-item slugs, evaluator-specific answer structure, option IDs, multiple-select uniqueness, complete matching maps, ordering permutations and calculation units/tolerance bounds.
+- Added synthetic non-clinical regression tests for all supported formats and invalid overlay cases; wired the tests into GitHub Actions.
+- Added an authoring workflow command. Validation is structural only and is not clinical approval; the database retains authoritative server-side answer-key validation.
+- No real clinical answers, private overlays, production content or review decisions were created.
