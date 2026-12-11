@@ -58,7 +58,7 @@ SELECT public.create_content_question_bundle_v2(
 
 DO $$
 DECLARE
-  quest_id uuid := (SELECT id FROM ci_bulk_import_ids WHERE kind='quest');
+  v_quest_id uuid := (SELECT id FROM ci_bulk_import_ids WHERE kind='quest');
   count_items integer;
   count_versions integer;
   count_draft integer;
@@ -67,7 +67,7 @@ DECLARE
   count_b integer;
 BEGIN
   SELECT count(*) INTO count_items FROM public.content_items
-  WHERE quest_id=quest_id AND item_type='question';
+  WHERE ci.quest_id=v_quest_id AND item_type='question';
   SELECT count(*) INTO count_versions FROM public.content_versions cv
   JOIN public.content_items ci ON ci.id=cv.content_item_id
   WHERE ci.quest_id=quest_id;
@@ -101,7 +101,7 @@ DECLARE
   after_count integer;
 BEGIN
   SELECT count(*) INTO before_count FROM public.content_items
-  WHERE quest_id=(SELECT id FROM ci_bulk_import_ids WHERE kind='quest');
+  WHERE ci.quest_id=(SELECT id FROM ci_bulk_import_ids WHERE kind='quest');
 
   BEGIN
     PERFORM public.create_content_question_bundle_v2(
@@ -118,7 +118,7 @@ BEGIN
   END;
 
   SELECT count(*) INTO after_count FROM public.content_items
-  WHERE quest_id=(SELECT id FROM ci_bulk_import_ids WHERE kind='quest');
+  WHERE ci.quest_id=(SELECT id FROM ci_bulk_import_ids WHERE kind='quest');
   IF after_count<>before_count THEN
     RAISE EXCEPTION 'Rejected bundle created content items unexpectedly';
   END IF;
