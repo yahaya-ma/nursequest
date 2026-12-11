@@ -986,3 +986,8 @@
 ## 2026-12-11 — WHO injection toolkit reference corrected
 
 - Corrected the Aseptic Practice and Waste Management reference URL to the official WHO injection-safety toolkit page; the prior URL incorrectly pointed to the separate phlebotomy guide.
+
+
+## 2026-12-11 — Exact-head CI run #471 passed
+
+- Run #48884090482 passed both CI jobs after correction of the WHO injection toolkit URL and all preceding source/content changes.
