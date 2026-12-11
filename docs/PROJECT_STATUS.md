@@ -642,3 +642,10 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Flagged the CHPRBN 2024 National Standing Orders as CHEW-specific, not an RN scope authority; any use in RN learning content requires explicit justification and qualified review.
 - Flagged NICE CG50 as England/UK jurisdiction, OpenStax/Open RN as educational rather than Nigerian policy sources, and the need to verify whether a newer Nigerian IPC manual exists.
 - This is a preliminary source metadata/jurisdiction audit, not claim-by-claim clinical review. No package text, keys, production data or review status was changed.
+
+
+## 2026-12-11 — Level 1 source-to-claim desk check
+- Completed a source-to-claim desk check for the Level 1 Purpose of Patient Assessment package against the official NMCN Code page, StatPearls Nursing Process, Open RN Nursing Fundamentals 2024 and NICE CG50.
+- NMCN supports the package's adult consent, confidentiality, autonomy and nursing-process principles; StatPearls/Open RN support assessment sequence, subjective/objective data, validation and reassessment; NICE supports the six listed adult acute-hospital observations and individualized monitoring-plan factors.
+- NICE CG50's recommendation set dates from 2007. The package clearly labels it UK guidance and local Nigerian policy takes precedence, but a qualified reviewer must confirm current status and whether a newer Nigerian source should replace/supplement it.
+- This was a source-to-claim desk check, not clinical approval. No private keys or review decisions were created.
