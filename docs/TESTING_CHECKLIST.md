@@ -188,8 +188,16 @@
 - [x] Complete ordered migration suite passed on the corrected file order in disposable PostgreSQL 16.
 
 
-## Private answer-key structural validator — CI pending
-- [ ] Synthetic tests accept valid MCQ, true/false, multiple-select, matching, ordering, calculation and image-identification keys.
-- [ ] Synthetic tests reject missing/extra slugs, unknown option IDs, duplicate selections, incomplete matching maps, invalid ordering permutations, mismatched calculation units and invalid tolerances.
-- [ ] Verify the validator runs cross-platform on Node 22.
-- [ ] Confirm this validator remains explicitly structural and does not claim clinical correctness or approval.
+## Private answer-key structural validator — CI run #48879393895
+- [x] Synthetic tests accept valid MCQ, true/false, multiple-select, matching, ordering, calculation and image-identification keys.
+- [x] Synthetic tests reject missing/extra slugs, unknown option IDs, duplicate selections, incomplete matching maps, invalid ordering permutations, mismatched calculation units and invalid tolerances.
+- [x] Validator and regression tests pass in Node 22 GitHub Actions.
+- [x] Validator is explicitly structural and does not claim clinical correctness or approval.
+
+
+## Latest live Supabase access-control spot-check — 2026-12-11
+- [x] Confirmed all 31 public tables have RLS enabled.
+- [x] Confirmed anon and authenticated roles cannot directly SELECT private `question_answer_keys` or `user_roles`.
+- [x] Confirmed zero authenticated-callable SECURITY DEFINER functions are executable by anon.
+- [ ] Complete separate real Auth identity REST tests for learner A/B isolation and staff role boundaries.
+- [ ] Enable leaked-password protection after confirming the owner-approved Auth policy and testing the sign-up/login impact.
