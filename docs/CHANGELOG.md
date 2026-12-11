@@ -714,3 +714,8 @@
 - Applied production migration 023 to add authenticated content-editor-only clinical case bundle authoring. Read-back confirmed SECURITY DEFINER, empty search_path, and EXECUTE grants limited to authenticated (not anon or PUBLIC).
 - Transaction-scoped authenticated non-editor negative test returned the expected authorization rejection and rolled back. The editor happy path and real REST/Auth learner visibility tests remain outstanding.
 - No content was authored, imported, reviewed or published by these migrations.
+
+
+## 2026-12-11
+
+- Added secure atomic bulk lesson import to the staff workbench, backed by a content-editor-only Supabase RPC. Imported lesson versions remain drafts and retain per-lesson clinical references.
