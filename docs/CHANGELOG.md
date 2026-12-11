@@ -846,3 +846,10 @@
 - Checked the IPC packages against relevant sections of the Nigerian FMoH/NCDC IPC Manual 2021, including chain of infection, standard precautions, hand hygiene, PPE, transmission-based precautions, aseptic technique and waste management.
 - Flagged the manual's own three-year review cycle (due around September 2024) for confirmation with NCDC/FMoH before publication. The current NCDC guideline listing still includes the 2021 manual; no replacement general manual was identified in this desk search.
 - No clinical answer keys or approvals were created.
+
+
+## 2026-12-11 — Vital-signs and medication reference desk check
+
+- Checked Level 2–3 vital-signs claims against OpenStax 2024 and Open RN 2021/2023 chapters; recorded the difference between cited educational SpO2 ranges and the requirement for local approval before adding threshold questions.
+- Checked medication-safety source roles. WHO resources support system-level safety concepts; NAFDAC 2021 GVP has a passed review date and should not serve as bedside medication-order authority. NAFDAC 2024 adverse-reaction reporting guidance is more directly relevant to healthcare-professional reporting.
+- No question text, clinical answer keys or publication status was changed.
