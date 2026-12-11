@@ -174,3 +174,12 @@ The accessible NMCN Code page at https://mail.nmcn.gov.ng/codec.html confirms:
 - patient rights to information and evidence-based nursing practice.
 
 Package metadata was narrowed to these directly visible provisions. The Code is not being represented as a detailed clinical-record charting standard. Detailed requirements for factual/timely entries, correction/late-entry audit trails and standardised record formats still need an exact source clause from the FMoH 2024 Patient Safety Policy, an applicable Nigerian facility SOP, or another authoritative records standard. The Temperature and Pulse package's NMCN citation was removed because it did not directly support its specific measurement-route documentation question.
+
+### National Health Act — documentation and health-record provisions
+
+The official-gazette copy of Nigeria's National Health Act 2014 was checked through the FAOLEX legal repository (Federal Republic of Nigeria Official Gazette, No. 145, 27 October 2014). Relevant provisions:
+- Section 25 requires a health record containing prescribed information to be created and available for every user of health services.
+- Sections 26–27 set confidentiality and lawful access/disclosure rules.
+- Section 29(1) requires controls against unauthorised access to health records; Section 29(2) makes falsification, unauthorised changes/destruction, failure to create/change when properly required, false information, unauthorised copying and unauthorised access offences.
+
+The Documentation and Patient Comfort package now cites the Act for record creation, confidentiality, protection and record integrity. Its correction/late-entry wording was narrowed: follow the facility's approved process; do not falsify or alter/create/destroy a record without authority; preserve traceability under the local record-management procedure. The Act does not itself specify every clinical charting convention (e.g. exact timing, approved abbreviations, late-entry format or correction method); those must be verified against current facility SOPs and the FMoH 2024 policy.
