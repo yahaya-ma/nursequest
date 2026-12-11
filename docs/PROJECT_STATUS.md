@@ -1,3 +1,37 @@
+# Latest verified checkpoint — 2026-12-11 (PR #91 CI verified)
+
+## Latest automated verification — GitHub Actions run #48871192223
+- Both jobs passed on head `97a330caa2f5d56da12eda3fbdb002b2c5ff1d73`: `database-migrations` and `verify`.
+- Clean locked dependency installation, TypeScript, lint, all clinical/PWA/import-map validators, generation of all 20 private overlay templates, production build and `npm audit --audit-level=high` passed.
+- Disposable PostgreSQL 16 CI applied every migration in order and passed the database runtime suite, including the atomic Foundations assessment bundle test, private answer-key persistence, rollback assertion and clinical-case authoring regression.
+- This is CI verification, not a live production Supabase REST/Auth test or a production Vercel deployment.
+
+## Current branch and release gates
+- PR #91 adds the private assessment overlay importer, atomic lesson/question bundle RPC, clinical-case package importer, local-only template generator, CI tests and two-reviewer metadata gates.
+- PR #91 remains open/draft against PR #90's feature branch. Vercel status is still failing because the free-plan daily deployment limit has been reached. Do not merge while a required deployment check is failing.
+- PR #90 remains open/draft. No production migration or content import was performed by these PRs.
+- The new migration for the assessment bundle importer and the case authoring migration have passed clean CI migration application. They have not been applied to production by this continuation.
+
+## Clinical content status — unchanged
+- Repository inventory: 12 lesson packages, 95 standalone questions, eight non-scored case briefs and eight separately scored case decision questions.
+- Public packages still contain no private answer keys or scoring rules. The generator creates 20 empty private templates only; no answer was authored or inferred.
+- The staff importers are implemented and CI-verified, but no complete Foundations package has yet been imported into production.
+- All Foundations content remains draft/unreviewed/unpublished. Qualified independent clinical review and publisher release remain mandatory. Medication-region content and medication-related cases require two independent qualified reviewers through the existing database governance rule.
+- No clinical competence is inferred from question scores or import status.
+
+## Remaining work
+- Obtain a Vercel deployment check without upgrading or bypassing the free-plan restriction; retry only when the quota window permits.
+- Complete the protected answer-key overlays for all 95 standalone questions and eight case decisions using qualified human authorship and review. The answer keys must not be fabricated or generated from rationales alone.
+- Use the staff workbench to import the 12 level packages and eight case packages, then reconcile exact item/version/reference/private-key counts.
+- Submit draft versions for independent review, resolve feedback, and publish only after the full hierarchy and all database gates are satisfied.
+- Complete real separate-identity Supabase REST/Auth tests, learner end-to-end testing, Android PWA/offline testing, backup/restore evidence, clinical error-report verification and the 20–30-person pilot.
+
+**Budget:** $0 / ₦0. No paid services or upgrades were approved.
+
+**Next action:** prepare the private answer-key overlays through the documented protected workflow; keep all content unpublished until qualified review is complete.
+
+---
+
 # Latest verified checkpoint — 2026-12-11 (protected import implementation submitted for CI)
 
 ## Implementation added in PR #91
