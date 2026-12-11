@@ -154,7 +154,7 @@
 - [x] CI: lesson bundle import persists draft lesson and reference link without public answer-key data.
 - [x] CI: TypeScript, lint, content validators, PWA validator, case contract, image-identification contract, production build and dependency audit pass (run 48868669352).
 - [ ] Vercel exact-head preview for PR #90 — blocked by free-plan build-rate limit; do not merge until required status passes.
-- [ ] Apply migration 024 to production after deployment gate and explicit owner approval.
+- [ ] Apply repository migrations 202612120002 and 202612120003 to production only after exact-head CI, deployment gate, recoverable backup evidence and explicit owner approval; reconcile 202612120004 with the already-applied case-authoring migration 023.
 - [ ] Import the 12 lessons to production and verify draft inventory.
 - [ ] Author and validate private answer-key/scoring-rule overlays for scored questions and case decisions.
 - [ ] Import the 95 standalone questions and eight case decision questions; import eight case briefs as separate non-scored items.
