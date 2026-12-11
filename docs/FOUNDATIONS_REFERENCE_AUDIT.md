@@ -119,3 +119,8 @@ Repository citation mapping was corrected:
 - WHO's 2024 Medication Without Harm policy brief and WHO's 2019 high-risk situations technical document remain the sources for broader system, medication-risk and transitions concepts.
 
 This is a source-mapping correction, not clinical approval. The question wording and private answer key still require qualified review.
+
+
+### Temperature and Pulse package — CHEW reference removed
+
+The Temperature and Pulse package previously cited the 2024 CHPRBN/NPHCDA National Standing Orders for CHEWs for general temperature/pulse measurement and documentation claims. Because that document is explicitly for CHEWs rather than registered nurses, it was removed from the package's source list and lesson/question mappings. The NMCN Code of Professional Conduct page was added as the Nigerian nursing-professional reference for documentation/accountability. Open RN and OpenStax remain the general educational sources for measurement technique and vital-sign concepts. This is a source-jurisdiction correction; a qualified reviewer must still confirm that every documentation claim is supported by the cited NMCN Code and local policy.
