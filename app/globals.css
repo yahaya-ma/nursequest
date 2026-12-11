@@ -381,3 +381,11 @@ button:disabled { cursor:not-allowed; opacity:.65; }
 .profile-actions .primary-button { width:100%; }
 .profile-cancel { display:inline-flex; min-height:42px; align-items:center; justify-content:center; color:var(--teal); font-size:13px; font-weight:700; text-decoration:none; }
 .profile-cancel:hover { text-decoration:underline; }
+
+
+/* Staff workbench: fast navigation through the content lifecycle */
+.staff-workflow-nav { position:sticky; top:8px; z-index:20; display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px; padding:10px; border:1px solid #e1e8ee; border-radius:13px; background:rgba(255,255,255,.96); box-shadow:0 8px 24px rgba(16,40,63,.07); backdrop-filter:blur(12px); }
+.staff-workflow-nav a { display:inline-flex; min-height:36px; align-items:center; padding:0 13px; border:1px solid #dce6eb; border-radius:999px; color:var(--navy); background:#f7fafb; font-size:12px; font-weight:800; text-decoration:none; }
+.staff-workflow-nav a:hover { border-color:#a9c9c6; background:#edf5f4; color:var(--teal-deep); }
+.staff-shell [id] { scroll-margin-top:82px; }
+@media(max-width:520px) { .staff-workflow-nav { flex-wrap:nowrap; overflow-x:auto; margin-right:-4px; padding:8px; } .staff-workflow-nav a { flex:0 0 auto; white-space:nowrap; } .staff-card { padding:17px; } }
