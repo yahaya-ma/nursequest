@@ -38,6 +38,14 @@ The generated file has this structure:
 
 A qualified content author must complete every `answer_key` using the source package, its cited references and the selected evaluator's required answer schema. Scoring rules must be explicit where the evaluator requires them. Empty answer keys are rejected.
 
+Before importing, validate the completed overlay locally against its public package:
+
+```powershell
+node scripts/validate-private-answer-key-overlays.mjs "content/drafts/foundations-realm/vital-signs-patient-assessment/level-01-purpose-of-patient-assessment.json" "content/private/foundations-realm/level-01-purpose-of-patient-assessment.private-overlay.json"
+```
+
+The validator checks package identity, exact scored-item coverage, unknown/missing slugs, option IDs, multiple-select uniqueness, complete matching maps, complete ordering permutations, calculation units and tolerance bounds. It is a structural check only: it cannot establish that a clinical answer is correct, safe or adequately referenced. The database applies its own authoritative format checks during import.
+
 ### Expected answer-key shapes for the current Foundations formats
 
 Use the exact option/item IDs from each learner-visible question. These are data-shape examples only, not clinical answers.
