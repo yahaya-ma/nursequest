@@ -374,3 +374,8 @@
 ## Hand hygiene/PPE source mapping
 - [x] WHO 2022 source mapped to handrub/handwash durations, visible soiling and glove-use questions.
 - [ ] Confirm NCDC/FMoH IPC manual review status after its three-year review cycle.
+
+
+## Aseptic practice source metadata
+- [x] Correct WHO injection toolkit reference to the official publication page.
+- [ ] Qualified reviewer to verify each aseptic/sharps/waste question against exact WHO/NCDC sections and local waste policy.
