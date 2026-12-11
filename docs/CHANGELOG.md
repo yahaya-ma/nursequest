@@ -552,3 +552,14 @@
 - The migration installs the transactional, role-checked bulk question RPC and reuses the existing version creation/private answer-key workflow. Imported content remains draft.
 - This verifies schema migration only. The production RPC/UI workflow, staff-role access, real data import, private key isolation and reviewer/publishing process still require controlled testing. No questions were imported and no clinical content was approved or published in this checkpoint.
 - No Docker/Podman installation, paid services, plan changes or budget changes were required. Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Bulk importer reference-title fix
+
+- PR #69 merged after CI run #233 completed successfully (all checks passed) to fix the production bulk-import action's exact NMCN reference-title lookup.
+- The importer now matches the existing `NMCN Code of Professional Conduct` reference title instead of requiring the absent `Code of Professional Conduct` title. No duplicate clinical reference was created.
+- Vercel preview deployment for the fix reached READY on commit `ca1dcffffe8c3835ed18f84bc78de13006f90a3f`; production deployment of the merged main commit remains to be verified.
+- Live content audit for `patient-assessment-intro`: one lesson (`why-nurses-assess-patients`) has published version 2; one required MCQ item (`assessment-purpose-mcq`) exists but has no content version; nine additional questions in the canonical draft package have not yet been imported.
+- No question bundle was imported in this checkpoint. No answer keys, reviewer decisions, or question publications were created by the code fix.
+- Next: verify main deployment, create the missing version for the existing MCQ, then bulk-import the remaining nine questions using the existing protected importer. All imported versions must remain drafts pending independent clinical review.
+- Budget remains $0 / ₦0.
