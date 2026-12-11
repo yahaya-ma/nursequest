@@ -598,3 +598,14 @@
 - Vercel reports the production deployment for merge commit `7bca8051b105165aef640d2556b7fed4ea9a835d` as `READY`.
 - The production deployment includes the role-aware sticky staff workbench section navigation.
 - This is a deployment check, not an authenticated browser smoke test.
+
+
+## 2026-12-11 — Live Supabase, security and production checkpoint
+
+- Connected to the dedicated NurseQuest Supabase project and confirmed it is ACTIVE_HEALTHY; live migration history contains versions 001–020.
+- Read-only inventory: 8 worlds (1 published, 7 draft), 4 published regions, 12 draft levels, 1 draft quest, 2 lesson versions (one reviewed, one published), and 1 question item without a version/private answer key. The published lesson is not learner-reachable because its parent level and quest are still draft.
+- Confirmed active owner administrator/content-editor roles and two distinct active clinical-reviewer accounts. The database review RPC rejects author self-review. Role rows do not independently verify reviewer qualifications.
+- Inspected RLS policies: all inspected public tables have RLS enabled; question_answer_keys and user_roles have no client policies. Supabase security advisories flag public execution of handle_new_user and rls_auto_enable, authenticated execution of 24 SECURITY DEFINER functions, and disabled leaked-password protection. These are review items; no production permissions or Auth settings were changed.
+- Inspected role grant/revoke, review, publication, bulk import and question submission function definitions. Relevant paths include caller/role/state checks; API-level cross-user and privilege-denial tests remain outstanding.
+- PR #76 merged as main commit e1b7df2a44c39858339b0c2f13a17439efb0b015; main CI run #269 passed. Vercel production deployment dpl_4XSSTBDW9365fov36q6LtgJeeTrg reached READY with the stable NurseQuest alias.
+- No live question imports, answer-key writes, clinical approvals or publication changes were made. No backup/restore test was performed in this checkpoint. Budget remains $0 / ₦0.
