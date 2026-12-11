@@ -38,6 +38,21 @@ The generated file has this structure:
 
 A qualified content author must complete every `answer_key` using the source package, its cited references and the selected evaluator's required answer schema. Scoring rules must be explicit where the evaluator requires them. Empty answer keys are rejected.
 
+### Expected answer-key shapes for the current Foundations formats
+
+Use the exact option/item IDs from each learner-visible question. These are data-shape examples only, not clinical answers.
+
+| Format | `answer_key` example | Validation expectation |
+|---|---|---|
+| MCQ | `{"answer":"option-id"}` | One existing option ID. |
+| True/false | `{"answer":"true"}` | The value is the string `"true"` or `"false"`. |
+| Multiple-select | `{"answer":["option-a","option-c"]}` | Non-empty array of unique existing option IDs; exact set matching. |
+| Matching | `{"answer":{"left-a":"right-2","left-b":"right-1"}}` | Every left-item ID maps to a valid right-option ID. |
+| Ordering | `{"answer":["step-2","step-1","step-3"]}` | Every item ID appears exactly once in the intended order. |
+
+For the current 95-question Foundations bank, these are the five formats present in the public packages. Do not add numeric tolerances, partial-credit behavior or alternate accepted answers unless the selected evaluator explicitly supports them and the qualified author documents the rationale in `scoring_rules`. The current package bank does not include dosage-calculation questions; do not invent calculation overlays.
+
+
 ## Import through the authenticated staff workbench
 
 - Open **Content workbench** using an account with the content-editor role.
