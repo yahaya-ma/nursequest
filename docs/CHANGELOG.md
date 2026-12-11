@@ -957,3 +957,9 @@
 - Verified the accessible official NMCN Code page and narrowed package metadata to provisions directly visible: accountability, consent, autonomy/refusal, confidentiality, patient rights and evidence-based practice.
 - Removed NMCN from Temperature and Pulse where it did not directly support the specific documentation claim.
 - Detailed charting rules still need an exact Nigerian policy/SOP source.
+
+
+## 2026-12-11 — National Health Act added to documentation source mapping
+
+- Added Nigeria's National Health Act 2014 for record creation, confidentiality, lawful access and record-integrity provisions (ss. 25–29).
+- Narrowed correction wording to avoid implying that the Act sets detailed charting conventions; those remain facility-SOP requirements.
