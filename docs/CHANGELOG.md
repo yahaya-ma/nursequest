@@ -581,3 +581,13 @@
 - Added a PostgreSQL runtime test proving question-specific reference assignment, protected answer-key creation, draft-only import status and duplicate sort-order rejection without partial writes.
 - The test runs after the existing clinical content governance test in CI.
 - No production migration was applied and no clinical questions were imported or published.
+
+
+## 2026-12-11 — Production migration 020 verified; staff navigation improved
+
+- Applied migration 020 to production Supabase and confirmed local/remote migration history 001–020 matches.
+- Verified `create_content_question_bundle_v2` exists with SECURITY DEFINER enabled, authenticated EXECUTE granted and anonymous EXECUTE denied.
+- Added role-aware sticky section navigation to the staff workbench in PR #72; CI run #48792374843 passed both database-migrations and verify jobs; merged to main as `7bca8051b105165aef640d2556b7fed4ea9a835d`.
+- Production Vercel deployment for the merge commit was still BUILDING at the time of this entry.
+- No live question content was imported, no answer keys were written, and no clinical review or publication state was changed by this milestone.
+- Budget remains $0 / ₦0.
