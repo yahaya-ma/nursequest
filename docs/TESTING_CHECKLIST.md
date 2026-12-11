@@ -119,7 +119,7 @@
 - [x] Confirmed production migration history contains versions 001–023, including migrations 022 and 023.
 - [x] Confirmed migration 022's learner clinical-reference policy fix and migration 023's role-checked clinical-case authoring RPC were applied and verified in the prior owner-approved production checkpoint.
 - [ ] Apply repository migration 202612120002 (Foundations quest mapping/reference upsert) and 202612120003 (atomic assessment package importer) only after exact-head CI, deployment gate, recoverable backup evidence and explicit owner approval.
-- [ ] Reconcile migration 202612120004 (case authoring RPC) with the equivalent already-applied production migration 023 before applying; do not create unnecessary migration drift.
+- [x] Restore the case-authoring migration under its original version `20261211155704`, matching the already-applied production migration history; verify the CLI recognizes it as applied before pushing pending migrations.
 - [ ] Confirm a recoverable database export and perform a restore test before further production migrations.
 - [ ] Test learner A/B isolation and denial of draft content, answer keys, reward-ledger writes and staff-role changes through the authenticated Supabase API using separate real Auth identities.
 - [ ] Verify editor/reviewer/publisher separation and reviewer independence using real qualified staff accounts.
@@ -144,7 +144,7 @@
 - [x] Confirmed the Level 1 published lesson content matches the public package exactly; its existing three references include the two package references plus an additional NICE reference.
 - [x] Confirmed the Level 1 required MCQ item already exists at sort order 2 but has no content version or private answer key. The updated importer now reuses this item and the existing matching lesson rather than creating duplicates; exact-head CI remains pending.
 - [ ] Apply repository migrations 202612120002 and 202612120003 only after exact-head CI, deployment gate, recoverable backup evidence and explicit owner approval.
-- [ ] Reconcile migration 202612120004 with the already-installed production case-authoring RPC from migration 023.
+- [x] Case-authoring migration file uses the original production version `20261211155704`; no duplicate migration version is pending.
 - [ ] Do not mark Foundations content learner-ready until all packages are imported, every scored item has a private answer key, qualified reviews are complete, the full parent hierarchy is published and live learner API access is verified.
 
 ## 2026-12-11 — Foundations package import pipeline
@@ -154,7 +154,7 @@
 - [x] CI: lesson bundle import persists draft lesson and reference link without public answer-key data.
 - [x] CI: TypeScript, lint, content validators, PWA validator, case contract, image-identification contract, production build and dependency audit pass (run 48868669352).
 - [ ] Vercel exact-head preview for PR #90 — blocked by free-plan build-rate limit; do not merge until required status passes.
-- [ ] Apply repository migrations 202612120002 and 202612120003 to production only after exact-head CI, deployment gate, recoverable backup evidence and explicit owner approval; reconcile 202612120004 with the already-applied case-authoring migration 023.
+- [ ] Apply repository migrations 202612120002 and 202612120003 to production only after exact-head CI, deployment gate, recoverable backup evidence and explicit owner approval; case-authoring migration `20261211155704` is already applied in production.
 - [ ] Import the 12 lessons to production and verify draft inventory.
 - [ ] Author and validate private answer-key/scoring-rule overlays for scored questions and case decisions.
 - [ ] Import the 95 standalone questions and eight case decision questions; import eight case briefs as separate non-scored items.
