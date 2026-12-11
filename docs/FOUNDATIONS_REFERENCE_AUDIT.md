@@ -192,3 +192,22 @@ The official WHO publication pages were opened:
 - NAFDAC's 2024 adverse-reaction reporting guideline supports detection and reporting of suspected adverse reactions by healthcare professionals through the National Pharmacovigilance Centre. It is not a medication-error incident-reporting manual.
 
 The medication-error question was clarified to distinguish the two routes: medication errors go through the facility incident-reporting process; suspected adverse drug reactions go through the applicable pharmacovigilance pathway, including NAFDAC. The question does not provide dosing or treatment instructions. Private answer keys remain absent and the entire medication pathway still requires two distinct qualified reviewers.
+
+## Consolidated package audit status
+
+| Foundations level | Desk-review status | Key remaining source/reviewer gate |
+|---|---|---|
+| Purpose of Patient Assessment | Source-to-claim desk check completed | Confirm NICE CG50 current status/local applicability; qualified review of all questions and private keys |
+| Temperature and Pulse | Source-to-claim desk check completed | Confirm exact NMCN/facility documentation rules; no universal numeric ranges are taught |
+| Respiration, Blood Pressure and Oxygenation | Source-to-claim desk check completed | Validate WHO/FDA pulse-oximeter caveat, current device evidence and Nigerian escalation policy |
+| Principles of Infection Prevention | Source-to-claim desk check completed against NCDC/FMoH 2021 and WHO 2022 | Confirm whether NCDC/FMoH revised the 2021 manual after its three-year review cycle |
+| Hand Hygiene and Personal Protective Equipment | Preliminary reference mapping; key claims are tied to Nigerian IPC manual and WHO Five Moments/Standard Precautions | Reviewer to verify every duration, method, PPE selection statement and source page; confirm IPC manual currency |
+| Aseptic Practice and Waste Management | Preliminary reference mapping to Nigerian IPC manual and WHO injection toolkit | Verify waste-segregation categories and local waste SOP; ensure no invasive procedure is implied |
+| Patient Identification and Preparation | Preliminary source mapping | FMoH 2024 Patient Safety Policy PDF is listed but not readable through public browser; verify patient-identifier requirements and facility process against actual document/SOP |
+| Specimen Collection Fundamentals | Source-to-claim desk check; FMoH 2026 lab biosafety guideline added | Verify receiving-laboratory SOPs for specimen-specific requirements; WHO 2010 remains supplementary; no invasive collection steps |
+| Documentation and Patient Comfort | National Health Act ss. 25–29 checked; NMCN Code checked | Verify exact facility SOP for charting timing, late-entry format, abbreviations and corrections; FMoH 2024 policy PDF remains unreadable |
+| Principles of Medication Safety | WHO 2024/2019 and NAFDAC 2024 source-to-claim desk check | Two independent qualified medication reviewers; confirm all question wording and private answer keys |
+| Medication Orders and Safety Checks | Preliminary mapping to WHO 2024 and NMCN Code | Two independent qualified medication reviewers; confirm order-completeness/identity/allergy requirements against current Nigerian facility policy |
+| Dosage Calculation Foundations | Safety concepts only; no numeric calculation items | Incomplete: requires specialist-authored calculation-format questions, jurisdiction-appropriate references, unit/tolerance rules and two independent reviewers |
+
+**Important:** This matrix records source desk-review progress only. It does not indicate clinical approval, answer-key completion, publication readiness or demonstrated clinical competence. All 12 level packages and eight case packages remain draft/unreviewed/unpublished.
