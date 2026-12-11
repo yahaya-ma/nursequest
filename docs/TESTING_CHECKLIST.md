@@ -268,3 +268,10 @@
 - [ ] Authenticated users cannot directly UPDATE reports; anon cannot execute the resolution RPC.
 - [ ] Staff dashboard lists reports and documents the action taken.
 - [ ] Resolving a report does not automatically modify or publish content.
+
+
+## Medication reference mapping
+- [x] NAFDAC 2024 adverse-reaction reporting guideline checked for effective/review dates and scope; mapped to suspected ADR reporting education.
+- [x] Removed non-supporting NAFDAC 2021 GVP citations from medication-order verification questions.
+- [ ] Confirm the separate 2021 GVP guideline's current regulatory status before using it in any new content.
+- [ ] Qualified reviewers must verify every medication claim and private answer key.
