@@ -215,3 +215,7 @@ The medication-error question was clarified to distinguish the two routes: medic
 ### Hand Hygiene and PPE — additional WHO 2022 source mapping
 
 The official WHO Standard Precautions aide-memoire (2022) was checked. It explicitly supports alcohol-based handrub as preferred when hands are not visibly soiled, soap-and-water handwashing when visibly soiled, and the complete procedure durations (20–30 seconds for handrub; 40–60 seconds for handwashing). It also reiterates that gloves do not replace hand hygiene and that gloves should be removed after patient care and not used for more than one patient. The corresponding questions now cite WHO 2022 in addition to the Nigerian manual. The NCDC/FMoH 2021 manual remains the Nigerian context source, but its three-year review cycle still needs confirmation.
+
+### Aseptic Practice and Waste Management — WHO toolkit URL corrected
+
+The package's `WHO_INJECTION_TOOLKIT_2010` reference previously pointed to the WHO 2010 phlebotomy book (NBK138665), despite naming the separate injection-safety toolkit. This was a metadata error. The URL now points to the official WHO publication page for *WHO best practices for injections and related procedures toolkit* (3 January 2010; WHO/EHT/10.02; 55 pages): https://www.who.int/publications/i/item/9789241599252. The toolkit covers safe injection practices, aseptic precautions, sharps-injury prevention and waste management. The package remains high-level and does not teach injection/venepuncture steps; facility protocols and current Nigerian IPC guidance take precedence.
