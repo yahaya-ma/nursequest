@@ -2,9 +2,15 @@
 
 Private answer keys and scoring rules are deliberately excluded from `content/drafts/` and the public repository.
 
-## Generate an empty package-specific template
+## Generate empty templates for all 20 packages
 
-From the repository root, run this for one level package:
+From the repository root, run this once. It creates 12 level overlays and eight case overlays under the gitignored private directory. It refuses to overwrite an existing file.
+
+```powershell
+npm run generate:foundations-private-overlays
+```
+
+To generate a template for just one package and print it to the terminal instead:
 
 ```powershell
 New-Item -ItemType Directory -Force content/private | Out-Null
