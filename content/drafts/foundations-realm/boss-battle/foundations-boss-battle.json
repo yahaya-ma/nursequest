@@ -31,17 +31,20 @@
       "localisation_caution": "Use general nursing-process principles only; Nigerian scope and institutional policies take precedence."
     },
     {
-      "key": "WHO_HAND_HYGIENE_2022",
-      "title": "WHO Guidelines on Hand Hygiene in Health Care",
+      "key": "WHO_STANDARD_PRECAUTIONS_2022",
+      "title": "Standard precautions for the prevention and control of infections: aide-memoire",
       "issuing_organization": "World Health Organization",
       "jurisdiction": "International",
-      "source_url": "https://www.who.int/publications/i/item/9789241597906",
-      "publication_date": "2009",
+      "source_url": "https://www.who.int/publications/i/item/WHO-UHL-IHS-IPC-2022.1",
+      "publication_date": "2022-06-20",
       "accessed_on": "2026-12-11",
       "supports": [
-        "hand hygiene as a core infection-prevention measure"
+        "standard precautions as minimum infection-prevention practices",
+        "risk-based PPE selection",
+        "gloves do not replace hand hygiene",
+        "respiratory hygiene and source control"
       ],
-      "localisation_caution": "Apply current national and facility infection-prevention policies."
+      "localisation_caution": "International baseline; apply current Nigerian national IPC guidance and facility policy."
     },
     {
       "key": "WHO_PHLEBOTOMY_2010",
@@ -80,7 +83,7 @@
     "rationale": "The challenge assesses integrated theoretical reasoning across the Foundations Realm, prioritising patient safety, identification, standard precautions, escalation and accurate documentation.",
     "reference_keys": [
       "OPENRN_NURSING_PROCESS_2024",
-      "WHO_HAND_HYGIENE_2022",
+      "WHO_STANDARD_PRECAUTIONS_2022",
       "WHO_PHLEBOTOMY_2010",
       "NATIONAL_HEALTH_ACT_2014"
     ],
@@ -180,7 +183,7 @@
       "is_required": true,
       "sort_order": 4,
       "reference_keys": [
-        "WHO_HAND_HYGIENE_2022"
+        "WHO_STANDARD_PRECAUTIONS_2022"
       ],
       "rationale": "Gloves do not replace hand hygiene, which remains necessary at the appropriate moments.",
       "content_json": {
@@ -196,7 +199,7 @@
       "is_required": true,
       "sort_order": 5,
       "reference_keys": [
-        "WHO_HAND_HYGIENE_2022"
+        "WHO_STANDARD_PRECAUTIONS_2022"
       ],
       "rationale": "Standard precautions combine hand hygiene, risk-based protective measures, sharps safety and respiratory hygiene.",
       "content_json": {
@@ -282,7 +285,7 @@
       "is_required": true,
       "sort_order": 7,
       "reference_keys": [
-        "WHO_HAND_HYGIENE_2022"
+        "WHO_STANDARD_PRECAUTIONS_2022"
       ],
       "rationale": "A contaminated key part or field must not be treated as sterile. Stop and restore aseptic conditions according to the approved procedure.",
       "content_json": {
@@ -402,7 +405,7 @@
       "sort_order": 11,
       "reference_keys": [
         "OPENRN_NURSING_PROCESS_2024",
-        "WHO_HAND_HYGIENE_2022"
+        "WHO_STANDARD_PRECAUTIONS_2022"
       ],
       "rationale": "Safe nursing decisions prioritise immediate patient risk, apply infection-prevention measures and communicate concerns through approved pathways.",
       "content_json": {
