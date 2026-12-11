@@ -467,3 +467,14 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Important limitation: the authorized-editor happy path and learner reference visibility through real Supabase REST/Auth sessions have not yet been tested. Continue with dedicated real-identity API verification before release.
 - Existing content inventory remains not learner-ready: all 12 levels and the single quest are draft; only one world is published. Clinical review and publishing remain outstanding.
 - PR #86/#87 and Vercel preview limitations remain separate release gates. Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Lesson import-to-review workflow engineering
+
+- Added an authenticated staff-workbench action and UI for atomic bulk lesson imports.
+- Added migration `202612120001_foundations_lesson_bundle_import.sql` defining `create_content_lesson_bundle`.
+- The RPC requires the content-editor role, draft quest/level, 1–30 lessons, valid unique slugs/sort orders, lesson content, rationale and valid per-lesson clinical references.
+- All records are validated before writes; transaction failure rolls back the bundle. New versions are created as `draft`; this RPC never submits, reviews or publishes.
+- Existing question and clinical-case RPCs remain the authoring path for scored questions and case briefs/decision points. Question answer keys remain private and must be supplied separately.
+- Not yet verified: migration execution on a disposable database, TypeScript/lint/build CI, production migration, full Foundations package import, review-queue population, and reviewer UI/API test.
+- No production database writes or deployments were performed in this milestone.
