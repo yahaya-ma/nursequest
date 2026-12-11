@@ -317,3 +317,10 @@
 - [x] Validated whole-catalogue private-overlay compatibility across all 12 level and eight case packages without authoring answer keys.
 - [x] Verified NAFDAC 2024 source mapping, stale 2021 lesson reference removal, and CHEW source removal from RN content.
 - [x] Verified clinical error report migration and staff queue code in the same clean CI suite.
+
+
+## Respiratory/BP/oxygenation source review
+- [x] Checked respiratory assessment and distress-recognition claims against Open RN 2021.
+- [x] Checked BP cuff sizing/position and pulse-oximetry limitations against OpenStax 2023.
+- [x] Added WHO 2011 pulse-oximeter manual for probe fit/signal/interference details.
+- [ ] Reviewer to confirm local Nigerian escalation pathways and verify that no anesthesia-only thresholds/treatments are applied to general ward patients.
