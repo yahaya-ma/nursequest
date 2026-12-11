@@ -748,3 +748,10 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Latest completed exact-head CI run #48882205093 (run #433) passed both jobs on head `ac96ac79602104fa8f526b186ec33ac9bb37a86c`. This verifies the code at that head, not subsequent pulse-oximetry reference/content changes.
 - Subsequent code updates add WHO 2011 pulse-oximetry device-interference source metadata and a cautious FDA skin-pigmentation accuracy caveat plus a new option in the artifact question. These updates require a fresh exact-head CI pass and qualified clinical review.
 - The current exact PR head's Vercel status is still failure due to the free-plan build-rate limit; no exact-head deployment exists. Do not merge or promote while the deployment gate remains blocked.
+
+
+## 2026-12-11 — Current Nigerian laboratory biosafety source added
+- Located and reviewed the official FMoH National Guideline for Medical Laboratory on Biosafety and Biosecurity, First Edition March 2026. Its scope includes specimen collection, testing, storage, transport, waste management and disposal. Section 7.4 covers transport of biological materials; Section 7.5 covers packaging, training, labelling, documentation and incident reporting.
+- Added it to the Specimen Collection Fundamentals package and mapped it to the lesson and label/error/dispatch questions. WHO Phlebotomy 2010 remains supplementary; the 2026 Nigerian guideline takes precedence for Nigerian laboratory biosafety/transport requirements.
+- The package still excludes venepuncture steps and defers to receiving-laboratory SOPs. This is source mapping only, not clinical approval.
+- The FMoH 2024 Patient Safety Policy is listed on the Ministry site, but the linked Google Drive document was not readable in the audit. NMCN Code page also could not be reopened. Patient-identification/documentation claims remain pending exact clause verification by a qualified Nigerian reviewer.
