@@ -201,3 +201,11 @@
 - [x] Confirmed zero authenticated-callable SECURITY DEFINER functions are executable by anon.
 - [ ] Complete separate real Auth identity REST tests for learner A/B isolation and staff role boundaries.
 - [ ] Enable leaked-password protection after confirming the owner-approved Auth policy and testing the sign-up/login impact.
+
+
+## Dosage-calculation content gap — not complete
+- [x] Confirmed the platform has a server-side calculation evaluator.
+- [x] Confirmed the current dosage-calculation level package contains five questions.
+- [ ] Add actual calculation-format questions only after specialist content design, jurisdiction-specific source review, explicit unit/tolerance rules and two independent qualified reviewers.
+- [ ] Test numeric answer handling, units, tolerance boundaries, invalid tolerance rejection and learner feedback with synthetic fixtures before clinical content review.
+- [ ] Do not represent the dosage-calculation level as complete until the above gates pass.
