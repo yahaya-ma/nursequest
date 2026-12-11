@@ -62,6 +62,21 @@
         "healthcare waste segregation and management"
       ],
       "localisation_caution": "National Nigerian IPC reference; confirm whether a superseding version or facility policy applies."
+    },
+    {
+      "key": "FMOH_NATIONAL_LAB_BIOSAFETY_2026",
+      "title": "National Guideline for Medical Laboratory on Biosafety and Biosecurity",
+      "issuing_organization": "Federal Ministry of Health and Social Welfare, Department of Hospital Services, Medical Laboratory Services Division",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://www.health.gov.ng/wp-content/uploads/2026/10/National-Guideline-for-Integration-of-Medical-Laboratory-On-Biosafety-and-Biosecurity.pdf",
+      "publication_date": "2026-03",
+      "accessed_on": "2026-12-11",
+      "supports": [
+        "Nigerian laboratory biosafety and biosecurity framework",
+        "scope across specimen collection, testing, storage, transportation, waste management and disposal",
+        "transport and packaging of biological materials",
+        "risk assessment, labelling, documentation, training and incident reporting for biological-material transport"
+      ]
     }
   ],
   "lesson": {
@@ -72,7 +87,8 @@
     "reference_keys": [
       "WHO_PHLEBOTOMY_2010",
       "NIGERIA_PATIENT_SAFETY_POLICY_2024",
-      "NIGERIA_NCDC_IPC_2021"
+      "NIGERIA_NCDC_IPC_2021",
+      "FMOH_NATIONAL_LAB_BIOSAFETY_2026"
     ],
     "content_json": {
       "schema_version": 1,
@@ -149,7 +165,8 @@
       "reference_keys": [
         "WHO_PHLEBOTOMY_2010",
         "NIGERIA_PATIENT_SAFETY_POLICY_2024",
-        "NIGERIA_NCDC_IPC_2021"
+        "NIGERIA_NCDC_IPC_2021",
+        "FMOH_NATIONAL_LAB_BIOSAFETY_2026"
       ],
       "rationale": "Correct identification, labelling, documentation and transport are essential. Never guess unclear requests.",
       "content_json": {
@@ -205,7 +222,8 @@
       "reference_keys": [
         "WHO_PHLEBOTOMY_2010",
         "NIGERIA_PATIENT_SAFETY_POLICY_2024",
-        "NIGERIA_NCDC_IPC_2021"
+        "NIGERIA_NCDC_IPC_2021",
+        "FMOH_NATIONAL_LAB_BIOSAFETY_2026"
       ],
       "rationale": "Specimen errors require a controlled response; never relabel by guesswork or send compromised material as if valid.",
       "content_json": {
@@ -258,7 +276,8 @@
       "reference_keys": [
         "WHO_PHLEBOTOMY_2010",
         "NIGERIA_PATIENT_SAFETY_POLICY_2024",
-        "NIGERIA_NCDC_IPC_2021"
+        "NIGERIA_NCDC_IPC_2021",
+        "FMOH_NATIONAL_LAB_BIOSAFETY_2026"
       ],
       "rationale": "The specimen must be correctly identified, labelled, contained and handled according to laboratory requirements before dispatch.",
       "content_json": {
