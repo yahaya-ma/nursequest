@@ -186,3 +186,10 @@
 ## Case-authoring migration version reconciliation — CI run #48873797252
 - [x] Repository migration file restored to original production version `20261211155704`; its SQL content is byte-identical to the migration already recorded in production.
 - [x] Complete ordered migration suite passed on the corrected file order in disposable PostgreSQL 16.
+
+
+## Private answer-key structural validator — CI pending
+- [ ] Synthetic tests accept valid MCQ, true/false, multiple-select, matching, ordering, calculation and image-identification keys.
+- [ ] Synthetic tests reject missing/extra slugs, unknown option IDs, duplicate selections, incomplete matching maps, invalid ordering permutations, mismatched calculation units and invalid tolerances.
+- [ ] Verify the validator runs cross-platform on Node 22.
+- [ ] Confirm this validator remains explicitly structural and does not claim clinical correctness or approval.
