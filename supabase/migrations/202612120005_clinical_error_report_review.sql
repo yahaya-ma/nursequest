@@ -26,6 +26,7 @@ begin
   end if;
 
   if p_report_id is null
+     or p_status is null
      or p_status not in ('under_review','resolved','dismissed')
      or length(clean_notes)<10
      or length(clean_notes)>4000 then
