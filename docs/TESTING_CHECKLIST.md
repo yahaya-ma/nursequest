@@ -257,3 +257,14 @@
 ## Patient identification source jurisdiction correction
 - [x] Excluded the similarly titled Ethiopian 2024 patient-safety guideline from Nigerian source authority.
 - [ ] Inspect the official Nigerian FMoH 2024 policy PDF directly before verifying national two-identifier wording.
+
+
+## Clinical error report review loop — CI pending
+- [ ] Disposable PostgreSQL migration applies cleanly after existing migration 202612120003.
+- [ ] Learner cannot resolve reports; reporter can read only own report.
+- [ ] Clinical reviewer can read report queue and transition submitted → under_review → resolved/dismissed.
+- [ ] Reviewer identity and timestamps are recorded; reporter cannot review their own report.
+- [ ] Closed reports cannot be reopened.
+- [ ] Authenticated users cannot directly UPDATE reports; anon cannot execute the resolution RPC.
+- [ ] Staff dashboard lists reports and documents the action taken.
+- [ ] Resolving a report does not automatically modify or publish content.
