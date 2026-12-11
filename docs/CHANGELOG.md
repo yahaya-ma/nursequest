@@ -618,3 +618,13 @@
 - Migration 021 is in the repository only; it has not been applied to production. Live Supabase migration history remains 001–020 and its security advisor still reports the two trigger-function execution warnings.
 - The 24 authenticated SECURITY DEFINER findings require per-function authorization review, not blanket revocation. Leaked-password protection remains disabled. No live database changes, Auth settings, clinical content imports or publications were made.
 - Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Published clinical-reference policy fix merged and deployed
+- Merged PR #80 as `b40b524cd4c1ffc0fc6b325c21f44382419decd9`; PR CI run #276 and main push CI run #277 passed.
+- Vercel production deployment `dpl_H3Ktmumfe8gGrDpXYyABjwx8X9VS` reached READY for the merge commit.
+- Migration 022 corrects the learner-facing clinical-reference foreign-key comparison and limits reference reads to linked content whose version, quest, level, region and world are all published.
+- Migration 022 is merged but remains unapplied to production pending explicit owner approval. Live migration history ends at migration 021.
+- Reverified migration 021 ACLs: anonymous and authenticated EXECUTE privileges are false for both trigger-only functions `handle_new_user()` and `rls_auto_enable()`.
+- Read-only content inventory: 8 worlds, 4 regions, 12 levels, 1 quest, 2 content items, 2 versions and 0 private question answer keys. No content import, answer-key write, review decision or publication was performed.
+- Remaining release gates include migration 022 application/verification, Auth leaked-password protection, separate-identity API isolation, clinical review, content import and Android/pilot testing. Budget remains $0 / ₦0.
