@@ -108,7 +108,9 @@ begin
 
     if coalesce(decision->>'item_type','question') <> 'question'
        or decision_slug is null
-       or decision_slug !~ '^[a-z0-9]+(-[a-z0-9]+)*       or decision_sort is null or decision_sort < 1
+       or decision_slug !~ '^[a-z0-9]+(-[a-z0-9]+)*$'
+       or decision_slug = p_case_slug
+       or decision_sort is null or decision_sort < 1
        or decision_sort = p_case_sort_order
        or jsonb_typeof(decision->'content_json') is distinct from 'object'
        or jsonb_typeof(decision->'answer_key') is distinct from 'object'
