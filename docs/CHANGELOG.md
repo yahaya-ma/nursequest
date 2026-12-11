@@ -976,3 +976,8 @@
 
 - Added a 12-level matrix distinguishing completed source desk checks, preliminary mappings and outstanding source/reviewer gates.
 - Explicitly recorded dosage-calculation content as incomplete and all Foundations content as draft/unreviewed/unpublished.
+
+
+## 2026-12-11 — WHO 2022 hand hygiene references added
+
+- Added WHO Standard Precautions 2022 as a direct source for hand-hygiene durations, routine method, visible-soiling and glove-use questions.
