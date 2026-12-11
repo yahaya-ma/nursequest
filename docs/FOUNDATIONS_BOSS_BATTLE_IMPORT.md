@@ -9,7 +9,8 @@ An identical re-import reuses the same boss quest and content versions. A confli
 
 ## Required local inputs
 - The public boss package at `content/drafts/foundations-realm/boss-battle/foundations-boss-battle.json`.
-- A completed private overlay at `content/private/foundations-realm/foundations-boss-battle.private-overlay.json`. Generate an empty template with `npm run generate:private-answer-key-template -- content/drafts/foundations-realm/boss-battle/foundations-boss-battle.json > content/private/foundations-realm/foundations-boss-battle.private-overlay.json` and save it at that ignored path. Qualified humans must author and verify every answer key and scoring rule.
+- A completed private overlay at `content/private/foundations-realm/foundations-boss-battle.private-overlay.json`. Generate an empty template with `mkdir -p content/private/foundations-realm
+npm run generate:private-answer-key-template -- content/drafts/foundations-realm/boss-battle/foundations-boss-battle.json > content/private/foundations-realm/foundations-boss-battle.private-overlay.json` and save it at that ignored path. Qualified humans must author and verify every answer key and scoring rule.
 - An authenticated NurseQuest content-editor account. The editor role is checked inside the database function.
 
 ## Safe dry run
