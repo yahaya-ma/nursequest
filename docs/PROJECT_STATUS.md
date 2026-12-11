@@ -1,29 +1,30 @@
-# Latest verified checkpoint — 2026-12-11 17:05 WAT
+# Latest verified checkpoint — 2026-12-11 (pre-clinical-review readiness)
 
 > This checkpoint supersedes earlier entries below where they conflict.
 
-## Production database
-- Supabase project `siuwpuftfvvsiwsyqzaf` migration history confirms migrations 001–021 plus `20261211155648_fix_published_clinical_reference_policy` (022) and `20261211155704_clinical_case_authoring_rpc` (023).
-- Live read-back confirms the corrected learner clinical-reference policy and its full published-hierarchy gate.
-- Live privilege read-back confirms `create_clinical_case_bundle` is SECURITY DEFINER, anon EXECUTE=false, authenticated EXECUTE=true; `handle_new_user` and `rls_auto_enable` remain inaccessible to anon/authenticated.
-- Transaction-scoped non-editor rejection probe passed and rolled back. Authorized-editor happy-path attempt did not produce sufficient assertion output; do not count it as verified.
-- Current production inventory: 8 worlds (1 published), 4 regions (4 published), 12 levels (0 published), 1 quest (0 published), 2 content items (1 has a published version), 0 private answer keys. No learner-ready Foundations level is currently published.
+## Repository and automated verification
+- Main-branch documentation commits for the 2026-12-11 production checkpoint completed GitHub Actions successfully: PROJECT_STATUS run #48820821557 and CHANGELOG run #48820827789 both concluded success.
+- The 12 Foundations level packages, 95 standalone draft questions and 8 fictional/composite case briefs with 8 separate decision questions are present in the repository. This is a structural inventory, not clinical approval.
+- Current question bank uses five formats: MCQ, multiple-select, true/false, matching and ordering. Calculation and image-identification content are still absent; do not add them just to satisfy a format count.
+- Production database still has 12 levels and zero published levels, one quest and zero published quests, and zero private answer keys. Repository drafts have not been fully imported into the production authoring workflow.
 
-## Code and deployment
-- PR #86 (two-identity PostgreSQL RLS regression) and PR #87 (clinical-case authoring RPC) remain open; #87 remains draft.
-- PR CI runs previously passed, but current PR-head Vercel commit statuses remain failed due the free-plan deployment-rate limit. Do not merge around the failing deployment check or purchase an upgrade.
-- A READY Vercel preview exists for an earlier commit on the clinical-case branch; it is not the exact PR #87 head and is not accepted as current-head verification.
-- No production learner content, answer keys, clinical-review decisions or publication states were changed in this checkpoint.
+## Pre-review readiness position
+- The content authoring base is sufficient to begin structured pre-review preparation, but the packages are **not yet ready for reviewers as a complete operational submission**.
+- Before handover, finish live content-editor authorization and authoring RPC happy-path tests; repeatable draft import/rollback verification; private answer-key/scoring-rule preparation in the protected workbench; package-to-database completeness reconciliation; and claim-level source traceability / reviewer packets.
+- Case briefs must remain non-scored and decision questions separately scored. Adaptive case branching is not implemented.
+- Medication content and medication-related cases require two distinct qualified reviewers. Do not invent doses or calculations to fill content gaps.
+- Do not publish, promote review statuses, or create reviewer decisions through automation.
 
-## Security and release gates
-- Supabase advisor currently reports leaked-password protection disabled and 23 authenticated SECURITY DEFINER functions. These warnings require individual authorization review; do not blanket-revoke.
-- Real Supabase REST/API isolation tests using separate Auth identities remain outstanding.
-- Authorized-editor case RPC happy-path verification, Auth leaked-password protection, backup/restore evidence, learner E2E, Android PWA/offline tests, qualified clinical review, publication and 20–30-person pilot remain outstanding.
-- All draft content remains unreviewed/unpublished. Medication/calculation content needs qualified independent review; do not improvise doses or publish draft content.
+## Release and security gates
+- PR #86 and #87 GitHub CI passed, but both exact-head Vercel statuses remain failed due the free-plan deployment rate limit; no merge bypass or paid upgrade.
+- Real separate-identity Supabase REST/API tests remain outstanding; SQL role/JWT simulation is not sufficient evidence.
+- Supabase Auth leaked-password protection remains disabled and needs an owner-side dashboard change.
+- No critical Supabase security findings were returned in the latest scan. Authenticated SECURITY DEFINER warnings remain under function-by-function authorization review; do not blanket-revoke.
+- Android installation, real offline behavior, learner E2E, backup/restore proof and pilot remain outstanding.
 
 **Budget:** $0 / ₦0. No paid services or upgrades approved.
 
-**Next single action:** complete a controlled live Supabase Auth/API test using separate disposable learner identities, then verify the authorized-editor case-authoring RPC happy path without publishing content.
+**Next single action:** complete authenticated content-editor happy-path and draft-import verification without publishing content; then reconcile the full pre-review packet.
 
 ---
 
