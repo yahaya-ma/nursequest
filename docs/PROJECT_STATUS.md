@@ -478,3 +478,42 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Existing question and clinical-case RPCs remain the authoring path for scored questions and case briefs/decision points. Question answer keys remain private and must be supplied separately.
 - Not yet verified: migration execution on a disposable database, TypeScript/lint/build CI, production migration, full Foundations package import, review-queue population, and reviewer UI/API test.
 - No production database writes or deployments were performed in this milestone.
+
+
+## 2026-12-11 — Foundations package mapping
+
+- Added an idempotent staff-only quest-map RPC for the exact 12 Foundations curriculum levels. It preserves the existing Level 1 quest, maps the package alias `purpose-of-patient-assessment` to the production level slug `vital-signs-patient-assessment`, and refuses ambiguous levels or non-draft hierarchy.
+- Added an idempotent clinical-reference upsert RPC keyed by exact HTTPS source URL. Existing records are reused; legacy duplicate rows are not deleted or overwritten.
+- Added staff-workbench controls for quest mapping and reference registration.
+- Added CI runtime tests for 12-level mapping, repeated-call idempotence, preservation of the legacy quest, and reference upsert idempotence.
+- No production migration or content writes performed by this change.
+- Scored questions and case decisions still require separately authored private answer keys; source packages intentionally do not contain those keys. Medication packages require two independent qualified reviewers.
+
+
+## 2026-12-11 — Canonical Foundations package manifest
+
+- Added `content/drafts/foundations-realm/import-map.json` mapping all 12 level packages and eight case packages to production regions/levels.
+- Explicitly records the one approved slug alias for Purpose of Patient Assessment and the existing quest reuse strategy.
+- Added a validator that checks every mapped source file, curriculum metadata, package uniqueness, case-to-region mapping, reviewer minimums, and absence of private answer keys in public source packages.
+- The validator reports 12 lessons, 95 standalone questions, eight non-scored case briefs and eight separate case decision questions when all source packages pass.
+- Private answer keys remain a required secure import overlay; they are intentionally absent from the public repository.
+
+
+## 2026-12-11 — End-to-end lesson package import
+
+- Added a staff action that accepts one complete Foundations level package, runs the idempotent 12-level quest map, registers/reuses its clinical references by exact source URL, resolves package reference keys to database IDs, and imports its lesson into the mapped draft quest.
+- The import is deliberately limited to the lesson in the public package. Scored questions remain unimported until a separate private answer-key/scoring-rule overlay is supplied and validated.
+- Added a CI database test for the lesson bundle RPC: draft version persisted, clinical reference linked, and no answer-key row created for a lesson.
+- No production migration or content import was performed.
+
+
+## 2026-12-11 — Foundations mapping and lesson import CI verified
+
+- PR #89 was merged after both GitHub CI jobs and its Vercel deployment passed. This adds the secure atomic bulk lesson RPC and staff action.
+- PR #90 adds the exact 12-level mapping, idempotent reference upsert, machine-readable map for all 12 level packages and eight case packages, a package-map validator, and a one-package lesson import action.
+- The one-package action maps the source package slug to the existing production level/quest, registers or reuses references by exact HTTPS URL, resolves reference keys, and imports the lesson as draft.
+- CI run 48868669352 passed both jobs: database migration/runtime tests and TypeScript, lint, all content/PWA validators, production build and dependency audit.
+- The database test verifies 12-level mapping, no duplicate quests per level, repeat-call idempotence, the Level 1 alias, reference reuse, lesson/reference persistence, and no answer-key row for lesson items.
+- Vercel status for PR #90 is still failing due the free-plan build-rate limit. Do not merge until the required deployment status is available and passes.
+- No production migration 024 or content imports were applied. Production still has its previous content inventory and empty review queue.
+- Public source packages contain 95 standalone questions and eight separate case decision questions but intentionally omit private answer keys/scoring rules. Those scored items cannot enter review until a private key overlay is authored and validated.

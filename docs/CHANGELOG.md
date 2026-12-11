@@ -719,3 +719,20 @@
 ## 2026-12-11
 
 - Added secure atomic bulk lesson import to the staff workbench, backed by a content-editor-only Supabase RPC. Imported lesson versions remain drafts and retain per-lesson clinical references.
+
+
+## 2026-12-11
+
+- Added idempotent Foundations quest mapping and clinical-reference registration to the staff workbench, with CI runtime tests. The Level 1 package slug alias is mapped explicitly to the existing production level; existing references are reused by exact URL.
+
+
+- Added a machine-readable Foundations import map and CI validator for the 12 level packages and eight clinical case packages, including the explicit Level 1 slug alias and reviewer requirements.
+
+
+- Added an end-to-end staff action for importing a single Foundations lesson package with automatic level/quest mapping and clinical-reference resolution. Scored questions remain gated on private answer keys.
+
+
+## 2026-12-11
+
+- PR #89 merged: secure bulk lesson import RPC and staff workbench action, with all CI jobs and Vercel deployment passing.
+- PR #90: added idempotent Foundations quest mapping, source-URL clinical reference reuse, canonical package import manifest/validator, and a staff action for end-to-end single lesson package import. GitHub CI run 48868669352 passed; Vercel deployment remains blocked by free-plan build-rate limit.

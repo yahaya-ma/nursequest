@@ -31,6 +31,8 @@ jobs:
         run: npm run validate:content-drafts
       - name: Validate PWA shell
         run: npm run validate:pwa-shell
+      - name: Validate Foundations import map
+        run: npm run validate:foundations-import-map
       - name: Validate clinical case contract
         run: npm run validate:clinical-case
       - name: Validate image identification contract
@@ -172,9 +174,10 @@ jobs:
           PGPASSWORD: postgres
         run: |
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/validated_question_submissions.sql
+          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_package_mapping.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/question_format_evaluators.sql
+          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/clinical_content_governance.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/image_identification.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/boss_battle_completion.sql
-          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/clinical_content_governance.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/per_question_bulk_import.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/staff_role_management.sql

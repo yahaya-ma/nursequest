@@ -5,7 +5,7 @@ import { signOut } from "@/app/auth/actions";
 import {
   createQuestAction,createItemAction,createReferenceAction,createVersionAction,
   submitForReviewAction,recordReviewAction,publishVersionAction,publishLevelAction,
-  grantRoleAction,revokeRoleAction,bulkImportQuestionsAction,bulkImportLessonsAction,
+  grantRoleAction,revokeRoleAction,bulkImportQuestionsAction,bulkImportLessonsAction,ensureFoundationsQuestMapAction,bulkImportClinicalReferencesAction,importFoundationsLessonPackageAction,
 } from "./actions";
 
 type LevelRow={id:string;slug:string;title:string;regions:{title:string}|{title:string}[]|null};
@@ -111,6 +111,19 @@ export default async function StaffContentPage({
         <section className="progress-section" id="content-builder">
           <div className="section-heading"><div><p className="eyebrow">CONTENT EDITOR</p><h2>Build a draft quest</h2></div></div>
           <div className="staff-grid">
+            <article className="staff-card staff-card-wide">
+              <h3>Map all Foundations quests</h3>
+              <p className="muted">Creates a single draft learning quest for each of the 12 approved Foundations levels. Reuses the existing Level 1 quest, preserves existing draft data, and refuses ambiguous levels or multiple existing quests.</p>
+              <form action={ensureFoundationsQuestMapAction}><button className="primary-button" type="submit">Create / verify 12-level quest map</button></form>
+            </article>
+            <article className="staff-card staff-card-wide">
+              <h3>Bulk register Foundations references</h3>
+              <p className="muted">Paste the references array from one or more Foundations draft packages. Matching is by exact HTTPS source URL. Existing rows are reused; legacy duplicates are not deleted or overwritten.</p>
+              <form action={bulkImportClinicalReferencesAction} className="staff-form">
+                <label>Reference bundle JSON<textarea name="referencesJson" rows={8} required placeholder={'[{"key":"NMCN_CODE","title":"Code of Professional Conduct for Nurses and Midwives in Nigeria","issuing_organization":"Nursing and Midwifery Council of Nigeria","jurisdiction":"Nigeria","source_url":"https://www.nmcn.gov.ng/codec.html"}]'}/></label>
+                <button className="primary-button" type="submit">Register / map reference keys</button>
+              </form>
+            </article>
             <article className="staff-card">
               <h3>Create quest</h3>
               <form action={createQuestAction} className="staff-form">
@@ -127,6 +140,14 @@ export default async function StaffContentPage({
                 <summary>Available learning topics and IDs</summary>
                 {topics.map((topic)=><p key={topic.id}><strong>{topic.title}</strong><code>{topic.id}</code></p>)}
               </details>
+            </article>
+            <article className="staff-card staff-card-wide">
+              <h3>Import one Foundations lesson package</h3>
+              <p className="muted">Paste the complete JSON for one level package from the repository. The importer maps its package slug to the existing production level, creates/reuses its draft quest, resolves reference keys by source URL, and imports the lesson. Scored questions are deliberately held back until their private answer keys are supplied.</p>
+              <form action={importFoundationsLessonPackageAction} className="staff-form">
+                <label>Foundations level package JSON<textarea name="packageJson" rows={12} required placeholder="Paste one complete content/drafts/foundations-realm level package JSON file."/></label>
+                <button className="primary-button" type="submit">Map and import lesson package</button>
+              </form>
             </article>
             <article className="staff-card">
               <h3>Create content item</h3>
