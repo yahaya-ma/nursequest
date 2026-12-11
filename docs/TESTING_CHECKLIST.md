@@ -158,3 +158,8 @@
 - [ ] Import the 95 standalone questions and eight case decision questions; import eight case briefs as separate non-scored items.
 - [ ] Submit selected versions for independent clinical review and verify real reviewer account sees review packets.
 - [ ] Complete qualified review (two independent reviewers for medication content) before any publication.
+
+
+## Explicit case destination mapping — pending CI
+- [ ] Verify every case package declares a production level that exists in the approved 12-level map and belongs to the same region.
+- [ ] Verify the clinical-case staff action resolves exactly one quest using both region and level; ambiguous or missing mappings must fail before case creation.
