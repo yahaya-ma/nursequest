@@ -1,3 +1,32 @@
+# Latest verified checkpoint — 2026-12-11 17:05 WAT
+
+> This checkpoint supersedes earlier entries below where they conflict.
+
+## Production database
+- Supabase project `siuwpuftfvvsiwsyqzaf` migration history confirms migrations 001–021 plus `20261211155648_fix_published_clinical_reference_policy` (022) and `20261211155704_clinical_case_authoring_rpc` (023).
+- Live read-back confirms the corrected learner clinical-reference policy and its full published-hierarchy gate.
+- Live privilege read-back confirms `create_clinical_case_bundle` is SECURITY DEFINER, anon EXECUTE=false, authenticated EXECUTE=true; `handle_new_user` and `rls_auto_enable` remain inaccessible to anon/authenticated.
+- Transaction-scoped non-editor rejection probe passed and rolled back. Authorized-editor happy-path attempt did not produce sufficient assertion output; do not count it as verified.
+- Current production inventory: 8 worlds (1 published), 4 regions (4 published), 12 levels (0 published), 1 quest (0 published), 2 content items (1 has a published version), 0 private answer keys. No learner-ready Foundations level is currently published.
+
+## Code and deployment
+- PR #86 (two-identity PostgreSQL RLS regression) and PR #87 (clinical-case authoring RPC) remain open; #87 remains draft.
+- PR CI runs previously passed, but current PR-head Vercel commit statuses remain failed due the free-plan deployment-rate limit. Do not merge around the failing deployment check or purchase an upgrade.
+- A READY Vercel preview exists for an earlier commit on the clinical-case branch; it is not the exact PR #87 head and is not accepted as current-head verification.
+- No production learner content, answer keys, clinical-review decisions or publication states were changed in this checkpoint.
+
+## Security and release gates
+- Supabase advisor currently reports leaked-password protection disabled and 23 authenticated SECURITY DEFINER functions. These warnings require individual authorization review; do not blanket-revoke.
+- Real Supabase REST/API isolation tests using separate Auth identities remain outstanding.
+- Authorized-editor case RPC happy-path verification, Auth leaked-password protection, backup/restore evidence, learner E2E, Android PWA/offline tests, qualified clinical review, publication and 20–30-person pilot remain outstanding.
+- All draft content remains unreviewed/unpublished. Medication/calculation content needs qualified independent review; do not improvise doses or publish draft content.
+
+**Budget:** $0 / ₦0. No paid services or upgrades approved.
+
+**Next single action:** complete a controlled live Supabase Auth/API test using separate disposable learner identities, then verify the authorized-editor case-authoring RPC happy path without publishing content.
+
+---
+
 > **Latest verified checkpoint — 2026-12-11 (PR #85 merged; production deployment verified).** PR #85 adds a CI regression assertion for the learner-facing clinical-reference SELECT policy, requiring the correct reference-row FK comparison and publication gating through quests, levels, regions and worlds. Squash-merged as `f5eb223c7c4ce3ea85fd6a22ccccb118ea2b2e37`. PR CI run #289 passed both verify and database-migrations jobs. Post-merge CI run #290 completed successfully: TypeScript, lint, all clinical/PWA contract validators, production build, dependency audit and database-migration tests passed. Vercel production deployment reached READY and carries aliases `nursequest-yahaya-ma.vercel.app` and `nursequest-rho.vercel.app`.
 >
 > **Live production recheck (read-only):** Supabase project is ACTIVE_HEALTHY. Migration history still contains 001–021 only; migration 022 remains unapplied. Security Advisor still reports leaked-password protection disabled and 22 authenticated SECURITY DEFINER functions. Do not blanket-revoke these functions; continue function-by-function authorization review. Migration 022 is still required to fix the confirmed published clinical-reference policy predicate and remains gated on explicit owner approval.
