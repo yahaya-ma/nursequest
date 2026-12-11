@@ -96,42 +96,50 @@
     {
       "package_path": "content/drafts/foundations-realm/clinical-cases/case-01-respiratory-change.json",
       "production_region_slug": "vital-signs-patient-assessment",
-      "required_reviewers": 1
+      "required_reviewers": 1,
+      "production_level_slug": "vital-signs-patient-assessment"
     },
     {
       "package_path": "content/drafts/foundations-realm/clinical-cases/case-02-blood-pressure-technique.json",
       "production_region_slug": "vital-signs-patient-assessment",
-      "required_reviewers": 1
+      "required_reviewers": 1,
+      "production_level_slug": "vital-signs-patient-assessment"
     },
     {
       "package_path": "content/drafts/foundations-realm/clinical-cases/case-03-contaminated-key-part.json",
       "production_region_slug": "infection-prevention-control",
-      "required_reviewers": 1
+      "required_reviewers": 1,
+      "production_level_slug": "principles-of-infection-prevention"
     },
     {
       "package_path": "content/drafts/foundations-realm/clinical-cases/case-04-waste-segregation.json",
       "production_region_slug": "infection-prevention-control",
-      "required_reviewers": 1
+      "required_reviewers": 1,
+      "production_level_slug": "principles-of-infection-prevention"
     },
     {
       "package_path": "content/drafts/foundations-realm/clinical-cases/case-05-identity-discrepancy.json",
       "production_region_slug": "basic-nursing-procedures",
-      "required_reviewers": 1
+      "required_reviewers": 1,
+      "production_level_slug": "patient-identification-and-preparation"
     },
     {
       "package_path": "content/drafts/foundations-realm/clinical-cases/case-06-specimen-label.json",
       "production_region_slug": "basic-nursing-procedures",
-      "required_reviewers": 1
+      "required_reviewers": 1,
+      "production_level_slug": "patient-identification-and-preparation"
     },
     {
       "package_path": "content/drafts/foundations-realm/clinical-cases/case-07-medication-transition.json",
       "production_region_slug": "medication-safety-fundamentals",
-      "required_reviewers": 2
+      "required_reviewers": 2,
+      "production_level_slug": "medication-safety-principles"
     },
     {
       "package_path": "content/drafts/foundations-realm/clinical-cases/case-08-incomplete-medication-order.json",
       "production_region_slug": "medication-safety-fundamentals",
-      "required_reviewers": 2
+      "required_reviewers": 2,
+      "production_level_slug": "medication-safety-principles"
     }
   ],
   "import_constraints": {

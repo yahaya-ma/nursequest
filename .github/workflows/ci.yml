@@ -33,6 +33,14 @@ jobs:
         run: npm run validate:pwa-shell
       - name: Validate Foundations import map
         run: npm run validate:foundations-import-map
+      - name: Verify private overlay template generation
+        run: |
+          npm run generate:foundations-private-overlays
+          test "$(find content/private/foundations-realm -type f -name '*.private-overlay.json' | wc -l)" -eq 20
+      - name: Test private answer-key overlay validator
+        run: npm run test:private-answer-overlays
+      - name: Test all Foundations packages against private overlay validator
+        run: npm run test:foundations-overlay-compatibility
       - name: Validate clinical case contract
         run: npm run validate:clinical-case
       - name: Validate image identification contract
@@ -177,7 +185,10 @@ jobs:
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_package_mapping.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/question_format_evaluators.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/clinical_content_governance.sql
+          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_assessment_bundle_import.sql
+          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/clinical_case_authoring.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/image_identification.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/boss_battle_completion.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/per_question_bulk_import.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/staff_role_management.sql
+          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/clinical_error_report_review.sql

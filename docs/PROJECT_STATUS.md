@@ -1,3 +1,79 @@
+# Latest project checkpoint — 2026-12-11 (CI passed; content and release gates remain)
+
+## Verified repository state
+- PR #90 remains open/draft on `feat/foundations-package-mapping`; PR #91 remains open/draft on `feat/foundations-private-content-import`, stacked on PR #90.
+- Latest tested code head: `1402fda76f7614b824cb9ec343a1d9991ee3863f`. GitHub Actions run #48884090482 (run #471) passed both `verify` and `database-migrations`. Subsequent commits through current branch head `e99d62fe19675a9b242f59bc11b2b1a53b7f9eec` are documentation-only.
+- The verify job passed TypeScript, lint, all clinical content/PWA/import-map/private-template/private-overlay/whole-catalogue compatibility/case/image validators, production build and dependency audit. The database job passed ordered migrations and runtime regression tests on disposable PostgreSQL.
+- The current private-overlay validator checks supported answer structures; synthetic tests cover all formats and invalid data. A separate compatibility test loads all 12 level packages and eight case packages and confirms every scored item format is recognized without generating answers.
+- PR #90's current code head also has a passing CI run (#48868933801, run #343).
+- Vercel has no deployment for the exact current PR #90 or PR #91 heads. The free-plan build-rate limit remains the deployment gate. Do not upgrade, bypass the limit or merge/promote around this gate.
+
+## Production Supabase — latest read-only verification
+- Project `NurseQuest` is ACTIVE_HEALTHY on PostgreSQL 17.12. Remote migration history contains 001–020 and 20261211142443, 20261211155648, 20261211155704 (23 recorded migrations).
+- Repository migrations 202612120002 (quest map/reference upsert), 202612120003 (assessment bundle importer) and 202612120005 (clinical error-report review workflow) are not applied to production. The case-authoring migration uses its original production version `20261211155704`, matching remote history.
+- Read-only inventory: 8 worlds (1 published), 4 regions, 12 levels (0 published), 1 quest, 2 content items, 2 content versions, 0 private answer keys and 2 review-decision rows.
+- Existing Level 1 lesson `why-nurses-assess-patients` has a published version whose learner-visible content matches its public package; its references include package sources plus one additional NICE source. Existing required MCQ `assessment-purpose-mcq` is unversioned at sort order 2. The tested importer safely handles both without duplicates.
+- Live access-control spot-check: all 31 public tables have RLS enabled; anon/authenticated cannot directly SELECT `question_answer_keys` or `user_roles`; zero anon-executable SECURITY DEFINER functions were found among authenticated-callable public functions.
+- No new production migration, content import, answer-key write, review submission, approval or publication was performed.
+- Real learner A/B and staff-role Auth/REST isolation tests remain outstanding.
+
+## Security and health
+- Supabase security advisor: no critical findings in the latest critical-severity check. Leaked-password protection remains disabled.
+- 23 authenticated-callable SECURITY DEFINER functions are reported as warnings. All except `is_published_learning_item` contain an `auth.uid()` or staff-role check in their function body; `is_published_learning_item` returns only a boolean for the fully published hierarchy. This is a static/read-only review, not a substitute for separate-identity REST tests. Do not blanket-revoke functions.
+- Performance advisor reports 12 multiple-permissive SELECT policy pairs; health advisor reports no issues. Review policy consolidation only if exact learner/staff visibility is preserved and tested.
+
+## Foundations content and clinical status
+- Current inventory: 12 level packages, 95 standalone scored questions, eight non-scored clinical-case briefs and eight separately scored case decisions. Standalone questions use five formats: MCQ, multiple-select, true/false, matching and ordering. Case decisions currently use MCQ.
+- The 12 levels and eight cases meet the draft quantity targets, but content depth and clinical review remain incomplete. Each case currently has one scored decision point.
+- The `dosage-calculation-foundations` level has five safety-concept questions but no calculation-format questions. The evaluator exists; actual dosage-calculation teaching/assessment is incomplete and requires specialist-authored questions, jurisdiction-specific sources, explicit units/tolerances and two independent reviewers.
+- Backend boss-battle completion mechanics exist, but no separate Foundations boss-battle package or mapped quest is present. This remains an MVP content gap.
+- Private answer-key overlays remain empty templates. No answer keys or scoring rules have been fabricated. Structural validation is not clinical correctness.
+- `docs/FOUNDATIONS_REFERENCE_AUDIT.md` now contains a 12-level source-audit matrix and desk checks across all four regions. Specific corrections include: NAFDAC 2024 ADR-reporting guidance mapped separately from facility medication-error reporting; CHEW-only CHPRBN source removed from RN content; current FMoH 2026 lab biosafety guideline added to specimen collection; WHO 2022 hand hygiene references added; WHO injection toolkit URL corrected; National Health Act 2014 sections 25–29 added for record integrity; and FDA skin-pigmentation pulse-oximeter caveat labelled as US device-safety evidence.
+- Remaining source gates: confirm NCDC/FMoH IPC manual review status (2021 manual states review every three years; current NCDC listing still includes it), inspect the actual FMoH 2024 Patient Safety Policy for patient-identification claims, verify facility-specific charting/specimen/medication policies, and obtain qualified review of all clinical claims.
+- All Foundations content remains draft/unreviewed/unpublished. Medication Safety Fundamentals and medication-related cases require two distinct qualified reviewers. Game scores do not prove procedural competence.
+
+## Remaining release gates
+- Obtain exact-head Vercel deployments when free deployment capacity permits; do not upgrade or bypass the limit.
+- Complete private answer-key/scoring overlays through qualified human authorship, then import/reconcile all 12 levels and eight cases only after source and mapping approval.
+- Create and map the Foundations boss-battle quest/package.
+- Add calculation-format items to Dosage Calculation Foundations under specialist authorship and two independent reviews.
+- Complete independent clinical review, including two distinct qualified reviewers for medication content, then publisher review.
+- Apply pending production migrations only after exact-head deployment, recoverable backup/restore evidence and explicit owner approval. No production migration is authorized by this checkpoint.
+- Complete separate-identity Supabase REST/Auth tests, learner end-to-end testing, Android PWA/offline testing, backup/restore evidence, clinical error-report verification and the 20–30-person pilot.
+- Enable leaked-password protection only after Auth policy and sign-up/login impact are confirmed and tested.
+
+**Budget:** $0 / ₦0. No paid services or upgrades approved.
+
+**Next action:** complete the missing Foundations boss-battle package and specialist dosage-calculation draft while maintaining the current clinical-review and release gates.
+---
+
+# Latest verified checkpoint — 2026-12-11 (protected import implementation submitted for CI)
+
+## Implementation added in PR #91
+- Added staff workbench controls for importing a complete Foundations level package plus a separate private answer-key/scoring overlay.
+- Added a SECURITY DEFINER, content-editor-only RPC wrapper that calls the existing lesson and per-question import RPCs in one transaction; any failed question import rolls back the lesson as well.
+- Added a clinical-case importer that stores the brief separately from scored decision-point questions and uses the existing role-checked case bundle RPC.
+- Added a local template generator for exact package slugs. Private overlay files under `content/private/` are gitignored; empty templates are deliberately rejected by the importer.
+- Medication-related level and case imports reject packages that do not declare at least two independent qualified reviewers.
+- Added database regression tests for atomic bundle import, private answer-key persistence, rollback and case authoring.
+
+## Verification status
+- PR #91 created against PR #90's feature branch; changes are committed in branch `feat/foundations-private-content-import`.
+- Vercel exact-head deployment is blocked by the free-plan daily deployment limit. No paid upgrade or bypass was used.
+- GitHub Actions run for the latest PR #91 head has not yet been returned by the repository workflow lookup. Do not mark TypeScript, lint, production build or database regression tests as passed until a completed CI run is read back.
+- No production migrations or content imports were performed by PR #91. No answer keys were authored or invented.
+- Existing PR #90 remains open and draft; PR #91 is also open and draft. Do not merge around required checks.
+
+## Content and clinical gates still outstanding
+- Private answer-key/scoring overlays for 95 standalone questions and eight case decision questions must be authored and clinically checked. The generator only creates empty templates; it does not supply answers.
+- The 12 lesson packages, 95 questions, eight case briefs and eight decision questions still require full package-to-database import and reconciliation.
+- Qualified independent clinical review remains required; medication content and the two medication cases require two distinct qualified reviewers.
+- No content is approved or learner-ready merely because it imports as draft.
+- Live Supabase REST/Auth tests using separate identities, complete learner E2E, Android PWA/offline tests, backup/restore evidence, clinical error-report verification and the 20–30-person pilot remain outstanding.
+
+**Budget:** $0 / ₦0. No paid service or plan upgrade approved.
+
+**Next action:** obtain and inspect the completed CI results for PR #91; fix every failure before merging it into PR #90's feature branch.
 # Latest verified checkpoint — 2026-12-11 (pre-clinical-review readiness)
 
 > This checkpoint supersedes earlier entries below where they conflict.
@@ -517,3 +593,213 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Vercel status for PR #90 is still failing due the free-plan build-rate limit. Do not merge until the required deployment status is available and passes.
 - No production migration 024 or content imports were applied. Production still has its previous content inventory and empty review queue.
 - Public source packages contain 95 standalone questions and eight separate case decision questions but intentionally omit private answer keys/scoring rules. Those scored items cannot enter review until a private key overlay is authored and validated.
+
+
+## 2026-12-11 — Clinical-case destination mapping hardening (CI verified)
+
+- Inspected PR #91 and found that its case importer selected the first quest in a region. Because each Foundations region contains multiple levels, this was an ambiguous destination and could attach a case to the wrong level.
+- Updated the canonical import map to declare an explicit `production_level_slug` for all eight case packages, using the first foundational level in each region as the designated case host.
+- Updated the staff importer to require exactly one quest matching both the declared region and level. Updated the import-map validator to reject missing or cross-region destination mappings.
+- GitHub Actions run #48873010832 passed the import-map validator and all other checks on the updated PR #91 head. Manual verification also confirmed all eight case destinations match their declared region and level.
+- No production migration, content import, answer-key write, review submission, clinical approval or publication was performed. PR #90 and #91 remain draft because the exact-head Vercel deployment gate is still unavailable. Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Level 1 full-package import reconciliation (CI verified)
+
+- Read-only production comparison confirmed the existing `why-nurses-assess-patients` lesson's latest published `content_json` exactly matches the public Level 1 package. Its production references include the package references plus an additional NICE reference; existing references are preserved.
+- The existing `assessment-purpose-mcq` content item is already at sort order 2 but has no content version or private answer key. The previous full-package importer would have failed on duplicate lesson/question slugs and sort orders.
+- Reworked `create_foundations_assessment_bundle` to reuse exact matching lesson/question items, create a first version for an existing unversioned question, verify exact key/scoring/evaluator/reference matches for previously imported questions, reject mismatches, and make repeated imports no-ops. The database operation remains atomic.
+- Updated the staff success message to distinguish newly created items from reused items. Expanded the disposable PostgreSQL test for existing-item reuse, repeat-import idempotency, protected answer keys and rollback.
+- GitHub Actions run #48873010832 passed the disposable PostgreSQL regression suite for existing-item reuse, idempotent re-import, private-key persistence and conflict rollback. Production remains unchanged: no migrations beyond 023, no imported questions, zero private answer keys, no new review decisions or publications.
+- Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Private overlay structural validation (new code; CI pending)
+- Added `scripts/validate-private-answer-key-overlays.mjs` to validate a private overlay against its exact public package before import. It checks package identity, complete/matching slugs, supported evaluator answer shapes, valid option IDs, unique multiple-select answers, complete matching maps, ordering permutations, calculation units and tolerance bounds.
+- Added synthetic non-clinical unit tests for all supported formats and invalid/missing/extra overlay data, wired into the CI workflow, and documented the local command.
+- This validator is structural only. It cannot verify clinical correctness, source adequacy or reviewer qualification. Existing database-side answer-key validation remains authoritative.
+- No real private keys were authored, no private overlays were created/committed, and production remains unchanged.
+- Current production read-only recheck: project ACTIVE_HEALTHY on PostgreSQL 17.12; migration history contains versions 001–020 and 20261211142443, 20261211155648, 20261211155704. Pending Foundations mapping and assessment-import migrations remain unapplied.
+- Next action: verify CI for this validator change and fix any test failures before treating it as complete. Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Private answer-key validator CI passed; live RLS spot-check
+- GitHub Actions run #48879393895 (run #388) passed both jobs on code head `5628ba123a7d81b5892d93be6707fd3b1622d821`. The verify job passed TypeScript, lint, all content/PWA/import-map/private-template/case/image checks, synthetic private-overlay validator tests, production build and dependency audit. The disposable PostgreSQL migration and runtime regression suite also passed.
+- The new private overlay validator now has automated coverage for all supported evaluator formats, missing/extra slugs, invalid option IDs, duplicate selections, incomplete matching maps, invalid ordering permutations, calculation units and tolerance limits. It does not establish clinical correctness.
+- Live production read-only spot-check: all 31 public tables have RLS enabled; anon/authenticated cannot directly read `question_answer_keys` or `user_roles`; zero authenticated-callable SECURITY DEFINER functions are executable by anon. Separate real-identity REST tests remain outstanding.
+- The Supabase security advisor still reports leaked-password protection disabled and 23 authenticated-callable SECURITY DEFINER warnings. The reviewed function bodies include per-user identity or staff-role checks for their intended actions; keep reviewing individually rather than blanket-revoking.
+- No production migrations or content imports were applied. Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Foundations package coverage audit
+- Recounted all 12 level packages and eight case packages directly from their JSON files: 95 standalone scored questions plus eight separate scored case decisions; eight non-scored case briefs.
+- The 12 levels contain 5–15 scored questions each. The current standalone bank uses five formats: MCQ, multiple-select, true/false, matching and ordering. Case decisions currently use MCQ.
+- Important content gap: the level named `dosage-calculation-foundations` currently contains five questions, but none uses the `calculation` evaluator format. The calculation evaluator exists in the platform, but this does not mean dosage-calculation teaching or assessment is complete. Adding numeric medication calculations requires a qualified medication-safety/pharmacology reviewer, jurisdiction-appropriate protocols, explicit units/tolerances and a second independent reviewer.
+- Image-identification and calculation formats are supported by the platform but are not present in the current 95 standalone questions. The MVP minimum of five formats is met without counting these absent formats.
+- No content was changed during this audit.
+
+
+## 2026-12-11 — Preliminary public-source jurisdiction/currency audit
+- Added `docs/FOUNDATIONS_REFERENCE_AUDIT.md` after checking official NMCN, NCDC/FMoH, WHO, CHPRBN, NAFDAC and FMoH source pages.
+- Flagged the NAFDAC Good Pharmacovigilance Practice Guidelines 2021: the PDF's stated review date was 20 January 2026 and has passed. NAFDAC's current official portal still lists the 2021 guideline as published but also lists newer 2024 pharmacovigilance guidance. Regulatory status must be confirmed; do not assume it is withdrawn or current without confirmation.
+- Flagged the CHPRBN 2024 National Standing Orders as CHEW-specific, not an RN scope authority; any use in RN learning content requires explicit justification and qualified review.
+- Flagged NICE CG50 as England/UK jurisdiction, OpenStax/Open RN as educational rather than Nigerian policy sources, and the need to verify whether a newer Nigerian IPC manual exists.
+- This is a preliminary source metadata/jurisdiction audit, not claim-by-claim clinical review. No package text, keys, production data or review status was changed.
+
+
+## 2026-12-11 — Level 1 source-to-claim desk check
+- Completed a source-to-claim desk check for the Level 1 Purpose of Patient Assessment package against the official NMCN Code page, StatPearls Nursing Process, Open RN Nursing Fundamentals 2024 and NICE CG50.
+- NMCN supports the package's adult consent, confidentiality, autonomy and nursing-process principles; StatPearls/Open RN support assessment sequence, subjective/objective data, validation and reassessment; NICE supports the six listed adult acute-hospital observations and individualized monitoring-plan factors.
+- NICE CG50's recommendation set dates from 2007. The package clearly labels it UK guidance and local Nigerian policy takes precedence, but a qualified reviewer must confirm current status and whether a newer Nigerian source should replace/supplement it.
+- This was a source-to-claim desk check, not clinical approval. No private keys or review decisions were created.
+
+
+## 2026-12-11 — IPC package source-to-claim desk check
+- Checked the three Infection Prevention and Control level packages against the Nigerian Manual of Infection Prevention and Control, FMoH/NCDC (September 2021), including chain of infection (pp. 18–20), Standard Precautions (pp. 28–29), patient zone/Five Moments (pp. 29–32), hand-hygiene durations and methods (pp. 34–39), PPE/gown selection (pp. 63–64), Transmission-based Precautions (pp. 126–127), aseptic technique (pp. 148–153) and healthcare waste management (pp. 120–125).
+- The source-to-claim desk check found the package prompts directionally aligned with cited manual sections. It did not validate every distractor or answer key.
+- Important currency flag: the 2021 manual says IPC policies should be reviewed every three years or when new evidence/local developments indicate (printed p. 3), so its review cycle was due around September 2024. NCDC's public guideline listing still includes the 2021 manual and no replacement general manual was found in this desk search. Obtain current status confirmation from NCDC/FMoH/IPC authority before clinical sign-off; do not assume withdrawal.
+- No content, private answer key or review decision was changed.
+
+
+## 2026-12-11 — Vital-signs and medication source desk check
+- Checked Level 2–3 vital-signs claims against OpenStax *Fundamentals of Nursing* 7.2 (2024), Open RN *Nursing Skills* General Survey (2023) and Respiratory Assessment (2021). The reviewed prompts focus on measurement, documentation, assessment cues and pulse-oximeter limitations.
+- Noted a difference in cited educational references' healthy SpO2 ranges (Open RN respiratory chapter 94–98%; OpenStax 95–100%). Current questions do not ask a normal-range threshold; any threshold content requires a locally approved current source and clinical review.
+- Checked medication-safety references: WHO 2024 policy brief and WHO 2019 high-risk-situations report support system/risk concepts; NMCN supports professional accountability. NAFDAC GVP 2021 review date has passed and it is not the primary bedside authority for medication-order checks. NAFDAC's 2024 adverse-reaction reporting guideline is more directly relevant to healthcare-professional reporting and should be considered by reviewers.
+- Medication-order safety still needs current local institutional policy and qualified review. No content or answer keys were modified.
+
+
+## 2026-12-11 — Basic Nursing Procedures source desk check
+- Checked patient preparation/specimen collection prompts against WHO *Guidelines on Drawing Blood* (2010) and the Nigerian FMoH/NCDC IPC Manual 2021 phlebotomy section (printed pp. 181–185).
+- Sources support patient identity matching to the request form, patient explanation/consent, label/request-form accuracy, safe sharps disposal, hand hygiene and leak-proof transport. WHO explicitly says tube colours/additives may vary and local laboratories should confirm order-of-draw recommendations.
+- FMoH's official page lists the 2024 National Patient Safety and Care Quality Policy, but the linked PDF was not fully inspected. Exact support for the package's two-identifier requirement and documentation claims remains unverified; reviewers must retrieve the PDF and cite exact pages or rely on current facility policy.
+- No package content or private keys were changed.
+
+
+## 2026-12-11 — Eight clinical-case source desk check
+- Checked all eight fictional case briefs and their single scored decision prompts against their assigned source: Open RN respiratory assessment, OpenStax vital signs, Nigerian IPC Manual, FMoH Patient Safety policy listing, WHO phlebotomy, WHO Medication Without Harm 2024 and WHO high-risk medication safety 2019.
+- Cases 01–04 and 06–08 are directionally supported by their cited sources and avoid numeric emergency thresholds, drug doses or treatment instructions. Case 05's FMoH 2024 policy is listed on the official ministry page, but its linked PDF still needs direct inspection for exact patient-identifier requirements.
+- All case briefs are fictional and contain no real patient identifiers. This desk review does not constitute clinical approval or answer-key verification.
+
+
+## 2026-12-11 — Patient-safety source jurisdiction correction
+- Corrected the reference audit after checking a similarly titled ResearchGate result: it is an Ethiopian Ministry of Health guideline, not the Nigerian FMoH policy, and must not be used as a Nigerian source.
+- The official Nigerian FMoH page lists the 2024 National Patient Safety and Care Quality Policy, but its linked Google Drive PDF has not been directly inspected. Exact national support for two identifiers remains unverified until the official PDF is retrieved and checked.
+
+
+## 2026-12-11 — Clinical error report review loop implemented (CI pending)
+- The learner report form and secure insert/read-own RLS policies already existed. The missing piece was a staff reviewer inbox and safe resolution workflow.
+- Added migration 202612120005: reviewer/admin-only SECURITY DEFINER RPC; reviewer identity/timestamp audit fields; notes required; transitions from submitted to under_review/resolved/dismissed; terminal resolved/dismissed reports cannot be reopened; a reporter cannot review their own report; no direct authenticated UPDATE grant.
+- Added a clinical-reviewer/administrator report queue to the staff dashboard and a server action to update report status. Resolving a report does not automatically edit, approve or publish content; corrections must use the separate content version/review workflow.
+- Added disposable PostgreSQL regression tests for learner denial, reviewer access, under-review/resolved transitions, audit metadata, terminal-state protection and privilege boundaries. Added the test to CI. Exact-head CI is pending.
+- No production migration or report record was written. Production remains at its existing migration history until approved release gates are met.
+
+
+## 2026-12-11 — Medication source mapping correction
+- Opened the official NAFDAC 2024 Nigerian adverse-reaction reporting guideline PDF. It states effective date 14 October 2024 and review date 13 October 2029, and includes healthcare-professional pharmacovigilance responsibilities and reporting guidance.
+- Updated Principles of Medication Safety to cite the 2024 NAFDAC source specifically for suspected adverse-reaction reporting.
+- Removed the 2021 NAFDAC GVP citation from medication-order completeness/identity/allergy questions because it did not directly support those claims; removed it from that package's reference list. The separate 2021 GVP document's review date has passed, so its current status remains to be confirmed before future use.
+- This corrects source mapping only; medication content still requires two distinct qualified reviewers and no answer keys were created.
+
+
+## 2026-12-11 — Clinical error report review loop CI verified
+- GitHub Actions run #48881549720 (run #419) passed both `verify` and `database-migrations` on code head `9f10cc7853b5a9e190593b60b33457c5ad860f82`.
+- TypeScript, lint, clinical/PWA/import-map/private-template/case/image validators, synthetic private-overlay tests, production build and dependency audit passed.
+- Disposable PostgreSQL 16 applied the full migration sequence including 202612120005 and passed the clinical-error-report workflow regression test, alongside all existing database runtime tests.
+- The first UI CI attempt exposed a missing `reportsResult` destructuring entry; corrected in the next commit. The final run passed. Subsequent branch updates are documentation-only.
+- This verifies code against disposable CI PostgreSQL, not production. Migration 202612120005 has not been applied to the live Supabase project.
+
+
+## 2026-12-11 — Whole-catalogue overlay compatibility test and CI correction
+- Added an automated compatibility test that loads all 12 mapped level packages and eight clinical-case packages, checks their scored record structure, and confirms every format is recognized by the private-overlay validator without authoring or fabricating any answer keys.
+- Added the test to package scripts and the CI workflow.
+- CI run #48881649299 (run #423) exposed a real content validation failure after the NAFDAC source remapping: the removed 2021 reference key remained in each medication package's lesson-level `reference_keys`. Removed those stale lesson-level references in follow-up commits.
+- Run #423's database-migrations job passed; its verify job failed at the content-draft validator before reaching the new compatibility test. The stale keys are fixed in the current branch, but the exact latest head still needs a fresh CI run. Do not mark this checkpoint fully verified until it passes.
+- Earlier run #48881486011 (run #418) had a TypeScript failure because `reportsResult` was missing from the staff page's Promise.all destructuring at that tested commit. The current branch file includes `reportsResult` in the destructuring; that correction is present in later commits, but a fresh CI pass is still required.
+
+
+## 2026-12-11 — Removed CHEW-only source from Temperature and Pulse package
+- Removed the CHPRBN/NPHCDA 2024 CHEW National Standing Orders from the Temperature and Pulse lesson and its documentation question because it is not an RN scope authority.
+- Added the NMCN Code of Professional Conduct as the Nigerian nursing-professional source for documentation/accountability; Open RN/OpenStax remain general educational sources for measurement concepts.
+- Reviewer must confirm exact documentation clauses and local policy applicability. No clinical approval or answer key was created.
+
+
+## 2026-12-11 — Exact-head CI passed after content-source corrections
+- GitHub Actions run #48882004159 (run #432) passed both `verify` and `database-migrations` on branch head `26a0c14ab1bddb419330403a8e21c9585b80d102`.
+- The verify job passed TypeScript, lint, content-draft validation (including the NAFDAC 2024 reference remapping and stale lesson-key cleanup), PWA/import-map validators, private template generation (20 files), synthetic private overlay tests, all-20-package overlay compatibility tests, clinical-case/image validators, production build and dependency audit.
+- The disposable PostgreSQL 16 migration/runtime suite passed.
+- The tested head includes removal of the CHEW-specific CHPRBN reference from Temperature and Pulse and its replacement with NMCN as the Nigerian nursing-professional source. A later documentation-only commit added the detailed source-to-claim desk audit; it does not change code.
+- Additional public-source desk checks now cover Level 1, IPC and vital-signs/temperature-pulse-respiratory packages. All are preliminary; qualified clinical sign-off and private keys remain outstanding.
+
+
+## 2026-12-11 — Respiratory/BP/oxygenation source audit and WHO pulse-oximeter reference
+- Desk-checked all 12 questions in the Respiration, Blood Pressure and Oxygenation package against Open RN Nursing Skills (2021) and OpenStax Fundamentals of Nursing (2023).
+- Added WHO Patient Safety Pulse Oximetry Training Manual (2011) for device function, probe fit/placement, stable signal, movement, cold/poor perfusion, nail varnish and the distinction between oxygen saturation and ventilation.
+- Explicit scope caution: the WHO manual is anaesthesia-focused. Only basic device-function and signal-interference teaching points may be used; do not transplant its anaesthesia-specific thresholds, alarm settings, oxygen administration, hand-ventilation or ABCDE treatment instructions into general ward teaching.
+- Package contains no universal respiratory/BP/SpO2 thresholds or oxygen treatment directions. Clinical reviewers must confirm local Nigerian policy and all escalation content before approval.
+- Source desk check is not clinical sign-off; no private keys or review decisions were created.
+
+
+## 2026-12-11 — Pulse oximetry skin-pigmentation accuracy added
+- Added the FDA's current pulse-oximeter device-safety page as a US device-safety evidence source (not Nigerian policy). It documents ongoing concerns about accuracy in darker skin pigmentation and identifies skin pigmentation, poor circulation, skin temperature and nail polish as accuracy factors; the FDA's January 2025 performance guidance is still a draft.
+- Added cautious teaching to the Respiratory/BP/Oxygenation lesson and a corresponding distractor/selection option in the pulse-oximeter artifact question. The content avoids universal saturation thresholds or treatment directions.
+- This is draft educational content only. A qualified clinical reviewer must verify wording, current evidence and applicability; the private answer key remains unauthored.
+
+
+## 2026-12-11 — Boss battle and current pulse-oximetry content status
+- Backend boss-battle mechanics exist in migration 017: incorrect answers award no question XP and boss-battle completion requires every required published question to be answered correctly. However, the current Foundations package manifest contains only 12 level packages and eight clinical-case packages; no separate Foundations boss-battle content package/quest has been authored or mapped. The MVP boss-battle content requirement is therefore still outstanding.
+- Latest completed exact-head CI run #48882205093 (run #433) passed both jobs on head `ac96ac79602104fa8f526b186ec33ac9bb37a86c`. This verifies the code at that head, not subsequent pulse-oximetry reference/content changes.
+- Subsequent code updates add WHO 2011 pulse-oximetry device-interference source metadata and a cautious FDA skin-pigmentation accuracy caveat plus a new option in the artifact question. These updates require a fresh exact-head CI pass and qualified clinical review.
+- The current exact PR head's Vercel status is still failure due to the free-plan build-rate limit; no exact-head deployment exists. Do not merge or promote while the deployment gate remains blocked.
+
+
+## 2026-12-11 — Current Nigerian laboratory biosafety source added
+- Located and reviewed the official FMoH National Guideline for Medical Laboratory on Biosafety and Biosecurity, First Edition March 2026. Its scope includes specimen collection, testing, storage, transport, waste management and disposal. Section 7.4 covers transport of biological materials; Section 7.5 covers packaging, training, labelling, documentation and incident reporting.
+- Added it to the Specimen Collection Fundamentals package and mapped it to the lesson and label/error/dispatch questions. WHO Phlebotomy 2010 remains supplementary; the 2026 Nigerian guideline takes precedence for Nigerian laboratory biosafety/transport requirements.
+- The package still excludes venepuncture steps and defers to receiving-laboratory SOPs. This is source mapping only, not clinical approval.
+- The FMoH 2024 Patient Safety Policy is listed on the Ministry site, but the linked Google Drive document was not readable in the audit. NMCN Code page also could not be reopened. Patient-identification/documentation claims remain pending exact clause verification by a qualified Nigerian reviewer.
+
+
+## 2026-12-11 — NMCN source verification and citation scope correction
+- Located the accessible official NMCN Code page at `https://mail.nmcn.gov.ng/codec.html`. Its visible text supports professional accountability, informed consent, patient autonomy/refusal, confidentiality of patient information/records, patient rights to information and evidence-based practice.
+- Updated NMCN reference metadata to those directly visible provisions and removed it from Temperature and Pulse because it did not directly support the specific measurement-route documentation claim.
+- The Code does not, in the visible text checked, establish detailed charting rules for factual/timely entries, correction/late-entry audit trails or standardised record formats. The FMoH 2024 Patient Safety Policy is listed by the Ministry but its linked Google Drive document remains unreadable through the public browser. Detailed documentation claims remain subject to exact-source and facility-SOP verification.
+
+
+## 2026-12-11 — National Health Act source added to documentation lesson
+- Opened the Federal Republic of Nigeria National Health Act 2014 in the Official Gazette copy hosted by FAOLEX.
+- Sections 25–29 cover record creation/availability, confidentiality, lawful access/disclosure, protection against unauthorised access, and offences involving falsification or unauthorised alteration/destruction of health records.
+- Added the Act to Documentation and Patient Comfort and narrowed correction/late-entry wording to avoid claiming the Act specifies all charting conventions. Exact correction format, timing and approved abbreviations remain facility-SOP matters.
+- No clinical approval or answer key was created.
+
+
+## 2026-12-11 — Medication source audit and reporting distinction
+- Opened official WHO publication pages for Medication Without Harm (7 March 2024) and Medication Safety in High-Risk Situations (5 June 2019). Their scope supports systems-level risk, high-alert medication factors, transitions, polypharmacy and patient/provider/work-environment contributors; they do not prescribe Nigerian drug-specific orders or doses.
+- Clarified the medication event question: medication errors follow the facility incident-reporting process; suspected adverse drug reactions follow the applicable pharmacovigilance pathway, including NAFDAC. NAFDAC 2024 is not represented as a medication-error reporting manual.
+- Clarified the dosage calculation lesson: independent verification of a clinical calculation is required as facility policy dictates; two independent qualified reviewers are a separate NurseQuest content-publication requirement, not a clinical bedside check.
+- No medication dose or patient-specific calculation content was added. Private answer keys remain unauthored; two distinct qualified clinical reviewers are still mandatory.
+
+
+## 2026-12-11 — Consolidated Foundations source-audit matrix
+- Added a 12-level source-audit matrix in `docs/FOUNDATIONS_REFERENCE_AUDIT.md`, distinguishing completed desk checks from preliminary mappings and unresolved source-access/jurisdiction gates.
+- Completed source desk checks now cover patient assessment, temperature/pulse, respiratory/BP/oxygenation, infection-prevention principles, specimen collection, documentation/record integrity and medication safety.
+- Still preliminary: hand hygiene/PPE, aseptic practice/waste management, patient identification/preparation and medication-order checks. Dosage calculation remains incomplete because the level has no calculation-format questions.
+- The matrix explicitly states that desk checks are not clinical approval, answer-key completion or publication readiness.
+
+
+## 2026-12-11 — WHO 2022 hand-hygiene source mapping
+- Added WHO's 2022 Standard Precautions aide-memoire to the duration, method, visible-soiling and glove-use questions in Hand Hygiene and PPE.
+- WHO 2022 directly supports 20–30 seconds for alcohol handrub, 40–60 seconds for soap-and-water handwashing, preferred ABHR when hands are not visibly soiled, soap-and-water when visibly soiled, and that gloves do not replace hand hygiene or carry across patients.
+- This supplements the Nigerian 2021 IPC manual but does not resolve its due review-cycle confirmation.
+
+
+## 2026-12-11 — Corrected WHO injection toolkit reference
+- Found and corrected a source metadata mismatch in Aseptic Practice and Waste Management: the package cited the WHO 2010 phlebotomy book URL under the title of the separate injection-safety toolkit.
+- The reference now points to WHO's official publication page for the 2010 *Best Practices for Injections and Related Procedures Toolkit*, which covers injection safety, aseptic precautions, sharps-injury prevention and waste management.
+- The package remains high-level and does not teach injection or venepuncture steps.
+
+
+## 2026-12-11 — Exact-head CI passed after WHO source correction
+- GitHub Actions run #48884090482 (run #471) passed both `verify` and `database-migrations` on branch head `1402fda76f7614b824cb9ec343a1d9991ee3863f`.
+- The verified head includes the WHO 2022 hand-hygiene source mappings, National Health Act 2014 record-integrity mapping, medication reporting wording correction, NMCN metadata cleanup, FMoH 2026 laboratory biosafety source, and corrected official WHO injection toolkit URL.
+- Both CI jobs passed; the verify job included TypeScript, lint, all content/import/PWA/private-overlay tests, production build and dependency audit; the database job passed the disposable PostgreSQL migration/runtime suite.
+- Subsequent commits are documentation-only audit/status notes.

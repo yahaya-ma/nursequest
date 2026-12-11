@@ -37,14 +37,15 @@
       "title": "Code of Professional Conduct for Nurses and Midwives in Nigeria",
       "issuing_organization": "Nursing and Midwifery Council of Nigeria",
       "jurisdiction": "Nigeria",
-      "source_url": "https://www.nmcn.gov.ng/codec.html",
+      "source_url": "https://mail.nmcn.gov.ng/codec.html",
       "publication_date": "Current web edition; date to verify",
-      "accessed_on": "2026-12-10",
+      "accessed_on": "2026-12-11",
       "supports": [
         "professional accountability",
-        "documentation",
-        "confidentiality",
-        "patient dignity"
+        "informed consent for nursing interventions",
+        "patient autonomy and respect for refusal",
+        "confidentiality of patient information and records",
+        "patient rights and evidence-based nursing practice"
       ],
       "localisation_caution": "Reviewer must verify that this remains the current official Code and the exact wording used."
     }

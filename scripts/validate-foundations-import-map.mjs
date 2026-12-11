@@ -40,6 +40,11 @@ for(const entry of manifest.case_packages) {
  try {
   const pkg=JSON.parse(await readFile(resolve(file),"utf8"));
   if(pkg.world_slug!==manifest.world_slug||pkg.region_slug!==entry.production_region_slug) errors.push(file+": case region differs from import map.");
+  const destination=manifest.level_packages.find((level)=>
+   level.production_region_slug===entry.production_region_slug&&
+   level.production_level_slug===entry.production_level_slug
+  );
+  if(!entry.production_level_slug||!destination) errors.push(file+": case must map to an explicitly declared production level in the same region.");
   if(!pkg.case_brief||pkg.case_brief.item_type!=="clinical_case") errors.push(file+": missing non-scored case brief.");
   if(!Array.isArray(pkg.decision_points)||pkg.decision_points.length<1) errors.push(file+": missing separate scored decision points.");
   if((pkg.review_requirements?.required_reviewers??0)!==entry.required_reviewers) errors.push(file+": reviewer minimum differs from import map.");

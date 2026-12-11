@@ -48,19 +48,6 @@
         "method selection considerations including age, cognition, consciousness, health status and agency policy"
       ],
       "localisation_caution": "General nursing education reference. Specific age-based route recommendations and device instructions must be checked against current local paediatric and institutional protocols before teaching as practice."
-    },
-    {
-      "key": "CHPRBN_NATIONAL_STANDING_ORDERS_2024",
-      "title": "National Standing Orders for Community Health Extension Workers",
-      "issuing_organization": "Community Health Practitioners Registration Board of Nigeria in collaboration with National Primary Health Care Development Agency",
-      "jurisdiction": "Nigeria; community health extension worker practice",
-      "source_url": "https://chprbn.gov.ng/wp-content/uploads/2024/12/CHEW-Illustrated_compressed.pdf",
-      "publication_date": "2024",
-      "accessed_on": "2026-12-10",
-      "supports": [
-        "national context for checking and recording temperature and pulse as part of examination"
-      ],
-      "localisation_caution": "This document is specifically for Community Health Extension Workers. It is not an NMCN nursing procedure manual and must not be represented as a registered-nurse scope or procedure standard."
     }
   ],
   "lesson": {
@@ -70,8 +57,7 @@
     "rationale": "Reliable temperature and pulse observations depend on appropriate technique, correct equipment, contextual interpretation and clear documentation.",
     "reference_keys": [
       "OPENRN_NURSING_SKILLS_2023",
-      "OPENSTAX_FUNDAMENTALS_VITAL_SIGNS",
-      "CHPRBN_NATIONAL_STANDING_ORDERS_2024"
+      "OPENSTAX_FUNDAMENTALS_VITAL_SIGNS"
     ],
     "content_json": {
       "schema_version": 1,
@@ -492,8 +478,7 @@
       "is_required": true,
       "reference_keys": [
         "OPENSTAX_FUNDAMENTALS_VITAL_SIGNS",
-        "OPENRN_NURSING_SKILLS_2023",
-        "CHPRBN_NATIONAL_STANDING_ORDERS_2024"
+        "OPENRN_NURSING_SKILLS_2023"
       ],
       "rationale": "Good documentation preserves measurement method, unit, site and clinical context for interpretation and continuity of care.",
       "content_json": {

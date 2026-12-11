@@ -121,6 +121,14 @@ export async function publishVersionAction(formData:FormData) {
   },"Reviewed content version published.");
 }
 
+export async function resolveClinicalErrorReportAction(formData:FormData) {
+  await runRpc("resolve_clinical_error_report",{
+    p_report_id:field(formData,"reportId"),
+    p_status:field(formData,"status"),
+    p_resolution_notes:field(formData,"resolutionNotes"),
+  },"Clinical error report status updated.");
+}
+
 export async function publishLevelAction(formData:FormData) {
   await runRpc("publish_level_bundle",{
     p_level_id:field(formData,"levelId"),
@@ -274,4 +282,225 @@ export async function importFoundationsLessonPackageAction(formData:FormData) {
   if(imported.error) back(imported.error.message);
   const questionCount=Array.isArray(pkg.questions)?pkg.questions.length:0;
   back("Imported the lesson into its mapped draft quest and resolved "+referenceIds.length+" clinical references. "+questionCount+" scored questions remain outside the database until their private answer keys and scoring rules are supplied. Nothing was submitted or published.","success");
+}
+
+
+type JsonRecord = Record<string,unknown>;
+function isRecord(value:unknown):value is JsonRecord {
+  return !!value && typeof value==="object" && !Array.isArray(value);
+}
+function requiredString(value:unknown,label:string):string {
+  if(typeof value!=="string"||!value.trim()) throw new Error(label+" is required.");
+  return value.trim();
+}
+function packageRefs(value:unknown):JsonRecord[] {
+  if(!Array.isArray(value)||value.length<1||value.length>100||!value.every(isRecord)) {
+    throw new Error("Package must contain 1–100 clinical references.");
+  }
+  return value;
+}
+function overlayMap(value:unknown,expectedSlugs:string[]):Map<string,JsonRecord> {
+  if(!isRecord(value)||!isRecord(value.answer_keys)) {
+    throw new Error("Private overlay must contain an answer_keys object keyed by exact question slug.");
+  }
+  const entries=Object.entries(value.answer_keys);
+  if(entries.length!==expectedSlugs.length) {
+    throw new Error("Private overlay must contain exactly one answer key for every scored question.");
+  }
+  const result=new Map<string,JsonRecord>();
+  for(const slug of expectedSlugs) {
+    const entry=value.answer_keys[slug];
+    if(!isRecord(entry)||!isRecord(entry.answer_key)||Object.keys(entry.answer_key).length===0) {
+      throw new Error("Missing valid private answer_key for "+slug+".");
+    }
+    const scoring=entry.scoring_rules??{};
+    if(!isRecord(scoring)) throw new Error("scoring_rules must be an object for "+slug+".");
+    result.set(slug,{answer_key:entry.answer_key,scoring_rules:scoring});
+  }
+  if(entries.some(([slug])=>!expectedSlugs.includes(slug))) {
+    throw new Error("Private overlay contains an unknown question slug.");
+  }
+  return result;
+}
+async function authenticatedRpc() {
+  const supabase=await createClient();
+  const {data:{user},error}=await supabase.auth.getUser();
+  if(error||!user) throw new Error("Sign in to continue.");
+  return supabase as unknown as {
+    rpc:(name:string,args?:Record<string,unknown>)=>Promise<{data:unknown;error:{message:string}|null}>
+  };
+}
+async function resolvePackageReferences(rpc:Awaited<ReturnType<typeof authenticatedRpc>>,refs:JsonRecord[]) {
+  const response=await rpc.rpc("upsert_foundations_clinical_references",{p_references:refs});
+  if(response.error) throw new Error(response.error.message);
+  const data=response.data as {references?:{key:string;clinical_reference_id:string}[]};
+  const map=new Map((data.references??[]).map((item)=>[item.key,item.clinical_reference_id]));
+  return map;
+}
+function idsForKeys(keys:unknown,map:Map<string,string>,label:string):string[] {
+  if(!Array.isArray(keys)||keys.length===0||!keys.every((key)=>typeof key==="string")) {
+    throw new Error(label+" must include one or more reference_keys.");
+  }
+  const ids=keys.map((key)=>map.get(key as string));
+  if(ids.some((id)=>!id)||new Set(ids).size!==ids.length) {
+    throw new Error(label+" contains unknown or duplicate reference keys.");
+  }
+  return ids as string[];
+}
+
+export async function importFoundationsAssessmentPackageAction(formData:FormData) {
+  let pkg:JsonRecord, overlay:unknown;
+  try {
+    pkg=JSON.parse(field(formData,"packageJson")) as JsonRecord;
+    overlay=JSON.parse(field(formData,"privateOverlay"));
+    if(!isRecord(pkg)||pkg.status!=="draft"||pkg.publish_status!=="not_published"||
+       pkg.world_slug!=="foundations-realm"||!isRecord(pkg.lesson)||!Array.isArray(pkg.questions)) {
+      throw new Error("Provide one complete unpublished Foundations level package.");
+    }
+    if(pkg.questions.length<1||pkg.questions.length>30||!pkg.questions.every(isRecord)) {
+      throw new Error("Question package must contain 1–30 question records.");
+    }
+  } catch(error) {
+    back(error instanceof Error?error.message:"Package or private overlay JSON is invalid.");
+  }
+  const medicationRelated=String(pkg.region_slug).includes("medication")||
+    String(pkg.level_slug).includes("medication");
+  const requiredReviewers=isRecord(pkg.review_requirements)?Number(pkg.review_requirements.required_reviewers):0;
+  if(medicationRelated&&requiredReviewers<2) back("Medication Safety packages must declare two independent qualified reviewers.");
+  const questions=pkg.questions as JsonRecord[];
+  let keys:Map<string,JsonRecord>;
+  try {
+    const slugs=questions.map((q)=>requiredString(q.slug,"Question slug"));
+    if(new Set(slugs).size!==slugs.length) throw new Error("Question slugs must be unique.");
+    keys=overlayMap(overlay,slugs);
+  } catch(error) { back(error instanceof Error?error.message:"Private answer-key overlay is invalid."); }
+
+  const lesson=pkg.lesson as JsonRecord;
+  if(lesson.item_type!=="lesson"||!isRecord(lesson.content_json)) back("Package lesson content is invalid.");
+  let rpc:Awaited<ReturnType<typeof authenticatedRpc>>;
+  let successMessage="";
+  try {
+    rpc=await authenticatedRpc();
+    const mapped=await rpc.rpc("ensure_foundations_quest_map",{});
+    if(mapped.error) throw new Error(mapped.error.message);
+    const mapData=mapped.data as {quests?:{package_level_slug:string;region_slug:string;quest_id:string}[]};
+    const target=(mapData.quests??[]).filter((item)=>item.package_level_slug===pkg.level_slug&&item.region_slug===pkg.region_slug);
+    if(target.length!==1) throw new Error("Package does not resolve to exactly one approved draft quest.");
+    const refs=await resolvePackageReferences(rpc,packageRefs(pkg.references));
+    const lessonRefs=idsForKeys(lesson.reference_keys,refs,"Lesson");
+    const preparedQuestions=questions.map((question,index)=>{
+      const slug=requiredString(question.slug,"Question slug");
+      if(question.item_type!=="question"||!isRecord(question.content_json)) throw new Error("Invalid learner content for "+slug+".");
+      const answer=keys.get(slug);
+      if(!answer) throw new Error("Private answer key missing for "+slug+".");
+      return {
+        slug,
+        sort_order:Number.isInteger(question.sort_order)?Number(question.sort_order)+1:index+2,
+        item_type:"question",
+        is_required:question.is_required!==false,
+        content_json:question.content_json,
+        rationale:requiredString(question.rationale,"Clinical rationale for "+slug),
+        answer_key:answer.answer_key,
+        scoring_rules:answer.scoring_rules,
+        reference_ids:idsForKeys(question.reference_keys,refs,"Question "+slug),
+      };
+    });
+    const bundleResult=await rpc.rpc("create_foundations_assessment_bundle",{
+      p_quest_id:target[0].quest_id,
+      p_lesson:{slug:requiredString(lesson.slug,"Lesson slug"),sort_order:1,item_type:"lesson",is_required:true,
+        content_json:lesson.content_json,rationale:requiredString(lesson.rationale,"Lesson rationale"),reference_ids:lessonRefs},
+      p_questions:preparedQuestions,
+    });
+    if(bundleResult.error) throw new Error(bundleResult.error.message);
+    const resultData=bundleResult.data as {
+      lesson_created_count?:number;
+      lesson_reused_count?:number;
+      question_count?:number;
+      question_created_count?:number;
+      question_reused_item_count?:number;
+      question_already_complete_count?:number;
+      question_version_created_count?:number;
+    }|null;
+    const count=resultData?.question_count??preparedQuestions.length;
+    const lessonSummary=resultData?.lesson_reused_count
+      ? "Reused the existing matching lesson"
+      : "Created one lesson";
+    const questionSummary=(resultData?.question_created_count??count)+" new question items; "+
+      (resultData?.question_reused_item_count??0)+" existing question items reused; "+
+      (resultData?.question_already_complete_count??0)+" were already complete";
+    successMessage=lessonSummary+" and processed "+count+" scored questions ("+questionSummary+"). New versions remain drafts. Private answer keys were supplied separately. Nothing was submitted, approved or published.";
+  } catch(error) {
+    back(error instanceof Error?error.message:"Assessment package import failed.");
+  }
+  back(successMessage,"success");
+}
+
+export async function importFoundationsClinicalCasePackageAction(formData:FormData) {
+  let pkg:JsonRecord, overlay:unknown;
+  try {
+    pkg=JSON.parse(field(formData,"casePackageJson")) as JsonRecord;
+    overlay=JSON.parse(field(formData,"privateOverlay"));
+    if(!isRecord(pkg)||pkg.status!=="draft"||pkg.publish_status!=="not_published"||
+       pkg.world_slug!=="foundations-realm"||!isRecord(pkg.case_brief)||!Array.isArray(pkg.decision_points)||
+       pkg.decision_points.length<1||pkg.decision_points.length>10) {
+      throw new Error("Provide one complete unpublished Foundations clinical-case package.");
+    }
+  } catch(error) { back(error instanceof Error?error.message:"Case package or private overlay JSON is invalid."); }
+  const decisions=pkg.decision_points as JsonRecord[];
+  let keys:Map<string,JsonRecord>;
+  try {
+    if(!decisions.every(isRecord)) throw new Error("Every decision point must be an object.");
+    const slugs=decisions.map((q)=>requiredString(q.slug,"Decision-point slug"));
+    if(new Set(slugs).size!==slugs.length) throw new Error("Decision-point slugs must be unique.");
+    keys=overlayMap(overlay,slugs);
+  } catch(error) { back(error instanceof Error?error.message:"Case answer-key overlay is invalid."); }
+  const brief=pkg.case_brief as JsonRecord;
+  if(brief.item_type!=="clinical_case"||!isRecord(brief.content_json)) back("Clinical-case brief must be a structured clinical_case item.");
+  const medicationRelated=String(pkg.region_slug).includes("medication")||
+    String(pkg.case_slug).includes("medication")||decisions.some((q)=>String(q.slug).includes("medication"));
+  const requiredReviewers=isRecord(pkg.review_requirements)?Number(pkg.review_requirements.required_reviewers):0;
+  if(medicationRelated&&requiredReviewers<2) back("Medication-related cases must declare at least two independent qualified reviewers.");
+  let successMessage="";
+  try {
+    const rpc=await authenticatedRpc();
+    const mapped=await rpc.rpc("ensure_foundations_quest_map",{});
+    if(mapped.error) throw new Error(mapped.error.message);
+    const mapData=mapped.data as {quests?:{region_slug:string;level_slug:string;quest_id:string}[]};
+    const candidates=(mapData.quests??[]).filter((item)=>
+      item.region_slug===pkg.region_slug&&item.level_slug===pkg.production_level_slug
+    );
+    if(candidates.length!==1) throw new Error("Clinical case must map to exactly one explicitly declared production level in its region.");
+    const target=candidates[0];
+    const refs=await resolvePackageReferences(rpc,packageRefs(pkg.references));
+    const caseReferenceKeys=Array.isArray(brief.reference_keys)
+      ? brief.reference_keys
+      : [...new Set(decisions.flatMap((decision)=>Array.isArray(decision.reference_keys)?decision.reference_keys as string[]:[]))];
+    const caseRefs=idsForKeys(caseReferenceKeys,refs,"Case brief");
+    const caseNumber=Number(String(pkg.case_slug).match(/case-(\d+)/)?.[1]);
+    if(!Number.isInteger(caseNumber)||caseNumber<1||caseNumber>99) throw new Error("Case slug must contain a stable case number.");
+    const baseSort=1000+caseNumber*20;
+    const prepared=decisions.map((decision,index)=>{
+      const slug=requiredString(decision.slug,"Decision-point slug");
+      const answer=keys.get(slug);
+      if(!answer||decision.item_type!=="question"||!isRecord(decision.content_json)) throw new Error("Decision point "+slug+" is missing learner content or a private key.");
+      return {
+        item_type:"question",slug,sort_order:baseSort+index+1,is_required:decision.is_required!==false,
+        content_json:decision.content_json,rationale:requiredString(decision.rationale,"Decision rationale"),
+        answer_key:answer.answer_key,scoring_rules:answer.scoring_rules,
+        reference_ids:idsForKeys(decision.reference_keys,refs,"Decision point "+slug),
+      };
+    });
+    const result=await rpc.rpc("create_clinical_case_bundle",{
+      p_quest_id:target.quest_id,
+      p_case_slug:requiredString(brief.slug,"Case slug"),
+      p_case_sort_order:baseSort,
+      p_case_content_json:brief.content_json,
+      p_case_reference_ids:caseRefs,
+      p_decision_points:prepared,
+      p_evaluator_version:"format-evaluators-v1",
+    });
+    if(result.error) throw new Error(result.error.message);
+    successMessage="Imported one non-scored case brief and "+prepared.length+" separately scored decision questions as drafts. Independent clinical review is still required; nothing was published.";
+  } catch(error) { back(error instanceof Error?error.message:"Clinical-case package import failed."); }
+  back(successMessage,"success");
 }

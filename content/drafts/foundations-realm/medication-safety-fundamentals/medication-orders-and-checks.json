@@ -22,9 +22,9 @@
       "title": "Code of Professional Conduct for Nurses and Midwives in Nigeria",
       "issuing_organization": "Nursing and Midwifery Council of Nigeria",
       "jurisdiction": "Nigeria",
-      "source_url": "https://www.nmcn.gov.ng/codec.html",
+      "source_url": "https://mail.nmcn.gov.ng/codec.html",
       "publication_date": "Current web edition; date to verify",
-      "accessed_on": "2026-12-10",
+      "accessed_on": "2026-12-11",
       "supports": [
         "professional accountability",
         "documentation",
@@ -48,21 +48,6 @@
         "transitions of care"
       ],
       "localisation_caution": "International policy resource; not a Nigerian prescribing or administration protocol."
-    },
-    {
-      "key": "NAFDAC_GPV_2021",
-      "title": "NAFDAC Guidelines on Good Pharmacovigilance Practices",
-      "issuing_organization": "National Agency for Food and Drug Administration and Control",
-      "jurisdiction": "Nigeria",
-      "source_url": "https://www.nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/PVG_GUIDELINES/NAFDAC-Guidelines-on-Good-Pharmacovigilance-2021.pdf",
-      "publication_date": "2021",
-      "accessed_on": "2026-12-10",
-      "supports": [
-        "medication errors",
-        "adverse drug reaction reporting",
-        "medication product safety"
-      ],
-      "localisation_caution": "Confirm current NAFDAC pharmacovigilance reporting route and current guideline status."
     }
   ],
   "lesson": {
@@ -72,8 +57,7 @@
     "rationale": "Foundational recognition of complete versus unclear medication orders, identity/allergy verification, documentation, communication and escalation. No drug-specific dose, route, frequency or administration procedure is prescribed.",
     "reference_keys": [
       "NMCN_CODE",
-      "WHO_MEDICATION_WITHOUT_HARM_2024",
-      "NAFDAC_GPV_2021"
+      "WHO_MEDICATION_WITHOUT_HARM_2024"
     ],
     "content_json": {
       "schema_version": 1,
@@ -114,8 +98,7 @@
       "is_required": true,
       "reference_keys": [
         "NMCN_CODE",
-        "WHO_MEDICATION_WITHOUT_HARM_2024",
-        "NAFDAC_GPV_2021"
+        "WHO_MEDICATION_WITHOUT_HARM_2024"
       ],
       "rationale": "Missing or conflicting order information must be clarified before administration; do not guess.",
       "content_json": {
@@ -149,8 +132,7 @@
       "is_required": true,
       "reference_keys": [
         "NMCN_CODE",
-        "WHO_MEDICATION_WITHOUT_HARM_2024",
-        "NAFDAC_GPV_2021"
+        "WHO_MEDICATION_WITHOUT_HARM_2024"
       ],
       "rationale": "Identity, allergy, order completeness and discrepancy resolution are core safety checks.",
       "content_json": {
@@ -188,8 +170,7 @@
       "is_required": true,
       "reference_keys": [
         "NMCN_CODE",
-        "WHO_MEDICATION_WITHOUT_HARM_2024",
-        "NAFDAC_GPV_2021"
+        "WHO_MEDICATION_WITHOUT_HARM_2024"
       ],
       "rationale": "Use the additional safeguards mandated by the facility's current high-alert policy; do not substitute informal memory for policy.",
       "content_json": {
@@ -205,8 +186,7 @@
       "is_required": true,
       "reference_keys": [
         "NMCN_CODE",
-        "WHO_MEDICATION_WITHOUT_HARM_2024",
-        "NAFDAC_GPV_2021"
+        "WHO_MEDICATION_WITHOUT_HARM_2024"
       ],
       "rationale": "Unresolved medication discrepancies must be clarified by the appropriate authorised professional before proceeding.",
       "content_json": {
@@ -258,8 +238,7 @@
       "is_required": true,
       "reference_keys": [
         "NMCN_CODE",
-        "WHO_MEDICATION_WITHOUT_HARM_2024",
-        "NAFDAC_GPV_2021"
+        "WHO_MEDICATION_WITHOUT_HARM_2024"
       ],
       "rationale": "The sequence emphasises patient identity, order completeness, allergy review, discrepancy resolution and documentation/monitoring.",
       "content_json": {
