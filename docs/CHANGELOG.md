@@ -661,3 +661,9 @@
 - Audited 12 non-case Foundations draft packages: 95 standalone questions across MCQ, multiple-select, true/false, matching and ordering; no calculation or image-identification items in that set. Eight case briefs and eight separate case decision questions remain draft.
 - Reconfirmed live Supabase migration history ends at 021; migration 022 remains unapplied pending explicit owner approval.
 - No production data, answer keys, clinical review decisions or publication states changed. No paid services or budget changes.
+
+
+## 2026-12-11 — Clinical-case authoring test hardening (PR #87)
+- Corrected malformed JSON fixture construction using JSONB builder functions and repaired SQL dollar-quote delimiters in database-owner assertions.
+- CI run #48815471591 passed database-migrations and verify on commit `93c9a20c470e589b50c1f3a5b5837ab54680e3c2`.
+- No production database changes, clinical review decisions, answer-key imports or content publication. Migration 023 remains unapplied in production; PR #87 remains unmerged pending a current-head Vercel preview.
