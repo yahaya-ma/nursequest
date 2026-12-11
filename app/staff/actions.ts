@@ -442,9 +442,11 @@ export async function importFoundationsClinicalCasePackageAction(formData:FormDa
     const rpc=await authenticatedRpc();
     const mapped=await rpc.rpc("ensure_foundations_quest_map",{});
     if(mapped.error) throw new Error(mapped.error.message);
-    const mapData=mapped.data as {quests?:{region_slug:string;quest_id:string;level_slug:string}[]};
-    const candidates=(mapData.quests??[]).filter((item)=>item.region_slug===pkg.region_slug);
-    if(candidates.length===0) throw new Error("No approved draft quest exists for this case region.");
+    const mapData=mapped.data as {quests?:{region_slug:string;level_slug:string;quest_id:string}[]};
+    const candidates=(mapData.quests??[]).filter((item)=>
+      item.region_slug===pkg.region_slug&&item.level_slug===pkg.production_level_slug
+    );
+    if(candidates.length!==1) throw new Error("Clinical case must map to exactly one explicitly declared production level in its region.");
     const target=candidates[0];
     const refs=await resolvePackageReferences(rpc,packageRefs(pkg.references));
     const caseReferenceKeys=Array.isArray(brief.reference_keys)
