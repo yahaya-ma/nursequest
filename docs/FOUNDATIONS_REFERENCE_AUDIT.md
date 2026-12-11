@@ -136,3 +136,15 @@ The public OpenStax Fundamentals of Nursing section 7.2 and Open RN Nursing Skil
 - The package's general technique/documentation claims are directionally supported by these educational sources. However, Open RN/OpenStax are US educational resources, not Nigerian regulatory guidance. The NMCN Code was added as the Nigerian nursing-professional source for accountability/documentation, but its exact relevant clause could not be re-opened through the public browser during this audit; reviewer must verify the exact clause and local facility policy before approval.
 
 This desk check does not validate every question option, answer key, clinical threshold or local procedure. No private answer keys or clinical approvals were created.
+
+### Respiratory Assessment, Blood Pressure and Oxygenation — source-to-claim desk check
+
+The Open RN 2021 respiratory-assessment chapter and OpenStax 2023 vital-signs section were checked against the package's 12 questions:
+
+- Open RN supports respiratory history-taking, objective respiratory assessment, observing accessory muscle use and other distress signs, and prompt notification/escalation when new distress is observed.
+- OpenStax supports respiratory rate/quality/rhythm observation, new accessory muscle use as a distress sign, prompt response under local policy, appropriately sized BP cuffs (undersized cuffs may read falsely high), patient positioning, manual Korotkoff interpretation, and the limitations of pulse oximetry.
+- The WHO Patient Safety Pulse Oximetry Training Manual (2011) was added for device-specific content. Its pp. 9–12 cover probe placement/fit, stable pulse signal, nail varnish, poor perfusion, cold extremities, movement/shivering, and the fact that pulse oximetry does not directly measure respiratory rate or tidal volume. The manual is specifically written for anaesthesia providers; use only the basic device-function and signal-interference teaching points. Do not transplant its anaesthesia-specific oxygen thresholds, alarm settings, oxygen administration, hand-ventilation or ABCDE treatment instructions into general ward teaching.
+- The package intentionally contains no universal respiratory-rate, BP or SpO2 thresholds, oxygen targets or treatment instructions. This is important because the references are educational/international sources and local Nigerian facility escalation and oxygen-prescription policies govern practice.
+- The pulse-oximeter artifact question includes movement, cold/poor perfusion, nail products and probe position/fit; these are supported by OpenStax and the WHO device manual. A separate current FDA safety page also warns against relying on oximeter readings alone and lists factors affecting accuracy, including poor circulation, skin temperature, nail polish and skin pigmentation: https://www.fda.gov/medical-devices/products-and-medical-procedures/pulse-oximeters.
+
+This is a source-to-claim desk check only. It does not verify every option, private answer key, local threshold or escalation pathway and is not clinical approval.
