@@ -134,10 +134,10 @@ export default async function StaffContentPage({
             </article>
             <article className="staff-card staff-card-wide">
               <h3>Bulk import draft questions</h3>
-              <p className="muted">Import a validated JSON array of questions in one operation. Content items, learner-visible versions and private answer keys are created atomically. A failed record rolls back the entire bundle. Imported content remains draft.</p>
+              <p className="muted">Import a validated JSON array of questions in one operation. Content items, learner-visible versions and private answer keys are created atomically. Each question must include its own reference_ids array. A failed record rolls back the entire bundle. Imported content remains draft.</p>
               <form action={bulkImportQuestionsAction} className="staff-form">
                 <label>Draft quest<select name="questId" required defaultValue=""><option value="" disabled>Select a quest</option>{quests.map((quest)=><option value={quest.id} key={quest.id}>{quest.title} · {relationTitle(quest.levels)}</option>)}</select></label>
-                <label>Question bundle JSON<textarea name="questionsJson" rows={14} required placeholder={'Paste the complete question bundle JSON array here. Each record includes slug, sort_order, content_json, answer_key and rationale.'}/></label>
+                <label>Question bundle JSON<textarea name="questionsJson" rows={14} required placeholder={'Paste the complete question bundle JSON array here. Each record includes slug, sort_order, content_json, answer_key, rationale and question-specific reference_ids.'}/></label>
                 <button className="primary-button" type="submit">Import question bundle securely</button>
               </form>
             </article>
