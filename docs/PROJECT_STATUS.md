@@ -1,38 +1,47 @@
-# Latest project checkpoint — 2026-12-11 (exact-head CI passed; release still gated)
+# Latest project checkpoint — 2026-12-11 (import tooling CI passed; release still gated)
 
 ## Verified repository state
 - PR #90 remains open/draft on `feat/foundations-package-mapping`; PR #91 remains open/draft on `feat/foundations-private-content-import`, stacked on PR #90.
-- GitHub Actions run #48873797252 (run #379) completed successfully on PR #91 branch head `e6ea08e717d9484aaf90fcce548eeb30d6674540`. Both `database-migrations` and `verify` jobs passed.
-- Verification included clean dependency installation, TypeScript, lint, clinical content/PWA/import-map/private-template/case/image validators, production build, high-severity dependency audit, ordered migration application to disposable PostgreSQL 16, and database runtime tests.
-- The new explicit case-level mapping and Level 1 idempotent reuse regression tests passed. The importer now reuses the exact existing published Level 1 lesson, creates the first version for the existing unversioned MCQ, rejects conflicting items, rolls back partial writes, and is idempotent on repeated identical imports.
-- Before this run, the case-authoring migration file was moved from duplicate version `202612120004` to its original production version `20261211155704`; the SQL content is byte-identical to the already-applied production migration. The successful clean-migration CI run verifies the corrected migration ordering. The remaining branch updates are documentation-only.
-- Vercel has no deployment for the exact current PR #90 or PR #91 heads. The earlier READY preview belongs to an older PR #91 commit and is not evidence for the current head. The free-plan deployment-rate limit remains a release blocker. Do not upgrade, bypass the limit, or merge around the missing exact-head deployment status.
+- GitHub Actions run #48879778506 (run #391) passed both `verify` and `database-migrations` on code/documentation head `c7d2349acd77c6f8e9363b3abb91c995546411ac`. The latest code change was already verified by run #48879393895 (run #388) on `5628ba123a7d81b5892d93be6707fd3b1622d821`; subsequent commits are documentation-only.
+- Run #388 verified the local private answer-key overlay validator and synthetic tests for all supported formats, missing/extra slugs, option IDs, multiple-select uniqueness, matching maps, ordering permutations, calculation units and tolerance limits. It also passed TypeScript, lint, all content/PWA/import-map/private-template/case/image validators, production build, dependency audit, disposable PostgreSQL migrations and database runtime regression tests.
+- Run #391 subsequently passed after the package coverage and preliminary reference-audit documentation updates.
+- PR #90's current code head also has a passing CI run (#48868933801, run #343).
+- Vercel has no deployment for the exact current PR #90 or PR #91 heads. The Vercel status remains blocked by the free-plan build-rate limit. Do not upgrade, bypass the limit, or merge around the missing exact-head deployment status.
 
 ## Production Supabase — latest read-only verification
-- The NurseQuest project is ACTIVE_HEALTHY. Remote migration history contains versions 001–023, including production migrations 022 (published clinical-reference policy fix) and 023 (role-checked clinical-case authoring RPC).
-- Repository migrations 202612120002 (quest map/reference upsert) and 202612120003 (assessment bundle importer) are not applied to production. The case-authoring migration is stored under its original production version `20261211155704`, matching the already-applied remote migration history; it is not a new production migration.
+- Project `NurseQuest` is ACTIVE_HEALTHY on PostgreSQL 17.12. Remote migration history contains 001–020 and 20261211142443, 20261211155648, 20261211155704 (23 recorded migrations).
+- Repository migrations 202612120002 (quest map/reference upsert) and 202612120003 (assessment bundle importer) are not applied to production. The case-authoring migration uses its original production version `20261211155704`, matching remote history.
 - Read-only inventory: 8 worlds (1 published), 4 regions, 12 levels (0 published), 1 quest, 2 content items, 2 content versions, 0 private answer keys and 2 review-decision rows.
-- The existing Level 1 lesson `why-nurses-assess-patients` has a published version whose learner-visible content exactly matches the public package; its references include the package sources plus one additional NICE source. The existing required MCQ `assessment-purpose-mcq` is an unversioned item at sort order 2. The tested importer safely handles both without duplicates.
-- No new production migration, content import, answer-key write, review submission, approval or publication was performed in this continuation.
+- The existing Level 1 lesson `why-nurses-assess-patients` has a published version whose learner-visible content exactly matches the public package; its references include package sources plus one additional NICE source. The existing required MCQ `assessment-purpose-mcq` is an unversioned item at sort order 2. The tested importer safely handles both without duplicates.
+- Live access-control spot-check: all 31 public tables have RLS enabled; anon/authenticated cannot directly SELECT `question_answer_keys` or `user_roles`; zero anon-executable SECURITY DEFINER functions were found among authenticated-callable public functions.
+- No new production migration, content import, answer-key write, review submission, approval or publication was performed.
+
+## Security and health
+- Supabase security advisor: no critical findings in the latest critical-severity check. Leaked-password protection remains disabled.
+- 23 authenticated-callable SECURITY DEFINER functions are reported as warnings. All except `is_published_learning_item` contain an `auth.uid()` or staff-role check in their function body; `is_published_learning_item` returns only a boolean for the fully published hierarchy. This is a static/read-only review, not a substitute for separate-identity REST tests. Do not blanket-revoke these functions.
+- Performance advisor reports 12 multiple-permissive SELECT policy pairs (learner-published access plus staff/owner access). Health advisor reports no issues. Review policy consolidation only if it preserves exact learner/staff visibility and is covered by tests.
+- Separate real learner A/B and staff-role Auth/REST isolation tests remain outstanding.
 
 ## Foundations content and clinical status
-- Repository inventory: 12 level lesson packages, 95 standalone scored questions, eight non-scored clinical-case briefs and eight separately scored case decision questions.
-- All 12 level package metadata records and all 95 standalone questions were manually checked; no public package contains private answer-key/scoring-rule fields.
-- All eight case packages have explicit destination levels in the correct region and matching reviewer minimums. The automated validator passed in CI.
-- Private answer-key overlays remain empty templates only. No answer keys or scoring rules have been invented. The 95 questions and eight case decisions cannot be imported as scored assessments until their private overlays are authored and checked by qualified humans.
+- Repository inventory: 12 level packages, 95 standalone scored questions, eight non-scored clinical-case briefs and eight separately scored case decision questions.
+- Standalone questions use five formats: MCQ, multiple-select, true/false, matching and ordering. Case decisions currently use MCQ.
+- The `dosage-calculation-foundations` level currently contains five questions but no calculation-format items. The calculation evaluator exists, but dosage-calculation teaching/assessment is not complete. Additional calculation questions require specialist authorship, jurisdiction-specific sources, explicit units/tolerances and two independent qualified reviewers.
+- Private answer-key overlays remain empty templates. The local structural validator is implemented and CI-tested; it does not establish clinical correctness. No answer keys or scoring rules have been fabricated.
+- Added `docs/FOUNDATIONS_REFERENCE_AUDIT.md`. It flags the NAFDAC 2021 GVP review date (20 January 2026) as passed and requests confirmation against newer official 2024 guidance; flags CHEW standing orders as cadre-specific rather than RN scope authority; and requires careful jurisdictional use of NICE CG50 and US educational resources. This is a preliminary source metadata audit, not claim-by-claim clinical review.
 - All Foundations content remains draft/unreviewed/unpublished. Medication Safety Fundamentals and medication-related cases require two distinct qualified reviewers. Game scores are not proof of procedural competence.
 
 ## Remaining release gates
-- Obtain Vercel deployment status for the exact PR heads when the free-plan deployment allowance permits; do not upgrade or bypass the limit.
-- Complete private answer-key/scoring overlays through qualified human authorship; import and reconcile all 12 level packages and eight case packages only after required approvals.
+- Obtain exact-head Vercel deployments when the free deployment allowance permits; do not upgrade or bypass the limit.
+- Complete private answer-key/scoring overlays through qualified human authorship, then import/reconcile the 12 level packages and eight case packages after approval of sources and mappings.
 - Complete independent clinical review, including two distinct qualified reviewers for medication content, then publisher review.
+- Resolve the NAFDAC pharmacovigilance source currency question, CHEW scope references, Nigerian IPC update check and jurisdictional caveats before clinical sign-off.
 - Apply pending production migrations only after exact-head deployment, recoverable backup/restore evidence and explicit owner approval. No production migration is authorized by this checkpoint.
 - Complete real separate-identity Supabase REST/Auth tests, learner end-to-end testing, Android PWA/offline testing, backup/restore evidence, clinical error-report verification and the 20–30-person pilot.
-- Supabase security advisor reports no critical findings in the latest critical-severity check. Warning-level findings remain: leaked-password protection is disabled and 23 authenticated-callable SECURITY DEFINER functions require targeted review; do not blanket-revoke intentional role-checked functions.
+- Enable leaked-password protection after the Auth policy and sign-up/login impact are confirmed and tested.
 
 **Budget:** $0 / ₦0. No paid services or upgrades approved.
 
-**Next action:** obtain an exact-head Vercel preview when the free deployment allowance resets, then proceed through the approved production backup/migration/import gates.
+**Next action:** wait for the free Vercel deployment allowance to permit exact-head previews while continuing source review and private overlay authoring with qualified clinical reviewers.
 ---
 
 # Latest verified checkpoint — 2026-12-11 (protected import implementation submitted for CI)
