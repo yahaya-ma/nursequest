@@ -1,4 +1,4 @@
-## Protected Foundations import pipeline — CI run #48871192223
+## Protected Foundations import pipeline — last passing CI run #48871428045 (head 8d182127)
 - [x] Clean locked dependency installation (`npm ci`) on `feat/foundations-private-content-import`.
 - [x] TypeScript and lint on the importer branch.
 - [x] Clinical draft, PWA, Foundations import-map, private-overlay generator, clinical-case and image-identification validators.
@@ -12,7 +12,7 @@
 - [ ] Complete production draft import and exact content/reference/key reconciliation after deployment and owner approval.
 - [ ] Complete qualified independent clinical review and publication gates.
 
-> CI run #48871192223 verifies the code and disposable PostgreSQL migrations only. It does not verify production Supabase API behavior, Vercel deployment, clinical correctness, real reviewer qualifications or publication readiness.
+ > CI run #48871428045 verifies the code and disposable PostgreSQL migrations only. The later explicit case-level mapping and Level 1 idempotent-reuse changes are not covered by that run; exact-current-head CI is still required. It does not verify production Supabase API behavior, Vercel deployment, clinical correctness, real reviewer qualifications or publication readiness.
 
 # Testing Checklist
 
@@ -114,15 +114,17 @@
 - [ ] Two distinct qualified reviewers for Medication Safety Fundamentals and medication-related cases.
 - [ ] Enter each case brief as a non-scored clinical_case item and its decision point(s) as separate required question items through the authenticated workbench; verify live player retrieval and server-side evaluation.
 
-## Live database and security — still blocked on owner-controlled access
-
-- [ ] Confirm recoverable database export/backup using an approved free method before further live migrations.
-- [ ] Reconfirm exact NurseQuest Supabase project and remote migration history.
-- [ ] Apply migrations 016–017 only after backup, SQL review, dry run and explicit owner approval.
-- [ ] Verify live schema objects, RLS policies, grants, Auth profile trigger and role bootstrap.
-- [ ] Test learner A/B isolation and denial of draft content, answer keys, reward-ledger writes and staff-role changes through the authenticated Supabase API using separate test accounts.
+## Live database and security — latest read-only checkpoint
+- [x] Confirmed the NurseQuest Supabase project is ACTIVE_HEALTHY.
+- [x] Confirmed production migration history contains versions 001–023, including migrations 022 and 023.
+- [x] Confirmed migration 022's learner clinical-reference policy fix and migration 023's role-checked clinical-case authoring RPC were applied and verified in the prior owner-approved production checkpoint.
+- [ ] Apply repository migration 202612120002 (Foundations quest mapping/reference upsert) and 202612120003 (atomic assessment package importer) only after exact-head CI, deployment gate, recoverable backup evidence and explicit owner approval.
+- [ ] Reconcile migration 202612120004 (case authoring RPC) with the equivalent already-applied production migration 023 before applying; do not create unnecessary migration drift.
+- [ ] Confirm a recoverable database export and perform a restore test before further production migrations.
+- [ ] Test learner A/B isolation and denial of draft content, answer keys, reward-ledger writes and staff-role changes through the authenticated Supabase API using separate real Auth identities.
 - [ ] Verify editor/reviewer/publisher separation and reviewer independence using real qualified staff accounts.
 - [ ] Verify clinical error-report submission and review workflow in production.
+- [ ] Review the current Supabase security warnings individually: leaked-password protection is disabled and 23 authenticated-callable SECURITY DEFINER functions are reported. Do not blanket-revoke intentionally role-checked functions.
 
 ## Real-device and pilot gates
 
@@ -136,14 +138,14 @@
 - [ ] Resolve all critical/high-severity defects and review pilot findings before public launch.
 
 
-## Fresh production audit — 2026-12-11
-- [ ] Apply migration 022 only after explicit owner approval; it fixes the malformed learner clinical-reference policy. Verify policy definition and learner-visible reference behavior afterward.
-- [ ] Apply migration 023 only after explicit owner approval; it adds the clinical-case authoring RPC. Verify authenticated editor authorization and draft-only atomic bundle creation against the production project only after approval.
-- [x] Read-only audit confirmed production migration history through 021; 022/023 remain unapplied.
-- [x] Read-only audit confirmed production hierarchy has 8 worlds (1 published), 4 published regions, 12 draft levels, 1 draft quest and 2 content versions (1 published, 1 reviewed). The single published version is not sufficient to make the Foundations Realm learner-ready.
-- [x] Read-only audit confirmed learner clinical-reference policy currently compares reference FK to content-version ID; this is a release-blocking policy defect tracked by migration 022.
-- [ ] Do not mark content delivery or clinical references ready until the policy fix is applied and the full parent publication hierarchy plus live learner API access are verified.
-
+## Fresh production audit — 2026-12-11 (read-only recheck)
+- [x] Production migration history includes 001–023; migrations 022 and 023 are present and were applied in the prior owner-approved checkpoint.
+- [x] Read-only inventory: 8 worlds (1 published), 4 regions, 12 levels (0 published), 1 quest, 2 content items, 2 content versions, 0 private answer keys and 2 review-decision rows.
+- [x] Confirmed the Level 1 published lesson content matches the public package exactly; its existing three references include the two package references plus an additional NICE reference.
+- [x] Confirmed the Level 1 required MCQ item already exists at sort order 2 but has no content version or private answer key. The updated importer now reuses this item and the existing matching lesson rather than creating duplicates; exact-head CI remains pending.
+- [ ] Apply repository migrations 202612120002 and 202612120003 only after exact-head CI, deployment gate, recoverable backup evidence and explicit owner approval.
+- [ ] Reconcile migration 202612120004 with the already-installed production case-authoring RPC from migration 023.
+- [ ] Do not mark Foundations content learner-ready until all packages are imported, every scored item has a private answer key, qualified reviews are complete, the full parent hierarchy is published and live learner API access is verified.
 
 ## 2026-12-11 — Foundations package import pipeline
 
@@ -171,3 +173,9 @@
 - [ ] Existing completed question is reused only when content, private answer key, scoring rules, evaluator and required references match.
 - [ ] Conflicting existing content aborts the entire bundle without partial lesson/question writes.
 - [ ] Repeating an identical package import creates no duplicate items or versions.
+
+
+## Latest live security and deployment checks — 2026-12-11
+- [x] Read-only Supabase security check returned complete coverage; it reported leaked-password protection disabled and 23 authenticated-callable SECURITY DEFINER functions for targeted review.
+- [x] Confirmed there is no Vercel deployment for the exact current PR #90 or PR #91 head. An earlier READY preview is from an older PR #91 commit and does not satisfy the current exact-head deployment gate.
+- [ ] Obtain exact-current-head GitHub CI and Vercel status before merging either stacked PR.
