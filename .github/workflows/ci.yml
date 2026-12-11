@@ -37,6 +37,8 @@ jobs:
         run: |
           npm run generate:foundations-private-overlays
           test "$(find content/private/foundations-realm -type f -name '*.private-overlay.json' | wc -l)" -eq 20
+      - name: Test private answer-key overlay validator
+        run: npm run test:private-answer-overlays
       - name: Validate clinical case contract
         run: npm run validate:clinical-case
       - name: Validate image identification contract
