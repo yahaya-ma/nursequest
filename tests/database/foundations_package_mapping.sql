@@ -34,4 +34,48 @@ BEGIN
  IF a IS DISTINCT FROM b OR n<>1 THEN RAISE EXCEPTION 'Clinical reference upsert is not idempotent'; END IF;
 END;
 $body$;
+
+-- The lesson bundle importer resolves an existing mapped draft quest and
+-- persists its reference without creating a public answer-key row.
+SELECT public.create_content_lesson_bundle(
+  (
+    SELECT (entry->>'quest_id')::uuid
+    FROM ci_foundations_map_first,
+         jsonb_array_elements(result->'quests') entry
+    WHERE entry->>'level_slug'='patient-identification-and-preparation'
+  ),
+  jsonb_build_array(jsonb_build_object(
+    'slug','ci-foundations-import-lesson',
+    'sort_order',1,
+    'item_type','lesson',
+    'is_required',true,
+    'content_json','{"schema_version":1,"title":"CI Foundations lesson","body":"A test-only lesson used to verify the controlled package import workflow."}'::jsonb,
+    'rationale','CI fixture rationale for lesson package import.',
+    'reference_ids',jsonb_build_array(
+      (SELECT (result->'references'->0->>'clinical_reference_id') FROM ci_foundations_refs_first)
+    )
+  ))
+);
+
+DO $body$
+DECLARE v_quest uuid; item_count integer; draft_count integer; key_count integer;
+BEGIN
+ SELECT (entry->>'quest_id')::uuid INTO v_quest
+ FROM ci_foundations_map_first,jsonb_array_elements(result->'quests') entry
+ WHERE entry->>'level_slug'='patient-identification-and-preparation';
+ SELECT count(*) INTO item_count FROM public.content_items
+ WHERE quest_id=v_quest AND slug='ci-foundations-import-lesson' AND item_type='lesson';
+ SELECT count(*) INTO draft_count FROM public.content_versions cv
+ JOIN public.content_items ci ON ci.id=cv.content_item_id
+ WHERE ci.quest_id=v_quest AND ci.slug='ci-foundations-import-lesson' AND cv.status='draft';
+ SELECT count(*) INTO key_count FROM public.question_answer_keys qak
+ JOIN public.content_versions cv ON cv.id=qak.content_version_id
+ JOIN public.content_items ci ON ci.id=cv.content_item_id
+ WHERE ci.quest_id=v_quest AND ci.slug='ci-foundations-import-lesson';
+ IF item_count<>1 OR draft_count<>1 OR key_count<>0 THEN
+  RAISE EXCEPTION 'Foundations lesson import failed: item %, draft version %, private keys %',item_count,draft_count,key_count;
+ END IF;
+END;
+$body$;
+
 RESET ROLE;
