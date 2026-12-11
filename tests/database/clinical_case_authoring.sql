@@ -74,7 +74,7 @@ $$;
 RESET ROLE;
 -- Inspect protected answer keys and reference links as the database owner,
 -- because editor-facing SELECT policies intentionally restrict these tables.
-DO $
+DO $$
 BEGIN
  IF NOT EXISTS (
    SELECT 1
@@ -87,9 +87,9 @@ BEGIN
    RAISE EXCEPTION 'Decision point-specific clinical reference was not stored';
  END IF;
 END;
-$;
+$$;
 -- Inspect private answer keys as the database owner, not as a learner/editor.
-DO $
+DO $$
 BEGIN
  IF NOT EXISTS (
    SELECT 1 FROM public.question_answer_keys qak
@@ -100,8 +100,8 @@ BEGIN
    RAISE EXCEPTION 'Decision point private answer key was not stored';
  END IF;
 END;
-$;
-DO $
+$$;
+DO $$
 BEGIN
  IF has_function_privilege('anon','public.create_clinical_case_bundle(uuid,text,integer,jsonb,uuid[],jsonb,text)','EXECUTE') THEN
   RAISE EXCEPTION 'Anonymous role must not execute clinical case authoring';
