@@ -148,5 +148,15 @@
     "clinical_review": "required_before_submission_or_publication",
     "medication_reviewers": 2,
     "source_mapping": "exact HTTPS source_url"
-  }
+  },
+  "boss_battle_packages": [
+    {
+      "package_path": "content/drafts/foundations-realm/boss-battle/foundations-boss-battle.json",
+      "boss_slug": "foundations-guardian",
+      "production_region_slug": "basic-nursing-procedures",
+      "production_level_slug": "documentation-and-patient-comfort",
+      "quest_strategy": "create-distinct-boss-battle",
+      "required_reviewers": 1
+    }
+  ]
 }
