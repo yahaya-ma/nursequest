@@ -9,6 +9,13 @@ VALUES ('00000000-0000-4000-8000-000000000002','content_editor')
 ON CONFLICT DO NOTHING;
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
+SELECT public.create_content_quest(
+  (SELECT id FROM public.levels WHERE slug='vital-signs-patient-assessment'),
+  'patient-assessment-intro',
+  'Understanding Patient Assessment',
+  'CI fixture representing the existing production Level 1 quest.',
+  'lesson',1,'{}'::uuid[]
+);
 CREATE TEMP TABLE ci_foundations_map_first AS SELECT public.ensure_foundations_quest_map() result;
 CREATE TEMP TABLE ci_foundations_map_second AS SELECT public.ensure_foundations_quest_map() result;
 DO $body$
