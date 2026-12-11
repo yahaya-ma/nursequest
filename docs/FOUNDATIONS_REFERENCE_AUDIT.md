@@ -51,3 +51,20 @@ A source-to-claim desk check was completed for the four references assigned to t
 - NICE CG50 supports the six listed adult acute-hospital observations and a written individualised monitoring plan considering diagnosis, comorbidities and agreed treatment plan. The package correctly labels this as UK guidance and says local Nigerian policy takes precedence. CG50's recommendation set dates from 2007, so current status and suitability should be confirmed before publication.
 
 This is a source-to-claim desk check, not a clinical sign-off. It does not include private answer keys, reviewer decisions or approval.
+
+### Infection Prevention and Control packages — source-to-claim desk check
+
+The Nigerian Manual of Infection Prevention and Control (Federal Ministry of Health / NCDC, September 2021) was opened and relevant sections located:
+
+- Chain of infection and six links: Section 2.2, printed pages 18–20. The manual identifies the sequence as infectious agent, reservoir, portal of exit, mode of transmission, portal of entry and susceptible host; it defines reservoir as the principal habitat where the agent lives, grows and multiplies.
+- Standard Precautions and their scope: Policy 2, printed pages 28–29. The manual describes them as minimum care measures for all patients and lists core components including hand hygiene, PPE, respiratory hygiene, sharps prevention, environmental cleaning, equipment decontamination, linen and healthcare waste management.
+- Patient zone and Five Moments: Policy 3, printed pages 29–32. The patient zone includes bed rails, bedside tables, bed linen, infusion tubing and equipment in direct contact with the patient. The manual includes the Five Moments framework.
+- Hand-hygiene methods and timing: printed pages 34–39. The manual states 40–60 seconds for handwashing and 20–30 seconds for alcohol-based hand rub, with soap-and-water washing when hands are visibly soiled and ABHR preferred for routine hand hygiene when not visibly soiled.
+- PPE/gown selection: printed pages 63–64. The manual identifies probable infectious agent, volume of body substances and extent/type of exposure as selection factors.
+- Transmission-based precautions: Policy 12, printed pages 126–127. They supplement Standard Precautions and are categorised as contact, droplet and airborne.
+- Aseptic technique: Policy 17, printed pages 148–153. The manual describes aseptic technique as preventing microbial ingress into normally sterile spaces and avoiding introduction of organisms into vulnerable body sites/devices; it distinguishes clean technique as a modified aseptic technique.
+- Healthcare waste management is covered in Policy 11, printed pages 120–125; individual waste-segregation questions still require exact page/table mapping during reviewer sign-off.
+
+**Currency caution:** The same 2021 manual states that IPC policies should be reviewed every three years or when new scientific evidence or national/local developments indicate (printed page 3). Its review cycle therefore fell due around September 2024. NCDC's current public guidelines listing still includes the 2021 manual, and this desk search did not identify a replacement general manual. This is not proof that the manual has been withdrawn; obtain confirmation from NCDC/FMoH or the relevant IPC authority before publication.
+
+The package prompts and cited sections are directionally aligned at a desk-review level. This is not a clinical sign-off, does not validate every distractor or answer key, and does not replace a qualified reviewer checking the complete source pages and local facility practice.
