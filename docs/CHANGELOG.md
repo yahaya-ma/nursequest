@@ -1,3 +1,11 @@
+## 2026-12-11 — Atomic boss importer and dosage calculation CI verified
+- Implemented and verified the atomic, role-checked boss quest importer with database transaction, idempotency, rollback and authorization regression tests.
+- Added authenticated editor CLI orchestration, separate manifest mapping and private answer-key overlay support.
+- Expanded Dosage Calculation Foundations to 15 questions, including 10 fictional simulation-only calculation exercises and worked examples.
+- Added dedicated dosage validator/tests and included them in CI.
+- GitHub Actions run 492 passed both the full verify job (including production build and high-severity npm audit) and the disposable PostgreSQL migration/security/regression job.
+- No production migration or live import was applied. Both content packages remain unpublished pending independent clinical review and human-authored private answer keys.
+
 ## 2026-12-11 — Atomic boss battle import and specialist dosage content
 - Added a role-checked PostgreSQL RPC that creates a separate Foundations boss quest and imports its briefing, questions, private keys and references atomically.
 - Added database regression coverage for distinct quest creation, preserving the regular quest, idempotency, rollback, and editor authorization.
