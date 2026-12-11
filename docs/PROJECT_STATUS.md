@@ -1,3 +1,31 @@
+# Latest project checkpoint — 2026-12-11 (Foundations boss battle draft authored; CI pending)
+
+## Current implementation milestone
+- Created a separate Foundations boss-battle draft package at `content/drafts/foundations-realm/boss-battle/foundations-boss-battle.json`.
+- The draft contains a briefing lesson and 10 required scored questions across MCQ, multiple-select, true/false, matching and ordering.
+- Coverage includes recognition/escalation of deterioration, patient identification, hand hygiene/PPE principles, specimen safety, aseptic contamination, documentation, device-reading limitations and reassessment.
+- Added a dedicated validator and synthetic regression tests. Integrated boss-package validation into the whole clinical-draft validator and GitHub Actions.
+- Public package contains no answer keys or scoring rules. No private overlay has been authored, no database import has occurred, and no review submission/approval/publication has occurred.
+- Content is a draft for qualified review. In particular, the specimen workflow sequence and all local-policy wording require independent Nigerian clinical review before use.
+- The package maps the boss quest to the existing Foundations level `documentation-and-patient-comfort` in Basic Nursing Procedures. The separate boss quest creation/import workflow is not yet implemented; the existing regular level quest must not be reused or silently converted.
+- The backend boss battle evaluator already exists in migration 017. This milestone adds content and validation only; it does not change production database state or the evaluator.
+
+## Verification
+- GitHub Actions has been updated to run `validate:foundations-boss-battle` and `test:foundations-boss-battle`, and the general clinical draft validator now recognises boss packages.
+- Exact-head CI has not yet run on this branch. Do not call this milestone CI-verified until both verify and database-migrations jobs pass on the exact head.
+- No production migrations, imports, role changes, answer-key writes, review decisions or publications were performed.
+
+## Remaining boss-battle work
+1. Implement an atomic, role-checked boss quest + briefing + scored-question import path that creates a distinct `boss_battle` quest under the mapped draft level and reuses the protected private answer-key overlay workflow.
+2. Add database regression tests for authorization, transaction rollback, idempotent import and preservation of the existing regular quest.
+3. Generate the local-only private overlay template; keys must be authored by qualified humans.
+4. Obtain independent clinical review and publisher approval before publication.
+
+**Budget:** $0 / ₦0. No paid services or deployment upgrades approved.
+
+**Next single action:** finish the atomic boss-quest importer and its database regression tests; then run exact-head CI.
+---
+
 # Latest project checkpoint — 2026-12-11 (CI passed; content and release gates remain)
 
 ## Verified repository state
