@@ -73,6 +73,8 @@ for(const entry of manifest.boss_battle_packages??[]) {
    errors.push(file+": boss quest must be created separately, never reuse the regular level quest.");
   if(pkg.quest_type!=="boss_battle"||!pkg.lesson||!Array.isArray(pkg.questions)||pkg.questions.length<8)
    errors.push(file+": boss package requires a boss_battle type, briefing lesson and at least eight questions.");
+  if(pkg.status!=="draft"||pkg.publish_status!=="not_published"||pkg.clinical_review_status!=="not_submitted")
+   errors.push(file+": boss package must remain draft, not submitted and unpublished.");
   if((pkg.review_requirements?.required_reviewers??0)!==entry.required_reviewers)
    errors.push(file+": boss reviewer minimum differs from import map.");
   bossPackages++;
