@@ -897,3 +897,9 @@
 - CI run #423 exposed stale lesson-level NAFDAC 2021 reference keys after citation remapping; removed the stale keys.
 - Earlier run #418 exposed a missing `reportsResult` Promise.all binding in the staff page; current branch includes the binding.
 - Latest-head CI must pass before considering these changes verified.
+
+
+## 2026-12-11 — Removed CHEW-specific source from RN learning package
+
+- Replaced the CHEW-specific CHPRBN standing-orders citation in Temperature and Pulse with the NMCN Code as the Nigerian nursing-professional reference.
+- Exact documentation-claim support still requires qualified reviewer confirmation.
