@@ -369,3 +369,18 @@ Verify the production deployment for commit `7bca8051b105165aef640d2556b7fed4ea9
 - Vercel deployment `dpl_F51bkkoFFQ66HLvgTfkY4unqsH9u` for main commit `7bca8051b105165aef640d2556b7fed4ea9a835d` reached `READY` in the production environment.
 - Stable production aliases reported by Vercel: `https://nursequest-yahaya-ma.vercel.app`, `https://nursequest-rho.vercel.app` and `https://nursequest-git-main-yahaya-ma.vercel.app`.
 - This verifies deployment readiness only. Authenticated workbench navigation, live importer invocation, and learner end-to-end journeys still require browser verification.
+
+
+## 2026-12-11 — Clinical-case authoring CI checkpoint (PR #87)
+
+- Fixed the disposable PostgreSQL clinical-case authoring regression test after CI exposed malformed JSON fixture construction and incorrect SQL dollar-quote delimiters. Latest PR head: `93c9a20c470e589b50c1f3a5b5837ab54680e3c2`.
+- GitHub Actions run #48815471591 passed both `database-migrations` and `verify` on that exact head. This verifies the migration/test suite in disposable CI PostgreSQL; it is not a live Supabase API or production migration test.
+- Vercel has not yet produced a deployment for the latest PR head. An earlier preview exists for an older commit only; do not count it as current-head verification. PR #87 remains draft/unmerged pending a current-head preview and final review.
+- Migration 023 is still not applied to production. Migration 022 remains unapplied pending explicit owner approval. Production Supabase is unchanged by this checkpoint.
+- PR #86 remains open/unmerged: its disposable two-identity SQL regression passed earlier, but that simulation is not equivalent to live REST/API testing with two real Auth users; Vercel preview checks were blocked by the free daily deployment cap.
+- Content remains not learner-ready: 12 level packages and eight case briefs remain drafts; no independent clinical review or publication is recorded. Live content inventory remains 8 worlds (1 published), 4 published regions, 12 draft levels, 1 draft quest, 2 content items, 2 versions and 0 private answer keys (latest verified inventory from the prior production audit).
+- No production API isolation test using two distinct real Auth tokens has been completed. Auth leaked-password protection remains disabled until enabled in Supabase Auth settings. Do not claim either gate complete.
+- Budget remains $0 / ₦0. No paid deployment upgrade or service was purchased.
+
+### Next single action
+Obtain a Vercel preview for the exact PR #87 head `93c9a20c470e589b50c1f3a5b5837ab54680e3c2` after the free deployment limit permits it, then inspect the preview before considering merge. Do not apply migrations 022 or 023 without explicit owner approval.
