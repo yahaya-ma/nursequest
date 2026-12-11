@@ -192,3 +192,30 @@ export async function bulkImportLessonsAction(formData:FormData) {
   const result=data as {created_count?:number};
   back("Imported "+(result?.created_count??"the")+" lesson records. All remain drafts and require independent clinical review.","success");
 }
+
+
+export async function ensureFoundationsQuestMapAction() {
+  await runRpc("ensure_foundations_quest_map",{},"All 12 Foundations levels are now mapped to exactly one draft quest. Existing Level 1 quest was preserved.");
+}
+
+export async function bulkImportClinicalReferencesAction(formData:FormData) {
+  let references:unknown;
+  try {
+    references=JSON.parse(field(formData,"referencesJson"));
+    if(!Array.isArray(references)||references.length<1||references.length>100) {
+      throw new Error("Reference bundle must be a JSON array containing 1–100 references.");
+    }
+  } catch(error) {
+    back(error instanceof Error?error.message:"Reference bundle must be valid JSON.");
+  }
+  const supabase=await createClient();
+  const {data:{user},error:authError}=await supabase.auth.getUser();
+  if(authError||!user) back("Sign in to continue.");
+  const rpcClient=supabase as unknown as {
+    rpc:(rpcName:string,rpcArgs:Record<string,unknown>)=>Promise<{data:unknown;error:{message:string}|null}>
+  };
+  const {data,error}=await rpcClient.rpc("upsert_foundations_clinical_references",{p_references:references});
+  if(error) back(error.message);
+  const result=data as {mapped_count?:number};
+  back("Mapped "+(result?.mapped_count??"")+" clinical reference keys to existing or newly registered reference records. No existing reference metadata was overwritten.","success");
+}
