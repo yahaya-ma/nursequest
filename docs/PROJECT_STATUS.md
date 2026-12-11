@@ -727,3 +727,11 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - The disposable PostgreSQL 16 migration/runtime suite passed.
 - The tested head includes removal of the CHEW-specific CHPRBN reference from Temperature and Pulse and its replacement with NMCN as the Nigerian nursing-professional source. A later documentation-only commit added the detailed source-to-claim desk audit; it does not change code.
 - Additional public-source desk checks now cover Level 1, IPC and vital-signs/temperature-pulse-respiratory packages. All are preliminary; qualified clinical sign-off and private keys remain outstanding.
+
+
+## 2026-12-11 — Respiratory/BP/oxygenation source audit and WHO pulse-oximeter reference
+- Desk-checked all 12 questions in the Respiration, Blood Pressure and Oxygenation package against Open RN Nursing Skills (2021) and OpenStax Fundamentals of Nursing (2023).
+- Added WHO Patient Safety Pulse Oximetry Training Manual (2011) for device function, probe fit/placement, stable signal, movement, cold/poor perfusion, nail varnish and the distinction between oxygen saturation and ventilation.
+- Explicit scope caution: the WHO manual is anaesthesia-focused. Only basic device-function and signal-interference teaching points may be used; do not transplant its anaesthesia-specific thresholds, alarm settings, oxygen administration, hand-ventilation or ABCDE treatment instructions into general ward teaching.
+- Package contains no universal respiratory/BP/SpO2 thresholds or oxygen treatment directions. Clinical reviewers must confirm local Nigerian policy and all escalation content before approval.
+- Source desk check is not clinical sign-off; no private keys or review decisions were created.
