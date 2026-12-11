@@ -903,3 +903,10 @@
 
 - Replaced the CHEW-specific CHPRBN standing-orders citation in Temperature and Pulse with the NMCN Code as the Nigerian nursing-professional reference.
 - Exact documentation-claim support still requires qualified reviewer confirmation.
+
+
+## 2026-12-11 — Clinical source mapping corrections verified
+
+- CI run #48881941719 (run #429) passed both jobs after removing stale lesson-level NAFDAC_GPV_2021 keys, using NAFDAC 2024 for adverse-reaction reporting, and removing CHEW-only standing orders from RN learning content.
+- The earlier run #48881649299 (run #423) caught the stale lesson-level keys; they were corrected and the next full verification passed.
+- Current NAFDAC 2021 GVP status remains a caution only if future content proposes to use it; it is not cited in the current package set.
