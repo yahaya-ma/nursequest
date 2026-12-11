@@ -816,3 +816,11 @@
 - Read-only live Supabase spot-check confirmed RLS on all 31 public tables, no direct anon/authenticated SELECT access to private answer keys or staff-role grants, and zero anon-executable SECURITY DEFINER functions among those callable by authenticated users.
 - Real learner A/B and staff-role REST isolation tests remain outstanding. Leaked-password protection remains disabled and requires a separate Auth configuration decision.
 - No production migration, content import, private clinical answer, review decision or publication was performed.
+
+
+## 2026-12-11 — Foundations question-format and dosage-calculation coverage audit
+
+- Recounted 12 level packages (95 standalone scored questions) and eight clinical-case packages (eight non-scored briefs plus eight separate scored decisions).
+- The 95-question bank uses five formats: MCQ, multiple-select, true/false, matching and ordering. The current case decisions use MCQ.
+- Identified a substantive gap: the level named Dosage Calculation Foundations currently has five questions but none uses the calculation evaluator. The platform supports numeric calculation evaluation, but medication-calculation teaching/assessment is not yet complete.
+- Recorded a specialist content design, jurisdictional source, unit/tolerance and two-reviewer gate before adding medication calculation items. No clinical content was changed.
