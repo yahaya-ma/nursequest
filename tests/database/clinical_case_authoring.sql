@@ -10,7 +10,7 @@ SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000006'
 INSERT INTO ci_case_ids VALUES ('quest',public.create_content_quest(
  (SELECT id FROM public.levels WHERE slug='temperature-and-pulse'),
  'ci-case-authoring-quest','CI case authoring fixture','Disposable case authoring test quest.',
- 'practice',1,'{}'::uuid[]));
+ 'practice',90,'{}'::uuid[]));
 INSERT INTO ci_case_ids VALUES ('reference',public.create_clinical_reference(
  'CI Case Reference','CI Standards Organization','Test jurisdiction','https://example.org/ci-case-reference',
  date '2025-01-01',date '2026-01-01','Fixture only; not clinical teaching content.'));
