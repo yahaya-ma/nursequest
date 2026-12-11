@@ -355,6 +355,10 @@ export async function importFoundationsAssessmentPackageAction(formData:FormData
   } catch(error) {
     back(error instanceof Error?error.message:"Package or private overlay JSON is invalid.");
   }
+  const medicationRelated=String(pkg.region_slug).includes("medication")||
+    String(pkg.level_slug).includes("medication");
+  const requiredReviewers=isRecord(pkg.review_requirements)?Number(pkg.review_requirements.required_reviewers):0;
+  if(medicationRelated&&requiredReviewers<2) back("Medication Safety packages must declare two independent qualified reviewers.");
   const questions=pkg.questions as JsonRecord[];
   let keys:Map<string,JsonRecord>;
   try {
