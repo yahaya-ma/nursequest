@@ -35,7 +35,7 @@ begin
   if not exists(
     select 1 from public.quests quest
     join public.levels l on l.id=quest.level_id
-    where quest.id=p_quest_id and q.publication_status='draft'
+    where quest.id=p_quest_id and quest.publication_status='draft'
       and l.publication_status='draft'
   ) then
     raise exception 'Questions can only be added to a draft quest in a draft level';
