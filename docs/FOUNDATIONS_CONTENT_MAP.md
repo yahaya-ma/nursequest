@@ -200,3 +200,13 @@ After completing this level, the learner should be able to:
 4. Do not add universal numerical thresholds or oxygen targets without current jurisdiction-appropriate sources and qualified reviewer approval.
 5. Verify every question, distractor, explanation and private answer key independently.
 6. Practical respiratory, blood pressure and oxygenation assessment must be observed and assessed by a qualified clinical assessor.
+
+
+## 2026-12-11 — Reviewer handover package and production hierarchy reconciliation
+
+- Added [Foundations Clinical Reviewer Handover](FOUNDATIONS_CLINICAL_REVIEW_HANDOVER.md), a package-by-package index for all 12 level JSON files and eight fictional case files, with question counts, formats, minimum reviewer counts, source links, jurisdictional cautions, sign-off record and release gates.
+- Re-fetched and parsed all 20 source JSON packages. Verified 95 standalone questions, eight case briefs and eight separate required case decision questions (103 question items total); five formats are present. No numerical dosage calculation or image-identification questions are present.
+- Read-only production hierarchy check: Foundations Realm world published; four regions published; 12 levels draft; one draft quest; zero published levels/quests. Only the first Vital Signs level currently has a quest. Eleven levels have no quest.
+- Identified one canonical slug mismatch that must be resolved before import: the first package declares `purpose-of-patient-assessment`, while the production level is `vital-signs-patient-assessment` (same slug as its region). Do not create a duplicate or mutate production identifiers without a reviewed engineering change.
+- Handover disposition: ready for named reviewer assignment; not clinically reviewed, not import-complete and not published. Medication packages/cases require two distinct qualified reviewers. Practical skills still require separate observed assessment.
+- Automated structural validation, full browser/workbench import, private answer-key entry, independent clinical review, and publication have not been represented as completed by this documentation update.
