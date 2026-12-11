@@ -609,3 +609,11 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - No real private keys were authored, no private overlays were created/committed, and production remains unchanged.
 - Current production read-only recheck: project ACTIVE_HEALTHY on PostgreSQL 17.12; migration history contains versions 001–020 and 20261211142443, 20261211155648, 20261211155704. Pending Foundations mapping and assessment-import migrations remain unapplied.
 - Next action: verify CI for this validator change and fix any test failures before treating it as complete. Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Private answer-key validator CI passed; live RLS spot-check
+- GitHub Actions run #48879393895 (run #388) passed both jobs on code head `5628ba123a7d81b5892d93be6707fd3b1622d821`. The verify job passed TypeScript, lint, all content/PWA/import-map/private-template/case/image checks, synthetic private-overlay validator tests, production build and dependency audit. The disposable PostgreSQL migration and runtime regression suite also passed.
+- The new private overlay validator now has automated coverage for all supported evaluator formats, missing/extra slugs, invalid option IDs, duplicate selections, incomplete matching maps, invalid ordering permutations, calculation units and tolerance limits. It does not establish clinical correctness.
+- Live production read-only spot-check: all 31 public tables have RLS enabled; anon/authenticated cannot directly read `question_answer_keys` or `user_roles`; zero authenticated-callable SECURITY DEFINER functions are executable by anon. Separate real-identity REST tests remain outstanding.
+- The Supabase security advisor still reports leaked-password protection disabled and 23 authenticated-callable SECURITY DEFINER warnings. The reviewed function bodies include per-user identity or staff-role checks for their intended actions; keep reviewing individually rather than blanket-revoking.
+- No production migrations or content imports were applied. Budget remains $0 / ₦0.
