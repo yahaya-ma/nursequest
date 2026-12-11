@@ -598,3 +598,14 @@
 - Vercel reports the production deployment for merge commit `7bca8051b105165aef640d2556b7fed4ea9a835d` as `READY`.
 - The production deployment includes the role-aware sticky staff workbench section navigation.
 - This is a deployment check, not an authenticated browser smoke test.
+
+
+## 2026-12-11 — Level 1 question differentiation merged (PR #74)
+
+- Replaced the overlapping `assessment-source-ordering` item with the distinct `ongoing-assessment-multiselect` question on reassessment triggers.
+- Preserved the 10-question Level 1 package and draft/not-submitted safeguards.
+- Updated the standalone bank distribution to 26 MCQ, 24 multiple-select, 18 true/false, 16 matching and 11 ordering; calculation and image-identification remain absent.
+- PR #74 head CI run #264 passed both database-migrations and verify jobs. Main push CI run #265 passed both jobs after merge.
+- Vercel production deployment for merge commit `2c1257707fe174fc0a460c701982251f5f126095` reached READY.
+- No private answer keys, production question imports, clinical review decisions or content publications were created by this change.
+- Budget remains $0 / ₦0.
