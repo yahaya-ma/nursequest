@@ -424,3 +424,14 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - No production writes, migrations, role changes, content publication or Auth setting changes were performed during this audit.
 - Current production Vercel deployment remains READY at the previously recorded main commit; it does not include PR #86/#87 changes. Vercel preview statuses for both PR heads remain failed due the free-plan build-rate limit.
 - Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Production migrations 022 and 023 applied
+
+- Owner explicitly authorized applying production migrations 022 and 023.
+- Applied migration `20261211155648 fix_published_clinical_reference_policy`. Read-back verified the learner SELECT policy now joins the reference FK to `clinical_references.id` and requires the linked content version, quest, level, region and world to be published.
+- Applied migration `20261211155704 clinical_case_authoring_rpc`. Read-back verified `public.create_clinical_case_bundle(uuid,text,integer,jsonb,uuid[],jsonb,text)` exists as SECURITY DEFINER with an empty search_path; EXECUTE is false for anon and PUBLIC and true for authenticated. A transaction-scoped authenticated non-editor negative probe returned the expected `Content editor role required` rejection and was rolled back.
+- Remote migration history now records both migrations 022 and 023. No content was created or published; no answer keys were imported; no user roles or Auth settings were changed.
+- Important limitation: the authorized-editor happy path and learner reference visibility through real Supabase REST/Auth sessions have not yet been tested. Continue with dedicated real-identity API verification before release.
+- Existing content inventory remains not learner-ready: all 12 levels and the single quest are draft; only one world is published. Clinical review and publishing remain outstanding.
+- PR #86/#87 and Vercel preview limitations remain separate release gates. Budget remains $0 / ₦0.
