@@ -69,6 +69,25 @@ BEGIN
  END;
  SELECT count(*) INTO after_count FROM public.content_items WHERE quest_id=(SELECT id FROM ci_case_ids WHERE kind='quest');
  IF after_count<>before_count THEN RAISE EXCEPTION 'Rejected clinical case created partial content rows'; END IF;
+ BEGIN
+  PERFORM public.create_clinical_case_bundle(
+   (SELECT id FROM ci_case_ids WHERE kind='quest'),'ci-slug-collision-case',5,
+   '{"schema_version":1,"title":"Valid case title","case_summary":"A sufficiently detailed fictional case summary for the slug collision test.","patient_context":"Fictional adult inpatient.","presenting_concern":"A change requiring assessment.","history":["Relevant fictional history."],"assessment_findings":[{"label":"Finding","value":"Observed"}],"case_safety_note":"Educational simulation only; follow local policy."}'::jsonb,
+   ARRAY[(SELECT id FROM ci_case_ids WHERE kind='reference')],
+   jsonb_build_array(jsonb_build_object(
+    'slug','ci-slug-collision-case',
+    'sort_order',6,
+    'content_json','{"schema_version":1,"question_format":"mcq","prompt":"Choose the safest response.","options":[{"id":"a","text":"Assess promptly"},{"id":"b","text":"Ignore the change"}]}'::jsonb,
+    'answer_key','{"answer":"a"}'::jsonb,
+    'rationale','A new change requires prompt assessment and escalation.',
+    'reference_ids',jsonb_build_array((SELECT id FROM ci_case_ids WHERE kind='reference'))
+   )));
+  RAISE EXCEPTION 'Expected in-bundle case/decision slug collision to be rejected';
+ EXCEPTION WHEN raise_exception THEN
+  IF SQLERRM<>'A clinical case decision point has invalid fields or missing references' THEN RAISE; END IF;
+ END;
+ SELECT count(*) INTO after_count FROM public.content_items WHERE quest_id=(SELECT id FROM ci_case_ids WHERE kind='quest');
+ IF after_count<>before_count THEN RAISE EXCEPTION 'Slug-collision rejection created partial content rows'; END IF;
 END;
 $$;
 RESET ROLE;
