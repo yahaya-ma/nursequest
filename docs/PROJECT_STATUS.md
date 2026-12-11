@@ -625,3 +625,11 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Important content gap: the level named `dosage-calculation-foundations` currently contains five questions, but none uses the `calculation` evaluator format. The calculation evaluator exists in the platform, but this does not mean dosage-calculation teaching or assessment is complete. Adding numeric medication calculations requires a qualified medication-safety/pharmacology reviewer, jurisdiction-appropriate protocols, explicit units/tolerances and a second independent reviewer.
 - Image-identification and calculation formats are supported by the platform but are not present in the current 95 standalone questions. The MVP minimum of five formats is met without counting these absent formats.
 - No content was changed during this audit.
+
+
+## 2026-12-11 — Preliminary public-source jurisdiction/currency audit
+- Added `docs/FOUNDATIONS_REFERENCE_AUDIT.md` after checking official NMCN, NCDC/FMoH, WHO, CHPRBN, NAFDAC and FMoH source pages.
+- Flagged the NAFDAC Good Pharmacovigilance Practice Guidelines 2021: the PDF's stated review date was 20 January 2026 and has passed. NAFDAC's current official portal still lists the 2021 guideline as published but also lists newer 2024 pharmacovigilance guidance. Regulatory status must be confirmed; do not assume it is withdrawn or current without confirmation.
+- Flagged the CHPRBN 2024 National Standing Orders as CHEW-specific, not an RN scope authority; any use in RN learning content requires explicit justification and qualified review.
+- Flagged NICE CG50 as England/UK jurisdiction, OpenStax/Open RN as educational rather than Nigerian policy sources, and the need to verify whether a newer Nigerian IPC manual exists.
+- This is a preliminary source metadata/jurisdiction audit, not claim-by-claim clinical review. No package text, keys, production data or review status was changed.
