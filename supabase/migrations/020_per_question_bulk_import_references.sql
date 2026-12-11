@@ -14,7 +14,7 @@ set search_path = ''
 as $$
 declare
   actor_id uuid := (select auth.uid());
-  q jsonb;
+  question_record jsonb;
   item_id uuid;
   version_id uuid;
   results jsonb := '[]'::jsonb;
@@ -33,9 +33,9 @@ begin
   end if;
 
   if not exists(
-    select 1 from public.quests q
-    join public.levels l on l.id=q.level_id
-    where q.id=p_quest_id and q.publication_status='draft'
+    select 1 from public.quests quest
+    join public.levels l on l.id=quest.level_id
+    where quest.id=p_quest_id and q.publication_status='draft'
       and l.publication_status='draft'
   ) then
     raise exception 'Questions can only be added to a draft quest in a draft level';
@@ -56,24 +56,24 @@ begin
   end if;
 
   -- Validate every record and its own reference set before creating anything.
-  for q in select value from jsonb_array_elements(p_questions) loop
-    slug_value:=q->>'slug';
-    sort_value:=(q->>'sort_order')::integer;
+  for question_record in select value from jsonb_array_elements(p_questions) loop
+    slug_value:=question_record->>'slug';
+    sort_value:=(question_record->>'sort_order')::integer;
 
-    if coalesce(q->>'item_type','question')<>'question'
+    if coalesce(question_record->>'item_type','question')<>'question'
        or slug_value is null or slug_value !~ '^[a-z0-9]+(-[a-z0-9]+)*$'
        or sort_value is null or sort_value<1
-       or jsonb_typeof(q->'content_json')<>'object'
-       or jsonb_typeof(q->'answer_key')<>'object'
-       or length(coalesce(q->>'rationale',''))<10
-       or jsonb_typeof(q->'reference_ids') is distinct from 'array'
-       or coalesce(jsonb_array_length(q->'reference_ids'),0)<1 then
+       or jsonb_typeof(question_record->'content_json')<>'object'
+       or jsonb_typeof(question_record->'answer_key')<>'object'
+       or length(coalesce(question_record->>'rationale',''))<10
+       or jsonb_typeof(question_record->'reference_ids') is distinct from 'array'
+       or coalesce(jsonb_array_length(question_record->'reference_ids'),0)<1 then
       raise exception 'A question record has invalid fields or no question-specific references';
     end if;
 
     select array_agg(value::uuid)
       into reference_ids
-    from jsonb_array_elements_text(q->'reference_ids') as refs(value);
+    from jsonb_array_elements_text(question_record->'reference_ids') as refs(value);
 
     select count(distinct id) into reference_count
     from public.clinical_references
@@ -93,34 +93,34 @@ begin
   end loop;
 
   -- The transaction rolls back the whole bundle if any version creation fails.
-  for q in select value from jsonb_array_elements(p_questions) loop
+  for question_record in select value from jsonb_array_elements(p_questions) loop
     select array_agg(value::uuid)
       into reference_ids
-    from jsonb_array_elements_text(q->'reference_ids') as refs(value);
+    from jsonb_array_elements_text(question_record->'reference_ids') as refs(value);
 
     item_id:=public.create_content_item(
       p_quest_id,
-      q->>'slug',
+      question_record->>'slug',
       'question',
-      (q->>'sort_order')::integer,
-      coalesce((q->>'is_required')::boolean,true)
+      (question_record->>'sort_order')::integer,
+      coalesce((question_record->>'is_required')::boolean,true)
     );
 
     version_id:=public.create_content_version(
       item_id,
-      q->'content_json',
-      q->>'rationale',
-      q->'answer_key',
-      coalesce(q->'scoring_rules','{}'::jsonb),
+      question_record->'content_json',
+      question_record->>'rationale',
+      question_record->'answer_key',
+      coalesce(question_record->'scoring_rules','{}'::jsonb),
       coalesce(nullif(p_evaluator_version,''),'format-evaluators-v1'),
       reference_ids
     );
 
     results:=results||jsonb_build_array(jsonb_build_object(
-      'slug',q->>'slug',
+      'slug',question_record->>'slug',
       'content_item_id',item_id,
       'content_version_id',version_id,
-      'sort_order',(q->>'sort_order')::integer,
+      'sort_order',(question_record->>'sort_order')::integer,
       'status','draft'
     ));
   end loop;
