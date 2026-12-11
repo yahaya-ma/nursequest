@@ -1,4 +1,12 @@
 \set ON_ERROR_STOP on
+
+-- Seed a CI-only editor identity so mapping tests can run before publication fixtures.
+INSERT INTO auth.users(id,email,email_confirmed_at,raw_user_meta_data)
+VALUES ('00000000-0000-4000-8000-000000000002','editor@nursequest.test',now(),'{"display_name":"CI Content Editor"}')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.user_roles(user_id,role)
+VALUES ('00000000-0000-4000-8000-000000000002','content_editor')
+ON CONFLICT DO NOTHING;
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
 CREATE TEMP TABLE ci_foundations_map_first AS SELECT public.ensure_foundations_quest_map() result;
