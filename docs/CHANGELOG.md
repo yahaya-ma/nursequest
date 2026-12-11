@@ -981,3 +981,8 @@
 ## 2026-12-11 — WHO 2022 hand hygiene references added
 
 - Added WHO Standard Precautions 2022 as a direct source for hand-hygiene durations, routine method, visible-soiling and glove-use questions.
+
+
+## 2026-12-11 — WHO injection toolkit reference corrected
+
+- Corrected the Aseptic Practice and Waste Management reference URL to the official WHO injection-safety toolkit page; the prior URL incorrectly pointed to the separate phlebotomy guide.
