@@ -1,4 +1,4 @@
-## Protected Foundations import pipeline — last passing CI run #48871428045 (head 8d182127)
+## Protected Foundations import pipeline — latest passing CI run #48873010832 (head bf3ed035)
 - [x] Clean locked dependency installation (`npm ci`) on `feat/foundations-private-content-import`.
 - [x] TypeScript and lint on the importer branch.
 - [x] Clinical draft, PWA, Foundations import-map, private-overlay generator, clinical-case and image-identification validators.
@@ -12,7 +12,7 @@
 - [ ] Complete production draft import and exact content/reference/key reconciliation after deployment and owner approval.
 - [ ] Complete qualified independent clinical review and publication gates.
 
- > CI run #48871428045 verifies the code and disposable PostgreSQL migrations only. The later explicit case-level mapping and Level 1 idempotent-reuse changes are not covered by that run; exact-current-head CI is still required. It does not verify production Supabase API behavior, Vercel deployment, clinical correctness, real reviewer qualifications or publication readiness.
+ > CI run #48873010832 verifies the explicit case-level mapping and Level 1 idempotent-reuse follow-ups as well as the code and disposable PostgreSQL migrations. It does not verify production Vercel deployment or live Auth/REST behavior. It does not verify production Supabase API behavior, Vercel deployment, clinical correctness, real reviewer qualifications or publication readiness.
 
 # Testing Checklist
 
@@ -162,17 +162,17 @@
 - [ ] Complete qualified review (two independent reviewers for medication content) before any publication.
 
 
-## Explicit case destination mapping — pending CI
-- [ ] Verify every case package declares a production level that exists in the approved 12-level map and belongs to the same region.
-- [ ] Verify the clinical-case staff action resolves exactly one quest using both region and level; ambiguous or missing mappings must fail before case creation.
+## Explicit case destination mapping — CI run #48873010832
+- [x] Every case package declares a production level that exists in the approved 12-level map and belongs to the same region.
+- [x] The clinical-case staff action resolves exactly one quest using both region and level; ambiguous or missing mappings fail before case creation.
 
 
-## Full-package importer reconciliation — pending CI
-- [ ] Existing matching lesson is reused without a duplicate version or content item.
-- [ ] Existing matching question item without a version receives its first version and protected answer key.
-- [ ] Existing completed question is reused only when content, private answer key, scoring rules, evaluator and required references match.
-- [ ] Conflicting existing content aborts the entire bundle without partial lesson/question writes.
-- [ ] Repeating an identical package import creates no duplicate items or versions.
+## Full-package importer reconciliation — CI run #48873010832
+- [x] Existing matching lesson is reused without a duplicate version or content item.
+- [x] Existing matching question item without a version receives its first version and protected answer key.
+- [x] Existing completed question is reused only when content, private answer key, scoring rules, evaluator and required references match.
+- [x] Conflicting existing content aborts the entire bundle without partial lesson/question writes.
+- [x] Repeating an identical package import creates no duplicate items or versions.
 
 
 ## Latest live security and deployment checks — 2026-12-11
