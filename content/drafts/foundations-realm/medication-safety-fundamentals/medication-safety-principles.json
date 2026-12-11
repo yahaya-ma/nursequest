@@ -49,21 +49,6 @@
       "localisation_caution": "International resource; local high-alert lists and safeguards must be verified."
     },
     {
-      "key": "NAFDAC_GPV_2021",
-      "title": "NAFDAC Guidelines on Good Pharmacovigilance Practices",
-      "issuing_organization": "National Agency for Food and Drug Administration and Control",
-      "jurisdiction": "Nigeria",
-      "source_url": "https://www.nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/PVG_GUIDELINES/NAFDAC-Guidelines-on-Good-Pharmacovigilance-2021.pdf",
-      "publication_date": "2021",
-      "accessed_on": "2026-12-10",
-      "supports": [
-        "medication errors",
-        "adverse drug reaction reporting",
-        "medication product safety"
-      ],
-      "localisation_caution": "Confirm current NAFDAC pharmacovigilance reporting route and current guideline status."
-    },
-    {
       "key": "NMCN_CODE",
       "title": "Code of Professional Conduct for Nurses and Midwives in Nigeria",
       "issuing_organization": "Nursing and Midwifery Council of Nigeria",
@@ -78,6 +63,20 @@
         "patient dignity"
       ],
       "localisation_caution": "Reviewer must verify that this remains the current official Code and the exact wording used."
+    },
+    {
+      "key": "NAFDAC_ADVERSE_REACTION_REPORTING_2024",
+      "title": "Nigerian Guidelines for Detecting and Reporting of Adverse Reactions for Pharmaceutical Products and Medical Devices",
+      "issuing_organization": "National Agency for Food and Drug Administration and Control",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://www.nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/PVG_GUIDELINES/Nigerian-Guidelines-for-Detecting-and-Reporting-of-Adverse-Reactions-for-Pharmaceutical-Products-and-Medical-Devices.pdf",
+      "publication_date": "2024-10-14",
+      "accessed_on": "2026-12-11",
+      "supports": [
+        "detection and reporting of suspected adverse reactions",
+        "healthcare-professional pharmacovigilance responsibilities",
+        "minimum criteria for a valid adverse-reaction report"
+      ]
     }
   ],
   "lesson": {
@@ -131,7 +130,6 @@
       "reference_keys": [
         "WHO_MEDICATION_WITHOUT_HARM_2024",
         "WHO_HIGH_RISK_MED_2019",
-        "NAFDAC_GPV_2021",
         "NMCN_CODE"
       ],
       "rationale": "Medication-related harm can arise at multiple points across the medication-use system and requires system-level safeguards.",
@@ -167,7 +165,6 @@
       "reference_keys": [
         "WHO_MEDICATION_WITHOUT_HARM_2024",
         "WHO_HIGH_RISK_MED_2019",
-        "NAFDAC_GPV_2021",
         "NMCN_CODE"
       ],
       "rationale": "WHO describes medication risks as involving medicines, people and system/work-environment factors.",
@@ -207,8 +204,8 @@
       "reference_keys": [
         "WHO_MEDICATION_WITHOUT_HARM_2024",
         "WHO_HIGH_RISK_MED_2019",
-        "NAFDAC_GPV_2021",
-        "NMCN_CODE"
+        "NMCN_CODE",
+        "NAFDAC_ADVERSE_REACTION_REPORTING_2024"
       ],
       "rationale": "Errors and suspected adverse reactions should be managed, documented and reported through facility and applicable pharmacovigilance pathways.",
       "content_json": {
@@ -225,7 +222,6 @@
       "reference_keys": [
         "WHO_MEDICATION_WITHOUT_HARM_2024",
         "WHO_HIGH_RISK_MED_2019",
-        "NAFDAC_GPV_2021",
         "NMCN_CODE"
       ],
       "rationale": "These are complementary safety practices across the medication-use process.",
@@ -279,7 +275,6 @@
       "reference_keys": [
         "WHO_MEDICATION_WITHOUT_HARM_2024",
         "WHO_HIGH_RISK_MED_2019",
-        "NAFDAC_GPV_2021",
         "NMCN_CODE"
       ],
       "rationale": "An unclear or conflicting order must be resolved before proceeding. Never guess or alter a prescription independently.",
