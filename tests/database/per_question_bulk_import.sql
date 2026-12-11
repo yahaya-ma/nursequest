@@ -66,26 +66,26 @@ DECLARE
   count_a integer;
   count_b integer;
 BEGIN
-  SELECT count(*) INTO count_items FROM public.content_items
+  SELECT count(*) INTO count_items FROM public.content_items ci
   WHERE ci.quest_id=v_quest_id AND item_type='question';
   SELECT count(*) INTO count_versions FROM public.content_versions cv
   JOIN public.content_items ci ON ci.id=cv.content_item_id
-  WHERE ci.quest_id=quest_id;
+  WHERE ci.quest_id=v_quest_id;
   SELECT count(*) INTO count_draft FROM public.content_versions cv
   JOIN public.content_items ci ON ci.id=cv.content_item_id
-  WHERE ci.quest_id=quest_id AND cv.status='draft';
+  WHERE ci.quest_id=v_quest_id AND cv.status='draft';
   SELECT count(*) INTO count_keys FROM public.question_answer_keys qak
   JOIN public.content_versions cv ON cv.id=qak.content_version_id
   JOIN public.content_items ci ON ci.id=cv.content_item_id
-  WHERE ci.quest_id=quest_id;
+  WHERE ci.quest_id=v_quest_id;
   SELECT count(*) INTO count_a FROM public.content_version_references cvr
   JOIN public.content_versions cv ON cv.id=cvr.content_version_id
   JOIN public.content_items ci ON ci.id=cv.content_item_id
-  WHERE ci.quest_id=quest_id AND cvr.clinical_reference_id=(SELECT id FROM ci_bulk_import_ids WHERE kind='reference_a');
+  WHERE ci.quest_id=v_quest_id AND cvr.clinical_reference_id=(SELECT id FROM ci_bulk_import_ids WHERE kind='reference_a');
   SELECT count(*) INTO count_b FROM public.content_version_references cvr
   JOIN public.content_versions cv ON cv.id=cvr.content_version_id
   JOIN public.content_items ci ON ci.id=cv.content_item_id
-  WHERE ci.quest_id=quest_id AND cvr.clinical_reference_id=(SELECT id FROM ci_bulk_import_ids WHERE kind='reference_b');
+  WHERE ci.quest_id=v_quest_id AND cvr.clinical_reference_id=(SELECT id FROM ci_bulk_import_ids WHERE kind='reference_b');
 
   IF count_items<>2 OR count_versions<>2 OR count_draft<>2 OR count_keys<>2 OR count_a<>1 OR count_b<>1 THEN
     RAISE EXCEPTION 'Bulk import verification failed: items %, versions %, drafts %, keys %, ref A %, ref B %',
@@ -100,7 +100,7 @@ DECLARE
   before_count integer;
   after_count integer;
 BEGIN
-  SELECT count(*) INTO before_count FROM public.content_items
+  SELECT count(*) INTO before_count FROM public.content_items ci
   WHERE ci.quest_id=(SELECT id FROM ci_bulk_import_ids WHERE kind='quest');
 
   BEGIN
@@ -117,7 +117,7 @@ BEGIN
     IF SQLERRM<>'Question bundle contains duplicate slugs or sort orders' THEN RAISE; END IF;
   END;
 
-  SELECT count(*) INTO after_count FROM public.content_items
+  SELECT count(*) INTO after_count FROM public.content_items ci
   WHERE ci.quest_id=(SELECT id FROM ci_bulk_import_ids WHERE kind='quest');
   IF after_count<>before_count THEN
     RAISE EXCEPTION 'Rejected bundle created content items unexpectedly';
