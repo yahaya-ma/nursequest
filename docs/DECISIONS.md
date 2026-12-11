@@ -223,3 +223,12 @@
 **Verification:** PR #71 adds runtime checks for separate per-question reference attribution, protected answer-key persistence, draft-only status and duplicate-order rejection without partial content creation. All CI jobs passed and PR #71 was merged.
 
 **Boundary:** CI fixtures do not represent production data. Migration 020 still requires explicit owner approval before application to production Supabase, followed by a controlled live smoke test.
+
+
+## 2026-12-11 — Staff workbench section navigation
+
+**Decision:** Keep the existing role-separated staff workflow and add role-aware jump navigation rather than rewriting the workbench or changing its permissions and database actions.
+
+**Reason:** The workbench contains multiple lifecycle stages on one page. Section navigation improves discoverability and mobile usability with a small, low-risk change while preserving the existing reviewed security model.
+
+**Verification:** PR #72 passed database-migrations and verify CI jobs and was merged to main. Production deployment and authenticated live workflow remain separate verification gates.
