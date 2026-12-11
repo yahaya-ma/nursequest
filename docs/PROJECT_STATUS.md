@@ -600,3 +600,12 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Updated the staff success message to distinguish newly created items from reused items. Expanded the disposable PostgreSQL test for existing-item reuse, repeat-import idempotency, protected answer keys and rollback.
 - GitHub Actions run #48873010832 passed the disposable PostgreSQL regression suite for existing-item reuse, idempotent re-import, private-key persistence and conflict rollback. Production remains unchanged: no migrations beyond 023, no imported questions, zero private answer keys, no new review decisions or publications.
 - Budget remains $0 / ₦0.
+
+
+## 2026-12-11 — Private overlay structural validation (new code; CI pending)
+- Added `scripts/validate-private-answer-key-overlays.mjs` to validate a private overlay against its exact public package before import. It checks package identity, complete/matching slugs, supported evaluator answer shapes, valid option IDs, unique multiple-select answers, complete matching maps, ordering permutations, calculation units and tolerance bounds.
+- Added synthetic non-clinical unit tests for all supported formats and invalid/missing/extra overlay data, wired into the CI workflow, and documented the local command.
+- This validator is structural only. It cannot verify clinical correctness, source adequacy or reviewer qualification. Existing database-side answer-key validation remains authoritative.
+- No real private keys were authored, no private overlays were created/committed, and production remains unchanged.
+- Current production read-only recheck: project ACTIVE_HEALTHY on PostgreSQL 17.12; migration history contains versions 001–020 and 20261211142443, 20261211155648, 20261211155704. Pending Foundations mapping and assessment-import migrations remain unapplied.
+- Next action: verify CI for this validator change and fix any test failures before treating it as complete. Budget remains $0 / ₦0.
