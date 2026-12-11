@@ -794,3 +794,10 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Found and corrected a source metadata mismatch in Aseptic Practice and Waste Management: the package cited the WHO 2010 phlebotomy book URL under the title of the separate injection-safety toolkit.
 - The reference now points to WHO's official publication page for the 2010 *Best Practices for Injections and Related Procedures Toolkit*, which covers injection safety, aseptic precautions, sharps-injury prevention and waste management.
 - The package remains high-level and does not teach injection or venepuncture steps.
+
+
+## 2026-12-11 — Exact-head CI passed after WHO source correction
+- GitHub Actions run #48884090482 (run #471) passed both `verify` and `database-migrations` on branch head `1402fda76f7614b824cb9ec343a1d9991ee3863f`.
+- The verified head includes the WHO 2022 hand-hygiene source mappings, National Health Act 2014 record-integrity mapping, medication reporting wording correction, NMCN metadata cleanup, FMoH 2026 laboratory biosafety source, and corrected official WHO injection toolkit URL.
+- Both CI jobs passed; the verify job included TypeScript, lint, all content/import/PWA/private-overlay tests, production build and dependency audit; the database job passed the disposable PostgreSQL migration/runtime suite.
+- Subsequent commits are documentation-only audit/status notes.
