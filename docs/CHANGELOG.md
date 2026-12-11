@@ -1,3 +1,10 @@
+## 2026-12-11 — Pre-clinical-review readiness checkpoint
+- Rechecked main-branch documentation CI: PROJECT_STATUS and CHANGELOG commits both passed GitHub Actions.
+- Reconciled the Foundations content inventory: 12 draft level packages, 95 standalone draft questions, 8 fictional/composite case briefs and 8 separately scored decision questions.
+- Clarified that structural completeness is not clinical approval and that the next pre-review gates are authenticated authoring/import verification, protected answer-key preparation, source traceability and package-to-database reconciliation.
+- Reconfirmed exact-head Vercel checks for PR #86 and #87 are blocked by the free-plan deployment rate limit; no bypass or paid upgrade was made.
+- No clinical review decisions, publication states, production content or learner data were changed.
+
 ## 2026-12-11 — Production migration and security verification checkpoint
 
 - Re-read live Supabase migration history: migrations 022 (published clinical-reference policy correction) and 023 (role-checked clinical-case authoring RPC) are applied.
