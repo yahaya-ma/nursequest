@@ -950,3 +950,10 @@
 - Added the current Nigerian National Guideline for Medical Laboratory on Biosafety and Biosecurity (March 2026) to Specimen Collection Fundamentals, especially transport, packaging, labelling and incident reporting.
 - Retained WHO 2010 phlebotomy as supplementary background and excluded venepuncture steps.
 - Recorded that the FMoH 2024 patient-safety policy and NMCN code require direct document/section verification before sign-off.
+
+
+## 2026-12-11 — NMCN Code source scope corrected
+
+- Verified the accessible official NMCN Code page and narrowed package metadata to provisions directly visible: accountability, consent, autonomy/refusal, confidentiality, patient rights and evidence-based practice.
+- Removed NMCN from Temperature and Pulse where it did not directly support the specific documentation claim.
+- Detailed charting rules still need an exact Nigerian policy/SOP source.
