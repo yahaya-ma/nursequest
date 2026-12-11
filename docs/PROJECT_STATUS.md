@@ -697,3 +697,11 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Updated Principles of Medication Safety to cite the 2024 NAFDAC source specifically for suspected adverse-reaction reporting.
 - Removed the 2021 NAFDAC GVP citation from medication-order completeness/identity/allergy questions because it did not directly support those claims; removed it from that package's reference list. The separate 2021 GVP document's review date has passed, so its current status remains to be confirmed before future use.
 - This corrects source mapping only; medication content still requires two distinct qualified reviewers and no answer keys were created.
+
+
+## 2026-12-11 — Clinical error report review loop CI verified
+- GitHub Actions run #48881549720 (run #419) passed both `verify` and `database-migrations` on code head `9f10cc7853b5a9e190593b60b33457c5ad860f82`.
+- TypeScript, lint, clinical/PWA/import-map/private-template/case/image validators, synthetic private-overlay tests, production build and dependency audit passed.
+- Disposable PostgreSQL 16 applied the full migration sequence including 202612120005 and passed the clinical-error-report workflow regression test, alongside all existing database runtime tests.
+- The first UI CI attempt exposed a missing `reportsResult` destructuring entry; corrected in the next commit. The final run passed. Subsequent branch updates are documentation-only.
+- This verifies code against disposable CI PostgreSQL, not production. Migration 202612120005 has not been applied to the live Supabase project.
