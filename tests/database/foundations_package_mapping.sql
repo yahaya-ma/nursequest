@@ -73,7 +73,7 @@ SELECT public.create_content_lesson_bundle(
 );
 
 DO $body$
-DECLARE v_quest uuid; item_count integer; draft_count integer; key_count integer;
+DECLARE v_quest uuid; item_count integer; draft_count integer;
 BEGIN
  SELECT (entry->>'quest_id')::uuid INTO v_quest
  FROM ci_foundations_map_first,jsonb_array_elements(result->'quests') entry
@@ -83,14 +83,22 @@ BEGIN
  SELECT count(*) INTO draft_count FROM public.content_versions cv
  JOIN public.content_items ci ON ci.id=cv.content_item_id
  WHERE ci.quest_id=v_quest AND ci.slug='ci-foundations-import-lesson' AND cv.status='draft';
- SELECT count(*) INTO key_count FROM public.question_answer_keys qak
- JOIN public.content_versions cv ON cv.id=qak.content_version_id
- JOIN public.content_items ci ON ci.id=cv.content_item_id
- WHERE ci.quest_id=v_quest AND ci.slug='ci-foundations-import-lesson';
- IF item_count<>1 OR draft_count<>1 OR key_count<>0 THEN
-  RAISE EXCEPTION 'Foundations lesson import failed: item %, draft version %, private keys %',item_count,draft_count,key_count;
+ IF item_count<>1 OR draft_count<>1 THEN
+  RAISE EXCEPTION 'Foundations lesson import failed: item %, draft version %',item_count,draft_count;
  END IF;
 END;
 $body$;
 
 RESET ROLE;
+
+-- Verify private-key absence as the database owner; authenticated cannot SELECT this table.
+DO $body$
+DECLARE key_count integer;
+BEGIN
+ SELECT count(*) INTO key_count FROM public.question_answer_keys qak
+ JOIN public.content_versions cv ON cv.id=qak.content_version_id
+ JOIN public.content_items ci ON ci.id=cv.content_item_id
+ WHERE ci.slug='ci-foundations-import-lesson';
+ IF key_count<>0 THEN RAISE EXCEPTION 'Lesson import unexpectedly created private answer keys'; END IF;
+END;
+$body$;
