@@ -230,3 +230,11 @@
 - [x] Located the cited Nigerian manual sections for chain of infection, Standard Precautions, hand hygiene, PPE/gown selection, Transmission-based Precautions, aseptic technique and waste management.
 - [ ] Confirm with NCDC/FMoH/IPC authority whether the 2021 manual has been reviewed or superseded since its stated three-year review cycle.
 - [ ] Reviewer to check every distractor, answer key and rationale against exact page/table and current facility policy.
+
+
+## Vital-signs and medication source review — sign-off outstanding
+- [x] Desk-check temperature/pulse/BP/respiratory/SpO2 technique claims against OpenStax and Open RN educational chapters.
+- [x] Record the Open RN vs OpenStax SpO2 reference-range difference; current questions do not test a normal-range threshold.
+- [ ] Confirm current Nigerian/facility protocols before adding normal vital-sign thresholds or escalation rules.
+- [ ] Confirm NAFDAC GVP 2021 current status; consider NAFDAC 2024 adverse-reaction reporting guidance for HCP reporting content.
+- [ ] Supply and review current facility medication administration/high-alert policies for medication-order questions.
