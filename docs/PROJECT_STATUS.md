@@ -588,3 +588,13 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Changes are committed on `feat/foundations-private-content-import`; CI has not yet verified this follow-up. No production migration, content import, answer-key write, review submission, clinical approval or publication was performed.
 - Existing PR #90 and #91 remain draft and must not be merged around the Vercel free-plan rate-limit status. Budget remains $0 / ₦0.
 - Next action: run CI on the updated PR #91 head, inspect results, then continue with production-safe readiness work.
+
+
+## 2026-12-11 — Level 1 full-package import reconciliation (pending CI)
+
+- Read-only production comparison confirmed the existing `why-nurses-assess-patients` lesson's latest published `content_json` exactly matches the public Level 1 package. Its production references include the package references plus an additional NICE reference; existing references are preserved.
+- The existing `assessment-purpose-mcq` content item is already at sort order 2 but has no content version or private answer key. The previous full-package importer would have failed on duplicate lesson/question slugs and sort orders.
+- Reworked `create_foundations_assessment_bundle` to reuse exact matching lesson/question items, create a first version for an existing unversioned question, verify exact key/scoring/evaluator/reference matches for previously imported questions, reject mismatches, and make repeated imports no-ops. The database operation remains atomic.
+- Updated the staff success message to distinguish newly created items from reused items. Expanded the disposable PostgreSQL test for existing-item reuse, repeat-import idempotency, protected answer keys and rollback.
+- These follow-up commits are on `feat/foundations-private-content-import`; latest CI verification is pending. Production remains unchanged: no migrations beyond 023, no imported questions, zero private answer keys, no new review decisions or publications.
+- Next action: obtain a passing CI run on the latest branch head, then continue read-only production/security verification. Budget remains $0 / ₦0.
