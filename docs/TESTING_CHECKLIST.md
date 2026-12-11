@@ -369,3 +369,8 @@
 - [ ] Complete remaining preliminary source checks for hand hygiene/PPE, aseptic practice/waste, patient identification/preparation and medication-order checks.
 - [ ] Complete specialist dosage-calculation content with two independent reviewers.
 - [ ] Complete independent clinical review for all levels and cases before any publication.
+
+
+## Hand hygiene/PPE source mapping
+- [x] WHO 2022 source mapped to handrub/handwash durations, visible soiling and glove-use questions.
+- [ ] Confirm NCDC/FMoH IPC manual review status after its three-year review cycle.
