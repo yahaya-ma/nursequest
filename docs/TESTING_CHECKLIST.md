@@ -28,6 +28,7 @@
 - [ ] Duplicate completion/retry requests cannot award duplicate XP or coins.
 - [ ] Client requests cannot choose arbitrary reward amounts, event types, mastery values or unlock states.
 - [ ] Privileged database functions validate caller identity, role, ownership, input and state transitions.
+- [x] CI simulates two distinct authenticated JWT subjects against disposable PostgreSQL and checks own-profile/reward-ledger isolation, cross-user profile update denial, and protected answer-key/role/reward-ledger grants. This is a database-level regression test, not a live Supabase REST/API test.
 - [ ] RLS is tested through the actual Supabase API with separate test identities, not only SQL Editor queries.
 - [ ] Account deletion and audit-record retention behavior is tested against the approved retention policy.
 
