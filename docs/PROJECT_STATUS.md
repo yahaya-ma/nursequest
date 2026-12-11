@@ -656,3 +656,10 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - The source-to-claim desk check found the package prompts directionally aligned with cited manual sections. It did not validate every distractor or answer key.
 - Important currency flag: the 2021 manual says IPC policies should be reviewed every three years or when new evidence/local developments indicate (printed p. 3), so its review cycle was due around September 2024. NCDC's public guideline listing still includes the 2021 manual and no replacement general manual was found in this desk search. Obtain current status confirmation from NCDC/FMoH/IPC authority before clinical sign-off; do not assume withdrawal.
 - No content, private answer key or review decision was changed.
+
+
+## 2026-12-11 — Vital-signs and medication source desk check
+- Checked Level 2–3 vital-signs claims against OpenStax *Fundamentals of Nursing* 7.2 (2024), Open RN *Nursing Skills* General Survey (2023) and Respiratory Assessment (2021). The reviewed prompts focus on measurement, documentation, assessment cues and pulse-oximeter limitations.
+- Noted a difference in cited educational references' healthy SpO2 ranges (Open RN respiratory chapter 94–98%; OpenStax 95–100%). Current questions do not ask a normal-range threshold; any threshold content requires a locally approved current source and clinical review.
+- Checked medication-safety references: WHO 2024 policy brief and WHO 2019 high-risk-situations report support system/risk concepts; NMCN supports professional accountability. NAFDAC GVP 2021 review date has passed and it is not the primary bedside authority for medication-order checks. NAFDAC's 2024 adverse-reaction reporting guideline is more directly relevant to healthcare-professional reporting and should be considered by reviewers.
+- Medication-order safety still needs current local institutional policy and qualified review. No content or answer keys were modified.
