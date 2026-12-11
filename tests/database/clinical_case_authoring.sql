@@ -71,7 +71,7 @@ DO $
 BEGIN
  IF NOT EXISTS (
    SELECT 1 FROM public.question_answer_keys qak
-   JOIN public.content_items ci ON ci.id=qak.content_item_id
+   JOIN public.content_items ci ON ci.id=(SELECT content_item_id FROM public.content_versions WHERE id=qak.content_version_id)
    WHERE ci.slug='ci-respiratory-decision-01'
      AND qak.answer_key='{"answer":"a"}'::jsonb
  ) THEN
