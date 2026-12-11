@@ -214,3 +214,12 @@
 **Implementation:** PR #70 merged after all CI jobs passed. Migration 020 adds the v2 transactional RPC; the original migration 019 RPC remains for compatibility. Imported content remains draft and private answer keys continue through the protected version-creation function.
 
 **Boundary:** Merge and CI do not apply migration 020 to production, import questions, validate clinical correctness, or approve/publish content. Production migration application and controlled live testing remain separate steps.
+
+
+## 2026-12-11 — Require runtime coverage for the bulk-import RPC
+
+**Decision:** Do not treat successful migration application in CI as sufficient verification for the v2 bulk importer. Exercise the RPC with authenticated CI fixtures before production migration approval.
+
+**Verification:** PR #71 adds runtime checks for separate per-question reference attribution, protected answer-key persistence, draft-only status and duplicate-order rejection without partial content creation. All CI jobs passed and PR #71 was merged.
+
+**Boundary:** CI fixtures do not represent production data. Migration 020 still requires explicit owner approval before application to production Supabase, followed by a controlled live smoke test.
