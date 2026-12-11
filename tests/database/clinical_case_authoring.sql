@@ -44,7 +44,14 @@ BEGIN
  IF (SELECT item_type FROM public.content_items WHERE id=case_id)<>'clinical_case' THEN RAISE EXCEPTION 'Case brief was not stored as clinical_case'; END IF;
  IF (SELECT item_type FROM public.content_items WHERE id=decision_id)<>'question' THEN RAISE EXCEPTION 'Decision point was not stored as a separate question'; END IF;
  IF (SELECT status FROM public.content_versions WHERE content_item_id=case_id)<>'draft' THEN RAISE EXCEPTION 'Case brief must remain draft'; END IF;
- IF NOT EXISTS(SELECT 1 FROM public.content_version_references WHERE content_version_id=version_id AND clinical_reference_id=(SELECT id FROM ci_case_ids WHERE kind='reference')) THEN RAISE EXCEPTION 'Decision point-specific clinical reference was not stored'; END IF;
+ IF NOT EXISTS(
+   SELECT 1
+   FROM public.content_items ci
+   JOIN public.content_versions cv ON cv.content_item_id=ci.id
+   JOIN public.content_version_references cvr ON cvr.content_version_id=cv.id
+   WHERE ci.id=decision_id
+     AND cvr.clinical_reference_id=(SELECT id FROM ci_case_ids WHERE kind='reference')
+ ) THEN RAISE EXCEPTION 'Decision point-specific clinical reference was not stored'; END IF;
 END;
 $$;
 DO $$
