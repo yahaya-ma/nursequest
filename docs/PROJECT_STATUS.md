@@ -1163,3 +1163,13 @@ No production database writes were performed. Budget remains $0 / ₦0.
 - The database replay test uses the published Level 1 fixture from the earlier validated-submission test and an isolated draft Hand Hygiene and PPE quest for import writes.
 - Staff UI now reports when it recovers an original successful receipt. Receipt rows and writes share a transaction; transaction-scoped advisory locks serialize concurrent identical payload attempts.
 - Production migration `202612120007_foundations_import_receipts.sql` remains unapplied. PR #92 remains draft/open/unmerged. Production Supabase untouched; no content imports or publication performed.
+
+
+## 2026-12-12 — Browser recovery test syntax correction
+- The isolated browser workflow for PR #92 head `94fe6b2245c3e4da34933387e33238fb9a1e30db` completed setup successfully: locked dependencies, local Supabase initialization/start, all migrations, disposable confirmed editor account, Playwright install, and production build/start.
+- The browser test did not execute: Playwright reported an invalid regular-expression flag at line 46 in `tests/e2e/foundations-import-retry.spec.mjs`. Database reconciliation was skipped; this is not a passing end-to-end test.
+- Corrected both URL matchers to valid grouped path regexes in commit `93e541cf8c35a9b4dcd8a089710329374e77033e`. Exact-head browser rerun and CI status are pending verification.
+- Production Supabase, production content, answer keys, clinical review decisions and publication were not touched. No preview deployment or production release is inferred from this correction. Budget remains $0 / ₦0.
+
+### Next single action
+Verify GitHub Actions and Vercel status for corrected head `93e541cf8c35a9b4dcd8a089710329374e77033e`; then fix any real browser-flow failures and obtain successful receipt/content reconciliation before marking the recovery milestone complete.
