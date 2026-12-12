@@ -137,6 +137,24 @@ export async function recordReviewAction(formData:FormData) {
     p_content_version_id:versionId,
   });
   if(packetError||!packet||typeof packet!=="object") back("The complete review packet is unavailable. No clinical review decision was recorded.");
+  const reviewPacket=packet as {
+    item_type?:unknown;
+    rationale?:unknown;
+    answer_key?:unknown;
+    scoring_rules?:unknown;
+    references?:unknown;
+  };
+  if(typeof reviewPacket.rationale!=="string"||reviewPacket.rationale.trim().length<10) {
+    back("The review packet has no complete clinical rationale. The editor must correct it before review.");
+  }
+  if(!Array.isArray(reviewPacket.references)||reviewPacket.references.length===0) {
+    back("The review packet has no attached clinical references. The editor must correct it before review.");
+  }
+  if(reviewPacket.item_type==="question"&&
+     (reviewPacket.answer_key===null||reviewPacket.answer_key===undefined||
+      reviewPacket.scoring_rules===null||reviewPacket.scoring_rules===undefined)) {
+    back("The question has no protected answer key or scoring rules. It cannot be reviewed until the editor supplies them.");
+  }
   const reviewRecord={
     reviewer_designation:designation,
     question_assessment:assessment,
