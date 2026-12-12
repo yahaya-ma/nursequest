@@ -100,3 +100,15 @@ These are proposals, not approved keys. The validators can only establish schema
 **NOT APPROVED FOR IMPORT, REVIEW SUBMISSION OR PUBLICATION YET.**
 
 The content has passed only this preliminary AI/editorial/arithmetic screen. Human clinical review, local SOP reconciliation, private key verification, live production backup/restore, live cross-user RLS verification and explicit owner approval remain separate mandatory gates. The platform must continue to distinguish theoretical quiz performance from formally assessed clinical competence.
+
+## 2026-12-12 — Follow-up national source inspection and reviewer readiness
+
+The official FMoH October 2025 National Laboratory QMS PDF was directly opened and inspected after the initial pre-review. Its Chapter 6 §6.2 (printed p. 32) requires laboratory procedures for request forms, sample collection/handling, transport, storage and rejection/acceptance criteria. Chapters 7–9 (printed pp. 33–35) address document/record control, information management and non-conforming events. This is direct Nigerian national support for laboratory process governance, but not a universal bedside sequence.
+
+The FMoH March 2026 National Laboratory Biosafety and Biosecurity guideline was also opened. Its scope (printed p. xiii) is medical laboratories and related entities; it covers specimen collection, storage, transport, waste and disposal. Chapters 6–7 (printed pp. 20–22 and 27) provide laboratory waste and biological-material transport/packaging guidance. Do not apply this as a general ward nursing or medication protocol.
+
+The NCDC/FMoH 2021 IPC manual's printed page 3 states that facility IPC policies/guidelines should be reviewed every three years and that facilities should maintain written IPC SOPs. The stated review interval fell due around September 2024; formal revalidation is still unconfirmed.
+
+The NAFDAC 2024 ADR guideline is effective 14 October 2024 and review-dated 13 October 2029. It encourages healthcare professionals to report suspected ADRs (printed p. 3), sets reporting criteria/principles (pp. 13–20), and separately covers medical-device incidents (p. 29). It must not be conflated with internal medication-error reporting.
+
+**Reviewer readiness:** Source sheets and item-level handovers are prepared. No independent reviewers have yet been identified, credential-verified or assigned. No human clinical review decision or private-key approval is recorded. All packages remain draft/not submitted/not published.
