@@ -1217,3 +1217,16 @@ No production database writes were performed. Budget remains $0 / ₦0.
 
 ### Next single action
 Verify GitHub Actions and Vercel status for corrected head `93e541cf8c35a9b4dcd8a089710329374e77033e`; then fix any real browser-flow failures and obtain successful receipt/content reconciliation before marking the recovery milestone complete.
+
+
+## Clinical-review preparation checkpoint — 2026-12-12
+- Added `docs/FOUNDATIONS_CLINICAL_REVIEWER_HANDOVER.md`: question-by-question handover for all 12 Foundations level packages, including exact prompts, declared references, rationales, package review checks and known jurisdiction/source blockers.
+- Added `docs/FOUNDATIONS_CLINICAL_CASE_REVIEWER_HANDOVER.md`: case-by-case handover for all eight fictional cases and their eight scored decision points.
+- The current PR #92 branch contains 105 standalone questions across 12 levels; Dosage Calculation Foundations has 15 items, including ten simulation-only calculation-format questions. This closes the prior format-coverage gap in the draft branch, not the clinical approval gap.
+- Added a dated addendum to `docs/FOUNDATIONS_REFERENCE_AUDIT.md` covering FMoH PDF access limitation, NMCN edition-date uncertainty, NCDC IPC currency confirmation, NAFDAC 2025/2026 reporting app updates, and outstanding local SOP requirements.
+- No private answer keys were added to Git. No production migrations, imports, reviewer submissions, approvals or publication were performed.
+- Exact-head CI for current documentation commits is running; do not mark verified until completed.
+- Clinical status: PRE-REVIEW PREPARATION ONLY. Human independent review remains outstanding; medication/calculation material requires two distinct qualified reviewers.
+- Budget: $0 / ₦0.
+
+**Next action:** obtain the current FMoH 2024 Patient Safety Policy PDF and current facility SOPs (patient identifiers/documentation, IPC/waste/exposure, specimen handling, escalation, medication orders/high-alert/calculation/rounding) so the reviewer handover can replace unresolved evidence requests with exact clauses and policy versions.
