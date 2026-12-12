@@ -1,4 +1,3 @@
-\\set ON_ERROR_STOP on
 -- Disposable CI-only reviewer workflow fixture. Never run against production.
 INSERT INTO public.user_roles(user_id,role) VALUES
   (:'editor_id'::uuid,'content_editor'),
