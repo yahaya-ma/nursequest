@@ -66,30 +66,10 @@ async function main(){
   const {error:authError}=await supabase.auth.signInWithPassword({email,password});
   if(authError)throw new Error("Content-editor sign-in failed: "+authError.message);
 
-  const {data:mapData,error:mapError}=await supabase.rpc("ensure_foundations_quest_map");
-  if(mapError)throw new Error("Foundations curriculum mapping failed: "+mapError.message);
-  const level=(mapData?.quests??[]).find(entry=>
-    entry.region_slug===pkg.production_region_slug&&entry.level_slug===pkg.production_level_slug
-  );
-  if(!level?.level_id)throw new Error("The mapped draft level was not returned by ensure_foundations_quest_map.");
-
-  const referencePayload=pkg.references.filter(ref=>referenceKeys.includes(ref.key)).map(ref=>({
-    key:ref.key,title:ref.title,issuing_organization:ref.issuing_organization,
-    jurisdiction:ref.jurisdiction,source_url:ref.source_url,
-    publication_date:/^\d{4}-\d{2}-\d{2}$/.test(ref.publication_date??"")?ref.publication_date:null,
-    updated_date:/^\d{4}-\d{2}-\d{2}$/.test(ref.updated_date??"")?ref.updated_date:null,
-    accessed_on:ref.accessed_on,supports:ref.supports,
-    localisation_caution:ref.localisation_caution
-  }));
-  const {data:refData,error:refError}=await supabase.rpc("upsert_foundations_clinical_references",{p_references:referencePayload});
-  if(refError)throw new Error("Clinical reference mapping failed: "+refError.message);
-  for(const entry of refData?.references??[])refsByKey.set(entry.key,entry.clinical_reference_id);
-  for(const key of referenceKeys)if(!refsByKey.has(key))throw new Error("Reference upsert did not return an ID for "+key);
-
   const lesson={
     slug:pkg.lesson.slug,sort_order:1,item_type:"lesson",is_required:true,
     content_json:pkg.lesson.content_json,rationale:pkg.lesson.rationale,
-    reference_ids:[...new Set(pkg.lesson.reference_keys.map(key=>refsByKey.get(key)))]
+    reference_keys:pkg.lesson.reference_keys
   };
   const questions=pkg.questions.map((question,index)=>{
     const privateEntry=overlay.answer_keys[question.slug];
@@ -98,14 +78,21 @@ async function main(){
       content_json:question.content_json,rationale:question.rationale,
       answer_key:privateEntry.answer_key,
       scoring_rules:privateEntry.scoring_rules??{},
-      reference_ids:[...new Set(question.reference_keys.map(key=>refsByKey.get(key)))]
+      reference_keys:question.reference_keys
     };
   });
 
-  const {data,error}=await supabase.rpc("create_foundations_boss_battle_bundle",{
-    p_level_id:level.level_id,p_boss:boss,p_lesson:lesson,p_questions:questions
+  // One authenticated RPC owns mapping, reference registration and the complete
+  // content bundle in one PostgreSQL transaction. A failure rolls everything back.
+  const {data,error}=await supabase.rpc("import_foundations_boss_battle_package",{
+    p_region_slug:pkg.production_region_slug,
+    p_level_slug:pkg.production_level_slug,
+    p_references:pkg.references,
+    p_boss:boss,
+    p_lesson:lesson,
+    p_questions:questions
   });
-  if(error)throw new Error("Atomic boss-battle import failed (database transaction rolled back): "+error.message);
+  if(error)throw new Error("Atomic boss-battle package import rolled back: "+error.message);
   console.log("Foundations boss battle imported successfully as draft.");
   console.log(JSON.stringify({quest_id:data.quest_id,quest_slug:data.quest_slug,quest_type:data.quest_type,quest_status:data.quest_status,idempotent:data.idempotent,bundle:data.bundle},null,2));
   console.log("No clinical review, approval or publication was performed.");
