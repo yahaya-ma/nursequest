@@ -39,6 +39,8 @@ jobs:
         run: npm run test:foundations-boss-battle
       - name: Test clinical reviewer workspace contract
         run: npm run test:clinical-review-workspace
+      - name: Test Foundations controlled import contracts
+        run: npm run test:foundations-controlled-import
       - name: Validate PWA shell
         run: npm run validate:pwa-shell
       - name: Validate Foundations import map
