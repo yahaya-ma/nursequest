@@ -27,11 +27,14 @@
 - Leaked Password Protection is disabled. Supabase documents this feature as Pro-plan-and-above; do not upgrade or incur cost under the current $0 budget. Keep strong password requirements, email confirmation and MFA where available, and record the plan limitation.
 
 ### Not yet verified
-- No real two-account cross-user Auth/RLS isolation test was performed against production. Table RLS enabled and policy inspection are not substitutes for two real JWTs and attempted cross-account reads/writes.
+- A read-only production SQL role-impersonation test was run for two existing Auth identities. For each actor, `auth.uid()` resolved to that actor, exactly one own profile row was visible, and zero other-user profile, reward-ledger, question-attempt or quest-progress rows were visible. The test ran in rolled-back read-only transactions; no rows were changed.
+- This is database-role/RLS evidence, not a full HTTP/API test using two real signed Auth JWTs. Cross-account REST requests and write-denial tests remain open.
 - RLS is enabled but not forced on the inspected public tables. This is typical for Supabase table ownership; it reinforces why tests must use actual `anon`/`authenticated` roles and not the postgres/service-role bypass.
 - Storage object access and actual bucket/file recovery were not tested.
 
 ## 3. Backup and restore — BLOCKED
+
+A dedicated zero-cost runbook is now committed at `docs/PRODUCTION_BACKUP_RESTORE_RUNBOOK.md`. It prepares a fresh custom-format export using the owner's local PostgreSQL 18.7 tools, verifies the archive TOC and checksum, and defines an isolated restore checklist. The export and restore have not yet been executed.
 
 - Supabase Free does not provide automatic daily database backups or PITR. The official guidance recommends regular manual exports using the Supabase CLI.
 - The previously recorded `nursequest-full-pre-migrations-016-017.dump` predates later production migrations and has not been superseded by a verified current export.
