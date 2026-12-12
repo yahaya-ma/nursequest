@@ -1083,3 +1083,10 @@
 - Combined curriculum mapping, reference upsert/key resolution and content bundle creation into one transaction per package.
 - Updated staff import actions and boss CLI to use one atomic RPC each.
 - Added disposable database rollback coverage and CI checks. Production migration remains unapplied.
+
+
+## 2026-12-12 — Atomic import workflow verified
+- Exact head `b42681e52bf2a95b3200a6a28d000ae499ce982e` passed CI run #564, including the new disposable-Postgres rollback test.
+- Package mapping, reference upsert/key resolution and content bundle creation now share one transaction for lesson, assessment, case and boss imports.
+- Production migration remains unapplied; PR remains draft pending the wider clinical, backup, reviewer and release gates.
+- Case and standalone lesson ambiguous-timeout receipt/replay remains an outstanding reconciliation improvement.
