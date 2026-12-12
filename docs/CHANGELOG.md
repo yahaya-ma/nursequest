@@ -1067,3 +1067,5 @@
 ## 2026-12-12
 - Hardened the clinical reviewer workspace: the review form is now unavailable unless the full review packet loaded successfully; corrected queue copy to distinguish eligible queue items from actual named assignments.
 - Added an automated reviewer-workspace contract test and wired it into CI.
+
+- Added a server-side protected review-packet availability check before recording clinical review decisions, regression coverage, and explicit UI wording that reviewer designation is not credential verification.
