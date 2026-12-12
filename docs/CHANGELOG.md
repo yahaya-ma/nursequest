@@ -1183,3 +1183,11 @@
 - Keep PR #92 draft. No production data, private answer keys, clinical approvals or publication were changed.
 
 **Next action:** trigger and pass exact-head CI plus the isolated browser recovery workflow for the corrected PR head.
+
+## 2026-12-12 — Clinical evidence and reviewer-readiness preparation
+
+- Directly inspected FMoH October 2025 laboratory QMS and March 2026 laboratory biosafety/biosecurity primary PDFs; added exact chapter/printed-page mappings and narrowed use to laboratory processes.
+- Reconfirmed NCDC/FMoH 2021 IPC manual review interval and written facility-SOP requirement; formal revalidation remains unconfirmed.
+- Reconfirmed NAFDAC 2024 ADR reporting scope and explicitly separated pharmacovigilance from internal medication-error reporting.
+- Added `docs/FOUNDATIONS_REVIEWER_READINESS_TRACKER.md` and updated the clinical review packet, pre-review and reference audit. Marked the older static handover reference lists as potentially stale; package JSON is authoritative for current content.
+- No reviewer has been assigned or credential-verified; one existing clinical-reviewer role account is not yet linked to verified identity/qualification/consent. No human clinical decisions, private key approvals or publication occurred.
