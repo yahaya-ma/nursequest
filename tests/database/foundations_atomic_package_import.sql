@@ -6,14 +6,7 @@ ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.user_roles(user_id,role)
 VALUES ('00000000-0000-4000-8000-000000000031','content_editor')
 ON CONFLICT DO NOTHING;
--- Isolate this disposable fixture from any earlier publication test.
--- The package-mapping RPC requires published levels to have a published quest;
--- this rollback test instead exercises the draft import path.
-UPDATE public.levels SET publication_status='draft'
-WHERE slug='vital-signs-patient-assessment';
-UPDATE public.quests q SET publication_status='draft'
-FROM public.levels l
-WHERE q.level_id=l.id AND l.slug='vital-signs-patient-assessment';
+-- This test runs before the curriculum mapping fixture, with all 12 levels draft.
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000031',false);
 
