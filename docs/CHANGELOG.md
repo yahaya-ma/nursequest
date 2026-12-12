@@ -1,3 +1,13 @@
+## 2026-12-12 — Clinical pre-review and production-safety audit
+
+- Updated the NMCN Code reference to the current official Council domain in both Foundations packages.
+- Added Nigeria's October 2025 Federal Ministry of Health laboratory quality guideline to Foundations Guardian specimen workflow with a clear statement that local facility SOPs govern the exact sequence.
+- Added explicit reviewer focus points for the two-identifiers title/stem mismatch, specimen-order sequence and dosage independent calculations/rounding.
+- Added AI-assisted pre-review and read-only production-safety audit reports. These are not clinical approval or penetration-test claims.
+- Prepared AI-proposed private answer-key candidate overlays for 10 boss questions and 15 dosage questions in a separate ZIP; no private key was committed to Git.
+- Read-only Supabase inspection found no critical Security Advisor findings, RLS enabled on all 31 inspected public tables, no anon execution on inspected SECURITY DEFINER functions, plus warnings requiring disposition. No production mutation occurred.
+- Confirmed the Free plan has no automatic backups/PITR; existing backup/restore evidence is stale/partial. Production migrations, import, review submission and publication remain blocked.
+
 ## 2026-12-12 — Browser lost-response recovery verified
 
 - Verified the isolated local Supabase + Chromium recovery workflow on exact branch head `bf1b4e447b62e2ca74a4971894a867ff93f66e8a`; browser run #11 and CI run #594 both passed.
