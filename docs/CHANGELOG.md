@@ -1,3 +1,10 @@
+## 2026-12-12 — Production SQL-role isolation checks and backup runbook
+
+- Ran read-only SQL role-impersonation tests for two existing Auth identities; both could read only their own profile, reward ledger, attempts and quest progress. All checks ran in rolled-back transactions and made no production writes.
+- Clarified that this does not yet prove REST/API isolation with real JWTs or cross-user write denial.
+- Recorded production aggregate counts and confirmed zero Storage objects and zero Vault secrets.
+- Added a zero-cost PowerShell backup/restore runbook using the owner's existing PostgreSQL 18.7 tools. No dump or restore was executed; the fresh backup/restore gate remains open.
+
 ## 2026-12-12 — Clinical pre-review and production-safety audit
 
 - Updated the NMCN Code reference to the current official Council domain in both Foundations packages.
