@@ -34,21 +34,6 @@
       "localisation_caution": "Tube selection, order of draw, specimen transport and acceptance criteria must be confirmed with the receiving Nigerian laboratory."
     },
     {
-      "key": "NIGERIA_PATIENT_SAFETY_POLICY_2024",
-      "title": "National Patient Safety and Care Quality Policy and Implementation Strategy",
-      "issuing_organization": "Federal Ministry of Health and Social Welfare, Nigeria",
-      "jurisdiction": "Nigeria",
-      "source_url": "https://health.gov.ng/hospital-services-policy/",
-      "publication_date": "2024",
-      "accessed_on": "2026-12-10",
-      "supports": [
-        "patient safety systems",
-        "patient identification",
-        "communication and safe care"
-      ],
-      "localisation_caution": "Verify the linked final policy document and applicable institutional implementation requirements during clinical review."
-    },
-    {
       "key": "NIGERIA_NCDC_IPC_2021",
       "title": "The Nigerian Manual of Infection Prevention and Control",
       "issuing_organization": "Federal Ministry of Health and Nigeria Centre for Disease Control",
@@ -76,14 +61,30 @@
         "scope across specimen collection, testing, storage, transportation, waste management and disposal",
         "transport and packaging of biological materials",
         "risk assessment, labelling, documentation, training and incident reporting for biological-material transport"
-      ]
+      ],
+      "localisation_caution": "National laboratory biosafety/biosecurity reference for specimen collection, storage, transport, packaging and laboratory waste. Do not use as a general ward SOP; reviewer must map exact clauses/pages."
+    },
+    {
+      "key": "FMOH_NATIONAL_LAB_QMS_2025",
+      "title": "National Guideline for the Implementation of Medical Laboratory Quality Management System",
+      "issuing_organization": "Federal Ministry of Health and Social Welfare, Nigeria — Medical Laboratory Services Division",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://health.gov.ng/wp-content/uploads/2026/07/National-Guideline-for-the-implementation-of-medical-laboratory-quality-management-system.pdf",
+      "publication_date": "2025-10",
+      "accessed_on": "2026-12-12",
+      "supports": [
+        "documented pre-analytical procedures for sample collection and handling",
+        "sample transportation and storage procedures",
+        "sample acceptance and rejection criteria"
+      ],
+      "localisation_caution": "Official FMoH catalogue listing identifies this national laboratory QMS guideline, but the PDF was not text-inspected in this audit. Reviewer must retrieve exact clauses/pages before using it as direct evidence. It requires laboratory procedures and does not prescribe one universal bedside sequence."
     }
   ],
   "lesson": {
     "slug": "specimen-collection-fundamentals-lesson",
     "item_type": "lesson",
     "title": "Specimen Collection Fundamentals",
-    "rationale": "Foundational safety principles for specimen requests, patient identity, collection preparation, labelling, handling, transport and result escalation. No venepuncture or other invasive collection procedure steps are taught.",
+    "rationale": "Foundational specimen safety principles for requests, identity, labelling, handling and transport. FMoH 2025/2026 laboratory guidance is the Nigerian national evidence base within laboratory scope; the 2025 PDF still requires exact clause verification. Local laboratory acceptance/rejection and transport procedures govern.",
     "reference_keys": [
       "WHO_PHLEBOTOMY_2010",
       "NIGERIA_PATIENT_SAFETY_POLICY_2024",
@@ -93,7 +94,7 @@
     "content_json": {
       "schema_version": 1,
       "title": "Specimen Collection Fundamentals",
-      "body": "Foundational safety principles for specimen requests, patient identity, collection preparation, labelling, handling, transport and result escalation. No venepuncture or other invasive collection procedure steps are taught.",
+      "body": "Foundational specimen safety principles for requests, identity, labelling, handling and transport. FMoH 2025/2026 laboratory guidance is the Nigerian national evidence base within laboratory scope; the 2025 PDF still requires exact clause verification. Local laboratory acceptance/rejection and transport procedures govern.",
       "sections": [
         {
           "heading": "Before collection",
@@ -101,7 +102,7 @@
         },
         {
           "heading": "Patient identification",
-          "body": "Use the facility-approved identifiers and match the specimen request to the patient at the point of collection. Never pre-label empty containers unless the receiving laboratory's validated policy explicitly requires it."
+          "body": "Match the specimen and request using the identifiers required by the receiving laboratory's current approved procedure. MLSCN's 2018 sample-management guideline describes two identifiers between the sample and request but its review date was March 2020; do not treat it as current without confirmation. This does not establish a universal bedside patient-identification rule."
         },
         {
           "heading": "Collection and contamination",
@@ -129,8 +130,8 @@
       "is_required": true,
       "reference_keys": [
         "WHO_PHLEBOTOMY_2010",
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
-        "NIGERIA_NCDC_IPC_2021"
+        "NIGERIA_NCDC_IPC_2021",
+        "FMOH_NATIONAL_LAB_QMS_2025"
       ],
       "rationale": "The request, identity, specimen requirements and laboratory instructions must be clear before collection.",
       "content_json": {
@@ -164,9 +165,9 @@
       "is_required": true,
       "reference_keys": [
         "WHO_PHLEBOTOMY_2010",
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
         "NIGERIA_NCDC_IPC_2021",
-        "FMOH_NATIONAL_LAB_BIOSAFETY_2026"
+        "FMOH_NATIONAL_LAB_BIOSAFETY_2026",
+        "FMOH_NATIONAL_LAB_QMS_2025"
       ],
       "rationale": "Correct identification, labelling, documentation and transport are essential. Never guess unclear requests.",
       "content_json": {
@@ -204,7 +205,6 @@
       "is_required": true,
       "reference_keys": [
         "WHO_PHLEBOTOMY_2010",
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
         "NIGERIA_NCDC_IPC_2021"
       ],
       "rationale": "Tube additives and colour coding may vary; verify current laboratory instructions and local procedures.",
@@ -221,9 +221,9 @@
       "is_required": true,
       "reference_keys": [
         "WHO_PHLEBOTOMY_2010",
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
         "NIGERIA_NCDC_IPC_2021",
-        "FMOH_NATIONAL_LAB_BIOSAFETY_2026"
+        "FMOH_NATIONAL_LAB_BIOSAFETY_2026",
+        "FMOH_NATIONAL_LAB_QMS_2025"
       ],
       "rationale": "Specimen errors require a controlled response; never relabel by guesswork or send compromised material as if valid.",
       "content_json": {
@@ -275,9 +275,9 @@
       "is_required": true,
       "reference_keys": [
         "WHO_PHLEBOTOMY_2010",
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
         "NIGERIA_NCDC_IPC_2021",
-        "FMOH_NATIONAL_LAB_BIOSAFETY_2026"
+        "FMOH_NATIONAL_LAB_BIOSAFETY_2026",
+        "FMOH_NATIONAL_LAB_QMS_2025"
       ],
       "rationale": "The specimen must be correctly identified, labelled, contained and handled according to laboratory requirements before dispatch.",
       "content_json": {
