@@ -40,7 +40,7 @@ begin
   );
   v_payload_hash:=md5(payload::text);
   perform pg_catalog.pg_advisory_xact_lock(
-    pg_catalog.hashtextextended(v_actor_id::text||':lesson:'||payload_hash,0)
+    pg_catalog.hashtextextended(v_actor_id::text||':lesson:'||v_payload_hash,0)
   );
   select * into receipt from public.foundation_import_receipts
   where foundation_import_receipts.actor_id=v_actor_id
@@ -103,7 +103,7 @@ begin
   );
   v_payload_hash:=md5(payload::text);
   perform pg_catalog.pg_advisory_xact_lock(
-    pg_catalog.hashtextextended(v_actor_id::text||':clinical_case:'||payload_hash,0)
+    pg_catalog.hashtextextended(v_actor_id::text||':clinical_case:'||v_payload_hash,0)
   );
   select * into receipt from public.foundation_import_receipts
   where foundation_import_receipts.actor_id=v_actor_id
