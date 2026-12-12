@@ -298,8 +298,7 @@
       "sort_order": 6,
       "reference_keys": [
         "WHO_PHLEBOTOMY_2010",
-        "FMOH_NIGERIA_LAB_QMS_2025",
-        "FMOH_NATIONAL_LAB_BIOSAFETY_2026"
+        "FMOH_NIGERIA_LAB_QMS_2025"
       ],
       "rationale": "Correct identification and labelling are essential to specimen integrity; local laboratory procedures govern the exact process.",
       "content_json": {
