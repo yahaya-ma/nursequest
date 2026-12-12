@@ -272,9 +272,17 @@ ________________________________________________________________
 
 **Please return this completed review copy to the NurseQuest project owner.** Formal approval will be recorded in the NurseQuest review dashboard after the package and verified answer keys are imported.
 
+## Focus points requiring explicit reviewer decision
+
+1. The title/slug says “two identifier checks”, but the learner-facing stem does not explicitly state “two identifiers”. Confirm the wording against facility policy and either clarify the stem or rename the item.
+2. The specimen-ordering item must be checked against the receiving facility's current laboratory SOP. The Nigerian 2025 laboratory quality guideline requires documented local pre-analytical procedures but does not define one universal bedside sequence. Do not approve the ordering key by assumption.
+3. Confirm the NMCN Code edition currently in force and ensure each reference supports the exact claim attached to it.
+
 ## References supplied with this package
 
 - [Nursing Fundamentals, 2nd edition — Chapter 4: Nursing Process](https://www.ncbi.nlm.nih.gov/books/NBK610818/) — Open Resources for Nursing / NCBI Bookshelf; United States; general nursing education reference. Supports: assessment data collection, validation of assessment cues, ongoing assessment and reassessment.
 - [Standard precautions for the prevention and control of infections: aide-memoire](https://www.who.int/publications/i/item/WHO-UHL-IHS-IPC-2022.1) — World Health Organization; International. Supports: standard precautions as minimum infection-prevention practices, risk-based PPE selection, gloves do not replace hand hygiene, respiratory hygiene and source control.
 - [WHO Guidelines on Drawing Blood: Best Practices in Phlebotomy](https://www.who.int/publications/i/item/9789241599221) — World Health Organization; International. Supports: patient and request matching, specimen identification and labelling, safe specimen handling.
+- [Code of Professional Conduct](https://nmcn.gov.ng/codec.html) — Nursing and Midwifery Council of Nigeria; Nigeria. Supports: professional accountability, patient confidentiality and evidence-based practice. The official page does not state a clear revision date; please confirm the applicable edition.
+- [National Guideline for the Implementation of Medical Laboratory Quality Management System](https://health.gov.ng/wp-content/uploads/2026/10/National-Guideline-for-the-Implementation-of-Medical-Laboratory-Quality-Management-System.pdf) — Federal Ministry of Health and Social Welfare, Nigeria; October 2025. Supports: documented pre-analytical procedures for specimen collection/handling, transport, storage and acceptance/rejection. It does not replace a facility-specific laboratory SOP.
 - [National Health Act 2014](https://gazettes.africa/archive/ng/2014/ng-government-gazette-dated-2014-10-31-no-145.pdf) — Federal Republic of Nigeria; Nigeria. Supports: confidentiality, protection and integrity of health records.
