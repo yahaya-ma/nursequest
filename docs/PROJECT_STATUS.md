@@ -1,3 +1,18 @@
+## 2026-12-12 — Browser lost-response recovery verified end-to-end
+
+- Exact branch head `bf1b4e447b62e2ca74a4971894a867ff93f66e8a` passed both GitHub Actions workflows: CI run #594 (`48993356375`) and isolated browser recovery run #11 (`48993356467`). Both completed successfully.
+- The isolated workflow started a disposable local Supabase stack, applied every repository migration, provisioned a temporary confirmed content-editor identity, built the app, and ran the Chromium test through the real login and staff workbench.
+- Playwright result: `1 passed (3.7s)`. The test committed a synthetic draft lesson import, intentionally dropped the successful server-action response before browser delivery, reloaded the workbench, retried the exact payload, and observed the UI recover the original receipt.
+- The follow-up disposable-database assertion passed: exactly one lesson receipt, one content item and one content version exist for the test actor/package; `anon` and `authenticated` have no direct SELECT privilege on protected import receipts.
+- Database CI also passed the exact-payload lesson and clinical-case replay tests, changed-payload rejection, receipt identity equality, no duplicate case/decision items or versions, one private answer key, and protected receipt access checks. Concurrency and atomic rollback regression tests passed.
+- Workflow hardening resolved three runner-only issues: duplicate label selector, Inbucket port collision, and Supabase CLI release API rate limiting. The CLI is pinned to 3.6.0, Inbucket is excluded because the test does not use email, and cleanup safely handles missing CLI installation.
+- All test content/accounts/databases were disposable CI resources. No production Supabase project, Vercel deployment, production account, learner content, clinical review state or publication was changed. Budget remains $0 / ₦0.
+- PR #92 remains open, draft, mergeable and unmerged. This closes the browser import-recovery verification milestone only; it does not close the independent clinical-review, production backup/restore, live cross-user RLS, production migration/import approval, desktop/Android/PWA QA or pilot gates.
+
+**Next single actionable task:** continue with the remaining release gates in `docs/RELEASE_READINESS_CHECKPOINT_2026-12-12.md`; do not merge or publish clinical content on the strength of this technical test alone.
+
+---
+
 ## 2026-12-12 — Disposable Supabase browser-recovery workflow implemented; CI pending
 
 - Added `.github/workflows/isolated-browser-import.yml`: a pull-request/manual GitHub Actions workflow that starts a fresh local Supabase stack inside the ephemeral GitHub-hosted runner, applies the repository migrations, provisions a disposable confirmed content-editor identity, builds NurseQuest against the local stack, and runs a Chromium browser test.
