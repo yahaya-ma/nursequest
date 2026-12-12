@@ -1271,3 +1271,16 @@ Verify GitHub Actions and Vercel status for corrected head `93e541cf8c35a9b4dcd8
 - Keep PR #92 draft. No production data, private answer keys, clinical approvals or publication were changed.
 
 **Next action:** trigger and pass exact-head CI plus the isolated browser recovery workflow for the corrected PR head.
+
+## 2026-12-12 — Clinical reviewer readiness package prepared
+
+- Directly inspected FMoH October 2025 National Laboratory QMS guideline: Chapter 6 §6.2 (printed p.32) requires laboratory pre-analytical procedures for request forms, collection/handling, transport, storage and acceptance/rejection; Chapters 7–9 (pp.33–35) address document/record control, information management and non-conforming events.
+- Directly inspected FMoH March 2026 National Laboratory Biosafety/Biosecurity guideline: laboratory scope (printed p.xiii), specimen/waste scope, laboratory waste Chapters 6 (pp.20–22) and biological-material transport/packaging Chapter 7 (p.27).
+- Reconfirmed NCDC/FMoH IPC Manual (2021) requires written facility IPC SOPs and states a three-year review interval (printed p.3); formal revalidation after September 2024 remains unconfirmed.
+- Reconfirmed NAFDAC 2024 ADR guideline effective 14 Oct 2024/review 13 Oct 2029; separated suspected ADR pharmacovigilance from internal medication-error reporting.
+- Created `docs/FOUNDATIONS_REVIEWER_READINESS_TRACKER.md` with reviewer roles, verification/independence gates, source scope, item-level review protocol and blocked claims.
+- Updated the boss/dosage clinical review packet, general clinical pre-review and reference audit with exact source page/section mapping. Flagged historical source lists in the level handover; current package JSON plus national-source audit/tracker control.
+- One active `clinical_reviewer` role account was previously confirmed, but no account holder identity, credentials, independence, competence or consent is verified in the project record. No additional reviewer identities are known. Two distinct medication-calculation reviewers remain unidentified.
+- No reviewer assignments, human clinical decisions, private answer-key approvals, production imports/migrations or publication were performed. All content remains draft/unsubmitted/unpublished. Budget remains $0 / ₦0.
+
+**Next single action:** verify and recruit the independent RN reviewer and two distinct medication-calculation reviewers, then assign the prepared review packets only after their credentials, competence, independence and consent are confirmed.
