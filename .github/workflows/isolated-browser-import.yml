@@ -22,11 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
-      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
-      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NQ_TEST_SUPABASE_PUBLISHABLE_KEY }}
-      NURSEQUEST_E2E_EMAIL: editor@nursequest.test
-      NURSEQUEST_E2E_PASSWORD: ${{ secrets.NQ_TEST_EDITOR_PASSWORD }}
       DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+      NURSEQUEST_E2E_EMAIL: editor@nursequest.test
     steps:
       - name: Check out PR source
         uses: actions/checkout@v4
@@ -62,23 +59,29 @@ jobs:
           set -a
           source /tmp/supabase.env
           set +a
-          echo "url=$API_URL" >> "$GITHUB_OUTPUT"
-          echo "anon_key=$ANON_KEY" >> "$GITHUB_OUTPUT"
-          echo "service_role_key=$SERVICE_ROLE_KEY" >> "$GITHUB_OUTPUT"
+          PUBLISHABLE_KEY="${PUBLISHABLE_KEY:-$ANON_KEY}"
+          test -n "$API_URL"
+          test -n "$PUBLISHABLE_KEY"
+          test -n "$SERVICE_ROLE_KEY"
+          {
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+          } >> "$GITHUB_ENV"
+
+      - name: Generate ephemeral disposable editor password
+        run: |
+          echo "NURSEQUEST_E2E_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
 
       - name: Create disposable confirmed content-editor account
-        env:
-          API_URL: ${{ steps.supabase.outputs.url }}
-          SERVICE_ROLE_KEY: ${{ steps.supabase.outputs.service_role_key }}
-          EDITOR_PASSWORD: ${{ env.NURSEQUEST_E2E_PASSWORD }}
         run: |
-          test -n "$EDITOR_PASSWORD"
+          test -n "$NURSEQUEST_E2E_PASSWORD"
           curl --fail-with-body --silent --show-error \
-            "$API_URL/auth/v1/admin/users" \
-            -H "apikey: $SERVICE_ROLE_KEY" \
-            -H "Authorization: Bearer $SERVICE_ROLE_KEY" \
+            "$NEXT_PUBLIC_SUPABASE_URL/auth/v1/admin/users" \
+            -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
             -H "Content-Type: application/json" \
-            -d "{\"email\":\"editor@nursequest.test\",\"password\":\"$EDITOR_PASSWORD\",\"email_confirm\":true}" \
+            -d "{\"email\":\"editor@nursequest.test\",\"password\":\"$NURSEQUEST_E2E_PASSWORD\",\"email_confirm\":true}" \
             > /tmp/e2e-user.json
           USER_ID=$(node -e "const u=require('/tmp/e2e-user.json'); if(!u.id) process.exit(1); process.stdout.write(u.id)")
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -v user_id="$USER_ID" \
@@ -90,9 +93,6 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Build and start NurseQuest against disposable Supabase
-        env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ steps.supabase.outputs.url }}
-          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ steps.supabase.outputs.anon_key }}
         run: |
           npm run build
           npm run start > /tmp/nursequest-next.log 2>&1 &
@@ -105,11 +105,6 @@ jobs:
           exit 1
 
       - name: Run real-browser lost-response and retry test
-        env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ steps.supabase.outputs.url }}
-          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ steps.supabase.outputs.anon_key }}
-          NURSEQUEST_E2E_EMAIL: editor@nursequest.test
-          NURSEQUEST_E2E_PASSWORD: ${{ env.NURSEQUEST_E2E_PASSWORD }}
         run: npx playwright test tests/e2e/foundations-import-retry.spec.mjs --reporter=line
 
       - name: Verify receipt and content records in disposable database
