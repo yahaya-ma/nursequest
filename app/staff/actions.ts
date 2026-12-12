@@ -350,24 +350,6 @@ async function authenticatedRpc() {
     rpc:(name:string,args?:Record<string,unknown>)=>Promise<{data:unknown;error:{message:string}|null}>
   };
 }
-async function resolvePackageReferences(rpc:Awaited<ReturnType<typeof authenticatedRpc>>,refs:JsonRecord[]) {
-  const response=await rpc.rpc("upsert_foundations_clinical_references",{p_references:refs});
-  if(response.error) throw new Error(response.error.message);
-  const data=response.data as {references?:{key:string;clinical_reference_id:string}[]};
-  const map=new Map((data.references??[]).map((item)=>[item.key,item.clinical_reference_id]));
-  return map;
-}
-function idsForKeys(keys:unknown,map:Map<string,string>,label:string):string[] {
-  if(!Array.isArray(keys)||keys.length===0||!keys.every((key)=>typeof key==="string")) {
-    throw new Error(label+" must include one or more reference_keys.");
-  }
-  const ids=keys.map((key)=>map.get(key as string));
-  if(ids.some((id)=>!id)||new Set(ids).size!==ids.length) {
-    throw new Error(label+" contains unknown or duplicate reference keys.");
-  }
-  return ids as string[];
-}
-
 export async function importFoundationsAssessmentPackageAction(formData:FormData) {
   let pkg:JsonRecord, overlay:unknown;
   try {
