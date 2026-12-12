@@ -2,6 +2,10 @@
 
 **Status:** reviewer preparation only; NOT clinically approved, NOT submitted, NOT published. **Jurisdiction:** Nigeria. **Source branch:** `feat/foundations-boss-battle-package`.
 
+
+
+> **2026-12-12 evidence update:** Use `docs/FOUNDATIONS_NATIONAL_SOURCE_QUESTION_AUDIT.md`, `docs/FOUNDATIONS_REFERENCE_AUDIT.md` and `docs/FOUNDATIONS_REVIEWER_READINESS_TRACKER.md` as the current evidence disposition. This handover reproduces assessment content and some historical reference metadata; it may contain stale declared-reference lists for Levels 7–9 after source corrections. The exact package JSON at the review version/hash is authoritative for current stems and declared references. Do not rely on the older static source lists in this handover. The October 2025 FMoH laboratory QMS PDF has now been text-inspected (Chapter 6 §6.2 p.32; Chapters 7–9 pp.33–35); the earlier statement that its PDF was inaccessible is superseded. No clinical approval is implied.
+
 ## How to use this handover
 
 This version reproduces the full learner-facing assessment material (prompts, options, matching pairs, ordering steps and calculation instructions) so a reviewer can assess the actual item rather than a summary. It intentionally excludes private correct-answer keys and scoring maps. Verify those separately in the protected overlay workflow. Review the complete source passage and local SOP for each claim; a citation key/URL alone is not evidence of support. Reviewers must be independent of the content author.
