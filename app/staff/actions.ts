@@ -286,38 +286,18 @@ export async function importFoundationsLessonPackageAction(formData:FormData) {
   }
   const preflightErrors=preflightPackageReferences(refs,[{label:"Lesson",keys:lesson.reference_keys}]);
   if(preflightErrors.length) back("Reference preflight failed: "+preflightErrors.join(" "));
-  const supabase=await createClient();
-  const {data:{user},error:authError}=await supabase.auth.getUser();
-  if(authError||!user) back("Sign in to continue.");
-  const rpcClient=supabase as unknown as {
-    rpc:(name:string,args?:Record<string,unknown>)=>Promise<{data:unknown;error:{message:string}|null}>
-  };
-  const mapped=await rpcClient.rpc("ensure_foundations_quest_map",{});
-  if(mapped.error) back(mapped.error.message);
-  const mapData=mapped.data as {quests?:{package_level_slug:string;region_slug:string;quest_id:string}[]};
-  const target=(mapData.quests??[]).filter((item)=>
-    item.package_level_slug===pkg.level_slug&&item.region_slug===pkg.region_slug
-  );
-  if(target.length!==1) back("The package does not resolve to exactly one approved production quest.");
-  const references=await rpcClient.rpc("upsert_foundations_clinical_references",{p_references:refs});
-  if(references.error) back(references.error.message);
-  const refData=references.data as {references?:{key:string;clinical_reference_id:string}[]};
-  const refMap=new Map((refData.references??[]).map((item)=>[item.key,item.clinical_reference_id]));
-  const referenceIds=(lesson.reference_keys as string[]).map((key)=>refMap.get(key));
-  if(referenceIds.some((id)=>!id)||referenceIds.length===0) {
-    back("One or more lesson reference keys could not be resolved. No lesson was imported.");
-  }
-  const imported=await rpcClient.rpc("create_content_lesson_bundle",{
-    p_quest_id:target[0].quest_id,
-    p_lessons:[{
-      slug:lesson.slug,
-      sort_order:1,
-      item_type:"lesson",
-      is_required:true,
+  const rpc=await authenticatedRpc();
+  const imported=await rpc.rpc("import_foundations_lesson_package",{
+    p_region_slug:requiredString(pkg.region_slug,"Region slug"),
+    p_level_slug:requiredString(pkg.level_slug,"Level slug"),
+    p_references:refs,
+    p_lesson:{
+      slug:requiredString(lesson.slug,"Lesson slug"),
+      sort_order:1,item_type:"lesson",is_required:true,
       content_json:lesson.content_json,
-      rationale:lesson.rationale,
-      reference_ids:referenceIds,
-    }],
+      rationale:requiredString(lesson.rationale,"Lesson rationale"),
+      reference_keys:lesson.reference_keys,
+    },
   });
   if(imported.error) back(imported.error.message);
   const questionCount=Array.isArray(pkg.questions)?pkg.questions.length:0;
