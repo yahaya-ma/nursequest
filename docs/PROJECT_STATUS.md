@@ -1070,3 +1070,27 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - No production database changes, migrations, imports, answer-key writes, review submissions, approvals or publications were made.
 
 **Next action:** inspect the exact latest CI run, fix any regression, then continue auditing and hardening the remaining repository-side import/review workflow.
+
+
+## 2026-12-12 — Reviewer packet guard verified; Foundations inventory audited
+
+### Reviewer workspace verification
+- Latest PR #92 branch head at the time of verification: `0880e5317ddd40f8e2d8bd3c246f01ed19de1a4f`.
+- GitHub Actions run #520 (ID `48976316075`) passed both `verify` and `database-migrations`. The verify job passed TypeScript, lint, clinical content validators, boss/dosage package validators and tests, the new clinical-review-workspace contract test, PWA/import-map checks, private-overlay tests, all-package compatibility, clinical-case/image-identification checks, production build and dependency audit. The disposable PostgreSQL migration/security/runtime job passed.
+- New safeguard verified: reviewers cannot submit a decision from a version whose complete review packet failed to load. Queue wording now accurately says eligible work is available for independent review; it does not falsely imply named assignments.
+
+### Draft inventory audit from the exact branch source packages
+- 12 Foundations level packages contain 105 scored questions.
+- Foundations Guardian boss battle contains 10 scored questions.
+- Eight separate clinical-case briefs contain eight scored decision points.
+- Total current draft scored items: 123 across six formats in the level bank (MCQ, multiple-select, true/false, matching, ordering and calculation). The platform also has a separate image-identification evaluator, but the 12 level packages do not currently contain an image-identification question.
+- The content count exceeds the initial 60–100 question planning range; this is recorded rather than silently deleting questions. It is not a clinical quality or publication claim.
+- All 12 level packages, eight cases and the boss package remain draft source material. They are not imported or clinically approved by this audit.
+
+### Still outstanding
+- Human independent clinical reviews and completed/verified private overlays.
+- Fresh recoverable production backup/restore test and explicit approval before production migration/import.
+- Production quest/content import for the 11 unmapped levels and all other packages; production currently has only one quest and two content items.
+- Full end-to-end desktop and real Android/PWA tests, Auth-token cross-user isolation tests, release and pilot.
+
+No production database writes were performed. Budget remains $0 / ₦0.
