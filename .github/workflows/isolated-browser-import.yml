@@ -84,8 +84,13 @@ jobs:
             -d "{\"email\":\"editor@nursequest.test\",\"password\":\"$NURSEQUEST_E2E_PASSWORD\",\"email_confirm\":true}" \
             > /tmp/e2e-user.json
           USER_ID=$(node -e "const u=require('/tmp/e2e-user.json'); if(!u.id) process.exit(1); process.stdout.write(u.id)")
-          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -v user_id="$USER_ID" \
-            -c "INSERT INTO public.user_roles(user_id, role) VALUES (:'user_id'::uuid, 'content_editor') ON CONFLICT DO NOTHING;"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -v user_id="$USER_ID" <<'SQL'
+          INSERT INTO public.user_roles(user_id, role)
+          VALUES (:'user_id'::uuid, 'content_editor')
+          ON CONFLICT DO NOTHING;
+          SQL
+          # Do not expose the disposable service-role key to build or browser steps.
+          echo "SUPABASE_SERVICE_ROLE_KEY=" >> "$GITHUB_ENV"
 
       - name: Install Playwright browser
         run: |
