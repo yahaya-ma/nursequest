@@ -45,7 +45,7 @@ test("preflight is wired before the first database RPC in all lesson, assessment
   const section=(name)=> {
     const start=actions.indexOf("export async function "+name);
     assert.notEqual(start,-1,name+" exists");
-    const end=actions.indexOf("\\nexport async function ",start+1);
+    const end=actions.indexOf("\nexport async function ",start+1);
     return actions.slice(start,end===-1?actions.length:end);
   };
   const lesson=section("importFoundationsLessonPackageAction");
@@ -53,7 +53,7 @@ test("preflight is wired before the first database RPC in all lesson, assessment
   const clinicalCase=section("importFoundationsClinicalCasePackageAction");
   for(const source of [lesson,assessment,clinicalCase]) {
     const preflight=source.indexOf("preflightPackageReferences");
-    const firstRpc=source.search(/\\.rpc\\(/);
+    const firstRpc=source.search(/\.rpc\(/);
     assert.ok(preflight>=0,"preflight is present");
     assert.ok(firstRpc<0||preflight<firstRpc,"preflight must precede RPC calls");
   }
