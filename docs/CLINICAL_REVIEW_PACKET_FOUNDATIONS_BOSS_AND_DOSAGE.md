@@ -187,3 +187,17 @@ This source sheet replaces earlier blanket statements that the FMoH October 2025
 - Reviewer packet and evidence worksheet are prepared; reviewers have not been identified, credentials have not been verified, and no reviewer assignment has been issued.
 - No human clinical decisions or private-key approvals are recorded.
 - Package remains draft, not submitted and not published. This packet does not authorise import, review submission or publication.
+
+## Directly inspected Nigerian laboratory sources — exact clause map
+
+The official FMoH October 2025 National Laboratory QMS PDF is now text-inspected; earlier notes saying it was inaccessible are superseded.
+
+- FMoH National Guideline for Implementation of Medical Laboratory QMS, October 2025, Chapter 6 §6.2, printed p. 32: laboratory pre-analytical procedures must cover patient/user information, request forms, sample collection/handling, transportation, storage and sample rejection/acceptance criteria.
+- Same guideline, Chapter 7 §§7.2.1–7.2.2, printed p. 33: laboratory documents are authorised/controlled and records protected from damage and unauthorised access.
+- Same guideline, Chapter 8 §8.2, printed p. 34: laboratory information management includes collection/storage, assigned authority, backup and confidentiality.
+- Same guideline, Chapter 9 §9.2, printed p. 35: non-conforming events are identified/documented, analysed, investigated and corrected, with recurrence prevention.
+- FMoH National Guideline for Medical Laboratory on Biosafety and Biosecurity, March 2026, scope printed p. xiii and Executive Summary printed pp. iv–v: applies to medical laboratories and related entities; covers specimen collection, testing, storage, transport, waste and disposal. Chapter 6, printed pp. 20–22, addresses laboratory waste; Chapter 7 §§7.4–7.5, printed p. 27, addresses biological-material transport/packaging.
+- NCDC/FMoH IPC Manual, September 2021, printed p. 3: facility IPC written SOPs are required; its policies/guidelines should be reviewed every three years. Formal revalidation after September 2024 remains unconfirmed.
+- NAFDAC 2024 ADR guideline: effective 14 October 2024, review 13 October 2029; printed p. 3 encourages healthcare professionals to report suspected adverse reactions; printed pp. 13–20 sets reporting criteria/principles; printed p. 29 addresses medical-device adverse incidents.
+
+**Critical distinction:** The FMoH laboratory QMS guideline requires the laboratory to create its own pre-analytical procedures. It does not tell a nurse one universal collection/label/dispatch sequence. Reviewer must reject or rewrite any item that invents that sequence without the applicable receiving-laboratory SOP.
