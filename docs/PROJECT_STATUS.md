@@ -1253,3 +1253,10 @@ Verify GitHub Actions and Vercel status for corrected head `93e541cf8c35a9b4dcd8
 - All packages remain draft/unreviewed/unpublished. No production migration/import, reviewer decision or approval was performed. Budget remains $0 / ₦0.
 
 **Next action:** run the complete exact-head CI and isolated browser recovery workflow for the revised branch; fix any regression before further content changes.
+
+## 2026-12-12 — Draft source-key validator correction
+
+- The first post-audit CI run caught four stale/missing source-key references after narrowing the three affected lesson maps and the boss specimen source map.
+- Corrected lesson-level reference arrays for Levels 7–9 to match their revised source inventories; retained the FMoH 2025 laboratory QMS reference for specimen content.
+- Removed an undeclared FMoH 2026 reference key from the boss specimen question; retained the declared FMoH 2025 QMS source.
+- The failing run was not a passing verification. Exact-head rerun is required; all later CI jobs were skipped after the content-draft validator failed.
