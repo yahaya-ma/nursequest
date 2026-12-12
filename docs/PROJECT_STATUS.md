@@ -1,3 +1,14 @@
+## Reviewer-friendly content copies prepared (2026-12-12)
+
+- Generated readable Markdown review copies directly from the source JSON packages: Foundations Guardian (10 questions) and Dosage Calculation Foundations (15 questions).
+- Each copy displays the learner-facing question, options/items, current explanation and rationale, followed by a simple Yes / Needs correction / Remove this question checklist and a comments area.
+- Included the package references and reviewer sign-off section. Reviewers are not asked to author answer keys, edit JSON, upload files or use developer tools.
+- These are review copies only; they do not alter the content bank, answer keys, database or formal review status. Reviewer findings are returned to the project owner, who handles corrections and technical import. Formal in-app approval remains a later step after content and verified private keys are imported and submitted.
+- No clinical answer keys or approvals were fabricated.
+
+**Next action:** send the two readable review-copy links to the reviewer(s), collect only corrections and an overall recommendation, and have the project team handle all technical/content-bank work.
+---
+
 ## Verified milestone — reviewer handoff prepared; CI run 495 passed (2026-12-11)
 
 ### Implemented
