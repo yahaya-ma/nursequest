@@ -1165,3 +1165,10 @@
 - Revised Levels 7–9, Case 05 and Foundations Guardian source mappings/wording to remove the uninspected FMoH 2024 Patient Safety Policy as direct evidence, narrow patient identification and documentation claims, and add FMoH 2025/2026 laboratory references only within laboratory scope.
 - Recorded that the FMoH 2025 QMS PDF and FMoH 2024 Patient Safety Policy PDF still require direct text/clauses; MLSCN 2018 sample-management guidance has a passed March 2020 review date; NCDC 2021 IPC manual revalidation remains unconfirmed.
 - No private keys, clinical approvals, production imports/migrations or publication were performed. Revised public content must be reconciled with private overlays before future import.
+
+## 2026-12-12 — Draft source-key validator correction
+
+- The first post-audit CI run caught four stale/missing source-key references after narrowing the three affected lesson maps and the boss specimen source map.
+- Corrected lesson-level reference arrays for Levels 7–9 to match their revised source inventories; retained the FMoH 2025 laboratory QMS reference for specimen content.
+- Removed an undeclared FMoH 2026 reference key from the boss specimen question; retained the declared FMoH 2025 QMS source.
+- The failing run was not a passing verification. Exact-head rerun is required; all later CI jobs were skipped after the content-draft validator failed.
