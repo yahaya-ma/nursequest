@@ -1260,3 +1260,14 @@ Verify GitHub Actions and Vercel status for corrected head `93e541cf8c35a9b4dcd8
 - Corrected lesson-level reference arrays for Levels 7–9 to match their revised source inventories; retained the FMoH 2025 laboratory QMS reference for specimen content.
 - Removed an undeclared FMoH 2026 reference key from the boss specimen question; retained the declared FMoH 2025 QMS source.
 - The failing run was not a passing verification. Exact-head rerun is required; all later CI jobs were skipped after the content-draft validator failed.
+
+## Verification checkpoint after source-key correction — 2026-12-12
+
+- PR #92 head after the final content and documentation corrections: `d245659ac33010fbdadc9a724429d39d4e50b48b` at the time of this checkpoint.
+- CI run #49007982796 tested the prior head and failed only at `validate:content-drafts`: it found stale lesson-level FMoH 2024 keys and one undeclared boss reference. TypeScript and lint passed; the separate database-migrations job passed. All later verify steps were skipped.
+- Corrected the lesson-level reference arrays in Levels 7–9 and removed the undeclared boss reference.
+- A direct repository-content consistency check then parsed all five modified JSON packages and found zero question/lesson references missing from their package reference inventories.
+- No GitHub Actions run was available for the corrected latest head when checked; browser recovery run #49007982090 was cancelled. Therefore the corrected content has not yet passed the full repository validator, and the browser workflow is not verified on the latest head.
+- Keep PR #92 draft. No production data, private answer keys, clinical approvals or publication were changed.
+
+**Next action:** trigger and pass exact-head CI plus the isolated browser recovery workflow for the corrected PR head.
