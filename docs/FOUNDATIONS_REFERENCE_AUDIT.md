@@ -350,3 +350,28 @@ Official catalogue: https://health.gov.ng/hospital-services-policy/
 - **Source-backed enough to proceed to qualified human review (not approval):** broad IPC principles from NCDC/FMoH manual with currency caveat; lab specimen process governance from FMoH 2025 QMS; lab biosafety/transport scope from FMoH 2026 guideline; NAFDAC 2024 suspected ADR reporting; broad NMCN professional accountability.
 - **Must be revised/held if it depends on an unverified rule:** bedside two-identifier count and discrepancy workflow; exact specimen collection order/timing, acceptance/rejection decisions or transport packaging details not explicitly in the national text; detailed nursing charting format/correction sequence; vital-sign thresholds/oxygen targets/escalation thresholds; medication order verification, high-alert lists, independent-check requirements, infusion/drop-rate policy and rounding rules.
 - **No source listing, automated validator or AI review can substitute for exact-source inspection by the assigned independent clinical reviewers.** Each reviewer must record the source edition, printed page/section and claim supported, or mark the item revise/remove.
+
+## 2026-12-12 — Exact-source page mapping completed for FMoH laboratory QMS and biosafety
+
+### FMoH National Laboratory QMS Guideline (October 2025, First Edition)
+Official PDF: https://health.gov.ng/wp-content/uploads/2026/10/National-Guideline-for-the-Implementation-of-Medical-Laboratory-Quality-Management-System.pdf
+
+- Chapter 6 §6.2, printed page 32: the laboratory must develop procedures for the pre-analytical phase covering patient/user information, laboratory request forms, sample collection and handling, sample transportation, sample storage and sample rejection/acceptance criteria. This directly supports the requirement that the receiving laboratory define its own documented process. It does not define a universal bedside collection/label timing/order.
+- Chapter 6, printed page 32: analytical and post-analytical procedures must also be developed, including review/report/release, specimen retention/archiving and disposal.
+- Chapter 7 §§7.2.1–7.2.2, printed page 33: laboratory documents must be authorised and controlled; records must be securely stored and protected from damage/unauthorised access.
+- Chapter 8 §8.2, printed page 34: laboratory information-management procedures include data collection/storage, assigned authority, backup and confidentiality.
+- Chapter 9 §9.2, printed page 35: laboratories must establish processes to identify/document, analyse, investigate and correct non-conforming events and prevent recurrence.
+
+**Correction to earlier audit text:** the October 2025 QMS PDF is no longer merely a source lead; its Chapter 6–9 provisions above have been text-inspected. The earlier URL ending `/2026/07/` was not the verified official file path. Use the verified `/2026/10/` URL above.
+
+### FMoH National Guideline for Medical Laboratory on Biosafety and Biosecurity (March 2026, First Edition)
+Official PDF: https://health.gov.ng/wp-content/uploads/2026/10/National-Guideline-for-Integration-of-Medical-Laboratory-On-Biosafety-and-Biosecurity.pdf
+
+- Scope, printed page xiii: applies to public/private medical laboratories and medical research institutions handling biological agents/materials/toxins; scope includes testing, storage, transport and disposal of hazardous biological materials.
+- Executive Summary, printed pages iv–v: scope includes specimen collection, testing, storage, transportation, waste management and disposal; includes laboratory biorisk management, risk assessment, SOPs, training and incident reporting.
+- Chapter 6, printed pages 20–22: waste segregation, collection, packaging and transport of hazardous waste.
+- Chapter 7 §§7.4–7.5, printed page 27: transport and packaging of biological materials.
+- Use only for laboratory biosafety/biosecurity and laboratory specimen/waste interfaces. It is not a general ward nursing procedure or medication administration standard.
+
+### National-source interpretation
+FMoH 2025 QMS and FMoH 2026 biosafety provide a strong national evidence base for the existence and required scope of laboratory SOPs, but deliberately leave detailed procedure to the laboratory/facility. Any NurseQuest item asking for an exact order, label timing, rejection threshold or packaging sequence must either quote a directly applicable national requirement or be rewritten to test following the receiving laboratory's current approved SOP.
