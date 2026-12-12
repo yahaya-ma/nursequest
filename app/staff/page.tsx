@@ -263,8 +263,19 @@ export default async function StaffContentPage({
               <div><span className="mission-status">IN REVIEW</span><h3>{item?.slug??"Content item"} · v{version.version_number}</h3><p>{item?.item_type} · {relationTitle(item?.quests)}</p><code>{version.id}</code>
                 {reviewPacketMap.has(version.id)?<details className="review-packet">
                   <summary>Inspect clinical review packet</summary>
-                  <h4>Learner-visible content</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.content_json,null,2)}</pre><h4>Clinical rationale</h4><p>{reviewPacketMap.get(version.id)?.rationale}</p>
-                  {reviewPacketMap.get(version.id)?.answer_key!==null&&reviewPacketMap.get(version.id)?.answer_key!==undefined?<><h4>Private answer key</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.answer_key,null,2)}</pre><h4>Scoring rules</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.scoring_rules,null,2)}</pre></>:null}
+                  <h4>Question / learning content</h4>
+                  <div className="review-content">
+                    {typeof reviewPacketMap.get(version.id)?.content_json.prompt==="string"?<p><strong>{String(reviewPacketMap.get(version.id)?.content_json.prompt)}</strong></p>:null}
+                    {Array.isArray(reviewPacketMap.get(version.id)?.content_json.options)?<ol>{(reviewPacketMap.get(version.id)?.content_json.options as {id?:string;text?:string}[]).map((option)=><li key={option.id??option.text}>{option.text??option.id}</li>)}</ol>:null}
+                    {Array.isArray(reviewPacketMap.get(version.id)?.content_json.items)?<ol>{(reviewPacketMap.get(version.id)?.content_json.items as {id?:string;text?:string}[]).map((item)=><li key={item.id??item.text}>{item.text??item.id}</li>)}</ol>:null}
+                    {Array.isArray(reviewPacketMap.get(version.id)?.content_json.left_items)?<><p><strong>Match these items:</strong></p><ul>{(reviewPacketMap.get(version.id)?.content_json.left_items as {id?:string;text?:string}[]).map((item)=><li key={item.id??item.text}>{item.text??item.id}</li>)}</ul><p><strong>Available matches:</strong></p><ul>{((reviewPacketMap.get(version.id)?.content_json.right_options??[]) as {id?:string;text?:string}[]).map((item)=><li key={item.id??item.text}>{item.text??item.id}</li>)}</ul></>:null}
+                    {typeof reviewPacketMap.get(version.id)?.content_json.body==="string"?<p>{String(reviewPacketMap.get(version.id)?.content_json.body)}</p>:null}
+                    {typeof reviewPacketMap.get(version.id)?.content_json.explanation==="string"?<p><strong>Prepared explanation:</strong> {String(reviewPacketMap.get(version.id)?.content_json.explanation)}</p>:null}
+                    {typeof reviewPacketMap.get(version.id)?.content_json.unit==="string"?<p><strong>Required answer unit:</strong> {String(reviewPacketMap.get(version.id)?.content_json.unit)}</p>:null}
+                    {typeof reviewPacketMap.get(version.id)?.content_json.scenario_title==="string"?<p><strong>Scenario:</strong> {String(reviewPacketMap.get(version.id)?.content_json.scenario_title)}</p>:null}
+                  </div>
+                  <h4>Clinical rationale</h4><p>{reviewPacketMap.get(version.id)?.rationale}</p>
+                  {reviewPacketMap.get(version.id)?.answer_key!==null&&reviewPacketMap.get(version.id)?.answer_key!==undefined?<><h4>Proposed answer (private — for reviewer verification)</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.answer_key,null,2)}</pre><h4>Scoring rules</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.scoring_rules,null,2)}</pre></>:<p className="muted">No proposed answer key is attached to this content version.</p>}
                   <p>Independent approvals required: {reviewPacketMap.get(version.id)?.required_independent_reviews}</p>
                   <h4>Clinical references</h4>
                   {reviewPacketMap.get(version.id)?.references.map((reference,index)=><p key={index}><strong>{reference.title}</strong> · {reference.issuing_organization} · {reference.jurisdiction}<br/><a href={reference.source_url} target="_blank" rel="noreferrer">{reference.source_url}</a></p>)}
