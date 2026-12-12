@@ -1,3 +1,11 @@
+## 2026-12-12 — Proposed private keys and reviewer identity workflow
+- Prepared an uncommitted local private-overlay bundle with proposed keys for 10 Foundations Guardian questions and 15 Dosage Calculation Foundations questions, including 10 worked arithmetic results.
+- Checked exact package coverage and answer structures; clinical correctness remains unverified and all keys remain proposals.
+- Marked specimen ordering and infusion/drop-rate policy-dependent items for human local-SOP review; dosage requires two independent qualified reviewers.
+- Updated reviewer copies and the clinical review packet to request professional designation only, with account identity retained internally and qualification verification handled out of band.
+- Exact PR #92 head `146f3cba5914fd247828fa5bef5715a37e67f59f` passed GitHub Actions run #502 in both `verify` and `database-migrations`.
+- No production import, migration, review submission, approval, publication or deployment was performed.
+
 ## 2026-12-12 — Readable reviewer copies generated
 - Added reviewer-friendly copies for all 10 Foundations Guardian questions and all 15 Dosage Calculation Foundations questions.
 - Each question is shown in readable format with its options/items, current explanation/rationale and a simple accuracy/clarity/safety checklist with space for corrections.
