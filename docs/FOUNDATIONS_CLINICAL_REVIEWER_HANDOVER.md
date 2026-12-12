@@ -23,7 +23,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ## Question-by-question handover
 
-### undefined
+### Purpose of Patient Assessment
 
 - **Package:** `content/drafts/foundations-realm/basic-nursing-procedures/documentation-and-patient-comfort.json`
 - **Declared status:** draft / not_published / not_submitted
@@ -223,7 +223,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### undefined
+### Temperature and Pulse
 
 - **Package:** `content/drafts/foundations-realm/basic-nursing-procedures/patient-identification-and-preparation.json`
 - **Declared status:** draft / not_published / not_submitted
@@ -423,7 +423,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### undefined
+### Respiration, Blood Pressure and Oxygenation
 
 - **Package:** `content/drafts/foundations-realm/basic-nursing-procedures/specimen-collection-fundamentals.json`
 - **Declared status:** draft / not_published / not_submitted
@@ -623,7 +623,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### undefined
+### Principles of Infection Prevention
 
 - **Package:** `content/drafts/foundations-realm/infection-prevention-control/aseptic-practice-and-waste-management.json`
 - **Declared status:** draft / not_published / not_submitted
@@ -819,7 +819,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### undefined
+### Hand Hygiene and PPE
 
 - **Package:** `content/drafts/foundations-realm/infection-prevention-control/level-01-principles-of-infection-prevention.json`
 - **Declared status:** draft / not_published / not_submitted
@@ -1235,7 +1235,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### undefined
+### Aseptic Practice and Waste Management
 
 - **Package:** `content/drafts/foundations-realm/infection-prevention-control/level-02-hand-hygiene-and-ppe.json`
 - **Declared status:** draft / not_published / not_submitted
@@ -1791,7 +1791,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### undefined
+### Patient Identification and Preparation
 
 - **Package:** `content/drafts/foundations-realm/medication-safety-fundamentals/dosage-calculation-foundations.json`
 - **Declared status:** draft / not_published / not_submitted
@@ -2218,7 +2218,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### undefined
+### Specimen Collection Fundamentals
 
 - **Package:** `content/drafts/foundations-realm/medication-safety-fundamentals/medication-orders-and-checks.json`
 - **Declared status:** draft / not_published / not_submitted
@@ -2422,7 +2422,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### undefined
+### Documentation and Patient Comfort
 
 - **Package:** `content/drafts/foundations-realm/medication-safety-fundamentals/medication-safety-principles.json`
 - **Declared status:** draft / not_published / not_submitted
@@ -2622,7 +2622,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### undefined
+### Medication Safety Principles
 
 - **Package:** `content/drafts/foundations-realm/vital-signs-patient-assessment/level-01-purpose-of-patient-assessment.json`
 - **Declared status:** draft / not_published / not_submitted
@@ -2996,7 +2996,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### undefined
+### Medication Orders and Checks
 
 - **Package:** `content/drafts/foundations-realm/vital-signs-patient-assessment/level-02-temperature-and-pulse.json`
 - **Declared status:** draft / not_published / not_submitted
@@ -3445,7 +3445,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### undefined
+### Dosage Calculation Foundations
 
 - **Package:** `content/drafts/foundations-realm/vital-signs-patient-assessment/level-03-respiration-blood-pressure-oxygenation.json`
 - **Declared status:** draft / not_published / not_submitted
@@ -3908,3 +3908,33 @@ For each of the ten simulation-only calculation items: independently recompute w
 Record package version/hash, reviewer identity and verified qualification, author-conflict check, exact source clauses and SOP versions, all question-level findings, private-key check, overall decision (accept/revise/reject), required corrections and timestamp in the protected review workflow. Publisher release is a separate authorised human action after all required reviews.
 
 **Completion of this document does not approve content.**
+
+
+## National-source-first audit update — 2026-12-12
+
+The question-by-question audit is recorded in `docs/FOUNDATIONS_NATIONAL_SOURCE_QUESTION_AUDIT.md`. It covers all 105 standalone questions across 12 levels, all eight case decisions and all ten Foundations Guardian questions. This handover is updated to use that audit as the reviewer-facing source-disposition register.
+
+### National evidence hierarchy and scope
+- FMoH/NCDC Nigerian IPC Manual (September 2021): national IPC baseline; the manual's own review interval fell due around September 2024. NCDC's current catalogue listing does not establish formal revalidation. Verify current status and exact printed sections before sign-off.
+- FMoH National Laboratory Quality Management System Guideline (First Edition, October 2025): official national source lead for laboratory pre-analytical procedures, specimen handling/transport and acceptance/rejection. Its PDF was not text-inspected here; exact clauses/pages remain required.
+- FMoH National Laboratory Biosafety and Biosecurity Guideline (First Edition, March 2026): national laboratory biosafety, specimen packaging/transport and laboratory waste scope. Do not treat it as a general ward nursing or medication SOP.
+- National Health Act 2014: record existence, confidentiality/lawful disclosure and integrity only; it does not prescribe detailed nursing charting conventions.
+- NMCN Code: professional accountability, consent, patient rights and confidentiality; verify current edition and exact clauses.
+- NAFDAC 2024 ADR reporting guideline: suspected adverse drug reaction pharmacovigilance; keep separate from facility medication-error incident reporting.
+- WHO and US educational texts remain supplementary, not Nigerian national policy. NICE CG50 remains England/UK guidance and must not be used as a Nigerian escalation threshold/pathway.
+
+### Content revisions already made in draft packages
+1. Level 7 Patient Identification and Preparation: removed the uninspected FMoH 2024 policy citation from question-level references. Reworded the lesson to defer to current facility-approved identifiers and explicitly avoid claiming a universal national identifier count. The exact bedside identifier set and discrepancy workflow remain evidence-blocked.
+2. Level 8 Specimen Collection Fundamentals: removed the uninspected FMoH 2024 policy citation; added FMoH 2025 laboratory QMS reference; narrowed identification language to the receiving laboratory's approved procedure. The 2025 PDF still needs exact clause/page inspection.
+3. Level 9 Documentation and Patient Comfort: removed the uninspected FMoH 2024 policy citation; narrowed statutory claims to National Health Act record integrity, confidentiality and lawful access. Detailed charting, correction and escalation procedures defer to current facility policy.
+4. Case 05 identity discrepancy: replaced the uninspected FMoH policy as a direct citation with NMCN professional context and an explicit evidence-gap rationale. The scored decision remains blocked pending a directly applicable Nigerian source or current facility policy.
+5. Foundations Guardian boss battle: added FMoH 2025 laboratory QMS and 2026 laboratory biosafety references to the relevant specimen workflow questions.
+
+### Mandatory reviewer handling
+- Do not mark any item supported solely because a national source appears in its reference list. Check the exact passage, population, setting, date and scope.
+- Questions relying on FMoH 2024 Patient Safety Policy remain blocked until its actual PDF is retrieved and exact clauses verified.
+- Vital-sign technique and acute deterioration items currently rely substantially on supplementary educational sources; verify Nigerian national oxygen guidance where relevant, but do not infer that it supports every vital-sign or escalation claim.
+- Medication order checks, high-alert lists, dose/infusion rounding and nurse administration workflows remain blocked where they require a facility medication policy. No local SOP request is a prerequisite to continuing source research, but no facility-specific workflow may be invented.
+- Reconcile any revised public prompt, options or rationale with the protected answer-key overlay before future import. No answer-key overlay has been altered by these documentation/content edits.
+- Clinical reviewer decisions, dosage independent calculations, private answer-key verification and publication gates remain outstanding.
+
