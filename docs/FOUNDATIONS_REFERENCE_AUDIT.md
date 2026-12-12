@@ -302,3 +302,51 @@ FMoH's official Hospital Services Policy page lists the **National Patient Safet
 4. Keep medication-order/administration, high-alert medicine, IV calculation/rounding, deterioration escalation, patient-identification implementation and detailed charting claims blocked from facility-policy sign-off pending current approved ABUTH SOPs or another explicitly identified authoritative Nigerian source.
 5. Reviewers must still verify the full prompt, distractors, rationale, private answer key, calculation arithmetic/evaluator and population/jurisdiction fit. This addendum is a desk-research source update, not clinical approval.
 
+## 2026-12-12 — Follow-up primary-source inspection and reviewer-readiness addendum
+
+This addendum supersedes earlier statements in this audit that the FMoH October 2025 laboratory QMS PDF was not text-accessible. The actual official PDF was opened and relevant text was inspected directly.
+
+### FMoH National Guideline for the Implementation of Medical Laboratory Quality Management System — October 2025, First Edition
+Official PDF: https://health.gov.ng/wp-content/uploads/2026/10/National-Guideline-for-the-Implementation-of-Medical-Laboratory-Quality-Management-System.pdf
+
+Exact source mapping:
+- **Printed page 32, Chapter 6 §6.2, Pre-Analytical Phase:** laboratories must develop and implement procedures covering information for patients/users, laboratory request forms, sample collection and handling, sample transportation, sample storage, and sample rejection/acceptance criteria. This directly supports the principle that these processes must be governed by documented laboratory procedures. It does not prescribe a single universal bedside sequence.
+- **Printed page 32, Chapter 6 §6.2, Analytical/Post-Analytical:** procedures are required for analytical processes and for review/report/release of results, specimen retention/archiving and disposal.
+- **Printed page 33, Chapter 7 §§7.2.1–7.2.2:** laboratory documents should be authorised, reviewed when appropriate, retrievable, archived when obsolete and disposed after retention; laboratory records should be securely stored and protected from damage and unauthorised access.
+- **Printed page 34, Chapter 8 §8.2:** laboratory information-management procedures should address tools for collection/storage, assigned authorities/responsibilities, maintenance, backup and confidentiality.
+- **Printed page 35, Chapter 9 §9.2:** laboratories should have procedures for identifying/documenting, analysing, investigating and correcting non-conforming events and preventing recurrence.
+
+This guideline is a national medical-laboratory QMS standard. It supports specimen-process governance and documentation within the laboratory, not general ward nursing charting, bedside identity policy, or medication administration.
+
+### NCDC/FMoH Nigerian Manual of Infection Prevention and Control — September 2021
+Official PDF: https://ncdc.gov.ng/themes/common/docs/protocols/296_1649340294.pdf
+
+Exact source mapping:
+- **Printed page 3, General Policy Statement item 13:** IPC policies and guidelines should be reviewed every three years or when new scientific evidence or relevant national/local developments indicate. The scheduled three-year review point fell due around September 2024. No formal revalidation notice has been confirmed in this audit; current NCDC catalogue listing alone does not establish revalidation.
+- **Printed page 3, items 7–8:** healthcare facilities should have written IPC protocols/SOPs and provide practical IPC training to healthcare workers.
+- **Foreword:** the manual explicitly contains generic, prescriptive and facility-specific elements; generic/prescriptive minimums are mandatory, while facility-specific policies must be adapted to the facility's scope, nature and service level.
+- Existing package-level exact mappings remain in the earlier IPC audit section: chain of infection §2.2 (pp. 18–20); Standard Precautions Policy 2 (pp. 28–29); Hand Hygiene Policy 3 (pp. 29 onward); PPE Policy 4 (p. 51 onward); healthcare waste Policy 11 (pp. 120–125); transmission-based precautions Policy 12 (pp. 126–127); aseptic procedures Policy 17 (pp. 148–153); phlebotomy Policy 22 (pp. 181–185).
+
+### NAFDAC Nigerian Guidelines for Detecting and Reporting Adverse Reactions — 2024
+Official PDF: https://nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/PVG_GUIDELINES/Nigerian-Guidelines-for-Detecting-and-Reporting-of-Adverse-Reactions-for-Pharmaceutical-Products-and-Medical-Devices.pdf
+
+- Effective 14 October 2024; review date 13 October 2029.
+- **Printed page 3, §§1–2:** the guideline orients healthcare professionals to pharmacovigilance, vaccine vigilance and medical-device safety; healthcare professionals are encouraged to report suspected adverse reactions to the National Pharmacovigilance Center.
+- **Printed pages 13–20, §4.4–4.5:** minimum criteria and principles for efficient suspected adverse-reaction reporting.
+- **Printed page 29, §4.9:** medical-device users are encouraged to report adverse incidents to the manufacturer and/or NPC/NAFDAC; serious cases should be reported by the fastest means possible and reporting should not be delayed while collecting additional information.
+- Keep pharmacovigilance for suspected adverse drug reactions and medical-device vigilance separate from the facility's internal medication-error/incident reporting process. This guideline does not prescribe medication administration or dose-calculation rules.
+
+### NMCN Code — current public web evidence
+Official Council page: https://nmcn.gov.ng/codec2.html
+- The currently accessible Council page expressly states personal accountability for care and responsibility to protect the public, work ethically with colleagues and delegate according to ability/competence while supervising.
+- The public page does not display a clear edition/revision date or a comprehensive set of bedside procedural rules. Reviewers must confirm edition/version with the Council before treating it as the current definitive edition and must not infer detailed medication, identification or charting SOPs from its broad principles.
+
+### FMoH 2024 Patient Safety and Care Quality Policy and oxygen guidance
+Official catalogue: https://health.gov.ng/hospital-services-policy/
+- The Ministry currently lists the 2024 Patient Safety and Care Quality Policy, National Clinical Guidelines on Oxygen Use, National Strategy for Scale-Up of Medical Oxygen (2023–2027), and National Policy on Medical Oxygen.
+- The catalogue is evidence that the documents are officially listed; it is not evidence of any particular clause. The linked policy/oxygen downloads opened a Google Drive viewer in this research path and exact PDF text/clauses were not inspected. No item may cite these documents as direct clause support until the actual PDFs are inspected.
+
+### Reviewer-readiness disposition
+- **Source-backed enough to proceed to qualified human review (not approval):** broad IPC principles from NCDC/FMoH manual with currency caveat; lab specimen process governance from FMoH 2025 QMS; lab biosafety/transport scope from FMoH 2026 guideline; NAFDAC 2024 suspected ADR reporting; broad NMCN professional accountability.
+- **Must be revised/held if it depends on an unverified rule:** bedside two-identifier count and discrepancy workflow; exact specimen collection order/timing, acceptance/rejection decisions or transport packaging details not explicitly in the national text; detailed nursing charting format/correction sequence; vital-sign thresholds/oxygen targets/escalation thresholds; medication order verification, high-alert lists, independent-check requirements, infusion/drop-rate policy and rounding rules.
+- **No source listing, automated validator or AI review can substitute for exact-source inspection by the assigned independent clinical reviewers.** Each reviewer must record the source edition, printed page/section and claim supported, or mark the item revise/remove.
