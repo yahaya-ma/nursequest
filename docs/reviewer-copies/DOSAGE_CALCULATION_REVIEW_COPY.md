@@ -405,9 +405,16 @@ ________________________________________________________________
 
 **Please return this completed review copy to the NurseQuest project owner.** Formal approval will be recorded in the NurseQuest review dashboard after the package and verified answer keys are imported.
 
+## Additional reviewer instructions
+
+- Two distinct reviewers must solve all 10 numerical questions independently before comparing results. Record the method, unit cancellation, final unit, tolerance and any rounding decision for each item.
+- Verify the supplied 60 drops/mL training factor is not interpreted as a universal giving-set factor. Actual infusion settings, product-specific factors and rounding must follow the authorised order and current local policy.
+- Do not apply a universal rounding rule where no applicable local policy has been supplied. Mark unresolved policy-dependent content for correction/removal rather than guessing.
+- Confirm the NMCN Code edition currently in force and distinguish professional accountability guidance from a medication calculation standard.
+
 ## References supplied with this package
 
 - [Medication without harm: Policy brief](https://www.who.int/publications/i/item/9789240062764/) — World Health Organization; International. Supports: medication safety systems, high-risk situations, polypharmacy, transitions of care.
 - [Medication safety in high-risk situations](https://www.who.int/publications/i/item/medication-safety-in-high-risk-situations) — World Health Organization; International. Supports: high-alert medication risks, human and system factors, risk reduction.
-- [Code of Professional Conduct for Nurses and Midwives in Nigeria](https://mail.nmcn.gov.ng/codec.html) — Nursing and Midwifery Council of Nigeria; Nigeria. Supports: professional accountability, documentation, confidentiality, patient dignity.
+- [Code of Professional Conduct for Nurses and Midwives in Nigeria](https://nmcn.gov.ng/codec.html) — Nursing and Midwifery Council of Nigeria; Nigeria. Supports: professional accountability, documentation, confidentiality, patient dignity.
 - [Nursing Skills, 2nd edition — Chapter 5: Math Calculations](https://www.ncbi.nlm.nih.gov/books/NBK596732/) — Open Resources for Nursing / NCBI Bookshelf; United States; general nursing education reference. Supports: metric unit conversion, dimensional analysis, general calculation structure for tablets, liquid concentrations and infusion arithmetic.
