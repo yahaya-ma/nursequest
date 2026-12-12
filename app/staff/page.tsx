@@ -255,7 +255,7 @@ export default async function StaffContentPage({
       </>:null}
 
       {roleMap.clinical_reviewer?<section className="progress-section clinical-review-workspace" id="clinical-review">
-        <div className="section-heading"><div><p className="eyebrow">REVIEWER WORKSPACE</p><h2>Clinical reviews assigned to you</h2><p className="muted">Open each review packet, verify the proposed answer and references, record question-level findings, then submit your independent decision. Your submission is saved against this exact content version.</p></div></div>
+        <div className="section-heading"><div><p className="eyebrow">REVIEWER WORKSPACE</p><h2>Available for independent clinical review</h2><p className="muted">This queue lists all eligible versions awaiting review; it is not a named assignment list. Open the complete packet before recording your independent findings. Only qualified, authorised reviewers should submit decisions.</p></div></div>
         <div className="review-queue-summary" aria-label="Review queue summary">
           <div><strong>{reviewableVersions.length}</strong><span>Awaiting your review</span></div>
           <div><strong>{reviewPacketMap.size}</strong><span>Review packets available</span></div>
@@ -286,7 +286,7 @@ export default async function StaffContentPage({
                   {reviewPacketMap.get(version.id)?.references.map((reference,index)=><p key={index}><strong>{reference.title}</strong> · {reference.issuing_organization} · {reference.jurisdiction}<br/><a href={reference.source_url} target="_blank" rel="noreferrer">{reference.source_url}</a></p>)}
                 </details>:<p className="form-error">Review packet unavailable. Authors cannot review their own work.</p>}
               </div>
-              <form action={recordReviewAction} className="staff-form">
+              {reviewPacketMap.has(version.id)?<form action={recordReviewAction} className="staff-form">
                 <input type="hidden" name="versionId" value={version.id}/>
                 <h4>Your review and findings</h4>
                 <p className="muted">Assess this item independently. Record the exact issue, corrected wording and evidence where needed. For calculation items, show your own working rather than relying on the proposed answer.</p>
@@ -324,7 +324,7 @@ export default async function StaffContentPage({
                 <label>Overall review note<textarea name="reviewNotes" rows={3} required minLength={5} maxLength={4000} placeholder="Summarise the reason for your overall decision and any package-level concerns."/></label>
                 <p className="muted">Submitting records your independent review against this version. It does not edit or publish learner content. The content editor receives your findings and prepares a revised version where required.</p>
                 <button className="primary-button" type="submit">Submit my clinical review</button>
-              </form>
+              </form>:<p className="form-error">This review packet is unavailable. Submission is disabled until the complete packet can be loaded.</p>}
             </article>;
           })}
           {!reviewableVersions.length?<p className="muted">No versions are available for your independent review.</p>:null}
