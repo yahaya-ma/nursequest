@@ -28,6 +28,7 @@ DECLARE
  );
  conn text := 'host=localhost port=5432 dbname=nursequest user=postgres password=postgres';
  query text;
+ v_lock_key bigint;
  r1 jsonb;
  r2 jsonb;
 BEGIN
@@ -42,12 +43,24 @@ BEGIN
   'SELECT public.import_foundations_lesson_package(%L,%L,%L::jsonb,%L::jsonb)',
   'infection-prevention-control','hand-hygiene-and-ppe',refs::text,lesson::text
  );
+ -- Hold the exact transaction-scoped lock key while both independent sessions
+ -- start, guaranteeing both requests contend for the same idempotency key.
+ v_lock_key := pg_catalog.hashtextextended(
+  '00000000-0000-4000-8000-000000000033:lesson:'||md5(jsonb_build_object(
+   'region_slug','infection-prevention-control','level_slug','hand-hygiene-and-ppe',
+   'references',refs,'lesson',lesson
+  )::text),0
+ );
+ PERFORM pg_catalog.pg_advisory_lock(v_lock_key);
  IF dblink_send_query('receipt_race_a',query) <> 1 THEN
   RAISE EXCEPTION 'Could not start first concurrent import request';
  END IF;
  IF dblink_send_query('receipt_race_b',query) <> 1 THEN
+  PERFORM pg_catalog.pg_advisory_unlock(v_lock_key);
   RAISE EXCEPTION 'Could not start second concurrent import request';
  END IF;
+ PERFORM pg_catalog.pg_sleep(1);
+ PERFORM pg_catalog.pg_advisory_unlock(v_lock_key);
 
  SELECT result INTO r1 FROM dblink_get_result('receipt_race_a') AS t(result jsonb);
  SELECT result INTO r2 FROM dblink_get_result('receipt_race_b') AS t(result jsonb);
