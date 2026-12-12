@@ -301,7 +301,8 @@ export async function importFoundationsLessonPackageAction(formData:FormData) {
   });
   if(imported.error) back(imported.error.message);
   const questionCount=Array.isArray(pkg.questions)?pkg.questions.length:0;
-  back("Imported the lesson into its mapped draft quest and resolved "+String((imported.data as {references_resolved?:number}|null)?.references_resolved??0)+" clinical references. "+questionCount+" scored questions remain outside the database until their private answer keys and scoring rules are supplied. Nothing was submitted or published.","success");
+  const replayed=(imported.data as {replayed?:boolean}|null)?.replayed===true;
+  back((replayed?"Recovered the original successful lesson import receipt. ":"Imported the lesson into its mapped draft quest. ")+"Resolved "+String((imported.data as {references_resolved?:number}|null)?.references_resolved??0)+" clinical references. "+questionCount+" scored questions remain outside the database until their private answer keys and scoring rules are supplied. Nothing was submitted or published.","success");
 }
 
 
@@ -498,7 +499,8 @@ export async function importFoundationsClinicalCasePackageAction(formData:FormDa
       p_evaluator_version:"format-evaluators-v1",
     });
     if(result.error) throw new Error(result.error.message);
-    successMessage="Imported one non-scored case brief and "+prepared.length+" separately scored decision questions as drafts. Independent clinical review is still required; nothing was published.";
+    const replayed=(result.data as {replayed?:boolean}|null)?.replayed===true;
+    successMessage=(replayed?"Recovered the original successful clinical-case import receipt. ":"Imported one non-scored case brief and ")+ (replayed?"The original case and ":"")+prepared.length+" separately scored decision questions remain drafts. Independent clinical review is still required; nothing was published.";
   } catch(error) { back(error instanceof Error?error.message:"Clinical-case package import failed."); }
   back(successMessage,"success");
 }
