@@ -1,4 +1,4 @@
-\\set ON_ERROR_STOP on
+\set ON_ERROR_STOP on
 -- This test runs only against the disposable CI Postgres service.
 INSERT INTO auth.users(id,email,email_confirmed_at,raw_user_meta_data)
 VALUES ('00000000-0000-4000-8000-000000000031','ci-atomic-import-editor@nursequest.test',now(),'{"display_name":"CI Atomic Import Editor"}')
