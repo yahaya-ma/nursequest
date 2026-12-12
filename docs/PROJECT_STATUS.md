@@ -1,3 +1,24 @@
+## 2026-12-12 — Exact-head verification complete (CI run #504)
+
+- GitHub Actions run #504 (ID `48971149301`) completed successfully on exact PR #92 head `f00f88069ede9f2e17f5e72963ae7cff2e1284df`.
+- `verify` passed TypeScript, lint, whole clinical-draft validation, boss and dosage validators/contracts, PWA shell, Foundations import map, private-overlay template/validator tests, all Foundations package overlay-compatibility checks, clinical-case and image-identification contracts, production build and high-severity dependency audit.
+- `database-migrations` passed ordered migrations, seed/RLS/protected-table grants, server-evaluated submissions and idempotent rewards. The boss importer regression was included in this run's verification suite as configured by CI.
+- This is repository/CI verification against disposable test infrastructure. It is not a production Supabase migration, live import, reviewer approval, clinical sign-off, publication, or deployment.
+- PR #92 remains open, draft and unmerged. No production mutation or paid service was used.
+
+### Current release blockers
+- Proposed private overlays are prepared locally only; they are not committed or clinically approved. The repo-native validator must be run against the exact original package files in a trusted checkout before any import.
+- One independent qualified Nigerian RN reviewer is required for Foundations Guardian. Two distinct qualified medication-calculation reviewers are required for Dosage Calculation Foundations.
+- Local facility evidence remains necessary for specimen workflow, escalation, documentation conventions, medication checks, infusion/drop-rate context and rounding. Unsupported items must be revised or removed.
+- Production migration/import requires a verified recoverable backup and explicit owner approval. No production migration, import, review submission, approval or publication has occurred.
+- Vercel's free-plan build-rate limit remains a deployment constraint; no paid upgrade is approved.
+
+**Budget:** $0 / ₦0.
+
+**Next single action:** run the private overlay validator against the source packages in a trusted checkout, then hand the two draft packages to the required independent clinical reviewers; keep import and publication blocked until their findings and backup/owner gates are satisfied.
+
+---
+
 ## Interactive reviewer form implementation (2026-12-12)
 
 ### Implemented on PR #92
