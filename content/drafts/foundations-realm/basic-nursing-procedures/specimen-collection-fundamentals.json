@@ -87,9 +87,9 @@
     "rationale": "Foundational specimen safety principles for requests, identity, labelling, handling and transport. FMoH 2025/2026 laboratory guidance is the Nigerian national evidence base within laboratory scope; the 2025 PDF still requires exact clause verification. Local laboratory acceptance/rejection and transport procedures govern.",
     "reference_keys": [
       "WHO_PHLEBOTOMY_2010",
-      "NIGERIA_PATIENT_SAFETY_POLICY_2024",
       "NIGERIA_NCDC_IPC_2021",
-      "FMOH_NATIONAL_LAB_BIOSAFETY_2026"
+      "FMOH_NATIONAL_LAB_BIOSAFETY_2026",
+      "FMOH_NATIONAL_LAB_QMS_2025"
     ],
     "content_json": {
       "schema_version": 1,
