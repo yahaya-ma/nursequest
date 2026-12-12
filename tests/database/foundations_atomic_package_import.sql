@@ -57,7 +57,7 @@ BEGIN
     RAISE EXCEPTION 'Expected invalid assessment bundle to fail';
   EXCEPTION WHEN raise_exception THEN
     IF SQLERRM NOT LIKE '%Lesson content requires a title or heading%'
-       AND SQLERRM NOT LIKE '%Question%' THEN
+       AND SQLERRM NOT LIKE '%question%' THEN
       RAISE;
     END IF;
   END;
