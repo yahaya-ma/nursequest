@@ -1104,3 +1104,11 @@ No production database writes were performed. Budget remains $0 / ₦0.
 - Commits: `62ac627` (server-side packet gate), `52ffcf3` (test), `8033023` (credential-verification clarification).
 - The earlier UI guard/test passed CI #520, but these subsequent server-action/UI changes have not yet been verified by an exact-head CI run. Keep the milestone pending until TypeScript, build and all CI jobs pass.
 - No production database writes or clinical decisions were made.
+
+
+## Controlled import reference preflight — 2026-12-12
+- Added shared local preflight validation for clinical reference definitions: unique stable keys, required title/issuing organisation/jurisdiction, valid HTTPS source URLs, publication/update date shape, required real access date, and optional supports/localisation metadata.
+- Level lesson, assessment lesson plus every question, clinical-case brief plus every decision point, and boss briefing plus every boss question now validate all reference keys against the package's local reference definitions before authentication or the first database RPC/write.
+- Added Node regression tests for invalid metadata, HTTP URLs, invalid dates, duplicate definitions/keys, missing question/decision references, and preflight ordering in each importer.
+- Added the test command to CI. Exact-head run #542 is running on commit 17fdbb12f84a0b06bf3a7bb5ed2d12bb46a8465e; prior run #537 exposed a TypeScript declaration-resolution issue, corrected by including ESM declaration files in tsconfig. Do not mark this milestone CI-verified until #542 completes.
+- Production Supabase remains untouched. No content import, migration, reviewer decision, approval or publication was performed.
