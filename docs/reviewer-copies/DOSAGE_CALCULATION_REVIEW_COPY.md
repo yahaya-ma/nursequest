@@ -1,4 +1,4 @@
-# undefined
+# Dosage Calculation Foundations
 
 **Reviewer copy — Dosage Calculation Foundations**  
 Status: Draft for independent clinical review. Not published.
