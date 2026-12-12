@@ -1069,3 +1069,10 @@
 - Added an automated reviewer-workspace contract test and wired it into CI.
 
 - Added a server-side protected review-packet availability check before recording clinical review decisions, regression coverage, and explicit UI wording that reviewer designation is not credential verification.
+
+
+## 2026-12-12 — Controlled import reference preflight
+- Added shared local validation for reference metadata and package reference-key coverage.
+- Applied preflight before database writes to lesson, assessment, clinical-case and boss-battle import paths.
+- Added regression coverage for malformed references, duplicate keys, unresolved question/case references and preflight-before-RPC ordering.
+- CI exact-head verification is pending run #542; production data was not changed.
