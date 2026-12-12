@@ -71,13 +71,13 @@ BEGIN
  ));
  -- CASE: first response is likewise intentionally treated as lost.
  case_result:=public.import_foundations_clinical_case_package(
-  'vital-signs-patient-assessment','purpose-of-patient-assessment',refs,
+  'vital-signs-patient-assessment','vital-signs-patient-assessment',refs,
   'ci-receipt-case-01',60,case_content,
   jsonb_build_array('CI_RECEIPT_SHARED_REF'),decision,'format-evaluators-v1'
  );
  INSERT INTO ci_import_replay_results VALUES('clinical_case',1,case_result);
  case_replay:=public.import_foundations_clinical_case_package(
-  'vital-signs-patient-assessment','purpose-of-patient-assessment',refs,
+  'vital-signs-patient-assessment','vital-signs-patient-assessment',refs,
   'ci-receipt-case-01',60,case_content,
   jsonb_build_array('CI_RECEIPT_SHARED_REF'),decision,'format-evaluators-v1'
  );
