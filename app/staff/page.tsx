@@ -61,15 +61,18 @@ export default async function StaffContentPage({
   const quests=(questsResult.data??[]) as unknown as QuestRow[];
   const items=(itemsResult.data??[]) as unknown as ItemRow[];
   const versions=(versionsResult.data??[]) as unknown as VersionRow[];
+  const versionsLoadError=versionsResult.error?.message??null;
   const references=(referencesResult.data??[]) as unknown as ReferenceRow[];
   const topics=(topicsResult.data??[]) as unknown as TopicRow[];
   const staff=(staffResult.data??[]) as unknown as StaffRow[];
   const reports=(reportsResult.data??[]) as unknown as ClinicalErrorReportRow[];
   const reportsLoadError=reportsResult.error?.message??null;
   const staffLoadError=staffResult.error?.message??null;
-  const {data:myReviewDecisions}=roleMap.clinical_reviewer
+  const reviewDecisionsResult=roleMap.clinical_reviewer
     ? await supabase.from("content_review_decisions").select("content_version_id").eq("reviewer_id",user.id)
-    : {data:[] as {content_version_id:string}[]};
+    : {data:[] as {content_version_id:string}[],error:null};
+  const myReviewDecisions=reviewDecisionsResult.data;
+  const reviewDecisionLoadError=reviewDecisionsResult.error?.message??null;
   const reviewedVersionIds=new Set((myReviewDecisions??[]).map((decision)=>decision.content_version_id));
   const reviewableVersions=versions.filter((version)=>version.status==="in_review"&&
     (!roleMap.clinical_reviewer||version.created_by!==user.id)&&
@@ -328,7 +331,13 @@ export default async function StaffContentPage({
               </form>:<p className="form-error">This review packet is unavailable. Submission is disabled until the complete packet can be loaded.</p>}
             </article>;
           })}
-          {!reviewableVersions.length?<p className="muted">No versions are available for your independent review.</p>:null}
+          {versionsLoadError?<p className="form-error" role="alert">The review queue could not be loaded: {versionsLoadError}. No review decision can be submitted until this is resolved.</p>:null}
+          {reviewDecisionLoadError?<p className="form-error" role="alert">Your previous review decisions could not be checked: {reviewDecisionLoadError}. The queue is hidden to prevent duplicate or conflicting reviews.</p>:null}
+          {!versionsLoadError&&!reviewDecisionLoadError&&!reviewableVersions.length?<p className="muted">
+            {versions.some((version)=>version.status==="in_review")
+              ? "There are submitted versions, but none are eligible for your account. They may be your own submissions or versions you have already reviewed."
+              : "No content versions have been submitted for independent review yet. Draft content does not appear here. A content editor must import the approved draft package, attach its private answer key and references, then submit the version for review."}
+          </p>:null}
         </div>
       </section>:null}
 
