@@ -1158,3 +1158,10 @@
 - Sent an email request to ABUTH CMAC (`cmac@abuth.gov.ng`), copying CMD (`cmd@abuth.gov.ng`), for current approved nursing and clinical SOPs. Message ID: `1a26b6910addecb3`; response pending.
 - Updated the Foundations reference audit and project status. No clinical review decision, answer-key write, production migration/import, approval or publication was performed.
 
+## 2026-12-12 — National-source-first question audit and draft remediation
+
+- Added a question-by-question evidence register for 105 level questions, eight case decisions and ten boss-battle questions (123 scored items).
+- Corrected all 12 undefined level headings in the clinical reviewer handover; updated case and boss reviewer copies with source jurisdiction, national evidence limits and required reviewer actions.
+- Revised Levels 7–9, Case 05 and Foundations Guardian source mappings/wording to remove the uninspected FMoH 2024 Patient Safety Policy as direct evidence, narrow patient identification and documentation claims, and add FMoH 2025/2026 laboratory references only within laboratory scope.
+- Recorded that the FMoH 2025 QMS PDF and FMoH 2024 Patient Safety Policy PDF still require direct text/clauses; MLSCN 2018 sample-management guidance has a passed March 2020 review date; NCDC 2021 IPC manual revalidation remains unconfirmed.
+- No private keys, clinical approvals, production imports/migrations or publication were performed. Revised public content must be reconciled with private overlays before future import.
