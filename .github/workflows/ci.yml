@@ -204,6 +204,7 @@ jobs:
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/image_identification.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/boss_battle_completion.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_boss_battle_import.sql
+          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_atomic_package_import.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/per_question_bulk_import.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/staff_role_management.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/clinical_error_report_review.sql
