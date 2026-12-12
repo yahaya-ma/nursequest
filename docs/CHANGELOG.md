@@ -1142,3 +1142,10 @@
 - Fixed invalid escaped-slash regular expressions in the real-browser onboarding URL assertions.
 - Previous workflow setup and production build succeeded, but Playwright could not parse the test file; no browser login, onboarding, import, lost-response retry or database reconciliation was completed in that run.
 - Corrected test commit: `93e541cf8c35a9b4dcd8a089710329374e77033e`. Exact-head rerun remains pending; no production changes.
+
+
+## 2026-12-12
+- Added question-by-question clinical reviewer handover for all 12 Foundations level packages and case-by-case handover for all eight fictional clinical cases.
+- Recorded updated source-currency checks and explicit evidence gaps, including the FMoH 2024 policy PDF access limitation, NMCN Code edition-date uncertainty, IPC manual currency confirmation, and NAFDAC 2025/2026 Med Safety App reporting updates.
+- Dosage Calculation Foundations expanded in the draft branch to 15 items, including ten simulation-only calculation-format exercises. Private answer keys remain excluded from Git and require protected authoring plus two independent medication-calculation reviews.
+- No clinical approvals, production imports, migrations or publication.
