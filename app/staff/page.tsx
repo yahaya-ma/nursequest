@@ -302,6 +302,7 @@ export default async function StaffContentPage({
                     <option value="Other qualified designation">Other qualified designation</option>
                   </select>
                 </label>
+                <p className="muted">This designation is a reviewer declaration, not credential verification. Reviewer access must be granted only after the project owner independently verifies relevant professional registration and qualifications.</p>
                 <label>Question assessment
                   <select name="questionAssessment" defaultValue="correct" required>
                     <option value="correct">Question and proposed answer are correct</option>
