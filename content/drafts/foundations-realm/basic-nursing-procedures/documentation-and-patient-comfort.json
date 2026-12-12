@@ -32,22 +32,7 @@
         "respect for patient rights",
         "evidence-based nursing practice"
       ],
-      "localisation_caution": "Reviewer must verify that this remains the current official Code and the exact wording used."
-    },
-    {
-      "key": "NIGERIA_PATIENT_SAFETY_POLICY_2024",
-      "title": "National Patient Safety and Care Quality Policy and Implementation Strategy",
-      "issuing_organization": "Federal Ministry of Health and Social Welfare, Nigeria",
-      "jurisdiction": "Nigeria",
-      "source_url": "https://health.gov.ng/hospital-services-policy/",
-      "publication_date": "2024",
-      "accessed_on": "2026-12-10",
-      "supports": [
-        "patient safety systems",
-        "patient identification",
-        "communication and safe care"
-      ],
-      "localisation_caution": "Verify the linked final policy document and applicable institutional implementation requirements during clinical review."
+      "localisation_caution": "Professional accountability, confidentiality, consent and patient-rights context only; confirm current edition and exact clauses. Do not infer detailed charting conventions from the Code."
     },
     {
       "key": "NIGERIA_NATIONAL_HEALTH_ACT_2014",
@@ -61,14 +46,15 @@
         "Section 25: creation and availability of a health record for every user",
         "Sections 26–27: confidentiality and lawful access/disclosure of health records",
         "Section 29: protection of records and prohibition of falsification or unauthorised alteration/destruction"
-      ]
+      ],
+      "localisation_caution": "Sections 25–29 support record existence, confidentiality/lawful access and record integrity. They do not prescribe detailed charting conventions, timing, attribution format, correction workflow or nursing escalation sequence."
     }
   ],
   "lesson": {
     "slug": "documentation-and-patient-comfort-lesson",
     "item_type": "lesson",
     "title": "Documentation and Patient Comfort",
-    "rationale": "Professional principles for clear, timely, factual, attributable and confidential documentation, alongside dignity, comfort, communication and escalation. This does not prescribe a specific facility charting system.",
+    "rationale": "Broad professional and legal principles for health-record integrity, confidentiality, patient rights and comfort. Specific charting conventions, correction sequences and escalation pathways remain subject to current facility policy and independent review.",
     "reference_keys": [
       "NMCN_CODE",
       "NIGERIA_PATIENT_SAFETY_POLICY_2024",
@@ -77,19 +63,19 @@
     "content_json": {
       "schema_version": 1,
       "title": "Documentation and Patient Comfort",
-      "body": "Professional principles for clear, timely, factual, attributable and confidential documentation, alongside dignity, comfort, communication and escalation. This does not prescribe a specific facility charting system.",
+      "body": "Broad professional and legal principles for health-record integrity, confidentiality, patient rights and comfort. Specific charting conventions, correction sequences and escalation pathways remain subject to current facility policy and independent review.",
       "sections": [
         {
           "heading": "Purpose of documentation",
-          "body": "Clinical records support communication, continuity, accountability and evaluation of care. Entries should be relevant, factual, clear, timely and attributable to the person making them."
+          "body": "Clinical records support communication, continuity and accountability. The National Health Act addresses the existence and protection of health records; the exact nursing entry format, timing and attribution convention must follow current facility policy and be verified by a qualified reviewer."
         },
         {
           "heading": "Factual and objective recording",
-          "body": "Distinguish what the patient reports from what is observed or measured. Use approved terminology and units. Avoid assumptions, judgemental language, unsupported conclusions or copied-forward inaccuracies."
+          "body": "Distinguish what the patient reports from what is observed or measured as a sound documentation practice. The National Health Act does not prescribe a detailed charting format; confirm approved terminology, units and documentation conventions against current facility policy."
         },
         {
           "heading": "Corrections and late entries",
-          "body": "Follow the institution's approved process for correcting errors or adding late entries. Do not falsify a record or alter, create or destroy a record without authority. Preserve traceability in accordance with the facility's record-management procedure and the National Health Act."
+          "body": "Follow the institution's current approved process for correcting errors or adding late entries. The National Health Act protects record integrity and prohibits falsification or unauthorised alteration/destruction; it does not specify the detailed correction workflow."
         },
         {
           "heading": "Confidentiality",
@@ -101,7 +87,7 @@
         },
         {
           "heading": "Escalation and handover",
-          "body": "Document significant changes, notifications, instructions received and actions taken according to policy. Documentation does not replace timely verbal escalation of urgent deterioration."
+          "body": "Document significant changes, notifications, instructions and actions according to current policy. Documentation does not replace timely escalation when a patient deteriorates; the exact escalation chain and time-critical workflow must be verified against current facility guidance."
         }
       ]
     }
@@ -113,7 +99,6 @@
       "is_required": true,
       "reference_keys": [
         "NMCN_CODE",
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
         "NIGERIA_NATIONAL_HEALTH_ACT_2014"
       ],
       "rationale": "Professional documentation is timely, factual, attributable and distinguishes subjective from objective information.",
@@ -148,7 +133,6 @@
       "is_required": true,
       "reference_keys": [
         "NMCN_CODE",
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
         "NIGERIA_NATIONAL_HEALTH_ACT_2014"
       ],
       "rationale": "Records must remain accurate and traceable. Corrections should follow approved processes and preserve the audit trail.",
@@ -187,7 +171,6 @@
       "is_required": true,
       "reference_keys": [
         "NMCN_CODE",
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
         "NIGERIA_NATIONAL_HEALTH_ACT_2014"
       ],
       "rationale": "Documentation supports continuity but does not replace immediate verbal escalation or emergency response when indicated.",
@@ -203,8 +186,7 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NMCN_CODE",
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024"
+        "NMCN_CODE"
       ],
       "rationale": "Separate patient-reported information, observed data, care actions and authorship in the record.",
       "content_json": {
@@ -255,8 +237,7 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NMCN_CODE",
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024"
+        "NMCN_CODE"
       ],
       "rationale": "Patient-centred care includes explanation, assessment, appropriate action and reassessment/documentation.",
       "content_json": {
