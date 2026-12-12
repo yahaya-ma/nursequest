@@ -1,3 +1,11 @@
+# Follow-up — production SQL-role RLS checks (2026-12-12)
+
+- Two existing Auth identities were tested under the PostgreSQL `authenticated` role with `auth.uid()` set to each actor in rolled-back read-only transactions. Both saw one own profile and zero other-user profiles, reward rows, attempts or quest-progress rows.
+- This is a useful production DB-role isolation result, but not a complete REST/API test with actual signed JWTs, and it does not test cross-user write denial.
+- A fresh production backup and complete restore are still outstanding. See `docs/PRODUCTION_BACKUP_RESTORE_RUNBOOK.md`.
+
+---
+
 # Follow-up — clinical and production-safety audit (2026-12-12)
 
 - Preliminary AI/editorial review completed for both source packages; it is explicitly not independent clinical sign-off. See `docs/CLINICAL_PRE_REVIEW_2026-12-12.md`.
