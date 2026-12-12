@@ -81,7 +81,7 @@
       "issuing_organization": "Nursing and Midwifery Council of Nigeria",
       "jurisdiction": "Nigeria",
       "source_url": "https://nmcn.gov.ng/codec.html",
-      "publication_date": "Current official web edition; revision date not stated on page",
+      "publication_date": null,
       "accessed_on": "2026-12-12",
       "supports": [
         "professional accountability",
@@ -103,7 +103,7 @@
         "sample transportation and storage procedures",
         "sample acceptance and rejection criteria"
       ],
-      "localisation_caution": "This guideline requires facility laboratory procedures but does not prescribe one universal bedside sequence for every specimen. Verify the exact sequence against the receiving facility's current laboratory SOP."
+      "localisation_caution": "The source identifies October 2025 as the publication month; the exact publication day is not stated. This guideline requires facility laboratory procedures but does not prescribe one universal bedside sequence for every specimen. Verify the exact sequence against the receiving facility's current laboratory SOP."
     }
   ],
   "lesson": {
