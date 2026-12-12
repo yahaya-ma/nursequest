@@ -1,3 +1,263 @@
+## 2026-12-12 — Production SQL-role isolation checks added; backup runbook prepared
+
+- Ran read-only production role-impersonation tests for two existing Auth identities in rolled-back transactions. Both saw exactly one own profile and zero other-user rows in profiles, reward ledger, question attempts and quest progress. No production rows were changed.
+- This closes the database-role SELECT-isolation check for those tables only. Actual HTTP requests with two real signed Auth JWTs and cross-user write-denial tests remain outstanding.
+- Read-only counts: 3 Auth users, 3 profiles, 2 content items, 2 content versions, 0 private answer keys, 2 review decisions, 0 clinical error reports, 0 Storage buckets/objects and 0 Vault secrets.
+- Added `docs/PRODUCTION_BACKUP_RESTORE_RUNBOOK.md` using the owner's existing PostgreSQL 18.7 tools and the $0 budget. The fresh dump and isolated restore are not yet executed; the previous dump remains stale and prior restore partial.
+- No production data or settings were changed. No migrations, content imports, review submissions, approvals or publication were performed.
+
+**Next single actionable task:** execute the fresh backup export in the trusted local checkout and verify its archive before attempting an isolated restore; do not apply production migrations until restore evidence and explicit approval exist.
+
+---
+
+## 2026-12-12 — Clinical pre-review and read-only production safety audit
+
+- Read the exact Foundations Guardian and Dosage Calculation Foundations public packages and reviewer copies on the integration branch.
+- Added the current official NMCN Code URL to both packages; added the Nigerian Federal Ministry of Health October 2025 laboratory quality guideline to the Foundations Guardian specimen-workflow reference set with an explicit local-SOP limitation.
+- Added reviewer focus notes: the “two identifiers” item title/stem needs alignment; the specimen ordering key is conditional on a current facility laboratory SOP; two dosage reviewers must independently solve all ten calculations and reconcile units/tolerance/rounding.
+- Created `docs/CLINICAL_PRE_REVIEW_2026-12-12.md` and `docs/PRODUCTION_SAFETY_AUDIT_2026-12-12.md`.
+- Prepared a separate local private overlay candidate bundle for 10 Foundations Guardian and 15 Dosage Calculation items. The bundle is not committed to Git and is explicitly labelled AI-proposed, not clinically verified or approved.
+- Read-only production inspection: NurseQuest Supabase project is ACTIVE_HEALTHY on the Free plan; migration history has 23 entries (001–020 plus three timestamped migrations); no development branches are listed. The new Foundations import/review migrations remain unapplied.
+- Security inspection: no critical Security Advisor findings; all 31 inspected public tables have RLS enabled; no anon role can execute the inspected public SECURITY DEFINER functions. Advisor warnings remain for 23 authenticated-callable SECURITY DEFINER functions and 12 multiple-permissive SELECT policies; selected staff/reviewer/publisher and learner functions were inspected and contain role/actor ownership checks. Live two-account Auth/RLS isolation remains unverified. Leaked Password Protection is disabled; Supabase documents it as Pro+ only, so no paid upgrade was made.
+- Backup/restore remains a hard blocker: Free plan has no automatic daily backups/PITR. The previous pre-migrations-016/017 dump is stale; the earlier local restore was partial because local `supabase_vault` was unavailable. No fresh post-current-migration backup or complete restore was verified.
+- No production data, Auth users, migrations, content, review decisions, publication state or deployment was changed. Budget remains $0 / ₦0.
+- Clinical review is not complete: one independent Nigerian RN and two distinct medication-calculation reviewers still need to be verified and must record their own decisions. No AI-generated answer key is considered approved.
+
+**Next single actionable task:** have the owner place the AI-proposed private overlays in the ignored `content/private/foundations-realm/` directory in a trusted checkout, run the repo-native overlay validators, then send the two reviewer packets to the required independent clinicians; keep production changes blocked until a fresh backup/restore and explicit approval.
+
+---
+
+## 2026-12-12 — Browser lost-response recovery verified end-to-end
+
+- Exact branch head `bf1b4e447b62e2ca74a4971894a867ff93f66e8a` passed both GitHub Actions workflows: CI run #594 (`48993356375`) and isolated browser recovery run #11 (`48993356467`). Both completed successfully.
+- The isolated workflow started a disposable local Supabase stack, applied every repository migration, provisioned a temporary confirmed content-editor identity, built the app, and ran the Chromium test through the real login and staff workbench.
+- Playwright result: `1 passed (3.7s)`. The test committed a synthetic draft lesson import, intentionally dropped the successful server-action response before browser delivery, reloaded the workbench, retried the exact payload, and observed the UI recover the original receipt.
+- The follow-up disposable-database assertion passed: exactly one lesson receipt, one content item and one content version exist for the test actor/package; `anon` and `authenticated` have no direct SELECT privilege on protected import receipts.
+- Database CI also passed the exact-payload lesson and clinical-case replay tests, changed-payload rejection, receipt identity equality, no duplicate case/decision items or versions, one private answer key, and protected receipt access checks. Concurrency and atomic rollback regression tests passed.
+- Workflow hardening resolved three runner-only issues: duplicate label selector, Inbucket port collision, and Supabase CLI release API rate limiting. The CLI is pinned to 3.6.0, Inbucket is excluded because the test does not use email, and cleanup safely handles missing CLI installation.
+- All test content/accounts/databases were disposable CI resources. No production Supabase project, Vercel deployment, production account, learner content, clinical review state or publication was changed. Budget remains $0 / ₦0.
+- PR #92 remains open, draft, mergeable and unmerged. This closes the browser import-recovery verification milestone only; it does not close the independent clinical-review, production backup/restore, live cross-user RLS, production migration/import approval, desktop/Android/PWA QA or pilot gates.
+
+**Next single actionable task:** continue with the remaining release gates in `docs/RELEASE_READINESS_CHECKPOINT_2026-12-12.md`; do not merge or publish clinical content on the strength of this technical test alone.
+
+---
+
+## 2026-12-12 — Disposable Supabase browser-recovery workflow implemented; CI pending
+
+- Added `.github/workflows/isolated-browser-import.yml`: a pull-request/manual GitHub Actions workflow that starts a fresh local Supabase stack inside the ephemeral GitHub-hosted runner, applies the repository migrations, provisions a disposable confirmed content-editor identity, builds NurseQuest against the local stack, and runs a Chromium browser test.
+- Added `tests/e2e/foundations-import-retry.spec.mjs`: signs in through the actual NurseQuest login UI, opens the staff workbench, submits a synthetic unpublished lesson package, fetches the real server-action response to ensure the database transaction committed, deliberately aborts delivery of that response to the browser, reloads, retries the exact payload, and expects the UI to report recovery of the original receipt.
+- The workflow then queries the disposable database and requires exactly one lesson receipt, one content item and one content version; it also verifies anon/authenticated cannot directly SELECT protected receipts.
+- Test credentials are generated at runtime. The temporary Supabase service-role key is used only to provision the local test identity and is removed from subsequent step environments. No Vercel/Supabase cloud project, repository secret, production URL or production credential is used.
+- The workflow always attempts to stop the local Supabase stack. It uploads the Next.js log on failure.
+- Implementation commits: workflow `95b3a256`, browser test `8166dd8b`, subsequent workflow hardening `bd6950e6` and `79aeafcb`. Current branch head: `79aeafcbb61be513c48b06db25176eb148397517`.
+- GitHub Actions created the new isolated browser workflow run #3 (ID `48988334900`), but it was still pending when this status entry was written. The existing CI run #586 was also in progress. **Do not call the browser workflow passed until its job completes successfully and its database reconciliation step is green.**
+- No browser result is yet claimed. No cloud Supabase project, production database, Vercel deployment, clinical content or production account was changed.
+
+**Budget:** $0 / ₦0; uses ephemeral GitHub-hosted CI infrastructure under the repository's existing GitHub Actions allowance.
+
+**Next action:** inspect workflow run #3 and fix any startup, migration, authentication, Playwright or receipt-reconciliation failure before marking this milestone verified.
+## 2026-12-12 — Smoke-test execution gate (CI #506 passed; manual devices not tested)
+
+- Exact current documentation/code branch head `52ddc18a99fa11394c3a09babc60a0e40a473d5c` passed GitHub Actions run #506 (ID `48972384186`); both `verify` and `database-migrations` completed successfully.
+- Vercel deployment `dpl_EFkJt5Sok5T2UU6d4H98ZctRr8oZ` for that exact head reached READY. This is an integrated preview build, not a manual interaction test.
+- Desktop GUI and Android-device smoke tests were **not executed**. The available remote GUI test path creates a Vercel Sandbox desktop that is billed to the team; the approved project budget is $0 / ₦0, and no paid/billable test environment is authorized. The public preview could not be inspected through the available read-only web viewer. No device/browser automation result is available to substantiate a pass or identify a reproducible UI defect.
+- Therefore no UI defect is claimed fixed, and the smoke-test gate remains OPEN. Do not advance to production gates on the strength of CI/build success alone.
+
+### Required zero-cost verification path
+1. Owner opens the READY preview on their own desktop browser and records the checklist in `docs/SMOKE_TEST_CHECKLIST.md`.
+2. Owner opens the same preview on a real Android device (Chrome), tests responsive layout and Add to Home Screen/PWA launch, and records screenshots plus pass/fail notes.
+3. Report any reproducible defect with route, device/browser, steps, expected result and actual result; fix it on the branch and rerun CI/deployment.
+
+**Current gate:** manual desktop/Android smoke test pending; no paid sandbox or service initiated.
+
+---
+
+## 2026-12-12 — Exact-head CI and integrated preview verified (run #505)
+
+- Rechecked live PR heads: #90 `0c873cf1feabaef2bb1117b87133a8735f4cc4e3`, #91 `48ce3973c7359036db9ed8113a65b1b2314b51d0`, and #92 `51a554603a088e435f30d4487c6e3e5b8db4bee4`. All three remain open, draft and unmerged.
+- Exact-head GitHub Actions runs passed on all three PR heads: #90 run #343, #91 run #474, and #92 run #505 (run ID `48971586949`). Both `verify` and `database-migrations` jobs passed on each head. PR #92 additionally passed the dedicated boss-battle and dosage-calculation validators/contracts, private-overlay compatibility checks, production build, dependency audit and PostgreSQL migration/runtime tests.
+- Vercel preview for the integrated top-of-stack PR #92 exact head is READY: [preview](https://nursequest-pup4ls9fq-yahaya-ma.vercel.app), commit `51a5546`. This preview contains the cumulative PR #90 → #91 → #92 branch stack. Vercel returned no deployment for the individual exact heads of #90 and #91; the integrated #92 preview is not a substitute for independently testing those branch heads.
+- This confirms CI and an integrated preview build, not production readiness. No production deployment, production migration, content import, clinical review decision, approval or publication was performed.
+
+### Remaining gates
+- Independently test the READY preview on desktop and real Android/PWA installation, navigation, authentication, lesson flow, progress persistence and error reporting; no such end-to-end device test is evidenced by these CI results.
+- Run the repo-native private-overlay validator against the original package files in a trusted checkout. The locally prepared answer-key proposals remain structurally checked only and are not clinically approved.
+- Obtain one independent qualified Nigerian RN review for Foundations Guardian and two distinct qualified medication-calculation reviews for Dosage Calculation Foundations. Resolve local-policy-dependent specimen, escalation, documentation, medication-check, infusion/drop-rate and rounding items; remove unsupported items.
+- Complete live Supabase Auth-token isolation tests, verify recoverable backup/restore, and obtain explicit owner approval before any production migration/import.
+- Vercel production deployment, migration application, content import, publication, Android/offline QA and pilot remain outstanding. Budget remains $0 / ₦0.
+
+**Next single actionable task:** run a documented manual smoke test against the READY integrated preview on desktop and Android, recording each result; do not publish draft clinical content as part of that test.
+
+---
+
+## 2026-12-12 — Exact-head verification complete (CI run #504)
+
+- GitHub Actions run #504 (ID `48971149301`) completed successfully on exact PR #92 head `f00f88069ede9f2e17f5e72963ae7cff2e1284df`.
+- `verify` passed TypeScript, lint, whole clinical-draft validation, boss and dosage validators/contracts, PWA shell, Foundations import map, private-overlay template/validator tests, all Foundations package overlay-compatibility checks, clinical-case and image-identification contracts, production build and high-severity dependency audit.
+- `database-migrations` passed ordered migrations, seed/RLS/protected-table grants, server-evaluated submissions and idempotent rewards. The boss importer regression was included in this run's verification suite as configured by CI.
+- This is repository/CI verification against disposable test infrastructure. It is not a production Supabase migration, live import, reviewer approval, clinical sign-off, publication, or deployment.
+- PR #92 remains open, draft and unmerged. No production mutation or paid service was used.
+
+### Current release blockers
+- Proposed private overlays are prepared locally only; they are not committed or clinically approved. The repo-native validator must be run against the exact original package files in a trusted checkout before any import.
+- One independent qualified Nigerian RN reviewer is required for Foundations Guardian. Two distinct qualified medication-calculation reviewers are required for Dosage Calculation Foundations.
+- Local facility evidence remains necessary for specimen workflow, escalation, documentation conventions, medication checks, infusion/drop-rate context and rounding. Unsupported items must be revised or removed.
+- Production migration/import requires a verified recoverable backup and explicit owner approval. No production migration, import, review submission, approval or publication has occurred.
+- Vercel's free-plan build-rate limit remains a deployment constraint; no paid upgrade is approved.
+
+**Budget:** $0 / ₦0.
+
+**Next single action:** run the private overlay validator against the source packages in a trusted checkout, then hand the two draft packages to the required independent clinical reviewers; keep import and publication blocked until their findings and backup/owner gates are satisfied.
+
+---
+
+## Interactive reviewer form implementation (2026-12-12)
+
+### Implemented on PR #92
+- The reviewer form asks for professional designation, not a personal name: RN, RM, RN/RM, BNSc, MSc Nursing, PhD Nursing, or another qualified designation.
+- Added question-level assessment: correct, needs correction, remove, or not applicable, with an optional question comment.
+- Retained the overall decision (approve, request changes, reject) and required overall note.
+- The server validates the designation and assessment, then stores structured findings in the existing audited review-notes field. The authenticated reviewer account remains recorded internally for independence and audit; it is not a public name field.
+- Improved the review packet to display prompts, options/items, explanations, scenarios and required units in readable sections, with the proposed private answer shown when one exists.
+
+### Verification and remaining blockers
+- Exact-head GitHub Actions CI run #501 (run ID 48968449277) was in progress at last check; this change is not yet declared verified.
+- The queue remains empty until the content is imported and submitted. These UI changes do not create answer keys, import content, approve it or publish it.
+- Boss and dosage draft packages still require internally prepared, validated private proposed answer keys. The reviewer should verify those proposals, not author them.
+- No production migration, import, publication or paid service was used.
+
+**Next action:** complete and validate the private proposed answer keys, then run the controlled draft import and submit the content to the reviewer queue after exact-head CI passes.
+
+---
+
+## Reviewer-friendly content copies prepared (2026-12-12)
+
+- Generated readable Markdown review copies directly from the source JSON packages: Foundations Guardian (10 questions) and Dosage Calculation Foundations (15 questions).
+- Each copy displays the learner-facing question, options/items, current explanation and rationale, followed by a simple Yes / Needs correction / Remove this question checklist and a comments area.
+- Included the package references and reviewer sign-off section. Reviewers are not asked to author answer keys, edit JSON, upload files or use developer tools.
+- These are review copies only; they do not alter the content bank, answer keys, database or formal review status. Reviewer findings are returned to the project owner, who handles corrections and technical import. Formal in-app approval remains a later step after content and verified private keys are imported and submitted.
+- No clinical answer keys or approvals were fabricated.
+
+**Next action:** send the two readable review-copy links to the reviewer(s), collect only corrections and an overall recommendation, and have the project team handle all technical/content-bank work.
+---
+
+## Verified milestone — reviewer handoff prepared; CI run 495 passed (2026-12-11)
+
+### Implemented
+- Added `docs/CLINICAL_REVIEWER_HANDOFF.md` with reviewer assignment requirements, exact local private-overlay template commands, validation commands, controlled import sequence and explicit safety stops.
+- Existing clinical review workbench remains the application review destination. It accepts submitted content versions; it does not expose repository-only draft JSON automatically.
+- Existing reviewer packet contains item-by-item key-authoring worksheets for the 10-question Foundations Guardian boss battle and independent calculation worksheets for all 10 dosage calculation items.
+- CI run #495 (GitHub Actions run ID `48889238021`) passed both jobs on code commit `f50b3296dbd1659cc21bc6b1175855a0b1bcf458`. The verification job passed TypeScript, lint, all listed clinical/content/private-overlay/case/image validators and tests, production build and dependency audit. The disposable PostgreSQL job passed ordered migrations, RLS/grant checks, assessment submission/reward tests and boss import regression coverage.
+- A documentation-only handoff commit followed the verified code commit; no application code changed in that follow-up.
+
+### Still required before reviewers can use the in-app queue
+- Qualified reviewers must complete and independently verify private answer keys/scoring rules. Empty templates are intentionally rejected by importers.
+- Two distinct qualified reviewers are required for Dosage Calculation Foundations; one independent qualified reviewer is required for Foundations Guardian.
+- Reviewers must resolve or explicitly remove items that depend on unavailable local SOP evidence (escalation, specimen workflow, documentation, medication checks, infusion/drop-rate context and rounding).
+- Both packages must be imported as draft content before the content editor can submit their versions into the Clinical review queue.
+- Production migration/import requires a verified recoverable backup and explicit owner approval. No production migration/import, review submission, approval or publication has occurred.
+- Vercel free-plan build-rate limit remains a deployment constraint; no paid upgrade is approved.
+
+**Budget:** $0 / ₦0.
+
+**Next single action:** obtain completed, independently verified private overlays from the qualified reviewers; then run the documented validation and controlled import sequence.
+---
+
+## Verified milestone — atomic boss importer and dosage calculation draft (2026-12-11)
+
+<badge>CI run 492 passed</badge>
+
+### Implemented
+- Added `public.create_foundations_boss_battle_bundle(uuid,jsonb,jsonb,jsonb)` in migration `202612120004_foundations_boss_battle_import.sql`. The RPC enforces content-editor authorization, locks the approved draft curriculum level, creates a distinct boss quest, and imports the briefing/questions/keys/references through the existing assessment bundle function in the same PostgreSQL transaction.
+- Import is idempotent for identical content and rejects conflicting quest definitions without changing the regular quest.
+- Added `tests/database/foundations_boss_battle_import.sql` covering mapped-level restrictions, regular-quest preservation, private key storage, idempotent re-import, rollback after invalid keys, and non-editor/anon access restrictions.
+- Added authenticated CLI orchestration that signs in as a content editor using the anon key, maps references, validates private overlays and calls the atomic RPC. It never uses a service-role key, submits for review or publishes.
+- Added a separate boss-battle entry to the Foundations import map, generated private-overlay support, and compatibility coverage for all 21 mapped packages.
+- Expanded Dosage Calculation Foundations to 15 questions, including 10 simulation-only calculation exercises, worked examples, explicit units, dimensional analysis, conversion, quantity/concentration and flow-rate arithmetic, rounding governance, stop rules and independent verification.
+- Added dosage-specific content validation and regression tests. Medication calculation content requires two distinct qualified reviewers.
+
+### Verification — GitHub Actions CI run 492
+- TypeScript: passed.
+- ESLint: passed.
+- Whole clinical draft validation: passed.
+- Boss-battle package validator and regression tests: passed.
+- Dosage calculation validator and regression tests: passed.
+- PWA shell and Foundations import-map validation: passed.
+- Private overlay generation and all 21 package compatibility checks: passed.
+- Clinical-case and image-identification contract checks: passed.
+- Production build: passed.
+- `npm audit --audit-level=high`: passed.
+- Disposable PostgreSQL migration application and full database regression suite: passed, including the new boss import transaction tests.
+
+### Explicitly not done
+- Migration `202612120004` has not been applied to the live NurseQuest Supabase project. Production deployment still requires owner approval and a verified recoverable backup.
+- No live content import was run.
+- No private answer keys were invented or committed. The local private overlays are templates until qualified reviewers author and independently verify them.
+- Boss and dosage content remain draft, not submitted and unpublished. No clinical approval or publication was recorded.
+- Vercel reports a free build-rate limit; no paid upgrade was purchased or approved.
+
+**Budget:** $0 / ₦0.
+
+**Next single action:** arrange qualified clinical review and private answer-key authoring—one independent reviewer for the boss battle and two distinct medication-calculation reviewers for the dosage package—before review submission or publication.
+---
+
+## Implementation checkpoint — atomic boss import and specialist dosage draft (2026-12-11)
+
+### Implemented in the working branch; exact-head CI still pending
+- Added `public.create_foundations_boss_battle_bundle(uuid,jsonb,jsonb,jsonb)` in migration `202612120004_foundations_boss_battle_import.sql`. It role-checks the content editor, locks the mapped draft level, creates a distinct `boss_battle` quest, delegates lesson/questions/private keys/references to the existing assessment bundle importer, and runs as one PostgreSQL transaction.
+- The importer rejects a conflicting quest instead of mutating the existing regular quest. Identical re-imports reuse the same quest and content; failed content/key/reference validation rolls back the quest and all child rows.
+- Added `tests/database/foundations_boss_battle_import.sql` for distinct quest creation, preservation of the regular quest, private key persistence, idempotent re-import, rollback, and role/execute privileges.
+- Added authenticated CLI import orchestration using a content-editor login and anon key; it resolves curriculum mappings, upserts references, validates the private overlay, and calls the atomic RPC. It never uses service_role and never submits or publishes content.
+- Added a separate boss package entry in the import manifest, private overlay generation/validation support, and a CI count of 21 packages (12 levels, 8 cases, 1 boss battle).
+- Expanded Dosage Calculation Foundations from 5 to 15 questions, including 10 simulation-only calculation items, unit metadata, worked examples, rounding/stop rules, and high-risk verification guidance. The package remains draft and requires two distinct qualified medication-calculation reviewers.
+- Added dosage package validation and regression tests to CI.
+
+### Verification still required
+- The migration and database regression SQL have been committed but have not yet been executed by exact-head CI.
+- The boss import CLI has not been run against Supabase; no production migration or content import has been applied.
+- The dosage validator and full content validator have not yet passed on the current head.
+- No answer keys were authored; the private boss overlay is intentionally generated as an empty local template until qualified reviewers author and verify keys.
+- No clinical review, approval, publication, or live deployment has occurred. Vercel may remain rate-limited by its free build quota.
+
+**Budget:** $0 / ₦0. No paid services approved.
+
+**Next action:** run exact-head CI, repair any test or migration failures, then obtain the two independent medication-calculation reviews before any answer keys or publication.
+---
+
+## CI correction — 2026-12-11
+- Initial PR #92 run #48886562681 passed TypeScript, lint, whole clinical draft validation, the dedicated boss validator and the full disposable PostgreSQL migration/security job.
+- The boss contract test correctly exposed a flaw in its own negative fixture: it changed only one of two multiple-select items, so the expected format-coverage error was not triggered. The validator was not weakened.
+- Updated the fixture to remove every multiple-select item before asserting missing-format detection. The exact new head is `2b94673cf69b73f509f05d075c64219a0ebe153d`; fresh exact-head CI is pending.
+- The first run's verify job stopped at the failing test, so production build and dependency audit were not reached. Do not mark the overall verification complete.
+
+# Latest project checkpoint — 2026-12-11 (Foundations boss battle draft authored; CI pending)
+
+## Current implementation milestone
+- Created a separate Foundations boss-battle draft package at `content/drafts/foundations-realm/boss-battle/foundations-boss-battle.json`.
+- The draft contains a briefing lesson and 10 required scored questions across MCQ, multiple-select, true/false, matching and ordering.
+- Coverage includes recognition/escalation of deterioration, patient identification, hand hygiene/PPE principles, specimen safety, aseptic contamination, documentation, device-reading limitations and reassessment.
+- Added a dedicated validator and synthetic regression tests. Integrated boss-package validation into the whole clinical-draft validator and GitHub Actions.
+- Public package contains no answer keys or scoring rules. No private overlay has been authored, no database import has occurred, and no review submission/approval/publication has occurred.
+- Content is a draft for qualified review. In particular, the specimen workflow sequence and all local-policy wording require independent Nigerian clinical review before use.
+- The package maps the boss quest to the existing Foundations level `documentation-and-patient-comfort` in Basic Nursing Procedures. The separate boss quest creation/import workflow is not yet implemented; the existing regular level quest must not be reused or silently converted.
+- The backend boss battle evaluator already exists in migration 017. This milestone adds content and validation only; it does not change production database state or the evaluator.
+
+## Verification
+- GitHub Actions has been updated to run `validate:foundations-boss-battle` and `test:foundations-boss-battle`, and the general clinical draft validator now recognises boss packages.
+- Exact-head CI has not yet run on this branch. Do not call this milestone CI-verified until both verify and database-migrations jobs pass on the exact head.
+- No production migrations, imports, role changes, answer-key writes, review decisions or publications were performed.
+
+## Remaining boss-battle work
+1. Implement an atomic, role-checked boss quest + briefing + scored-question import path that creates a distinct `boss_battle` quest under the mapped draft level and reuses the protected private answer-key overlay workflow.
+2. Add database regression tests for authorization, transaction rollback, idempotent import and preservation of the existing regular quest.
+3. Generate the local-only private overlay template; keys must be authored by qualified humans.
+4. Obtain independent clinical review and publisher approval before publication.
+
+**Budget:** $0 / ₦0. No paid services or deployment upgrades approved.
+
+**Next single action:** finish the atomic boss-quest importer and its database regression tests; then run exact-head CI.
+---
+
 # Latest project checkpoint — 2026-12-11 (CI passed; content and release gates remain)
 
 ## Verified repository state
@@ -803,3 +1063,157 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - The verified head includes the WHO 2022 hand-hygiene source mappings, National Health Act 2014 record-integrity mapping, medication reporting wording correction, NMCN metadata cleanup, FMoH 2026 laboratory biosafety source, and corrected official WHO injection toolkit URL.
 - Both CI jobs passed; the verify job included TypeScript, lint, all content/import/PWA/private-overlay tests, production build and dependency audit; the database job passed the disposable PostgreSQL migration/runtime suite.
 - Subsequent commits are documentation-only audit/status notes.
+
+
+## 2026-12-11 — Clinical reviewer preparation for Foundations Guardian and dosage calculations
+- Re-inspected PR #92 at head `6f58cf25cfe71055597e1e7f0153d7112b7c5c90`. GitHub Actions run #493 (`48888441480`) passed both `verify` and `database-migrations`; Vercel remains blocked by the free-plan build-rate limit.
+- Rechecked the Foundations Guardian package: 10 required questions across five formats; one independent reviewer required. Rechecked dosage package: 15 questions, including 10 calculation items; two distinct independent medication-calculation reviewers required. Both remain draft, not submitted and unpublished.
+- Corrected the boss package's misleading WHO reference metadata: replaced the old WHO 2009 hand-hygiene guideline key with the WHO 2022 Standard Precautions aide-memoire reference.
+- Added Open RN Nursing Skills (2nd edition, 2023), Chapter 5 Math Calculations, as a general educational source for dimensional analysis and calculation method only. It is not Nigerian prescribing, rounding, infusion or administration policy.
+- Added a reviewer packet with reviewer qualification criteria, independence/conflict checks, question-by-question private-key schema worksheets, independent numerical calculation worksheets, source/policy checks and explicit exit criteria.
+- Pre-review desk audit identified local SOP evidence still needed for escalation, specimen workflow, documentation, medication checks, infusion/drop-rate context and rounding. Reviewers must resolve these gaps or recommend removal/revision; no universal local policy is inferred.
+- No private answer keys were authored, no reviewer identities/credentials or approvals were fabricated, and no production migration/import/submission/publication occurred.
+- Next action: obtain the names and verified professional qualifications of one independent Foundations reviewer and two distinct medication-calculation reviewers, then grant appropriately scoped reviewer access.
+
+
+## 2026-12-12 — Proposed private keys prepared; exact-head CI passed
+
+- Prepared a local, uncommitted private overlay bundle containing proposed answer keys for the 10 Foundations Guardian questions and 15 Dosage Calculation Foundations questions (including 10 numerical results). The bundle is outside the public repository; no answer key was committed.
+- Checked package coverage and answer structures against the source package: MCQ option IDs, multiple-select IDs, true/false values, complete matching maps, complete ordering permutations, finite numerical values and exact requested units. These are structural checks only and do not establish clinical correctness.
+- Dosage arithmetic proposals: 750 mg; 1,250 mcg; 3 tablets; 2 mL; 50 mg/mL; 120 mL/hour; 90 minutes; 7.5 mL; 60 drops/min using the explicitly supplied fictional 60 drops/mL factor; and 2.5 mg.
+- Explicit holds remain: specimen sequence requires receiving-laboratory SOP confirmation; hourly-flow and drop-rate examples require two independent medication-safety reviewers to verify local policy context and rounding. All 15 dosage items require two independent reviewers; boss battle requires one.
+- Corrected both printable reviewer copies and the review packet so reviewers are asked for professional designation, not personal name. Authenticated account identity remains internal for audit; project owner must verify qualifications/registration out of band before access.
+- GitHub Actions run #502 (ID 48968485314) passed both jobs on exact PR #92 head `146f3cba5914fd247828fa5bef5715a37e67f59f`: `verify` passed TypeScript, lint, clinical/package validators, boss/dosage contracts, PWA/import-map/private-overlay tests, production build and dependency audit; `database-migrations` passed ordered migrations and runtime/RLS/grant/reward/boss-import regressions.
+- PR #92 remains draft and unmerged. No production import, migration, review submission, approval, publication or deployment was performed. No Vercel paid upgrade or other spend was authorised.
+- The prepared private bundle still needs the repository's own overlay validator run against the original package files in a trusted local checkout, followed by a controlled dry-run. Structural validation is not clinical verification.
+
+**Next action:** place the private overlays in the ignored local `content/private/foundations-realm/` directory, run the repository validators, and resolve the local-policy holds before any authenticated draft import.
+
+
+## 2026-12-12 — Reviewer workspace deployed to latest preview; production queue audit
+
+### Implemented and verified
+- Latest feature-branch head: `f89e0338580e5d6e906e397b9a491c9884d1d300` (focused reviewer workspace styling and responsive layout).
+- GitHub Actions run #514 (ID `48975664356`) passed on the exact head. The `verify` job passed TypeScript, lint, clinical draft validators, Foundations boss and dosage validators/contracts, PWA/import-map checks, private-overlay validation and package compatibility tests, clinical-case/image-identification checks, production build and dependency audit. The `database-migrations` job passed ordered migrations, RLS/protected-table grants and server-evaluated submission/reward tests.
+- Vercel preview for the exact head is READY: https://nursequest-o7vhov0ba-yahaya-ma.vercel.app (deployment `dpl_7epLMSTfYhjGwqBwq9vDSPoKGaSb`). This is a preview, not production.
+
+### Live production read-only audit (NurseQuest Supabase project `siuwpuftfvvsiwsyqzaf`)
+- Curriculum counts: 8 worlds, 4 pathways, 4 regions and 12 levels.
+- Content counts: 1 quest, 2 content items, 2 content versions, 4 clinical references, 0 private answer-key rows and 2 review-decision rows.
+- Version statuses: 1 published, 1 reviewed, 0 in-review and 0 draft at the time of this query.
+- Only Level 1 (The Purpose of Patient Assessment) has a mapped quest; the other 11 levels have no quest. The two existing content items/versions are associated with that one quest.
+- Therefore the Clinical review queue is empty for a concrete reason: production has no `in_review` content versions. The newly authored Foundations Guardian and Dosage Calculation packages have not been imported/submitted to the live queue.
+- All queries were read-only. No production data, migration history, answer keys, review decisions or publication state were changed.
+
+### Remaining hard gates
+- Verify a fresh recoverable production backup and perform a meaningful restore test. The older local dump is not a current full recovery checkpoint; the current Windows PowerShell backup attempt previously failed because PostgreSQL tools were not on PATH. Use the full executable paths documented in the handoff conversation and do not expose the database password.
+- Obtain and privately verify one independent qualified Nigerian RN reviewer for the boss battle and two distinct qualified medication-calculation reviewers for the dosage package. Resolve local SOP evidence gaps or remove affected items.
+- Run the repository-native private-overlay validators in a trusted local checkout; structural/arithmetic proposals are not clinical approval.
+- Obtain explicit owner approval before applying migration `202612120004_foundations_boss_battle_import.sql` and performing any production import. No production migration/import/review submission/approval/publication was performed.
+- PRs #90, #91 and #92 remain draft/unmerged; do not merge the stack or publish content until the release gates are satisfied. Production deployment remains separate from the READY preview.
+
+**Budget:** $0 / ₦0. No paid Vercel upgrade or paid test environment is authorised.
+
+**Next actionable task:** create and verify a fresh production backup/restore checkpoint, then proceed with the qualified human-review and controlled import gates. Continue repository work in parallel; do not treat the empty live review queue as reviewer failure.
+
+
+## 2026-12-12 — Reviewer submission guard and contract test added (CI pending)
+
+- Corrected reviewer queue wording from “assigned to you” to “available for independent clinical review”; the queue currently represents eligible in-review content, not named reviewer assignments.
+- Review decision form is now rendered only when the complete private review packet is available. If packet loading fails, the reviewer sees an explicit unavailable message and cannot submit a decision from an incomplete packet.
+- Added `tests/scripts/clinical-review-workspace-contract.test.mjs` covering accurate queue language, packet-gated form rendering, structured findings fields and server-side decision validation.
+- Added `npm run test:clinical-review-workspace` and included it in GitHub Actions verification.
+- Commits: `fe7e448` (UI guard), `1af2849` (contract test), `64cac75` (test script), `9fadb0b` (CI integration).
+- These changes are on PR #92's feature branch. Exact-head CI has not yet been checked; do not describe this milestone as verified until the new run passes.
+- No production database changes, migrations, imports, answer-key writes, review submissions, approvals or publications were made.
+
+**Next action:** inspect the exact latest CI run, fix any regression, then continue auditing and hardening the remaining repository-side import/review workflow.
+
+
+## 2026-12-12 — Reviewer packet guard verified; Foundations inventory audited
+
+### Reviewer workspace verification
+- Latest PR #92 branch head at the time of verification: `0880e5317ddd40f8e2d8bd3c246f01ed19de1a4f`.
+- GitHub Actions run #520 (ID `48976316075`) passed both `verify` and `database-migrations`. The verify job passed TypeScript, lint, clinical content validators, boss/dosage package validators and tests, the new clinical-review-workspace contract test, PWA/import-map checks, private-overlay tests, all-package compatibility, clinical-case/image-identification checks, production build and dependency audit. The disposable PostgreSQL migration/security/runtime job passed.
+- New safeguard verified: reviewers cannot submit a decision from a version whose complete review packet failed to load. Queue wording now accurately says eligible work is available for independent review; it does not falsely imply named assignments.
+
+### Draft inventory audit from the exact branch source packages
+- 12 Foundations level packages contain 105 scored questions.
+- Foundations Guardian boss battle contains 10 scored questions.
+- Eight separate clinical-case briefs contain eight scored decision points.
+- Total current draft scored items: 123 across six formats in the level bank (MCQ, multiple-select, true/false, matching, ordering and calculation). The platform also has a separate image-identification evaluator, but the 12 level packages do not currently contain an image-identification question.
+- The content count exceeds the initial 60–100 question planning range; this is recorded rather than silently deleting questions. It is not a clinical quality or publication claim.
+- All 12 level packages, eight cases and the boss package remain draft source material. They are not imported or clinically approved by this audit.
+
+### Still outstanding
+- Human independent clinical reviews and completed/verified private overlays.
+- Fresh recoverable production backup/restore test and explicit approval before production migration/import.
+- Production quest/content import for the 11 unmapped levels and all other packages; production currently has only one quest and two content items.
+- Full end-to-end desktop and real Android/PWA tests, Auth-token cross-user isolation tests, release and pilot.
+
+No production database writes were performed. Budget remains $0 / ₦0.
+
+
+## 2026-12-12 — Server-side reviewer packet gate added (verification pending)
+
+- Added a server-action check that re-fetches the protected `get_content_review_packet` for the submitted version before calling `record_content_review_decision`. If the packet is unavailable, the action stops and records no decision. This protects against bypassing the client-side hidden form with a crafted request.
+- Added a regression assertion for the server-side packet gate to the clinical reviewer workspace contract test.
+- Clarified in the reviewer UI that the selected professional designation is a self-declaration, not credential verification; the owner must verify registration/qualifications before granting reviewer access.
+- Commits: `62ac627` (server-side packet gate), `52ffcf3` (test), `8033023` (credential-verification clarification).
+- The earlier UI guard/test passed CI #520, but these subsequent server-action/UI changes have not yet been verified by an exact-head CI run. Keep the milestone pending until TypeScript, build and all CI jobs pass.
+- No production database writes or clinical decisions were made.
+
+
+## Controlled import reference preflight — 2026-12-12
+- Added shared local preflight validation for clinical reference definitions: unique stable keys, required title/issuing organisation/jurisdiction, valid HTTPS source URLs, publication/update date shape, required real access date, and optional supports/localisation metadata.
+- Level lesson, assessment lesson plus every question, clinical-case brief plus every decision point, and boss briefing plus every boss question now validate all reference keys against the package's local reference definitions before authentication or the first database RPC/write.
+- Added Node regression tests for invalid metadata, HTTP URLs, invalid dates, duplicate definitions/keys, missing question/decision references, and preflight ordering in each importer.
+- Added the test command to CI. Exact-head run #542 is running on commit 17fdbb12f84a0b06bf3a7bb5ed2d12bb46a8465e; prior run #537 exposed a TypeScript declaration-resolution issue, corrected by including ESM declaration files in tsconfig. Do not mark this milestone CI-verified until #542 completes.
+- Production Supabase remains untouched. No content import, migration, reviewer decision, approval or publication was performed.
+
+
+## Cross-step import atomicity — 2026-12-12
+- Added one-transaction package RPCs for lesson, assessment, clinical-case and boss-battle imports. Each RPC now performs curriculum mapping, clinical-reference registration/key resolution and the complete content bundle within the same PostgreSQL transaction.
+- Updated the three staff import actions and boss-battle CLI to call one atomic package RPC instead of separate mapping/reference/content RPCs.
+- A failed mapping, reference resolution or content-bundle operation rolls back newly created quest mappings, clinical-reference rows and content rows/versions/keys together. Existing reference records are reused by source URL and are not overwritten by the reference upsert function.
+- Added a disposable-Postgres rollback regression proving an invalid bundle leaves no newly created quest mappings or reference rows. Added CI execution and static client-contract checks.
+- Migration `202612120006_foundations_atomic_package_import.sql` is repository-only and has NOT been applied to production. Exact-head CI is pending.
+- Production Supabase remains untouched; no imports, approvals or publication performed.
+
+
+## Atomic import verification result — 2026-12-12
+- Exact application/migration head `b42681e52bf2a95b3200a6a28d000ae499ce982e` passed GitHub Actions run #564 (`48980341524`). Both `verify` and `database-migrations` passed.
+- `verify` passed TypeScript, lint, all existing content and private-overlay validators, controlled-import contracts, reference-preflight tests, PWA/import-map checks, production build and dependency audit.
+- `database-migrations` applied the complete migration chain on disposable PostgreSQL and passed the new atomic-import rollback regression plus existing migration, RLS, authorization, content-governance, assessment, case and boss-battle database tests.
+- The rollback regression runs before other database fixtures. It forces the assessment bundle to fail after curriculum mapping and reference registration have begun, then verifies the transaction leaves no new quest mappings, no new clinical-reference rows and no content rows behind.
+- Staff lesson, assessment and clinical-case actions and the boss CLI now each use one package RPC. Each RPC owns mapping, reference upsert/key resolution and the complete content bundle in one PostgreSQL transaction. Failure rolls back all writes in that call.
+- Migration `202612120006_foundations_atomic_package_import.sql` is committed to the PR branch but remains unapplied to production. PR #92 remains draft/open/unmerged. No production data was changed.
+- Remaining reconciliation caveat: assessment and boss bundle RPCs support exact-match idempotent re-import; the clinical-case bundle RPC still rejects an already-existing case slug rather than returning a stored import receipt after an ambiguous client timeout. A retry of that case requires inspection/manual reconciliation until receipt-based replay is added. Standalone lesson imports also do not yet have a stored receipt for ambiguous post-commit timeouts.
+
+
+## Protected import receipts and replay — 2026-12-12
+- Added migration `202612120007_foundations_import_receipts.sql` with a private `foundation_import_receipts` table. RLS is enabled and all direct privileges are revoked from `public`, `anon` and `authenticated`; only role-checked SECURITY DEFINER import RPCs read/write receipts.
+- Lesson and clinical-case import RPCs hash the complete canonical JSONB argument payload, acquire a transaction-scoped advisory lock, and check for an exact receipt before curriculum mapping or any write. An exact retry returns the stored original result with `replayed=true`; a changed payload is not treated as a replay and continues through normal conflict validation.
+- Receipt insertion and content/reference writes occur in the same PostgreSQL transaction. Failed imports therefore cannot leave a success receipt, and successful commits retain a receipt even if the client never receives the response.
+- The staff actions now distinguish recovered receipts from first-time imports. Added disposable CI regression `tests/database/foundations_import_receipt_replay.sql`: it deliberately discards the first successful response to simulate a client timeout, retries the exact lesson and case payloads, checks stable receipt/content IDs, and verifies no duplicate content items, versions, or answer keys. It also verifies changed lesson payload rejection and that client roles cannot SELECT receipts.
+- Exact-head CI is pending. Production migration remains unapplied; production data untouched.
+
+
+## Protected import receipt verification — 2026-12-12
+- Exact code/test head `315899aa2649537e0f2b0afd0e54816ca147aa52` passed GitHub Actions run #576 (`48982117194`): `verify` and `database-migrations` both succeeded.
+- The database job applied migrations on disposable PostgreSQL and passed the exact-payload receipt replay regression for standalone lessons and clinical cases. The test intentionally discards each first successful RPC response to model a committed import whose client response is lost, then retries the identical payload.
+- Verified same receipt ID and original content result on replay; one lesson receipt and one case receipt; one lesson item, one case brief and one decision question; exactly three content versions and one private answer key; no duplicates after retries.
+- Changed lesson payload with the same natural content identity is rejected rather than replayed. Authenticated and anonymous roles cannot SELECT the receipt table directly.
+- The database replay test uses the published Level 1 fixture from the earlier validated-submission test and an isolated draft Hand Hygiene and PPE quest for import writes.
+- Staff UI now reports when it recovers an original successful receipt. Receipt rows and writes share a transaction; transaction-scoped advisory locks serialize concurrent identical payload attempts.
+- Production migration `202612120007_foundations_import_receipts.sql` remains unapplied. PR #92 remains draft/open/unmerged. Production Supabase untouched; no content imports or publication performed.
+
+
+## 2026-12-12 — Browser recovery test syntax correction
+- The isolated browser workflow for PR #92 head `94fe6b2245c3e4da34933387e33238fb9a1e30db` completed setup successfully: locked dependencies, local Supabase initialization/start, all migrations, disposable confirmed editor account, Playwright install, and production build/start.
+- The browser test did not execute: Playwright reported an invalid regular-expression flag at line 46 in `tests/e2e/foundations-import-retry.spec.mjs`. Database reconciliation was skipped; this is not a passing end-to-end test.
+- Corrected both URL matchers to valid grouped path regexes in commit `93e541cf8c35a9b4dcd8a089710329374e77033e`. Exact-head browser rerun and CI status are pending verification.
+- Production Supabase, production content, answer keys, clinical review decisions and publication were not touched. No preview deployment or production release is inferred from this correction. Budget remains $0 / ₦0.
+
+### Next single action
+Verify GitHub Actions and Vercel status for corrected head `93e541cf8c35a9b4dcd8a089710329374e77033e`; then fix any real browser-flow failures and obtain successful receipt/content reconciliation before marking the recovery milestone complete.

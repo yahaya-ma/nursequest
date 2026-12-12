@@ -14,8 +14,8 @@
     "Experienced Nurses"
   ],
   "jurisdiction": "Nigeria",
-  "content_scope": "A safety-first introduction to structured medication calculation thinking, units, concentration, dimensional consistency, independent verification and stop rules. No real drug dose, patient-specific calculation, dose range or administration instruction is included in this draft.",
-  "clinical_safety_note": "High-risk draft. No clinical medication calculations are included. This is not a substitute for supervised calculation teaching, local calculation policy or independent verification. Two qualified reviewers are mandatory before any calculation items or publication.",
+  "content_scope": "A specialist, safety-first introduction to dimensional analysis, unit conversion, tablet and liquid quantity calculations, concentration, infusion flow-rate mathematics, rounding governance, independent verification and escalation. All numerical practice scenarios use fictional simulation-only values, not a real medication, patient, prescription or administration instruction.",
+  "clinical_safety_note": "High-risk draft. All numeric values are fictional simulation exercises and must never be used for patient care. No real drug, patient, dose range, prescribing recommendation or clinical administration instruction is included. Clinical medication calculations require supervised teaching, local policy and required independent verification. Two distinct qualified medication-calculation reviewers are mandatory before submission or publication.",
   "references": [
     {
       "key": "WHO_MEDICATION_WITHOUT_HARM_2024",
@@ -53,9 +53,9 @@
       "title": "Code of Professional Conduct for Nurses and Midwives in Nigeria",
       "issuing_organization": "Nursing and Midwifery Council of Nigeria",
       "jurisdiction": "Nigeria",
-      "source_url": "https://mail.nmcn.gov.ng/codec.html",
-      "publication_date": "Current web edition; date to verify",
-      "accessed_on": "2026-12-11",
+      "source_url": "https://nmcn.gov.ng/codec.html",
+      "publication_date": null,
+      "accessed_on": "2026-12-12",
       "supports": [
         "professional accountability",
         "documentation",
@@ -63,6 +63,21 @@
         "patient dignity"
       ],
       "localisation_caution": "Reviewer must verify that this remains the current official Code and the exact wording used."
+    },
+    {
+      "key": "OPENRN_MATH_CALCULATIONS_2023",
+      "title": "Nursing Skills, 2nd edition — Chapter 5: Math Calculations",
+      "issuing_organization": "Open Resources for Nursing / NCBI Bookshelf",
+      "jurisdiction": "United States; general nursing education reference",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK596732/",
+      "publication_date": "2023",
+      "accessed_on": "2026-12-11",
+      "supports": [
+        "metric unit conversion",
+        "dimensional analysis",
+        "general calculation structure for tablets, liquid concentrations and infusion arithmetic"
+      ],
+      "localisation_caution": "Use only for general mathematical method and unit reasoning. It is not Nigerian prescribing, administration, rounding or infusion policy; current Nigerian facility SOPs and qualified clinical review take precedence."
     }
   ],
   "lesson": {
@@ -73,36 +88,57 @@
     "reference_keys": [
       "WHO_MEDICATION_WITHOUT_HARM_2024",
       "WHO_HIGH_RISK_MED_2019",
-      "NMCN_CODE"
+      "NMCN_CODE",
+      "OPENRN_MATH_CALCULATIONS_2023"
     ],
     "content_json": {
       "schema_version": 1,
       "title": "Dosage Calculation Foundations",
-      "body": "A safety-first introduction to structured medication calculation thinking, units, concentration, dimensional consistency, independent verification and stop rules. No real drug dose, patient-specific calculation, dose range or administration instruction is included in this draft.",
+      "body": "A specialist, safety-first introduction to medication calculation reasoning. The worked examples and questions use fictional simulation-only values and are not medication orders or instructions for patient care. A mathematically correct answer does not establish that a medication order is clinically appropriate.",
       "sections": [
         {
-          "heading": "Why calculation safety matters",
-          "body": "A calculation is only one part of medication safety. A mathematically correct result can still be unsafe if the order, patient, product, concentration, route or units are wrong."
+          "heading": "Calculation is not clinical authorisation",
+          "body": "A calculation exercise tests arithmetic and unit reasoning only. It does not validate an order, establish a safe dose, authorise administration or replace a prescriber's decision. Never apply fictional practice values to a real patient."
         },
         {
-          "heading": "Read before calculating",
-          "body": "Identify the exact prescribed quantity, product concentration, dosage form and required unit. If any part is missing, ambiguous or inconsistent, stop and seek clarification."
+          "heading": "Dimensional analysis: keep units visible",
+          "body": "Write the unit beside every quantity. Arrange the expression so unwanted units cancel and the requested unit remains. If the units do not cancel correctly, stop and rebuild the calculation rather than guessing."
         },
         {
-          "heading": "Units and dimensional consistency",
-          "body": "Write units at every step and check that they cancel or combine as intended. Do not mix mass, volume, concentration or time units without a validated conversion."
+          "heading": "Worked example — mass conversion (simulation only)",
+          "body": "Convert 0.75 g to mg. Use 1 g = 1,000 mg. Calculation: 0.75 g × (1,000 mg / 1 g) = 750 mg. The gram unit cancels, leaving mg. This is a unit-conversion exercise, not a drug dose."
         },
         {
-          "heading": "Independent verification",
-          "body": "Use an approved calculator or institutional tool where required. High-risk calculations must receive the independent verification required by facility policy. Separately, NurseQuest medication-related learning content must pass two independent qualified clinical reviews before publication."
+          "heading": "Worked example — tablet quantity (fictional training label)",
+          "body": "A fictional practice prompt gives a target quantity of 375 mg and a simulated tablet strength of 125 mg per tablet. Quantity = target quantity ÷ quantity per tablet = 375 mg ÷ (125 mg/tablet) = 3 tablets. This arithmetic example is not a real prescription or administration instruction."
         },
         {
-          "heading": "Reasonableness and uncertainty",
-          "body": "Check whether the result is consistent with the order, product label and approved reference. A calculator does not validate clinical appropriateness."
+          "heading": "Worked example — liquid volume (fictional training label)",
+          "body": "A fictional practice prompt gives 100 mg and a simulated concentration of 250 mg in 5 mL. Volume = required quantity ÷ concentration = 100 mg ÷ (250 mg/5 mL) = 2 mL. Keep the concentration units explicit. Do not transfer this example to patient care."
+        },
+        {
+          "heading": "Worked example — flow rate arithmetic (simulation only)",
+          "body": "A simulation-only exercise asks for the hourly rate for 600 mL over 5 hours. Rate = total volume ÷ time = 600 mL ÷ 5 h = 120 mL/h. Actual infusion prescriptions, devices, rates and monitoring must be checked against the authorised order and facility protocol."
+        },
+        {
+          "heading": "Concentration and unit conversion",
+          "body": "Distinguish total quantity from concentration. Convert compatible units before dividing or multiplying. For example, mg and micrograms are not interchangeable labels: 1 mg = 1,000 micrograms. Never drop a unit during a multi-step calculation."
+        },
+        {
+          "heading": "Rounding and drops per minute",
+          "body": "Do not invent a rounding rule. Follow the current institutional policy, device instructions and qualified supervision. Drop factors are set-specific; never assume a giving-set factor. If a result requires rounding and the approved rule is not supplied, stop and seek clarification."
+        },
+        {
+          "heading": "Independent verification and high-risk safeguards",
+          "body": "Use an approved calculation method and obtain the independent check required by local policy, especially for high-alert medicines and high-risk situations. The second checker must independently verify the order, product, units, arithmetic and final interpretation rather than simply agreeing with the first result."
         },
         {
           "heading": "Stop rules",
-          "body": "Never guess, round without an approved rule, use an unverified conversion or proceed when the order or product is unclear. Escalate uncertainty to the authorised clinician or pharmacist."
+          "body": "Stop when the order, product, concentration, route, unit, patient context or calculation method is missing, ambiguous or inconsistent. Do not estimate, guess, silently convert or proceed because a calculator produced a number. Clarify with the authorised clinician or pharmacist."
+        },
+        {
+          "heading": "Educational boundary",
+          "body": "NurseQuest scores theoretical knowledge only. It does not certify medication-administration competence. Practical preparation and administration require supervised teaching and formal assessment by an appropriately qualified clinical assessor."
         }
       ]
     }
@@ -290,19 +326,243 @@
           }
         ]
       }
+    },
+    {
+      "slug": "calc-convert-grams-mg",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
+      ],
+      "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "calculation",
+        "prompt": "A fictional calculation worksheet asks you to convert 0.75 g into mg. Enter the numerical result only; the required unit is mg.",
+        "unit": "mg",
+        "explanation": "Convert grams to milligrams using the stated conversion factor. Keep the unit beside the value and check that g cancels.",
+        "training_values_only": true,
+        "scenario_title": "Unit conversion: grams to milligrams",
+        "unit_label": "mg"
+      }
+    },
+    {
+      "slug": "calc-convert-mg-mcg",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
+      ],
+      "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "calculation",
+        "prompt": "A fictional calculation worksheet asks you to convert 1.25 mg into micrograms (mcg). Enter the numerical result only; the required unit is mcg.",
+        "unit": "mcg",
+        "explanation": "Convert mg to mcg using the stated conversion factor. Do not confuse mg with mcg; retain the unit at every step.",
+        "training_values_only": true,
+        "scenario_title": "Unit conversion: milligrams to micrograms",
+        "unit_label": "mcg"
+      }
+    },
+    {
+      "slug": "calc-tablet-quantity",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
+      ],
+      "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "calculation",
+        "prompt": "Simulation only: a worksheet gives a target quantity of 375 mg and a fictional tablet strength of 125 mg per tablet. Calculate the number of tablets as a mathematics exercise. Required unit: tablets.",
+        "unit": "tablets",
+        "explanation": "Divide the target quantity by the amount in one tablet. Check that mg cancels and the remaining unit is tablets. This is not a real prescription.",
+        "training_values_only": true,
+        "scenario_title": "Tablet quantity from a fictional training label",
+        "unit_label": "tablets"
+      }
+    },
+    {
+      "slug": "calc-liquid-volume",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
+      ],
+      "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "calculation",
+        "prompt": "Simulation only: a worksheet gives a target quantity of 100 mg and a fictional liquid concentration of 250 mg in 5 mL. Calculate the corresponding volume. Required unit: mL.",
+        "unit": "mL",
+        "explanation": "First express the concentration as quantity per volume, then divide the target quantity by that concentration. Check that mg cancels and mL remains.",
+        "training_values_only": true,
+        "scenario_title": "Liquid volume from a fictional concentration",
+        "unit_label": "mL"
+      }
+    },
+    {
+      "slug": "calc-concentration",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
+      ],
+      "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "calculation",
+        "prompt": "A fictional laboratory-style arithmetic exercise contains 400 mg of a substance in a total volume of 8 mL. Calculate the concentration per mL. Required unit: mg/mL.",
+        "unit": "mg/mL",
+        "explanation": "Divide total quantity by total volume. Keep mg and mL visible so the final unit is mg/mL.",
+        "training_values_only": true,
+        "scenario_title": "Concentration per millilitre",
+        "unit_label": "mg/mL"
+      }
+    },
+    {
+      "slug": "calc-hourly-flow-rate",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
+      ],
+      "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "calculation",
+        "prompt": "Simulation only: calculate the hourly rate for a fictional total volume of 600 mL delivered evenly over 5 hours. Required unit: mL/hour.",
+        "unit": "mL/hour",
+        "explanation": "Divide total volume by time. Check that the time unit in the answer matches the requested unit. Actual infusion settings require authorised orders and local checks.",
+        "training_values_only": true,
+        "scenario_title": "Hourly flow-rate arithmetic",
+        "unit_label": "mL/hour"
+      }
+    },
+    {
+      "slug": "calc-time-conversion",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
+      ],
+      "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "calculation",
+        "prompt": "A fictional calculation worksheet asks you to convert 1.5 hours into minutes. Required unit: minutes.",
+        "unit": "minutes",
+        "explanation": "Multiply hours by 60 minutes per hour. The hour unit cancels, leaving minutes.",
+        "training_values_only": true,
+        "scenario_title": "Convert hours to minutes",
+        "unit_label": "minutes"
+      }
+    },
+    {
+      "slug": "calc-volume-total",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
+      ],
+      "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "calculation",
+        "prompt": "A fictional worksheet lists three equal measured volumes of 2.5 mL. Calculate their combined volume. Required unit: mL.",
+        "unit": "mL",
+        "explanation": "Multiply the repeated volume by the number of equal portions. Confirm that the unit remains mL.",
+        "training_values_only": true,
+        "scenario_title": "Total volume across equal simulated quantities",
+        "unit_label": "mL"
+      }
+    },
+    {
+      "slug": "calc-drop-rate",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
+      ],
+      "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "calculation",
+        "prompt": "Simulation only: a fictional fluid-flow exercise uses 120 mL over 2 hours and an explicitly supplied training giving-set factor of 60 drops/mL. Calculate drops per minute. Required unit: drops/min. Do not apply this value to a real infusion.",
+        "unit": "drops/min",
+        "explanation": "Use (volume in mL × supplied drops/mL) ÷ time in minutes. Use only the factor stated in the exercise. Real giving sets and rounding rules must be verified against the actual product and local policy.",
+        "training_values_only": true,
+        "scenario_title": "Drop-rate arithmetic with an explicitly supplied training factor",
+        "unit_label": "drops/min"
+      }
+    },
+    {
+      "slug": "calc-microgram-to-mg",
+      "item_type": "question",
+      "is_required": true,
+      "reference_keys": [
+        "WHO_MEDICATION_WITHOUT_HARM_2024",
+        "WHO_HIGH_RISK_MED_2019",
+        "NMCN_CODE",
+        "OPENRN_MATH_CALCULATIONS_2023"
+      ],
+      "rationale": "This simulated calculation tests dimensional consistency and unit handling. It is not a clinical dose or administration instruction and must be independently reviewed before publication.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "calculation",
+        "prompt": "A fictional calculation worksheet asks you to convert 2,500 micrograms (mcg) into mg. Required unit: mg.",
+        "unit": "mg",
+        "explanation": "Convert micrograms to milligrams using 1 mg = 1,000 mcg. Check that mcg cancels and mg remains.",
+        "training_values_only": true,
+        "scenario_title": "Unit conversion: micrograms to milligrams",
+        "unit_label": "mg"
+      }
     }
   ],
   "review_requirements": {
     "required_reviewers": 2,
     "additional_review_required_if": [
-      "Any medication dose, calculation, route-specific direction, high-alert medication example or high/critical-risk statement is introduced or changed."
+      "Any medication dose, calculation, route-specific direction, high-alert medication example or high/critical-risk statement is introduced or changed.",
+      "Any new calculation involves infusion rates, weight-based quantities, paediatric calculations, reconstitution or a product-specific concentration."
     ],
     "review_checks": [
-      "Two distinct qualified clinical reviewers with medication-calculation competence must review the entire level and all keys.",
-      "No real drug, patient, dose, dose range, infusion rate or clinical administration calculation may be added without separately approved source material and verification.",
-      "Verify terminology, unit conventions and institutional calculation policy for the intended Nigerian setting.",
-      "Test every numeric item independently using a second method before adding any numerical examples.",
-      "Confirm stop rules and independent-check requirements match current local policy."
+      "Two distinct qualified clinical reviewers with medication-calculation competence must independently review the entire level, every worked example, every question and every private answer key.",
+      "Verify terminology, unit conventions, conversion factors and rounding requirements against current Nigerian institutional policy and appropriate authoritative sources.",
+      "All numerical questions must be independently solved by two methods and checked for dimensional consistency before keys are authored.",
+      "Confirm all numerical values remain fictional training-only examples and cannot be mistaken for patient-specific doses, prescriptions or administration instructions.",
+      "Review the infusion flow-rate and drop-rate examples separately for clinical risk, local policy fit and appropriate educational scope.",
+      "Confirm stop rules, high-alert safeguards and independent verification requirements match current local policy.",
+      "Confirm no public package contains private answer keys or scoring rules.",
+      "Confirm the platform clearly distinguishes theoretical quiz performance from practical medication-administration competence."
     ]
   }
 }

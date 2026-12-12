@@ -254,28 +254,78 @@ export default async function StaffContentPage({
         </section>
       </>:null}
 
-      {roleMap.clinical_reviewer?<section className="progress-section" id="clinical-review">
-        <div className="section-heading"><div><p className="eyebrow">INDEPENDENT CLINICAL REVIEW</p><h2>Review queue</h2></div></div>
+      {roleMap.clinical_reviewer?<section className="progress-section clinical-review-workspace" id="clinical-review">
+        <div className="section-heading"><div><p className="eyebrow">REVIEWER WORKSPACE</p><h2>Available for independent clinical review</h2><p className="muted">This queue lists all eligible versions awaiting review; it is not a named assignment list. Open the complete packet before recording your independent findings. Only qualified, authorised reviewers should submit decisions.</p></div></div>
+        <div className="review-queue-summary" aria-label="Review queue summary">
+          <div><strong>{reviewableVersions.length}</strong><span>Awaiting your review</span></div>
+          <div><strong>{reviewPacketMap.size}</strong><span>Review packets available</span></div>
+          <div><strong>{reviewableVersions.length-reviewPacketMap.size}</strong><span>Packets need attention</span></div>
+        </div>
         <div className="staff-table">
           {reviewableVersions.map((version)=>{
             const item=Array.isArray(version.content_items)?version.content_items[0]:version.content_items;
             return <article className="staff-review-card" key={version.id}>
               <div><span className="mission-status">IN REVIEW</span><h3>{item?.slug??"Content item"} · v{version.version_number}</h3><p>{item?.item_type} · {relationTitle(item?.quests)}</p><code>{version.id}</code>
-                {reviewPacketMap.has(version.id)?<details className="review-packet">
-                  <summary>Inspect clinical review packet</summary>
-                  <h4>Learner-visible content</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.content_json,null,2)}</pre><h4>Clinical rationale</h4><p>{reviewPacketMap.get(version.id)?.rationale}</p>
-                  {reviewPacketMap.get(version.id)?.answer_key!==null&&reviewPacketMap.get(version.id)?.answer_key!==undefined?<><h4>Private answer key</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.answer_key,null,2)}</pre><h4>Scoring rules</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.scoring_rules,null,2)}</pre></>:null}
+                {reviewPacketMap.has(version.id)?<details className="review-packet" open>
+                  <summary>Review content, proposed answer and clinical evidence</summary>
+                  <h4>Question / learning content</h4>
+                  <div className="review-content">
+                    {typeof reviewPacketMap.get(version.id)?.content_json.prompt==="string"?<p><strong>{String(reviewPacketMap.get(version.id)?.content_json.prompt)}</strong></p>:null}
+                    {Array.isArray(reviewPacketMap.get(version.id)?.content_json.options)?<ol>{(reviewPacketMap.get(version.id)?.content_json.options as {id?:string;text?:string}[]).map((option)=><li key={option.id??option.text}>{option.text??option.id}</li>)}</ol>:null}
+                    {Array.isArray(reviewPacketMap.get(version.id)?.content_json.items)?<ol>{(reviewPacketMap.get(version.id)?.content_json.items as {id?:string;text?:string}[]).map((item)=><li key={item.id??item.text}>{item.text??item.id}</li>)}</ol>:null}
+                    {Array.isArray(reviewPacketMap.get(version.id)?.content_json.left_items)?<><p><strong>Match these items:</strong></p><ul>{(reviewPacketMap.get(version.id)?.content_json.left_items as {id?:string;text?:string}[]).map((item)=><li key={item.id??item.text}>{item.text??item.id}</li>)}</ul><p><strong>Available matches:</strong></p><ul>{((reviewPacketMap.get(version.id)?.content_json.right_options??[]) as {id?:string;text?:string}[]).map((item)=><li key={item.id??item.text}>{item.text??item.id}</li>)}</ul></>:null}
+                    {typeof reviewPacketMap.get(version.id)?.content_json.body==="string"?<p>{String(reviewPacketMap.get(version.id)?.content_json.body)}</p>:null}
+                    {typeof reviewPacketMap.get(version.id)?.content_json.explanation==="string"?<p><strong>Prepared explanation:</strong> {String(reviewPacketMap.get(version.id)?.content_json.explanation)}</p>:null}
+                    {typeof reviewPacketMap.get(version.id)?.content_json.unit==="string"?<p><strong>Required answer unit:</strong> {String(reviewPacketMap.get(version.id)?.content_json.unit)}</p>:null}
+                    {typeof reviewPacketMap.get(version.id)?.content_json.scenario_title==="string"?<p><strong>Scenario:</strong> {String(reviewPacketMap.get(version.id)?.content_json.scenario_title)}</p>:null}
+                  </div>
+                  <h4>Clinical rationale</h4><p>{reviewPacketMap.get(version.id)?.rationale}</p>
+                  {reviewPacketMap.get(version.id)?.answer_key!==null&&reviewPacketMap.get(version.id)?.answer_key!==undefined?<><h4>Proposed answer (private — for reviewer verification)</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.answer_key,null,2)}</pre><h4>Scoring rules</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.scoring_rules,null,2)}</pre></>:<p className="muted">No proposed answer key is attached to this content version.</p>}
                   <p>Independent approvals required: {reviewPacketMap.get(version.id)?.required_independent_reviews}</p>
                   <h4>Clinical references</h4>
                   {reviewPacketMap.get(version.id)?.references.map((reference,index)=><p key={index}><strong>{reference.title}</strong> · {reference.issuing_organization} · {reference.jurisdiction}<br/><a href={reference.source_url} target="_blank" rel="noreferrer">{reference.source_url}</a></p>)}
                 </details>:<p className="form-error">Review packet unavailable. Authors cannot review their own work.</p>}
               </div>
-              <form action={recordReviewAction} className="staff-form">
+              {reviewPacketMap.has(version.id)?<form action={recordReviewAction} className="staff-form">
                 <input type="hidden" name="versionId" value={version.id}/>
-                <label>Decision<select name="decision" defaultValue="approved"><option value="approved">Approve</option><option value="changes_requested">Request changes</option><option value="rejected">Reject</option></select></label>
-                <label>Review notes<textarea name="reviewNotes" rows={3} required minLength={5}/></label>
-                <button className="primary-button" type="submit">Record independent decision</button>
-              </form>
+                <h4>Your review and findings</h4>
+                <p className="muted">Assess this item independently. Record the exact issue, corrected wording and evidence where needed. For calculation items, show your own working rather than relying on the proposed answer.</p>
+                <label>Your professional designation
+                  <select name="reviewerDesignation" required defaultValue="">
+                    <option value="" disabled>Select your designation</option>
+                    <option value="RN">Registered Nurse (RN)</option>
+                    <option value="RM">Registered Midwife (RM)</option>
+                    <option value="RN, RM">Registered Nurse and Midwife (RN, RM)</option>
+                    <option value="BNSc">Bachelor of Nursing Science (BNSc)</option>
+                    <option value="MSc Nursing">MSc Nursing</option>
+                    <option value="PhD Nursing">PhD Nursing</option>
+                    <option value="Other qualified designation">Other qualified designation</option>
+                  </select>
+                </label>
+                <p className="muted">This designation is a reviewer declaration, not credential verification. Reviewer access must be granted only after the project owner independently verifies relevant professional registration and qualifications.</p>
+                <label>Question assessment
+                  <select name="questionAssessment" defaultValue="correct" required>
+                    <option value="correct">Question and proposed answer are correct</option>
+                    <option value="needs_correction">Needs correction</option>
+                    <option value="remove">Remove this question</option>
+                    <option value="not_applicable">Not applicable (lesson/content item)</option>
+                  </select>
+                </label>
+                <label>What needs attention? (question-specific comment)<textarea name="questionComment" rows={3} maxLength={4000} placeholder="Identify the exact clinical, factual, wording, option, explanation or safety issue."/></label>
+                <label>Suggested corrected version<textarea name="suggestedCorrection" rows={4} maxLength={8000} placeholder="Write the exact replacement wording, corrected option, explanation or instruction. Leave blank if no correction is needed."/></label>
+                <label>Evidence / policy / reference<textarea name="supportingEvidence" rows={3} maxLength={4000} placeholder="Give the guideline, source, page/section, or facility SOP that supports your finding."/></label>
+                <label>Independent calculation and working (calculation items only)<textarea name="calculationWorking" rows={4} maxLength={4000} placeholder="Show formula, conversions, working, units, final answer and rounding. Leave blank for non-calculation items."/></label>
+                <label>Overall decision
+                  <select name="decision" defaultValue="changes_requested" required>
+                    <option value="approved">Approve this content version</option>
+                    <option value="changes_requested">Request changes and resubmission</option>
+                    <option value="rejected">Reject this content version</option>
+                  </select>
+                </label>
+                <label>Overall review note<textarea name="reviewNotes" rows={3} required minLength={5} maxLength={4000} placeholder="Summarise the reason for your overall decision and any package-level concerns."/></label>
+                <p className="muted">Submitting records your independent review against this version. It does not edit or publish learner content. The content editor receives your findings and prepares a revised version where required.</p>
+                <button className="primary-button" type="submit">Submit my clinical review</button>
+              </form>:<p className="form-error">This review packet is unavailable. Submission is disabled until the complete packet can be loaded.</p>}
             </article>;
           })}
           {!reviewableVersions.length?<p className="muted">No versions are available for your independent review.</p>:null}

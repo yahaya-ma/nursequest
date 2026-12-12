@@ -1,0 +1,481 @@
+{
+  "package_version": 1,
+  "status": "draft",
+  "publish_status": "not_published",
+  "clinical_review_status": "not_submitted",
+  "world_slug": "foundations-realm",
+  "region_slug": "basic-nursing-procedures",
+  "level_slug": "documentation-and-patient-comfort",
+  "production_region_slug": "basic-nursing-procedures",
+  "production_level_slug": "documentation-and-patient-comfort",
+  "boss_slug": "foundations-guardian",
+  "title": "The Foundations Guardian",
+  "jurisdiction": "Nigeria",
+  "quest_type": "boss_battle",
+  "content_scope": "Cumulative theoretical assessment of patient assessment, recognition and escalation of deterioration, infection prevention, patient identification, specimen safety and professional documentation. No medication calculations, treatment orders, universal observation thresholds or procedural competence claims.",
+  "safety_note": "Educational assessment only. Follow current institutional policies, the responsible clinical team and applicable Nigerian professional guidance. This challenge does not certify clinical competence or replace supervised skills assessment.",
+  "references": [
+    {
+      "key": "OPENRN_NURSING_PROCESS_2024",
+      "title": "Nursing Fundamentals, 2nd edition — Chapter 4: Nursing Process",
+      "issuing_organization": "Open Resources for Nursing / NCBI Bookshelf",
+      "jurisdiction": "United States; general nursing education reference",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK610818/",
+      "publication_date": "2024",
+      "accessed_on": "2026-12-11",
+      "supports": [
+        "assessment data collection",
+        "validation of assessment cues",
+        "ongoing assessment and reassessment"
+      ],
+      "localisation_caution": "Use general nursing-process principles only; Nigerian scope and institutional policies take precedence."
+    },
+    {
+      "key": "WHO_STANDARD_PRECAUTIONS_2022",
+      "title": "Standard precautions for the prevention and control of infections: aide-memoire",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.who.int/publications/i/item/WHO-UHL-IHS-IPC-2022.1",
+      "publication_date": "2022-06-20",
+      "accessed_on": "2026-12-11",
+      "supports": [
+        "standard precautions as minimum infection-prevention practices",
+        "risk-based PPE selection",
+        "gloves do not replace hand hygiene",
+        "respiratory hygiene and source control"
+      ],
+      "localisation_caution": "International baseline; apply current Nigerian national IPC guidance and facility policy."
+    },
+    {
+      "key": "WHO_PHLEBOTOMY_2010",
+      "title": "WHO Guidelines on Drawing Blood: Best Practices in Phlebotomy",
+      "issuing_organization": "World Health Organization",
+      "jurisdiction": "International",
+      "source_url": "https://www.who.int/publications/i/item/9789241599221",
+      "publication_date": "2010",
+      "accessed_on": "2026-12-11",
+      "supports": [
+        "patient and request matching",
+        "specimen identification and labelling",
+        "safe specimen handling"
+      ],
+      "localisation_caution": "Use as general reference; local laboratory and institutional procedures govern."
+    },
+    {
+      "key": "NATIONAL_HEALTH_ACT_2014",
+      "title": "National Health Act 2014",
+      "issuing_organization": "Federal Republic of Nigeria",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://gazettes.africa/archive/ng/2014/ng-government-gazette-dated-2014-10-31-no-145.pdf",
+      "publication_date": "2014-10-31",
+      "accessed_on": "2026-12-11",
+      "supports": [
+        "confidentiality",
+        "protection and integrity of health records"
+      ],
+      "localisation_caution": "Do not infer detailed facility charting conventions beyond the Act; follow institutional record-management policy."
+    },
+    {
+      "key": "NMCN_CODE_CURRENT",
+      "title": "Code of Professional Conduct",
+      "issuing_organization": "Nursing and Midwifery Council of Nigeria",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://nmcn.gov.ng/codec.html",
+      "publication_date": null,
+      "accessed_on": "2026-12-12",
+      "supports": [
+        "professional accountability",
+        "patient confidentiality",
+        "evidence-based professional practice"
+      ],
+      "localisation_caution": "Reviewer must confirm the currently applicable Council edition and avoid inferring detailed facility charting procedures from the Code."
+    },
+    {
+      "key": "FMOH_NIGERIA_LAB_QMS_2025",
+      "title": "National Guideline for the Implementation of Medical Laboratory Quality Management System",
+      "issuing_organization": "Federal Ministry of Health and Social Welfare, Nigeria — Medical Laboratory Services Division",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://health.gov.ng/wp-content/uploads/2026/10/National-Guideline-for-the-Implementation-of-Medical-Laboratory-Quality-Management-System.pdf",
+      "publication_date": "2025-10",
+      "accessed_on": "2026-12-12",
+      "supports": [
+        "documented pre-analytical procedures for sample collection and handling",
+        "sample transportation and storage procedures",
+        "sample acceptance and rejection criteria"
+      ],
+      "localisation_caution": "The source identifies October 2025 as the publication month; the exact publication day is not stated. This guideline requires facility laboratory procedures but does not prescribe one universal bedside sequence for every specimen. Verify the exact sequence against the receiving facility's current laboratory SOP."
+    }
+  ],
+  "lesson": {
+    "item_type": "lesson",
+    "slug": "foundations-guardian-briefing",
+    "title": "Before You Face the Foundations Guardian",
+    "rationale": "The challenge assesses integrated theoretical reasoning across the Foundations Realm, prioritising patient safety, identification, standard precautions, escalation and accurate documentation.",
+    "reference_keys": [
+      "OPENRN_NURSING_PROCESS_2024",
+      "WHO_STANDARD_PRECAUTIONS_2022",
+      "WHO_PHLEBOTOMY_2010",
+      "NATIONAL_HEALTH_ACT_2014"
+    ],
+    "content_json": {
+      "schema_version": 1,
+      "title": "Before You Face the Foundations Guardian",
+      "body": "This cumulative challenge tests foundational nursing judgement across assessment, infection prevention, patient identification, specimen safety and documentation. Choose actions that protect the patient, respect professional scope and follow local policy. When a patient appears to deteriorate, assess the person and escalate promptly through the facility pathway; do not allow equipment readings or routine schedules to replace clinical assessment.",
+      "sections": [
+        {
+          "heading": "How the challenge works",
+          "body": "Answer every required question. The server-side boss-battle evaluator requires every required published question to be answered correctly for completion. An incorrect answer awards no question XP in a boss-battle quest. This is a learning mechanic, not a clinical competence assessment."
+        },
+        {
+          "heading": "Safety first",
+          "body": "Match the patient to the intended care or specimen request using approved identifiers. Apply standard precautions according to risk and policy. Stop and correct contamination rather than continuing with a compromised aseptic field."
+        },
+        {
+          "heading": "Professional practice",
+          "body": "Document objectively, accurately and promptly in accordance with facility policy. Protect confidentiality and never falsify or conceal a record. Report concerns and escalate deterioration using the locally approved pathway."
+        }
+      ],
+      "educational_notice": "Practical procedures require direct teaching and formal assessment by an appropriately qualified clinical assessor."
+    }
+  },
+  "questions": [
+    {
+      "slug": "boss-recognise-deterioration",
+      "item_type": "question",
+      "is_required": true,
+      "sort_order": 2,
+      "reference_keys": [
+        "OPENRN_NURSING_PROCESS_2024"
+      ],
+      "rationale": "A concerning change in breathing or alertness requires prompt assessment and escalation; a monitor display must not overrule the clinical picture.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "A patient who was previously conversing comfortably now has visibly increased work of breathing and is less alert. A monitor display appears unchanged. What is the safest immediate nursing response?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Assess the patient promptly, seek urgent assistance and activate the facility escalation pathway"
+          },
+          {
+            "id": "b",
+            "text": "Wait for the next scheduled observation because the monitor is unchanged"
+          },
+          {
+            "id": "c",
+            "text": "Document that the patient is stable based only on the monitor display"
+          },
+          {
+            "id": "d",
+            "text": "Leave the patient unattended while searching for a guideline"
+          }
+        ],
+        "explanation": "The patient's new work of breathing and reduced alertness are concerning clinical changes. Prompt assessment and escalation take priority; equipment readings must be interpreted alongside the patient."
+      }
+    },
+    {
+      "slug": "boss-two-identifier-checks",
+      "item_type": "question",
+      "is_required": true,
+      "sort_order": 3,
+      "reference_keys": [
+        "WHO_PHLEBOTOMY_2010"
+      ],
+      "rationale": "Reliable identification matches the patient to the intended care or request using approved identifiers; room or bed location is not a patient identifier.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which actions support safe patient identification before collecting a requested specimen? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ask the patient to state the identifiers required by facility policy"
+          },
+          {
+            "id": "b",
+            "text": "Match the identifiers against the identification band and request"
+          },
+          {
+            "id": "c",
+            "text": "Use the bed number as the second identifier"
+          },
+          {
+            "id": "d",
+            "text": "Resolve any mismatch before proceeding and follow the local discrepancy process"
+          }
+        ],
+        "explanation": "Actively match the patient to the request using approved identifiers. Bed or room location is not a reliable identifier. Resolve discrepancies before proceeding."
+      }
+    },
+    {
+      "slug": "boss-gloves-and-hand-hygiene",
+      "item_type": "question",
+      "is_required": true,
+      "sort_order": 4,
+      "reference_keys": [
+        "WHO_STANDARD_PRECAUTIONS_2022"
+      ],
+      "rationale": "Gloves do not replace hand hygiene, which remains necessary at the appropriate moments.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "Wearing gloves removes the need for hand hygiene before and after patient contact.",
+        "explanation": "False. Gloves do not replace hand hygiene. Perform hand hygiene at the appropriate moments and change gloves as required by the task and infection-prevention policy."
+      }
+    },
+    {
+      "slug": "boss-standard-precautions-match",
+      "item_type": "question",
+      "is_required": true,
+      "sort_order": 5,
+      "reference_keys": [
+        "WHO_STANDARD_PRECAUTIONS_2022"
+      ],
+      "rationale": "Standard precautions combine hand hygiene, risk-based protective measures, sharps safety and respiratory hygiene.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "matching",
+        "prompt": "Match each infection-prevention measure with its primary purpose.",
+        "left_items": [
+          {
+            "id": "hand-hygiene",
+            "text": "Hand hygiene"
+          },
+          {
+            "id": "risk-based-ppe",
+            "text": "Risk-based PPE"
+          },
+          {
+            "id": "sharps-safety",
+            "text": "Sharps safety"
+          },
+          {
+            "id": "respiratory-hygiene",
+            "text": "Respiratory hygiene"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "reduce-hand-transmission",
+            "text": "Reduce transfer of microorganisms via hands"
+          },
+          {
+            "id": "barrier-exposure",
+            "text": "Provide barriers appropriate to anticipated exposure"
+          },
+          {
+            "id": "prevent-sharps-injury",
+            "text": "Reduce injuries and unsafe handling of sharp devices"
+          },
+          {
+            "id": "contain-respiratory-secretions",
+            "text": "Limit spread of respiratory secretions"
+          }
+        ],
+        "explanation": "Each measure addresses a different transmission or exposure risk. Apply the complete set of standard precautions."
+      }
+    },
+    {
+      "slug": "boss-specimen-workflow",
+      "item_type": "question",
+      "is_required": true,
+      "sort_order": 6,
+      "reference_keys": [
+        "WHO_PHLEBOTOMY_2010",
+        "FMOH_NIGERIA_LAB_QMS_2025"
+      ],
+      "rationale": "Correct identification and labelling are essential to specimen integrity; local laboratory procedures govern the exact process.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "ordering",
+        "prompt": "Arrange these high-level safety checks for a requested specimen in a safe sequence. Follow the exact local procedure in practice.",
+        "items": [
+          {
+            "id": "verify-person-request",
+            "text": "Verify the patient's identity and match the request"
+          },
+          {
+            "id": "perform-approved-collection",
+            "text": "Collect the specimen using the approved procedure"
+          },
+          {
+            "id": "label-and-check",
+            "text": "Label and verify the specimen at the required point in the process"
+          },
+          {
+            "id": "prepare-transport",
+            "text": "Package and send the specimen according to laboratory policy"
+          }
+        ],
+        "explanation": "Match identity and request before collection. Labelling, verification and transport must follow the approved local laboratory procedure; never guess or relabel an uncertain specimen."
+      }
+    },
+    {
+      "slug": "boss-contaminated-field",
+      "item_type": "question",
+      "is_required": true,
+      "sort_order": 7,
+      "reference_keys": [
+        "WHO_STANDARD_PRECAUTIONS_2022"
+      ],
+      "rationale": "A contaminated key part or field must not be treated as sterile. Stop and restore aseptic conditions according to the approved procedure.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "During an aseptic task, you recognise that a key part has contacted a non-sterile surface. What should you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop and replace or re-establish the contaminated item or field according to the approved procedure"
+          },
+          {
+            "id": "b",
+            "text": "Continue because the contact was brief"
+          },
+          {
+            "id": "c",
+            "text": "Wipe the item with any available tissue and continue"
+          },
+          {
+            "id": "d",
+            "text": "Ignore the contact if the patient has no visible signs of infection"
+          }
+        ],
+        "explanation": "Once a key part or field is contaminated, it must not be assumed safe. Stop and restore aseptic conditions using the approved procedure."
+      }
+    },
+    {
+      "slug": "boss-safe-documentation",
+      "item_type": "question",
+      "is_required": true,
+      "sort_order": 8,
+      "reference_keys": [
+        "NATIONAL_HEALTH_ACT_2014",
+        "OPENRN_NURSING_PROCESS_2024",
+        "NMCN_CODE_CURRENT"
+      ],
+      "rationale": "Clinical records must be accurate and protected. Document observed facts and care provided, following the facility's auditable correction process.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "multiple_select",
+        "prompt": "Which documentation practices support safe and professional records? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Record relevant observations and care accurately and promptly"
+          },
+          {
+            "id": "b",
+            "text": "Use objective, respectful and factual language"
+          },
+          {
+            "id": "c",
+            "text": "Alter an earlier entry so that an omission is hidden"
+          },
+          {
+            "id": "d",
+            "text": "Protect the record from unauthorised access and follow the approved correction process"
+          }
+        ],
+        "explanation": "Records should be accurate, objective, timely and protected. Corrections must remain transparent and auditable under facility policy; concealing or falsifying entries is unacceptable."
+      }
+    },
+    {
+      "slug": "boss-monitor-not-the-patient",
+      "item_type": "question",
+      "is_required": true,
+      "sort_order": 9,
+      "reference_keys": [
+        "OPENRN_NURSING_PROCESS_2024"
+      ],
+      "rationale": "Assess the patient and measurement quality. Troubleshooting must not delay escalation when the patient appears unwell.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "A pulse-oximeter reading is fluctuating and the patient looks unwell. Which approach is safest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Assess the patient, check the probe and signal quality, and escalate concerns without delaying care"
+          },
+          {
+            "id": "b",
+            "text": "Record the most reassuring number and leave"
+          },
+          {
+            "id": "c",
+            "text": "Assume the device is always correct if it is switched on"
+          },
+          {
+            "id": "d",
+            "text": "Ignore the patient's appearance until the device stabilises"
+          }
+        ],
+        "explanation": "Interpret device readings in the context of the patient and measurement quality. A concerning patient requires assessment and escalation; troubleshooting must not delay help."
+      }
+    },
+    {
+      "slug": "boss-assessment-reassessment",
+      "item_type": "question",
+      "is_required": true,
+      "sort_order": 10,
+      "reference_keys": [
+        "OPENRN_NURSING_PROCESS_2024"
+      ],
+      "rationale": "Assessment is ongoing. Reassessment helps determine whether the patient's condition or response to care has changed.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "true_false",
+        "prompt": "Once an initial nursing assessment has been documented, reassessment is unnecessary unless the patient requests it.",
+        "explanation": "False. Nursing assessment is ongoing. Reassess according to the patient's condition, care plan, clinical changes and institutional policy."
+      }
+    },
+    {
+      "slug": "boss-prioritise-safety",
+      "item_type": "question",
+      "is_required": true,
+      "sort_order": 11,
+      "reference_keys": [
+        "OPENRN_NURSING_PROCESS_2024",
+        "WHO_STANDARD_PRECAUTIONS_2022"
+      ],
+      "rationale": "Safe nursing decisions prioritise immediate patient risk, apply infection-prevention measures and communicate concerns through approved pathways.",
+      "content_json": {
+        "schema_version": 1,
+        "question_format": "mcq",
+        "prompt": "You are interrupted during routine care because another patient develops a new concerning change. What principle should guide your next action?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Reassess urgency, prioritise the patient with the immediate concern and seek help while maintaining safety for both patients"
+          },
+          {
+            "id": "b",
+            "text": "Finish the routine task before responding to any new concern"
+          },
+          {
+            "id": "c",
+            "text": "Ignore the change if another staff member has not mentioned it"
+          },
+          {
+            "id": "d",
+            "text": "Document the concern later without assessing or communicating it"
+          }
+        ],
+        "explanation": "Prioritisation is guided by current patient risk. Respond promptly, obtain assistance and ensure continuity and safety for the other patient."
+      }
+    }
+  ],
+  "review_requirements": {
+    "required_reviewers": 1,
+    "review_checks": [
+      "Independently verify every stem, option, answer key, rationale and explanation against current Nigerian and appropriate international sources.",
+      "Confirm local applicability, professional scope and facility-policy wording.",
+      "Verify the specimen sequence against current local laboratory procedure before publication.",
+      "Check matching and ordering keys against exact learner-visible IDs.",
+      "Confirm the question set is balanced and does not imply practical competence.",
+      "Confirm no answer key or scoring rule is present in the public package.",
+      "Verify specimen identification, collection, labelling, transport and acceptance sequence against a current Nigerian facility/laboratory SOP; the national laboratory QMS guideline requires documented local procedures but does not replace them."
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { validateBossPackage } from "../../scripts/validate-foundations-boss-battle.mjs";
+const source=JSON.parse(await readFile(resolve("content/drafts/foundations-realm/boss-battle/foundations-boss-battle.json"),"utf8"));
+test("Foundations boss battle draft satisfies its content contract",()=>{assert.deepEqual(validateBossPackage(source),[]);assert.equal(source.questions.length,10);assert.equal(source.quest_type,"boss_battle");assert.equal(source.status,"draft");assert.equal(source.publish_status,"not_published");});
+test("rejects public answer keys and scoring rules",()=>{const c=structuredClone(source);c.questions[0].answer_key={answer:"a"};c.questions[1].scoring_rules={};assert.ok(validateBossPackage(c).some(e=>e.includes("private scoring field")));});
+test("rejects missing format coverage and duplicate slugs",()=>{const c=structuredClone(source);for(const q of c.questions)if(q.content_json.question_format==="multiple_select")q.content_json.question_format="mcq";c.questions[2].slug=c.questions[0].slug;const e=validateBossPackage(c).join("\n");assert.match(e,/must include the multiple_select question format/);assert.match(e,/slugs must be present and unique/);});
+test("rejects publication-state changes and unknown references",()=>{const c=structuredClone(source);c.publish_status="published";c.questions[0].reference_keys=["not-a-real-reference"];const e=validateBossPackage(c).join("\n");assert.match(e,/must remain draft/);assert.match(e,/unknown reference key/);});

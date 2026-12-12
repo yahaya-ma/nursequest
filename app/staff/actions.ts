@@ -1,5 +1,7 @@
 "use server";
 
+import { preflightPackageReferences } from "@/lib/foundations-import-preflight.mjs";
+
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -108,10 +110,46 @@ export async function submitForReviewAction(formData:FormData) {
 }
 
 export async function recordReviewAction(formData:FormData) {
+  const designation=field(formData,"reviewerDesignation");
+  const assessment=field(formData,"questionAssessment");
+  const comment=field(formData,"questionComment");
+  const correction=field(formData,"suggestedCorrection");
+  const evidence=field(formData,"supportingEvidence");
+  const calculation=field(formData,"calculationWorking");
+  const overall=field(formData,"reviewNotes");
+  const decision=field(formData,"decision");
+  const allowedDesignations=["RN","RM","RN, RM","BNSc","MSc Nursing","PhD Nursing","Other qualified designation"];
+  const allowedAssessments=["correct","needs_correction","remove","not_applicable"];
+  const allowedDecisions=["approved","changes_requested","rejected"];
+  if(!allowedDesignations.includes(designation)) back("Select your professional designation.");
+  if(!allowedAssessments.includes(assessment)) back("Select a valid question assessment.");
+  if(!allowedDecisions.includes(decision)) back("Select a valid overall review decision.");
+  if(overall.length<5||overall.length>4000||comment.length>4000||correction.length>8000||evidence.length>4000||calculation.length>4000) back("One or more review fields exceed the allowed length, or the overall note is too short.");
+  if(assessment==="needs_correction"&&!correction.trim()&&!comment.trim()) back("For a correction request, describe the issue or provide the suggested corrected version.");
+  const versionId=field(formData,"versionId");
+  const supabase=await createClient();
+  const {data:{user},error:authError}=await supabase.auth.getUser();
+  if(authError||!user) back("Sign in to continue.");
+  const packetClient=supabase as unknown as {
+    rpc:(rpcName:string,rpcArgs:Record<string,unknown>)=>Promise<{data:unknown;error:{message:string}|null}>
+  };
+  const {data:packet,error:packetError}=await packetClient.rpc("get_content_review_packet",{
+    p_content_version_id:versionId,
+  });
+  if(packetError||!packet||typeof packet!=="object") back("The complete review packet is unavailable. No clinical review decision was recorded.");
+  const reviewRecord={
+    reviewer_designation:designation,
+    question_assessment:assessment,
+    question_comment:comment,
+    suggested_correction:correction,
+    supporting_evidence:evidence,
+    independent_calculation_working:calculation,
+    overall_comment:overall,
+  };
   await runRpc("record_content_review_decision",{
-    p_content_version_id:field(formData,"versionId"),
-    p_decision:field(formData,"decision"),
-    p_review_notes:field(formData,"reviewNotes"),
+    p_content_version_id:versionId,
+    p_decision:decision,
+    p_review_notes:JSON.stringify(reviewRecord),
   },"Clinical review decision recorded.");
 }
 
@@ -246,42 +284,25 @@ export async function importFoundationsLessonPackageAction(formData:FormData) {
      !lesson.content_json||typeof lesson.content_json!=="object") {
     back("The package lesson is missing its content or reference keys.");
   }
-  const supabase=await createClient();
-  const {data:{user},error:authError}=await supabase.auth.getUser();
-  if(authError||!user) back("Sign in to continue.");
-  const rpcClient=supabase as unknown as {
-    rpc:(name:string,args?:Record<string,unknown>)=>Promise<{data:unknown;error:{message:string}|null}>
-  };
-  const mapped=await rpcClient.rpc("ensure_foundations_quest_map",{});
-  if(mapped.error) back(mapped.error.message);
-  const mapData=mapped.data as {quests?:{package_level_slug:string;region_slug:string;quest_id:string}[]};
-  const target=(mapData.quests??[]).filter((item)=>
-    item.package_level_slug===pkg.level_slug&&item.region_slug===pkg.region_slug
-  );
-  if(target.length!==1) back("The package does not resolve to exactly one approved production quest.");
-  const references=await rpcClient.rpc("upsert_foundations_clinical_references",{p_references:refs});
-  if(references.error) back(references.error.message);
-  const refData=references.data as {references?:{key:string;clinical_reference_id:string}[]};
-  const refMap=new Map((refData.references??[]).map((item)=>[item.key,item.clinical_reference_id]));
-  const referenceIds=(lesson.reference_keys as string[]).map((key)=>refMap.get(key));
-  if(referenceIds.some((id)=>!id)||referenceIds.length===0) {
-    back("One or more lesson reference keys could not be resolved. No lesson was imported.");
-  }
-  const imported=await rpcClient.rpc("create_content_lesson_bundle",{
-    p_quest_id:target[0].quest_id,
-    p_lessons:[{
-      slug:lesson.slug,
-      sort_order:1,
-      item_type:"lesson",
-      is_required:true,
+  const preflightErrors=preflightPackageReferences(refs,[{label:"Lesson",keys:lesson.reference_keys}]);
+  if(preflightErrors.length) back("Reference preflight failed: "+preflightErrors.join(" "));
+  const rpc=await authenticatedRpc();
+  const imported=await rpc.rpc("import_foundations_lesson_package",{
+    p_region_slug:requiredString(pkg.region_slug,"Region slug"),
+    p_level_slug:requiredString(pkg.level_slug,"Level slug"),
+    p_references:refs,
+    p_lesson:{
+      slug:requiredString(lesson.slug,"Lesson slug"),
+      sort_order:1,item_type:"lesson",is_required:true,
       content_json:lesson.content_json,
-      rationale:lesson.rationale,
-      reference_ids:referenceIds,
-    }],
+      rationale:requiredString(lesson.rationale,"Lesson rationale"),
+      reference_keys:lesson.reference_keys,
+    },
   });
   if(imported.error) back(imported.error.message);
   const questionCount=Array.isArray(pkg.questions)?pkg.questions.length:0;
-  back("Imported the lesson into its mapped draft quest and resolved "+referenceIds.length+" clinical references. "+questionCount+" scored questions remain outside the database until their private answer keys and scoring rules are supplied. Nothing was submitted or published.","success");
+  const replayed=(imported.data as {replayed?:boolean}|null)?.replayed===true;
+  back((replayed?"Recovered the original successful lesson import receipt. ":"Imported the lesson into its mapped draft quest. ")+"Resolved "+String((imported.data as {references_resolved?:number}|null)?.references_resolved??0)+" clinical references. "+questionCount+" scored questions remain outside the database until their private answer keys and scoring rules are supplied. Nothing was submitted or published.","success");
 }
 
 
@@ -330,24 +351,6 @@ async function authenticatedRpc() {
     rpc:(name:string,args?:Record<string,unknown>)=>Promise<{data:unknown;error:{message:string}|null}>
   };
 }
-async function resolvePackageReferences(rpc:Awaited<ReturnType<typeof authenticatedRpc>>,refs:JsonRecord[]) {
-  const response=await rpc.rpc("upsert_foundations_clinical_references",{p_references:refs});
-  if(response.error) throw new Error(response.error.message);
-  const data=response.data as {references?:{key:string;clinical_reference_id:string}[]};
-  const map=new Map((data.references??[]).map((item)=>[item.key,item.clinical_reference_id]));
-  return map;
-}
-function idsForKeys(keys:unknown,map:Map<string,string>,label:string):string[] {
-  if(!Array.isArray(keys)||keys.length===0||!keys.every((key)=>typeof key==="string")) {
-    throw new Error(label+" must include one or more reference_keys.");
-  }
-  const ids=keys.map((key)=>map.get(key as string));
-  if(ids.some((id)=>!id)||new Set(ids).size!==ids.length) {
-    throw new Error(label+" contains unknown or duplicate reference keys.");
-  }
-  return ids as string[];
-}
-
 export async function importFoundationsAssessmentPackageAction(formData:FormData) {
   let pkg:JsonRecord, overlay:unknown;
   try {
@@ -377,17 +380,14 @@ export async function importFoundationsAssessmentPackageAction(formData:FormData
 
   const lesson=pkg.lesson as JsonRecord;
   if(lesson.item_type!=="lesson"||!isRecord(lesson.content_json)) back("Package lesson content is invalid.");
-  let rpc:Awaited<ReturnType<typeof authenticatedRpc>>;
+  const referencePreflight=preflightPackageReferences(pkg.references,[
+    {label:"Lesson",keys:lesson.reference_keys},
+    ...questions.map(question=>({label:"Question "+String(question.slug),keys:question.reference_keys})),
+  ]);
+  if(referencePreflight.length) back("Reference preflight failed: "+referencePreflight.join(" "));
   let successMessage="";
   try {
-    rpc=await authenticatedRpc();
-    const mapped=await rpc.rpc("ensure_foundations_quest_map",{});
-    if(mapped.error) throw new Error(mapped.error.message);
-    const mapData=mapped.data as {quests?:{package_level_slug:string;region_slug:string;quest_id:string}[]};
-    const target=(mapData.quests??[]).filter((item)=>item.package_level_slug===pkg.level_slug&&item.region_slug===pkg.region_slug);
-    if(target.length!==1) throw new Error("Package does not resolve to exactly one approved draft quest.");
-    const refs=await resolvePackageReferences(rpc,packageRefs(pkg.references));
-    const lessonRefs=idsForKeys(lesson.reference_keys,refs,"Lesson");
+    const rpc=await authenticatedRpc();
     const preparedQuestions=questions.map((question,index)=>{
       const slug=requiredString(question.slug,"Question slug");
       if(question.item_type!=="question"||!isRecord(question.content_json)) throw new Error("Invalid learner content for "+slug+".");
@@ -402,13 +402,15 @@ export async function importFoundationsAssessmentPackageAction(formData:FormData
         rationale:requiredString(question.rationale,"Clinical rationale for "+slug),
         answer_key:answer.answer_key,
         scoring_rules:answer.scoring_rules,
-        reference_ids:idsForKeys(question.reference_keys,refs,"Question "+slug),
+        reference_keys:question.reference_keys,
       };
     });
-    const bundleResult=await rpc.rpc("create_foundations_assessment_bundle",{
-      p_quest_id:target[0].quest_id,
+    const bundleResult=await rpc.rpc("import_foundations_assessment_package",{
+      p_region_slug:requiredString(pkg.region_slug,"Region slug"),
+      p_level_slug:requiredString(pkg.level_slug,"Level slug"),
+      p_references:packageRefs(pkg.references),
       p_lesson:{slug:requiredString(lesson.slug,"Lesson slug"),sort_order:1,item_type:"lesson",is_required:true,
-        content_json:lesson.content_json,rationale:requiredString(lesson.rationale,"Lesson rationale"),reference_ids:lessonRefs},
+        content_json:lesson.content_json,rationale:requiredString(lesson.rationale,"Lesson rationale"),reference_keys:lesson.reference_keys},
       p_questions:preparedQuestions,
     });
     if(bundleResult.error) throw new Error(bundleResult.error.message);
@@ -456,6 +458,14 @@ export async function importFoundationsClinicalCasePackageAction(formData:FormDa
   } catch(error) { back(error instanceof Error?error.message:"Case answer-key overlay is invalid."); }
   const brief=pkg.case_brief as JsonRecord;
   if(brief.item_type!=="clinical_case"||!isRecord(brief.content_json)) back("Clinical-case brief must be a structured clinical_case item.");
+  const caseReferenceKeys=Array.isArray(brief.reference_keys)
+    ? brief.reference_keys
+    : [...new Set(decisions.flatMap(decision=>Array.isArray(decision.reference_keys)?decision.reference_keys as string[]:[]))];
+  const caseReferencePreflight=preflightPackageReferences(pkg.references,[
+    {label:"Case brief",keys:caseReferenceKeys},
+    ...decisions.map(decision=>({label:"Decision point "+String(decision.slug),keys:decision.reference_keys})),
+  ]);
+  if(caseReferencePreflight.length) back("Reference preflight failed: "+caseReferencePreflight.join(" "));
   const medicationRelated=String(pkg.region_slug).includes("medication")||
     String(pkg.case_slug).includes("medication")||decisions.some((q)=>String(q.slug).includes("medication"));
   const requiredReviewers=isRecord(pkg.review_requirements)?Number(pkg.review_requirements.required_reviewers):0;
@@ -463,20 +473,7 @@ export async function importFoundationsClinicalCasePackageAction(formData:FormDa
   let successMessage="";
   try {
     const rpc=await authenticatedRpc();
-    const mapped=await rpc.rpc("ensure_foundations_quest_map",{});
-    if(mapped.error) throw new Error(mapped.error.message);
-    const mapData=mapped.data as {quests?:{region_slug:string;level_slug:string;quest_id:string}[]};
-    const candidates=(mapData.quests??[]).filter((item)=>
-      item.region_slug===pkg.region_slug&&item.level_slug===pkg.production_level_slug
-    );
-    if(candidates.length!==1) throw new Error("Clinical case must map to exactly one explicitly declared production level in its region.");
-    const target=candidates[0];
-    const refs=await resolvePackageReferences(rpc,packageRefs(pkg.references));
-    const caseReferenceKeys=Array.isArray(brief.reference_keys)
-      ? brief.reference_keys
-      : [...new Set(decisions.flatMap((decision)=>Array.isArray(decision.reference_keys)?decision.reference_keys as string[]:[]))];
-    const caseRefs=idsForKeys(caseReferenceKeys,refs,"Case brief");
-    const caseNumber=Number(String(pkg.case_slug).match(/case-(\d+)/)?.[1]);
+    const caseNumber=Number(String(pkg.case_slug).match(/case-(\\d+)/)?.[1]);
     if(!Number.isInteger(caseNumber)||caseNumber<1||caseNumber>99) throw new Error("Case slug must contain a stable case number.");
     const baseSort=1000+caseNumber*20;
     const prepared=decisions.map((decision,index)=>{
@@ -487,20 +484,23 @@ export async function importFoundationsClinicalCasePackageAction(formData:FormDa
         item_type:"question",slug,sort_order:baseSort+index+1,is_required:decision.is_required!==false,
         content_json:decision.content_json,rationale:requiredString(decision.rationale,"Decision rationale"),
         answer_key:answer.answer_key,scoring_rules:answer.scoring_rules,
-        reference_ids:idsForKeys(decision.reference_keys,refs,"Decision point "+slug),
+        reference_keys:decision.reference_keys,
       };
     });
-    const result=await rpc.rpc("create_clinical_case_bundle",{
-      p_quest_id:target.quest_id,
+    const result=await rpc.rpc("import_foundations_clinical_case_package",{
+      p_region_slug:requiredString(pkg.region_slug,"Region slug"),
+      p_level_slug:requiredString(pkg.production_level_slug,"Production level slug"),
+      p_references:packageRefs(pkg.references),
       p_case_slug:requiredString(brief.slug,"Case slug"),
       p_case_sort_order:baseSort,
       p_case_content_json:brief.content_json,
-      p_case_reference_ids:caseRefs,
+      p_case_reference_keys:caseReferenceKeys,
       p_decision_points:prepared,
       p_evaluator_version:"format-evaluators-v1",
     });
     if(result.error) throw new Error(result.error.message);
-    successMessage="Imported one non-scored case brief and "+prepared.length+" separately scored decision questions as drafts. Independent clinical review is still required; nothing was published.";
+    const replayed=(result.data as {replayed?:boolean}|null)?.replayed===true;
+    successMessage=(replayed?"Recovered the original successful clinical-case import receipt. ":"Imported one non-scored case brief and ")+ (replayed?"The original case and ":"")+prepared.length+" separately scored decision questions remain drafts. Independent clinical review is still required; nothing was published.";
   } catch(error) { back(error instanceof Error?error.message:"Clinical-case package import failed."); }
   back(successMessage,"success");
 }

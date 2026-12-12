@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
+import { validateBossPackage } from "./validate-foundations-boss-battle.mjs";
 
 const root=join(process.cwd(),"content","drafts");
 const supported=new Set(["mcq","true_false","multiple_select","matching","ordering","calculation","image_identification"]);
@@ -228,7 +229,10 @@ if(files.length===0) {
     const file=relative(process.cwd(),path);
     try {
       const data=JSON.parse(await readFile(path,"utf8"));
-      if(data.case_brief) validateCasePackage(data,file);
+      if(data.quest_type==="boss_battle") {
+        for(const error of validateBossPackage(data)) errors.push(file+": "+error);
+        packages.push({file,questions:data.questions?.length??0,formats:[...new Set((data.questions??[]).map((q)=>q.content_json?.question_format))]});
+      } else if(data.case_brief) validateCasePackage(data,file);
       else validatePackage(data,file);
     } catch(error) {
       errors.push(file+": invalid JSON or unreadable file ("+String(error)+")");
