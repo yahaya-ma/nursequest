@@ -43,13 +43,13 @@ test("recovers a committed lesson import after its browser response is dropped",
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
   // New accounts are intentionally routed through the real onboarding flow.
-  await expect(page).toHaveURL(/\\/onboarding|\\/dashboard|\\/staff/);
+  await expect(page).toHaveURL(/\/(onboarding|dashboard|staff)(?:\/|$)/);
   if (new URL(page.url()).pathname === "/onboarding") {
     await page.getByLabel("What should we call you?").fill("NurseQuest CI Editor");
     await page.getByLabel("Nursing Student").check();
     await page.getByRole("button", { name: "Continue to NurseQuest" }).click();
   }
-  await expect(page).toHaveURL(/\\/dashboard|\\/staff/);
+  await expect(page).toHaveURL(/\/(dashboard|staff)(?:\/|$)/);
   await page.goto(baseURL + "/staff");
   await expect(page.getByRole("heading", { name: "Clinical content workbench" })).toBeVisible();
 
