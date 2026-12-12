@@ -70,7 +70,7 @@ test("recovers a committed lesson import after its browser response is dropped",
   });
 
   const importButton = page.getByRole("button", { name: "Map and import lesson package" });
-  const packageField = page.getByLabel("Foundations level package JSON");
+  const packageField = page.getByPlaceholder("Paste one complete content/drafts/foundations-realm level package JSON file.");
   await packageField.fill(JSON.stringify(packagePayload));
   await importButton.click();
   await expect.poll(() => droppedCommittedResponse).toBe(true);
@@ -78,7 +78,7 @@ test("recovers a committed lesson import after its browser response is dropped",
   // Reload to recover a clean form after the deliberately lost action response.
   await page.goto(baseURL + "/staff");
   await expect(page.getByRole("heading", { name: "Clinical content workbench" })).toBeVisible();
-  await page.getByLabel("Foundations level package JSON").fill(JSON.stringify(packagePayload));
+  await page.getByPlaceholder("Paste one complete content/drafts/foundations-realm level package JSON file.").fill(JSON.stringify(packagePayload));
   await page.getByRole("button", { name: "Map and import lesson package" }).click();
 
   await expect(page.getByRole("status")).toContainText(
