@@ -575,3 +575,16 @@ This handover reproduces the actual case brief and decision-point prompt/options
 5. Two independent qualified reviewers must review both medication cases and their protected answer keys.
 
 **No publication is authorised by this document.** Record reviewer identity, qualification, source/SOP versions, decision, findings, corrections and timestamp in the protected review workflow.
+
+## National-source-first case audit — 2026-12-12
+
+The complete case-by-case evidence mapping is in `docs/FOUNDATIONS_NATIONAL_SOURCE_QUESTION_AUDIT.md`.
+
+- Case 01 respiratory change: currently relies on US educational respiratory assessment material. This is supplementary; obtain exact Nigerian national oxygen/clinical guidance for any oxygen or escalation claim. No numeric threshold is inferred.
+- Case 02 unexpected BP: currently relies on US educational BP technique material. Supplementary only; confirm technique against appropriate Nigerian clinical guidance/device instructions and local policy.
+- Cases 03 and 04: NCDC/FMoH 2021 IPC Manual is the Nigerian national IPC source for aseptic practice and healthcare waste, subject to confirmation of current status and exact clauses. FMoH 2026 laboratory biosafety guidance applies to laboratory waste, not all ward waste streams.
+- Case 05 identity discrepancy: the uninspected FMoH 2024 Patient Safety Policy citation has been removed as direct support. NMCN professional context is retained, but does not establish the precise identifier set or operational discrepancy workflow. This decision remains blocked.
+- Case 06 unlabelled specimen: FMoH 2025 laboratory QMS and 2026 laboratory biosafety are the Nigerian national source leads; exact 2025 QMS clauses remain uninspected. WHO 2010 phlebotomy is supplementary.
+- Cases 07 and 08 medication transition/incomplete order: WHO medication-safety resources provide international system-risk context only. No Nigerian bedside order/administration policy is verified in the current source set. Keep any exact workflow claims blocked; two qualified reviewers remain required.
+
+No case is approved. Case 05 has an explicit revised evidence-gap rationale. The remaining cases require reviewers to check each case finding, decision option, rationale and protected key against exact source passages and applicable scope.
