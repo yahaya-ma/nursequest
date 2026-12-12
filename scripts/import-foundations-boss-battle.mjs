@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { validateBossPackage } from "./validate-foundations-boss-battle.mjs";
 import { validateOverlay } from "./validate-private-answer-key-overlays.mjs";
+import { preflightPackageReferences } from "../lib/foundations-import-preflight.mjs";
 
 const args=process.argv.slice(2);
 const pathArgs=args.filter(arg=>!arg.startsWith("--"));
@@ -16,9 +17,14 @@ async function main(){
   const overlay=JSON.parse(await readFile(overlayPath,"utf8"));
   const packageErrors=validateBossPackage(pkg);
   const overlayErrors=validateOverlay(pkg,overlay);
-  if(packageErrors.length||overlayErrors.length){
+  const referenceErrors=preflightPackageReferences(pkg.references,[
+    {label:"Boss briefing lesson",keys:pkg.lesson?.reference_keys},
+    ...(pkg.questions??[]).map(question=>({label:"Boss question "+String(question.slug),keys:question.reference_keys})),
+  ]);
+  if(packageErrors.length||overlayErrors.length||referenceErrors.length){
     for(const error of packageErrors)console.error("Package: "+error);
     for(const error of overlayErrors)console.error("Overlay: "+error);
+    for(const error of referenceErrors)console.error("Reference preflight: "+error);
     process.exitCode=1;return;
   }
 
