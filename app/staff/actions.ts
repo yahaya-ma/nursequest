@@ -1,5 +1,7 @@
 "use server";
 
+import { preflightPackageReferences } from "@/lib/foundations-import-preflight.mjs";
+
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -282,6 +284,8 @@ export async function importFoundationsLessonPackageAction(formData:FormData) {
      !lesson.content_json||typeof lesson.content_json!=="object") {
     back("The package lesson is missing its content or reference keys.");
   }
+  const preflightErrors=preflightPackageReferences(refs,[{label:"Lesson",keys:lesson.reference_keys}]);
+  if(preflightErrors.length) back("Reference preflight failed: "+preflightErrors.join(" "));
   const supabase=await createClient();
   const {data:{user},error:authError}=await supabase.auth.getUser();
   if(authError||!user) back("Sign in to continue.");
@@ -413,6 +417,11 @@ export async function importFoundationsAssessmentPackageAction(formData:FormData
 
   const lesson=pkg.lesson as JsonRecord;
   if(lesson.item_type!=="lesson"||!isRecord(lesson.content_json)) back("Package lesson content is invalid.");
+  const referencePreflight=preflightPackageReferences(pkg.references,[
+    {label:"Lesson",keys:lesson.reference_keys},
+    ...questions.map(question=>({label:"Question "+String(question.slug),keys:question.reference_keys})),
+  ]);
+  if(referencePreflight.length) back("Reference preflight failed: "+referencePreflight.join(" "));
   let rpc:Awaited<ReturnType<typeof authenticatedRpc>>;
   let successMessage="";
   try {
@@ -492,6 +501,14 @@ export async function importFoundationsClinicalCasePackageAction(formData:FormDa
   } catch(error) { back(error instanceof Error?error.message:"Case answer-key overlay is invalid."); }
   const brief=pkg.case_brief as JsonRecord;
   if(brief.item_type!=="clinical_case"||!isRecord(brief.content_json)) back("Clinical-case brief must be a structured clinical_case item.");
+  const caseReferenceKeys=Array.isArray(brief.reference_keys)
+    ? brief.reference_keys
+    : [...new Set(decisions.flatMap(decision=>Array.isArray(decision.reference_keys)?decision.reference_keys as string[]:[]))];
+  const caseReferencePreflight=preflightPackageReferences(pkg.references,[
+    {label:"Case brief",keys:caseReferenceKeys},
+    ...decisions.map(decision=>({label:"Decision point "+String(decision.slug),keys:decision.reference_keys})),
+  ]);
+  if(caseReferencePreflight.length) back("Reference preflight failed: "+caseReferencePreflight.join(" "));
   const medicationRelated=String(pkg.region_slug).includes("medication")||
     String(pkg.case_slug).includes("medication")||decisions.some((q)=>String(q.slug).includes("medication"));
   const requiredReviewers=isRecord(pkg.review_requirements)?Number(pkg.review_requirements.required_reviewers):0;
@@ -508,9 +525,6 @@ export async function importFoundationsClinicalCasePackageAction(formData:FormDa
     if(candidates.length!==1) throw new Error("Clinical case must map to exactly one explicitly declared production level in its region.");
     const target=candidates[0];
     const refs=await resolvePackageReferences(rpc,packageRefs(pkg.references));
-    const caseReferenceKeys=Array.isArray(brief.reference_keys)
-      ? brief.reference_keys
-      : [...new Set(decisions.flatMap((decision)=>Array.isArray(decision.reference_keys)?decision.reference_keys as string[]:[]))];
     const caseRefs=idsForKeys(caseReferenceKeys,refs,"Case brief");
     const caseNumber=Number(String(pkg.case_slug).match(/case-(\d+)/)?.[1]);
     if(!Number.isInteger(caseNumber)||caseNumber<1||caseNumber>99) throw new Error("Case slug must contain a stable case number.");
