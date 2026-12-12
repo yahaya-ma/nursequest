@@ -1,3 +1,19 @@
+## 2026-12-12 — Smoke-test execution gate (CI #506 passed; manual devices not tested)
+
+- Exact current documentation/code branch head `52ddc18a99fa11394c3a09babc60a0e40a473d5c` passed GitHub Actions run #506 (ID `48972384186`); both `verify` and `database-migrations` completed successfully.
+- Vercel deployment `dpl_EFkJt5Sok5T2UU6d4H98ZctRr8oZ` for that exact head reached READY. This is an integrated preview build, not a manual interaction test.
+- Desktop GUI and Android-device smoke tests were **not executed**. The available remote GUI test path creates a Vercel Sandbox desktop that is billed to the team; the approved project budget is $0 / ₦0, and no paid/billable test environment is authorized. The public preview could not be inspected through the available read-only web viewer. No device/browser automation result is available to substantiate a pass or identify a reproducible UI defect.
+- Therefore no UI defect is claimed fixed, and the smoke-test gate remains OPEN. Do not advance to production gates on the strength of CI/build success alone.
+
+### Required zero-cost verification path
+1. Owner opens the READY preview on their own desktop browser and records the checklist in `docs/SMOKE_TEST_CHECKLIST.md`.
+2. Owner opens the same preview on a real Android device (Chrome), tests responsive layout and Add to Home Screen/PWA launch, and records screenshots plus pass/fail notes.
+3. Report any reproducible defect with route, device/browser, steps, expected result and actual result; fix it on the branch and rerun CI/deployment.
+
+**Current gate:** manual desktop/Android smoke test pending; no paid sandbox or service initiated.
+
+---
+
 ## 2026-12-12 — Exact-head CI and integrated preview verified (run #505)
 
 - Rechecked live PR heads: #90 `0c873cf1feabaef2bb1117b87133a8735f4cc4e3`, #91 `48ce3973c7359036db9ed8113a65b1b2314b51d0`, and #92 `51a554603a088e435f30d4487c6e3e5b8db4bee4`. All three remain open, draft and unmerged.
