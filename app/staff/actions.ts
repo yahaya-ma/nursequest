@@ -422,17 +422,9 @@ export async function importFoundationsAssessmentPackageAction(formData:FormData
     ...questions.map(question=>({label:"Question "+String(question.slug),keys:question.reference_keys})),
   ]);
   if(referencePreflight.length) back("Reference preflight failed: "+referencePreflight.join(" "));
-  let rpc:Awaited<ReturnType<typeof authenticatedRpc>>;
   let successMessage="";
   try {
-    rpc=await authenticatedRpc();
-    const mapped=await rpc.rpc("ensure_foundations_quest_map",{});
-    if(mapped.error) throw new Error(mapped.error.message);
-    const mapData=mapped.data as {quests?:{package_level_slug:string;region_slug:string;quest_id:string}[]};
-    const target=(mapData.quests??[]).filter((item)=>item.package_level_slug===pkg.level_slug&&item.region_slug===pkg.region_slug);
-    if(target.length!==1) throw new Error("Package does not resolve to exactly one approved draft quest.");
-    const refs=await resolvePackageReferences(rpc,packageRefs(pkg.references));
-    const lessonRefs=idsForKeys(lesson.reference_keys,refs,"Lesson");
+    const rpc=await authenticatedRpc();
     const preparedQuestions=questions.map((question,index)=>{
       const slug=requiredString(question.slug,"Question slug");
       if(question.item_type!=="question"||!isRecord(question.content_json)) throw new Error("Invalid learner content for "+slug+".");
@@ -447,13 +439,15 @@ export async function importFoundationsAssessmentPackageAction(formData:FormData
         rationale:requiredString(question.rationale,"Clinical rationale for "+slug),
         answer_key:answer.answer_key,
         scoring_rules:answer.scoring_rules,
-        reference_ids:idsForKeys(question.reference_keys,refs,"Question "+slug),
+        reference_keys:question.reference_keys,
       };
     });
-    const bundleResult=await rpc.rpc("create_foundations_assessment_bundle",{
-      p_quest_id:target[0].quest_id,
+    const bundleResult=await rpc.rpc("import_foundations_assessment_package",{
+      p_region_slug:requiredString(pkg.region_slug,"Region slug"),
+      p_level_slug:requiredString(pkg.level_slug,"Level slug"),
+      p_references:packageRefs(pkg.references),
       p_lesson:{slug:requiredString(lesson.slug,"Lesson slug"),sort_order:1,item_type:"lesson",is_required:true,
-        content_json:lesson.content_json,rationale:requiredString(lesson.rationale,"Lesson rationale"),reference_ids:lessonRefs},
+        content_json:lesson.content_json,rationale:requiredString(lesson.rationale,"Lesson rationale"),reference_keys:lesson.reference_keys},
       p_questions:preparedQuestions,
     });
     if(bundleResult.error) throw new Error(bundleResult.error.message);
