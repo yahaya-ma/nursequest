@@ -1,3 +1,20 @@
+## 2026-12-12 — Clinical pre-review and read-only production safety audit
+
+- Read the exact Foundations Guardian and Dosage Calculation Foundations public packages and reviewer copies on the integration branch.
+- Added the current official NMCN Code URL to both packages; added the Nigerian Federal Ministry of Health October 2025 laboratory quality guideline to the Foundations Guardian specimen-workflow reference set with an explicit local-SOP limitation.
+- Added reviewer focus notes: the “two identifiers” item title/stem needs alignment; the specimen ordering key is conditional on a current facility laboratory SOP; two dosage reviewers must independently solve all ten calculations and reconcile units/tolerance/rounding.
+- Created `docs/CLINICAL_PRE_REVIEW_2026-12-12.md` and `docs/PRODUCTION_SAFETY_AUDIT_2026-12-12.md`.
+- Prepared a separate local private overlay candidate bundle for 10 Foundations Guardian and 15 Dosage Calculation items. The bundle is not committed to Git and is explicitly labelled AI-proposed, not clinically verified or approved.
+- Read-only production inspection: NurseQuest Supabase project is ACTIVE_HEALTHY on the Free plan; migration history has 23 entries (001–020 plus three timestamped migrations); no development branches are listed. The new Foundations import/review migrations remain unapplied.
+- Security inspection: no critical Security Advisor findings; all 31 inspected public tables have RLS enabled; no anon role can execute the inspected public SECURITY DEFINER functions. Advisor warnings remain for 23 authenticated-callable SECURITY DEFINER functions and 12 multiple-permissive SELECT policies; selected staff/reviewer/publisher and learner functions were inspected and contain role/actor ownership checks. Live two-account Auth/RLS isolation remains unverified. Leaked Password Protection is disabled; Supabase documents it as Pro+ only, so no paid upgrade was made.
+- Backup/restore remains a hard blocker: Free plan has no automatic daily backups/PITR. The previous pre-migrations-016/017 dump is stale; the earlier local restore was partial because local `supabase_vault` was unavailable. No fresh post-current-migration backup or complete restore was verified.
+- No production data, Auth users, migrations, content, review decisions, publication state or deployment was changed. Budget remains $0 / ₦0.
+- Clinical review is not complete: one independent Nigerian RN and two distinct medication-calculation reviewers still need to be verified and must record their own decisions. No AI-generated answer key is considered approved.
+
+**Next single actionable task:** have the owner place the AI-proposed private overlays in the ignored `content/private/foundations-realm/` directory in a trusted checkout, run the repo-native overlay validators, then send the two reviewer packets to the required independent clinicians; keep production changes blocked until a fresh backup/restore and explicit approval.
+
+---
+
 ## 2026-12-12 — Browser lost-response recovery verified end-to-end
 
 - Exact branch head `bf1b4e447b62e2ca74a4971894a867ff93f66e8a` passed both GitHub Actions workflows: CI run #594 (`48993356375`) and isolated browser recovery run #11 (`48993356467`). Both completed successfully.
