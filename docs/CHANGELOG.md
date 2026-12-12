@@ -1096,3 +1096,9 @@
 - Added private exact-payload receipts for Foundations lesson and clinical-case imports.
 - Serialized identical concurrent retries with transaction-scoped advisory locks; exact retries return the original result, while changed payloads are not silently replayed.
 - Added timeout/replay, duplicate-row, changed-payload and receipt-privacy database regression coverage.
+
+
+## 2026-12-12 — Import receipt replay verified
+- CI run #576 passed both verification and disposable database migration jobs for exact-payload lesson and clinical-case receipt replay.
+- Simulated lost-response retries returned the original receipt and created no duplicate content versions, decision questions or private answer keys.
+- Changed payload rejection and receipt table privilege isolation verified. Production migration remains unapplied.
