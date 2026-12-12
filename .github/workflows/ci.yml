@@ -196,13 +196,17 @@ jobs:
           PGPASSWORD: postgres
         run: psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_atomic_package_import.sql
 
+      - name: Verify exact-payload import receipt replay before other fixtures
+        env:
+          PGPASSWORD: postgres
+        run: psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_import_receipt_replay.sql
+
       - name: Verify server-evaluated question submissions and idempotent rewards
         env:
           PGPASSWORD: postgres
         run: |
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/validated_question_submissions.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_package_mapping.sql
-          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_import_receipt_replay.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/question_format_evaluators.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/clinical_content_governance.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_assessment_bundle_import.sql
