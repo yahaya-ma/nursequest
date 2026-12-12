@@ -1,3 +1,19 @@
+# Latest verified checkpoint — 2026-12-12 (production migration ledger reconciled)
+
+> This checkpoint supersedes older migration-history statements below where they conflict. The 12 December production backup's `supabase_migrations.schema_migrations` table was extracted into the isolated local database `nursequest_migration_ledger_20261212`. Its 23 rows were independently confirmed against the live Supabase migration list for project `siuwpuftfvvsiwsyqzaf`: versions 001–020, then `20261211142443` (`restrict_trigger_function_execution`), `20261211155648` (`fix_published_clinical_reference_policy`), and `20261211155704` (`clinical_case_authoring_rpc`). The backup and live ledger matched exactly.
+
+> PR #87 was merged as `96b9f0e254fdee0f2d16f5705923ad9da39fb0ca`, restoring the exact migration 023 source and its disposable PostgreSQL regression test to main. GitHub Actions PR CI run #311 passed. The production function was read back: SECURITY DEFINER, empty search_path, anon execution denied, authenticated execution granted. A synthetic content-editor happy-path call and non-editor rejection probe were run inside transactions and rolled back; post-test checks found zero synthetic content rows. This verifies the database function path under SQL role/JWT simulation, not a full browser or REST request using real Auth tokens.
+
+> The live `clinical_references_read_published` SELECT policy was read back and confirmed to gate references through published content versions, quests, levels, regions and worlds. No production writes or content publication occurred during this verification.
+
+> A follow-up migration-reconciliation branch is being prepared to rename the repository's 021/022 files to the exact timestamp versions already recorded in production, without changing their SQL, and to update this runbook. Do not run `supabase db push` until that reconciliation PR is reviewed and merged. The timestamped lesson-bundle migration `202612120001_foundations_lesson_bundle_import.sql` remains absent from the production ledger and must stay unapplied pending separate review and approval.
+
+> **Still outstanding:** finish and merge the migration-filename/runbook reconciliation after CI; verify the real authenticated staff workbench import path with an authorized disposable account and lost-response retry; complete learner A/B and staff/non-staff REST/API isolation tests; resolve owner-side leaked-password protection; function-by-function review of authenticated SECURITY DEFINER RPCs; restore-test evidence; import private answer keys through protected tooling; independent qualified clinical review and publication; Android PWA/offline and learner end-to-end testing; clinical error-report test; 20–30-person pilot. The 12 Foundations levels remain drafts, not launch-ready content. Vercel preview deployment remains blocked by the free-plan deployment rate limit; no paid upgrade was made. Budget remains $0 / ₦0.
+
+**Next single action:** run CI on the migration-ledger reconciliation branch and review the resulting PR before any further migration operation.
+
+---
+
 # Latest verified checkpoint — 2026-12-11 (pre-clinical-review readiness)
 
 > This checkpoint supersedes earlier entries below where they conflict.
