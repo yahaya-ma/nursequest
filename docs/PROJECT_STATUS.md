@@ -1230,3 +1230,15 @@ Verify GitHub Actions and Vercel status for corrected head `93e541cf8c35a9b4dcd8
 - Budget: $0 / ₦0.
 
 **Next action:** obtain the current FMoH 2024 Patient Safety Policy PDF and current facility SOPs (patient identifiers/documentation, IPC/waste/exposure, specimen handling, escalation, medication orders/high-alert/calculation/rounding) so the reviewer handover can replace unresolved evidence requests with exact clauses and policy versions.
+
+## 2026-12-12 — National evidence baseline and ABUTH policy request
+
+- Adopted the FMoH/NCDC *Nigerian Manual of Infection Prevention and Control* (September 2021) as the national IPC baseline, with a formal currency caveat: the manual itself specifies a three-year review cycle, due around September 2024; NCDC's current catalogue listing does not establish formal revalidation.
+- Adopted FMoH's *National Guideline for Medical Laboratory on Biosafety and Biosecurity* (First Edition, March 2026) for laboratory biosafety, specimen/laboratory interface and laboratory waste topics only. The guideline's stated scope does not make it a ward nursing, medication-administration or local hospital SOP.
+- FMoH's 2024 *National Patient Safety and Care Quality Policy & Implementation Strategy* remains listed on the official ministry page, but the linked Google Drive viewer did not expose document text; exact clause verification remains open.
+- Sent the ABUTH current approved nursing/clinical SOP request to CMAC (`cmac@abuth.gov.ng`), copying CMD (`cmd@abuth.gov.ng`), on 2026-12-12. Gmail message ID: `1a26b6910addecb3`. No ABUTH response or SOP has yet been received.
+- Updated the reference audit with source scope, exact printed section/page mapping, currency caveats and reviewer instructions.
+- No clinical approval, private answer-key write, reviewer submission, production import/migration or publication was performed. Budget remains $0 / ₦0.
+
+**Next action:** inspect and incorporate ABUTH's response and current approved SOPs when received; until then retain the local-policy blockers and keep all Foundations content draft/unpublished.
+
