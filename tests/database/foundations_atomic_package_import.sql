@@ -8,6 +8,12 @@ VALUES ('00000000-0000-4000-8000-000000000031','content_editor')
 ON CONFLICT DO NOTHING;
 -- The governance CI fixture publishes the first level. Supply the single
 -- published quest required by the read-only branch of the production map RPC.
+UPDATE public.quests q
+SET publication_status='published'
+FROM public.levels l
+WHERE q.level_id=l.id
+  AND l.slug='vital-signs-patient-assessment'
+  AND l.publication_status='published';
 INSERT INTO public.quests(level_id,slug,title,description,quest_type,sort_order,publication_status)
 SELECT l.id,'ci-atomic-published-map-quest','CI published map quest',
  'Disposable published mapping fixture for atomic import rollback testing.',
