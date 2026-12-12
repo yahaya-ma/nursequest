@@ -1030,3 +1030,30 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - The prepared private bundle still needs the repository's own overlay validator run against the original package files in a trusted local checkout, followed by a controlled dry-run. Structural validation is not clinical verification.
 
 **Next action:** place the private overlays in the ignored local `content/private/foundations-realm/` directory, run the repository validators, and resolve the local-policy holds before any authenticated draft import.
+
+
+## 2026-12-12 — Reviewer workspace deployed to latest preview; production queue audit
+
+### Implemented and verified
+- Latest feature-branch head: `f89e0338580e5d6e906e397b9a491c9884d1d300` (focused reviewer workspace styling and responsive layout).
+- GitHub Actions run #514 (ID `48975664356`) passed on the exact head. The `verify` job passed TypeScript, lint, clinical draft validators, Foundations boss and dosage validators/contracts, PWA/import-map checks, private-overlay validation and package compatibility tests, clinical-case/image-identification checks, production build and dependency audit. The `database-migrations` job passed ordered migrations, RLS/protected-table grants and server-evaluated submission/reward tests.
+- Vercel preview for the exact head is READY: https://nursequest-o7vhov0ba-yahaya-ma.vercel.app (deployment `dpl_7epLMSTfYhjGwqBwq9vDSPoKGaSb`). This is a preview, not production.
+
+### Live production read-only audit (NurseQuest Supabase project `siuwpuftfvvsiwsyqzaf`)
+- Curriculum counts: 8 worlds, 4 pathways, 4 regions and 12 levels.
+- Content counts: 1 quest, 2 content items, 2 content versions, 4 clinical references, 0 private answer-key rows and 2 review-decision rows.
+- Version statuses: 1 published, 1 reviewed, 0 in-review and 0 draft at the time of this query.
+- Only Level 1 (The Purpose of Patient Assessment) has a mapped quest; the other 11 levels have no quest. The two existing content items/versions are associated with that one quest.
+- Therefore the Clinical review queue is empty for a concrete reason: production has no `in_review` content versions. The newly authored Foundations Guardian and Dosage Calculation packages have not been imported/submitted to the live queue.
+- All queries were read-only. No production data, migration history, answer keys, review decisions or publication state were changed.
+
+### Remaining hard gates
+- Verify a fresh recoverable production backup and perform a meaningful restore test. The older local dump is not a current full recovery checkpoint; the current Windows PowerShell backup attempt previously failed because PostgreSQL tools were not on PATH. Use the full executable paths documented in the handoff conversation and do not expose the database password.
+- Obtain and privately verify one independent qualified Nigerian RN reviewer for the boss battle and two distinct qualified medication-calculation reviewers for the dosage package. Resolve local SOP evidence gaps or remove affected items.
+- Run the repository-native private-overlay validators in a trusted local checkout; structural/arithmetic proposals are not clinical approval.
+- Obtain explicit owner approval before applying migration `202612120004_foundations_boss_battle_import.sql` and performing any production import. No production migration/import/review submission/approval/publication was performed.
+- PRs #90, #91 and #92 remain draft/unmerged; do not merge the stack or publish content until the release gates are satisfied. Production deployment remains separate from the READY preview.
+
+**Budget:** $0 / ₦0. No paid Vercel upgrade or paid test environment is authorised.
+
+**Next actionable task:** create and verify a fresh production backup/restore checkpoint, then proceed with the qualified human-review and controlled import gates. Continue repository work in parallel; do not treat the empty live review queue as reviewer failure.
