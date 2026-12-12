@@ -143,3 +143,47 @@ For dosage, Reviewer A and Reviewer B must each submit a separate completed deci
 - [ ] Clinical review decisions are recorded through the protected NurseQuest review workflow; no author self-review.
 - [ ] Updated package versions pass all automated validators and CI.
 - [ ] Content remains draft until the separate publisher approval and release gates are completed.
+
+## National evidence source sheet — inspected 2026-12-12
+
+This source sheet replaces earlier blanket statements that the FMoH October 2025 laboratory QMS guideline was not text-accessible. The official PDF has now been opened and the following clauses inspected.
+
+| Nigerian primary source | Exact support | Do not infer |
+|---|---|---|
+| FMoH National Guideline for Implementation of Medical Laboratory QMS, First Edition October 2025, Ch. 6 §6.2, printed p. 32 | Laboratory procedures must cover request forms, sample collection/handling, transport, storage, and sample rejection/acceptance criteria. | A universal bedside collection sequence, nurse scope, or specific ABUTH workflow. The laboratory must have its own controlled procedure. |
+| Same guideline, Ch. 7 §§7.2.1–7.2.2, printed p. 33 | Authorised/reviewed/controlled laboratory documents and protected laboratory records. | Detailed ward nursing charting format or correction conventions. |
+| Same guideline, Ch. 8 §8.2, printed p. 34; Ch. 9 §9.2, printed p. 35 | Laboratory information management, confidentiality/backup, non-conforming event identification, documentation, investigation, correction and prevention. | General hospital medication-error procedure or patient incident reporting pathway. |
+| NCDC/FMoH Nigerian IPC Manual, September 2021, printed p. 3 and relevant policies | Written facility IPC SOPs; national minimum IPC; review every three years; generic/prescriptive versus facility-specific elements. | That the manual was formally revalidated after its stated review interval; a local ward workflow. |
+| NAFDAC Nigerian Guidelines for Detecting & Reporting Adverse Reactions, effective 14 Oct 2024, review 13 Oct 2029, printed pp. 3, 13–20, 29 | Healthcare professionals should report suspected ADRs; criteria and process for pharmacovigilance; medical-device adverse incidents. | Internal medication-error reporting, prescribing/administration rules, dose calculations or bedside medication checks. |
+| NMCN Code of Professional Conduct, current public Council page | Personal accountability, protection of public, ethical collaboration and delegation according to competence with supervision. | Detailed procedural standards; edition date is not clear on public page. |
+| FMoH Hospital Services Policy catalogue | Officially lists 2024 Patient Safety policy and National Clinical Guidelines on Oxygen Use. | Any exact clause, patient identifier count or oxygen threshold until the actual PDF is inspected. |
+
+### Updated reviewer instructions
+1. Read the exact package JSON and current private overlay together. This handover may contain older reference lists; the package JSON at the review version is authoritative for current stems, options and reference keys.
+2. For each item, record: item slug; claim under review; exact source/version; printed page and section; population/setting; whether it directly supports the stem, correct answer and rationale; reviewer decision; correction or removal required.
+3. Mark source fit separately from clinical correctness. A technically accurate statement can still be unsupported by the declared Nigerian source or inapplicable to the Nigerian setting.
+4. Where a national document requires a laboratory/facility SOP but does not prescribe its content, mark any proposed exact sequence as facility-dependent. Do not reconstruct the SOP from textbooks or personal memory.
+5. For NCDC IPC content, record that the manual's three-year review interval is due for confirmation. Review the official NCDC catalogue for replacement/revision, but do not interpret catalogue presence as formal revalidation.
+6. For NAFDAC ADR questions, ensure learners understand that suspected ADR pharmacovigilance is distinct from internal medication-error reporting. Do not present a single reporting form or route as the only available pathway without checking current NAFDAC instructions.
+7. For medication calculation, each of two independent qualified reviewers must solve every calculation item independently, before comparing; document units, dimensional cancellation, result, tolerance and any rounding rule. If no Nigerian/facility source supports rounding or administration context, retain arithmetic-only framing and remove clinical administration implication.
+
+### Reviewer recruitment and qualification checks (owner-only, not stored in public repository)
+- Verify each reviewer identity and current Nigerian professional registration/licence status through the appropriate official professional register or Council verification channel before granting reviewer access. Record the verification date and evidence location in a restricted owner record, not in Git or the learner-facing database.
+- Verify relevant recent practice/teaching competence in the assigned content area. For dosage reviewers, verify medication-calculation competence and medication-safety experience; a second reviewer must be a distinct person.
+- Obtain a conflict-of-interest declaration: not an author of the package/key; no financial or personal conflict affecting independent judgment; no shared answer-key discussion before each dosage reviewer completes their independent worksheet.
+- Do not ask reviewers to publish their registration number, home address, personal phone or other unnecessary sensitive data in GitHub. Use an authenticated reviewer account and restricted access; designation self-selection alone is not credential verification.
+- Reviewer decisions must be made by the reviewers themselves through the protected workflow. The owner may verify identity/credentials and manage access but must not submit decisions on their behalf.
+
+### Current assignment matrix
+| Content group | Required independent reviewers | Release condition |
+|---|---:|---|
+| Levels 1–9 (general assessment, IPC, basic procedures) | 1 qualified Nigerian RN reviewer, with IPC/laboratory input for specialist claims as needed | Every item reviewed; unsupported items revised/removed; exact source clauses recorded. |
+| Levels 10–12 (medication safety, medication orders, dosage calculations) | 2 distinct qualified medication-calculation/medication-safety reviewers | Both independently review all 15 questions; both independently solve all 10 calculation items; reconcile every discrepancy. |
+| Cases 01–06 | 1 qualified Nigerian RN reviewer; specialist consultation where needed | Every case decision, finding and rationale reviewed; Case 05 remains blocked until direct evidence for its identifier workflow exists or the scenario is reframed. |
+| Cases 07–08 | 2 distinct medication reviewers | Both reviewers independently assess the medication transition/order safety decision and evidence. |
+| Foundations Guardian boss battle | 1 independent qualified Nigerian RN reviewer | All 10 questions and private keys reviewed; specimen ordering item held unless a direct national/facility source supports the exact sequence. |
+
+### Readiness status
+- Reviewer packet and evidence worksheet are prepared; reviewers have not been identified, credentials have not been verified, and no reviewer assignment has been issued.
+- No human clinical decisions or private-key approvals are recorded.
+- Package remains draft, not submitted and not published. This packet does not authorise import, review submission or publication.
