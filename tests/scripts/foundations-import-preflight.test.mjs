@@ -42,15 +42,15 @@ test("checks lesson, each question, case brief and each case decision point agai
 
 test("preflight is wired before the first database RPC in all lesson, assessment and case actions", async () => {
   const actions=await readFile(new URL("../../app/staff/actions.ts",import.meta.url),"utf8");
-  const section=(name,next)=> {
+  const section=(name)=> {
     const start=actions.indexOf("export async function "+name);
     assert.notEqual(start,-1,name+" exists");
-    const end=next?actions.indexOf("export async function "+next,start+1):actions.length;
+    const end=actions.indexOf("\\nexport async function ",start+1);
     return actions.slice(start,end===-1?actions.length:end);
   };
-  const lesson=section("importFoundationsLessonPackageAction","ensureFoundationsQuestMapAction");
-  const assessment=section("importFoundationsAssessmentPackageAction","importFoundationsClinicalCasePackageAction");
-  const clinicalCase=section("importFoundationsClinicalCasePackageAction","");
+  const lesson=section("importFoundationsLessonPackageAction");
+  const assessment=section("importFoundationsAssessmentPackageAction");
+  const clinicalCase=section("importFoundationsClinicalCasePackageAction");
   for(const source of [lesson,assessment,clinicalCase]) {
     const preflight=source.indexOf("preflightPackageReferences");
     const firstRpc=source.search(/\\.rpc\\(/);
