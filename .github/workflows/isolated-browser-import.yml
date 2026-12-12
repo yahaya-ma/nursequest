@@ -89,7 +89,7 @@ jobs:
               -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
               -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
               -H "Content-Type: application/json" \
-              -d "{\\"email\\":\\"$email\\",\\"password\\":\\"$password\\",\\"email_confirm\\":true}" \
+              -d "$(jq -n --arg email "$email" --arg password "$password" '{email:$email,password:$password,email_confirm:true}')" \
               > "$output"
             node -e "const u=require('$output'); if(!u.id) process.exit(1); process.stdout.write(u.id)"
           }
