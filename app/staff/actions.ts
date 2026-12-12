@@ -111,21 +111,31 @@ export async function recordReviewAction(formData:FormData) {
   const designation=field(formData,"reviewerDesignation");
   const assessment=field(formData,"questionAssessment");
   const comment=field(formData,"questionComment");
+  const correction=field(formData,"suggestedCorrection");
+  const evidence=field(formData,"supportingEvidence");
+  const calculation=field(formData,"calculationWorking");
   const overall=field(formData,"reviewNotes");
+  const decision=field(formData,"decision");
   const allowedDesignations=["RN","RM","RN, RM","BNSc","MSc Nursing","PhD Nursing","Other qualified designation"];
   const allowedAssessments=["correct","needs_correction","remove","not_applicable"];
+  const allowedDecisions=["approved","changes_requested","rejected"];
   if(!allowedDesignations.includes(designation)) back("Select your professional designation.");
   if(!allowedAssessments.includes(assessment)) back("Select a valid question assessment.");
-  if(overall.length<5||overall.length>4000||comment.length>4000) back("Review comments must be between 5 and 4,000 characters (question comment is optional).");
+  if(!allowedDecisions.includes(decision)) back("Select a valid overall review decision.");
+  if(overall.length<5||overall.length>4000||comment.length>4000||correction.length>8000||evidence.length>4000||calculation.length>4000) back("One or more review fields exceed the allowed length, or the overall note is too short.");
+  if(assessment==="needs_correction"&&!correction.trim()&&!comment.trim()) back("For a correction request, describe the issue or provide the suggested corrected version.");
   const reviewRecord={
     reviewer_designation:designation,
     question_assessment:assessment,
     question_comment:comment,
+    suggested_correction:correction,
+    supporting_evidence:evidence,
+    independent_calculation_working:calculation,
     overall_comment:overall,
   };
   await runRpc("record_content_review_decision",{
     p_content_version_id:field(formData,"versionId"),
-    p_decision:field(formData,"decision"),
+    p_decision:decision,
     p_review_notes:JSON.stringify(reviewRecord),
   },"Clinical review decision recorded.");
 }

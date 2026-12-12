@@ -305,16 +305,20 @@ export default async function StaffContentPage({
                     <option value="not_applicable">Not applicable (lesson/content item)</option>
                   </select>
                 </label>
-                <label>Question comment (only if needed)<textarea name="questionComment" rows={3} maxLength={4000} placeholder="Identify the exact issue and suggested correction. No patient-identifying information."/></label>
+                <label>What needs attention? (question-specific comment)<textarea name="questionComment" rows={3} maxLength={4000} placeholder="Identify the exact clinical, factual, wording, option, explanation or safety issue."/></label>
+                <label>Suggested corrected version<textarea name="suggestedCorrection" rows={4} maxLength={8000} placeholder="Write the exact replacement wording, corrected option, explanation or instruction. Leave blank if no correction is needed."/></label>
+                <label>Evidence / policy / reference<textarea name="supportingEvidence" rows={3} maxLength={4000} placeholder="Give the guideline, source, page/section, or facility SOP that supports your finding."/></label>
+                <label>Independent calculation and working (calculation items only)<textarea name="calculationWorking" rows={4} maxLength={4000} placeholder="Show formula, conversions, working, units, final answer and rounding. Leave blank for non-calculation items."/></label>
                 <label>Overall decision
-                  <select name="decision" defaultValue="approved">
-                    <option value="approved">Approve</option>
-                    <option value="changes_requested">Request changes</option>
-                    <option value="rejected">Reject</option>
+                  <select name="decision" defaultValue="changes_requested" required>
+                    <option value="approved">Approve this content version</option>
+                    <option value="changes_requested">Request changes and resubmission</option>
+                    <option value="rejected">Reject this content version</option>
                   </select>
                 </label>
-                <label>Overall review note<textarea name="reviewNotes" rows={3} required minLength={5} maxLength={4000} placeholder="Briefly explain your decision. You do not need to repeat comments already entered above."/></label>
-                <button className="primary-button" type="submit">Submit clinical review</button>
+                <label>Overall review note<textarea name="reviewNotes" rows={3} required minLength={5} maxLength={4000} placeholder="Summarise the reason for your overall decision and any package-level concerns."/></label>
+                <p className="muted">Submitting records your independent review against this version. It does not edit or publish learner content. The content editor receives your findings and prepares a revised version where required.</p>
+                <button className="primary-button" type="submit">Submit my clinical review</button>
               </form>
             </article>;
           })}
