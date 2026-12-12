@@ -124,6 +124,17 @@ export async function recordReviewAction(formData:FormData) {
   if(!allowedDecisions.includes(decision)) back("Select a valid overall review decision.");
   if(overall.length<5||overall.length>4000||comment.length>4000||correction.length>8000||evidence.length>4000||calculation.length>4000) back("One or more review fields exceed the allowed length, or the overall note is too short.");
   if(assessment==="needs_correction"&&!correction.trim()&&!comment.trim()) back("For a correction request, describe the issue or provide the suggested corrected version.");
+  const versionId=field(formData,"versionId");
+  const supabase=await createClient();
+  const {data:{user},error:authError}=await supabase.auth.getUser();
+  if(authError||!user) back("Sign in to continue.");
+  const packetClient=supabase as unknown as {
+    rpc:(rpcName:string,rpcArgs:Record<string,unknown>)=>Promise<{data:unknown;error:{message:string}|null}>
+  };
+  const {data:packet,error:packetError}=await packetClient.rpc("get_content_review_packet",{
+    p_content_version_id:versionId,
+  });
+  if(packetError||!packet||typeof packet!=="object") back("The complete review packet is unavailable. No clinical review decision was recorded.");
   const reviewRecord={
     reviewer_designation:designation,
     question_assessment:assessment,
@@ -134,7 +145,7 @@ export async function recordReviewAction(formData:FormData) {
     overall_comment:overall,
   };
   await runRpc("record_content_review_decision",{
-    p_content_version_id:field(formData,"versionId"),
+    p_content_version_id:versionId,
     p_decision:decision,
     p_review_notes:JSON.stringify(reviewRecord),
   },"Clinical review decision recorded.");
