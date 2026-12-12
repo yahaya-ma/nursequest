@@ -14,20 +14,6 @@ WHERE slug='vital-signs-patient-assessment';
 UPDATE public.quests q SET publication_status='draft'
 FROM public.levels l
 WHERE q.level_id=l.id AND l.slug='vital-signs-patient-assessment';
-UPDATE public.quests q
-SET publication_status='published'
-FROM public.levels l
-WHERE q.level_id=l.id
-  AND l.slug='vital-signs-patient-assessment'
-  AND l.publication_status='published';
-INSERT INTO public.quests(level_id,slug,title,description,quest_type,sort_order,publication_status)
-SELECT l.id,'ci-atomic-published-map-quest','CI published map quest',
- 'Disposable published mapping fixture for atomic import rollback testing.',
- 'lesson',1,'published'
-FROM public.levels l
-WHERE l.slug='vital-signs-patient-assessment'
-  AND l.publication_status='published'
-  AND NOT EXISTS(SELECT 1 FROM public.quests q WHERE q.level_id=l.id);
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000031',false);
 
