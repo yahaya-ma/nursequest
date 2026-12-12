@@ -18,7 +18,7 @@
 | Foundations Guardian boss battle | 10 cumulative theoretical questions across MCQ, multiple-select, true/false, matching and ordering | 1 | Currently licensed Nigerian Registered Nurse with relevant clinical practice and/or nursing education experience covering patient assessment, IPC, patient identification/specimen safety and documentation. An IPC practitioner or clinical educator with appropriate nursing credentials is preferred. |
 | Dosage Calculation Foundations | 15 questions, including 10 simulation-only calculation items | 2 distinct reviewers | Two currently registered professionals with demonstrable medication-calculation competence and recent medication-safety practice/teaching. Prefer experienced RNs with medication-calculation teaching or clinical medication-safety experience; a currently registered clinical pharmacist may serve as one reviewer if the platform's reviewer governance permits. |
 
-**Independence requirements:** Reviewers must not have authored the package or its keys. The two dosage reviewers must work independently before comparing results. Record full name, professional registration body and number (stored privately), qualification, current role, relevant experience, date, conflicts of interest and signed decision. Verify registration and identity outside this repository before granting reviewer access. Never put private credentials or registration numbers in public GitHub files.
+**Independence requirements:** Reviewers must not have authored the package or its keys. The two dosage reviewers must work independently before comparing results. Reviewers do not need to type or disclose their personal name in the review form. The authenticated NurseQuest account is retained internally for audit and independence. The reviewer selects their professional designation; the project owner verifies the reviewer's identity, current registration and relevant qualifications out of band before granting access. Do not collect registration numbers in the form or store them in public GitHub files. Record the review date, conflicts of interest, sources checked and decision in the protected workflow.
 
 ## Reviewer A — Foundations Guardian
 
@@ -110,10 +110,8 @@ The schema example is intentionally empty; reviewers author the verified value. 
 
 ## Decision form — complete separately for each package
 
-- Reviewer full name:
-- Professional qualification:
-- Registration body and verification result (keep registration number in private review records):
-- Current role and relevant experience:
+- Professional designation (selected in the NurseQuest review form):
+- Qualification and relevant experience (verified by the project owner before access; no name or registration number entry required):
 - Package reviewed and version/commit:
 - Conflict of interest declared:
 - Sources and local SOPs inspected (include edition/date/page/section):
