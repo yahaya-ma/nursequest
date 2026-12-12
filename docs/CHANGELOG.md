@@ -1090,3 +1090,9 @@
 - Package mapping, reference upsert/key resolution and content bundle creation now share one transaction for lesson, assessment, case and boss imports.
 - Production migration remains unapplied; PR remains draft pending the wider clinical, backup, reviewer and release gates.
 - Case and standalone lesson ambiguous-timeout receipt/replay remains an outstanding reconciliation improvement.
+
+
+## 2026-12-12 — Protected import receipts and replay
+- Added private exact-payload receipts for Foundations lesson and clinical-case imports.
+- Serialized identical concurrent retries with transaction-scoped advisory locks; exact retries return the original result, while changed payloads are not silently replayed.
+- Added timeout/replay, duplicate-row, changed-payload and receipt-privacy database regression coverage.
