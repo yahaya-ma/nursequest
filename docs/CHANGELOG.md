@@ -1,3 +1,11 @@
+## 2026-12-12 — Disposable Supabase + browser import recovery workflow
+
+- Added an ephemeral local Supabase stack and real Chromium end-to-end test to GitHub Actions; no cloud database, production credentials, paid service or new GitHub secret is required.
+- Browser test exercises a synthetic unpublished Foundations lesson import through the actual sign-in and staff workbench UI, drops the response only after the server action has completed, retries the identical package and checks the UI reports receipt recovery.
+- Added database reconciliation for exactly one protected receipt, content item and content version, plus anon/authenticated receipt-table access denial.
+- Generates the disposable editor password at runtime; confines the temporary service-role key to account provisioning; always attempts to stop the disposable stack.
+- Workflow run #3 (ID `48988334900`) was pending at the time of this entry. The implementation is committed but not yet verified. Do not treat browser recovery as passed until the run succeeds.
+
 ## 2026-12-12 — Smoke-test gate recorded
 - Confirmed exact-head GitHub Actions run #506 passed both verify and database-migrations; Vercel preview for the same head reached READY.
 - Did not claim desktop or Android smoke-test success: available remote GUI testing creates a billable Vercel Sandbox desktop, outside the approved $0 / ₦0 budget; read-only web preview inspection was inaccessible.
