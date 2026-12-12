@@ -46,7 +46,7 @@ jobs:
         run: supabase init
 
       - name: Start isolated local Supabase stack
-        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector
+        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,inbucket
 
       - name: Apply all migrations to disposable database
         run: supabase db reset
