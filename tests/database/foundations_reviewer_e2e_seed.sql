@@ -12,9 +12,18 @@ CREATE TEMP TABLE reviewer_e2e_ids(kind text primary key,id uuid not null);
 GRANT ALL ON reviewer_e2e_ids TO authenticated;
 
 INSERT INTO reviewer_e2e_ids VALUES (
+  'quest',
+  public.create_content_quest(
+    (SELECT id FROM public.levels WHERE slug='vital-signs-patient-assessment'),
+    'e2e-reviewer-workflow','Reviewer workflow CI fixture',
+    'Synthetic disposable quest for isolated reviewer browser tests.',
+    'practice',91
+  )
+);
+INSERT INTO reviewer_e2e_ids VALUES (
   'item',
   public.create_content_item(
-    (SELECT id FROM public.quests WHERE slug='patient-assessment-intro'),
+    (SELECT id FROM reviewer_e2e_ids WHERE kind='quest'),
     'e2e-two-reviewer-calculation','question',91,true
   )
 );
