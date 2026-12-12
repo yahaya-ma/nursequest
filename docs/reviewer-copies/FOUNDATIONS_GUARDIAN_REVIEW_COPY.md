@@ -286,3 +286,13 @@ ________________________________________________________________
 - [Code of Professional Conduct](https://nmcn.gov.ng/codec.html) — Nursing and Midwifery Council of Nigeria; Nigeria. Supports: professional accountability, patient confidentiality and evidence-based practice. The official page does not state a clear revision date; please confirm the applicable edition.
 - [National Guideline for the Implementation of Medical Laboratory Quality Management System](https://health.gov.ng/wp-content/uploads/2026/10/National-Guideline-for-the-Implementation-of-Medical-Laboratory-Quality-Management-System.pdf) — Federal Ministry of Health and Social Welfare, Nigeria; October 2025. Supports: documented pre-analytical procedures for specimen collection/handling, transport, storage and acceptance/rejection. It does not replace a facility-specific laboratory SOP.
 - [National Health Act 2014](https://gazettes.africa/archive/ng/2014/ng-government-gazette-dated-2014-10-31-no-145.pdf) — Federal Republic of Nigeria; Nigeria. Supports: confidentiality, protection and integrity of health records.
+
+## National-source-first boss-battle audit — 2026-12-12
+
+The ten boss questions are individually mapped in `docs/FOUNDATIONS_NATIONAL_SOURCE_QUESTION_AUDIT.md`. Nigerian source additions and boundaries:
+- IPC questions: cross-check WHO Standard Precautions against the NCDC/FMoH 2021 Nigerian IPC Manual; confirm currency and facility adaptation.
+- Specimen identity/workflow: FMoH 2025 laboratory QMS is an official national source lead, but its PDF text and exact clauses were not inspected; FMoH 2026 laboratory biosafety is relevant to specimen packaging/transport and laboratory waste. WHO phlebotomy remains supplementary.
+- Documentation: National Health Act 2014 supports records/confidentiality/integrity only; NMCN Code provides professional context. Neither defines detailed charting conventions.
+- Deterioration/assessment/reassessment: Open RN is US educational material, not Nigerian policy. FMoH lists National Clinical Guidelines on Oxygen Use, but the linked Google Drive viewer was not text-inspected. Do not infer treatment thresholds or response pathways.
+- Boss remains draft and requires one independent qualified Nigerian nursing reviewer. This handover is not clinical approval.
+
