@@ -254,15 +254,20 @@ export default async function StaffContentPage({
         </section>
       </>:null}
 
-      {roleMap.clinical_reviewer?<section className="progress-section" id="clinical-review">
-        <div className="section-heading"><div><p className="eyebrow">INDEPENDENT CLINICAL REVIEW</p><h2>Review queue</h2></div></div>
+      {roleMap.clinical_reviewer?<section className="progress-section clinical-review-workspace" id="clinical-review">
+        <div className="section-heading"><div><p className="eyebrow">REVIEWER WORKSPACE</p><h2>Clinical reviews assigned to you</h2><p className="muted">Open each review packet, verify the proposed answer and references, record question-level findings, then submit your independent decision. Your submission is saved against this exact content version.</p></div></div>
+        <div className="review-queue-summary" aria-label="Review queue summary">
+          <div><strong>{reviewableVersions.length}</strong><span>Awaiting your review</span></div>
+          <div><strong>{reviewPacketMap.size}</strong><span>Review packets available</span></div>
+          <div><strong>{reviewableVersions.length-reviewPacketMap.size}</strong><span>Packets need attention</span></div>
+        </div>
         <div className="staff-table">
           {reviewableVersions.map((version)=>{
             const item=Array.isArray(version.content_items)?version.content_items[0]:version.content_items;
             return <article className="staff-review-card" key={version.id}>
               <div><span className="mission-status">IN REVIEW</span><h3>{item?.slug??"Content item"} · v{version.version_number}</h3><p>{item?.item_type} · {relationTitle(item?.quests)}</p><code>{version.id}</code>
-                {reviewPacketMap.has(version.id)?<details className="review-packet">
-                  <summary>Inspect clinical review packet</summary>
+                {reviewPacketMap.has(version.id)?<details className="review-packet" open>
+                  <summary>Review content, proposed answer and clinical evidence</summary>
                   <h4>Question / learning content</h4>
                   <div className="review-content">
                     {typeof reviewPacketMap.get(version.id)?.content_json.prompt==="string"?<p><strong>{String(reviewPacketMap.get(version.id)?.content_json.prompt)}</strong></p>:null}
@@ -283,8 +288,8 @@ export default async function StaffContentPage({
               </div>
               <form action={recordReviewAction} className="staff-form">
                 <input type="hidden" name="versionId" value={version.id}/>
-                <h4>Question-level check</h4>
-                <p className="muted">Check the displayed question, proposed answer, explanation and references. Select one result and comment only if something needs attention.</p>
+                <h4>Your review and findings</h4>
+                <p className="muted">Assess this item independently. Record the exact issue, corrected wording and evidence where needed. For calculation items, show your own working rather than relying on the proposed answer.</p>
                 <label>Your professional designation
                   <select name="reviewerDesignation" required defaultValue="">
                     <option value="" disabled>Select your designation</option>
