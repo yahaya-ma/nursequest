@@ -27,7 +27,7 @@ test("clinical-case imports use the separate overlay and atomic case-bundle RPC"
   assert.match(source, /privateOverlay/);
   assert.match(source, /overlayMap/);
   assert.match(source, /create_clinical_case_bundle/);
-  assert.match(source, /target\.length!==1/);
+  assert.match(source, /candidates\.length!==1/);
   assert.doesNotMatch(source, /publish_content_version|publish_level_bundle|record_content_review_decision/);
 });
 
