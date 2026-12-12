@@ -1,6 +1,6 @@
 # Database Migration Runbook
 
-**Status:** Migrations 001–015 were applied successfully to the live NurseQuest Supabase project `siuwpuftfvvsiwsyqzaf` on 2026-12-08. The subsequent CLI migration list showed all fifteen versions recorded locally and remotely. Live API/RLS and authentication verification remain pending. A pre-migration backup/export is not evidenced in the operation record. The disposable PostgreSQL CI suite is additional evidence, not a substitute for live integration checks.
+**Status (authoritative 2026-12-12):** The live project and the 12 December production backup both record 23 application migrations: 001–020 plus timestamped versions 20261211142443, 20261211155648 and 20261211155704. The exact source for migration 023 was restored to main in PR #87. This branch aligns the migration filenames to those exact production version identifiers. Do not push migrations until this reconciliation is merged and a fresh dry-run confirms no unexpected migrations.
 
 ## Complete migration inventory
 
@@ -24,7 +24,13 @@ Apply every migration in the exact lexical order below. Do not stop after migrat
 | 014 | `014_clinical_content_governance.sql` | Role-checked draft authoring, independent review and controlled publication |
 | 015 | `015_staff_role_management.sql` | Administrator-controlled staff-role grants and revocations |
 | 016 | `016_image_identification_evaluator.sql` | HTTPS image provenance checks and server-side image-identification answer evaluation |
-| 017 | `017_boss_battle_completion.sql` | Boss-battle-specific server-validated completion and reward behavior |\n| 018 | `018_staff_role_email_return_type.sql` | Corrects staff-role listing return type |\n| 019 | `019_secure_bulk_question_import.sql` | Authenticated secure bulk question import |\n| 020 | `020_per_question_bulk_import_references.sql` | Per-question reference handling in bulk imports |\n| 20261211142443 | `20261211142443_restrict_trigger_function_execution.sql` | Restricts direct API execution of trigger-only functions |\n| 20261211155648 | `20261211155648_fix_published_clinical_reference_policy.sql` | Corrects publication-gated clinical-reference reads |\n| 20261211155704 | `20261211155704_clinical_case_authoring_rpc.sql` | Role-checked atomic clinical-case and decision-point authoring |\n| 20261211155704 | `20261211155704_clinical_case_authoring_rpc.sql` | Role-checked atomic clinical-case and decision-point authoring |
+| 017 | `017_boss_battle_completion.sql` | Boss-battle-specific server-validated completion and reward behavior |
+| 018 | `018_staff_role_email_return_type.sql` | Corrects staff-role listing return type |
+| 019 | `019_secure_bulk_question_import.sql` | Authenticated secure bulk question import |
+| 020 | `020_per_question_bulk_import_references.sql` | Per-question reference handling in bulk imports |
+| 20261211142443 | `20261211142443_restrict_trigger_function_execution.sql` | Restricts direct API execution of trigger-only functions |
+| 20261211155648 | `20261211155648_fix_published_clinical_reference_policy.sql` | Corrects publication-gated clinical-reference reads |
+| 20261211155704 | `20261211155704_clinical_case_authoring_rpc.sql` | Role-checked atomic clinical-case and decision-point authoring |
 
 The CI workflow applies all currently committed production migrations matching `supabase/migrations/*.sql` in lexical order to a fresh PostgreSQL 16 database, then runs the database assertions. This verifies the committed migration set against the CI test schema, not against the live Supabase Auth service or production data. Historical note: migrations 016–017 were pending at the time of the original 2026-12-08 checkpoint; the 2026-12-12 live ledger confirms they are now applied.
 
