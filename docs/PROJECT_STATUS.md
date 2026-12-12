@@ -1,3 +1,22 @@
+## Interactive reviewer form implementation (2026-12-12)
+
+### Implemented on PR #92
+- The reviewer form asks for professional designation, not a personal name: RN, RM, RN/RM, BNSc, MSc Nursing, PhD Nursing, or another qualified designation.
+- Added question-level assessment: correct, needs correction, remove, or not applicable, with an optional question comment.
+- Retained the overall decision (approve, request changes, reject) and required overall note.
+- The server validates the designation and assessment, then stores structured findings in the existing audited review-notes field. The authenticated reviewer account remains recorded internally for independence and audit; it is not a public name field.
+- Improved the review packet to display prompts, options/items, explanations, scenarios and required units in readable sections, with the proposed private answer shown when one exists.
+
+### Verification and remaining blockers
+- Exact-head GitHub Actions CI run #501 (run ID 48968449277) was in progress at last check; this change is not yet declared verified.
+- The queue remains empty until the content is imported and submitted. These UI changes do not create answer keys, import content, approve it or publish it.
+- Boss and dosage draft packages still require internally prepared, validated private proposed answer keys. The reviewer should verify those proposals, not author them.
+- No production migration, import, publication or paid service was used.
+
+**Next action:** complete and validate the private proposed answer keys, then run the controlled draft import and submit the content to the reviewer queue after exact-head CI passes.
+
+---
+
 ## Reviewer-friendly content copies prepared (2026-12-12)
 
 - Generated readable Markdown review copies directly from the source JSON packages: Foundations Guardian (10 questions) and Dosage Calculation Foundations (15 questions).
