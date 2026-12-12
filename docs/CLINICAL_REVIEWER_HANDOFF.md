@@ -74,3 +74,20 @@ Run the package-specific tests and full CI before import. A successful validator
 - Do not publish automatically after reviewer approval. Publishing remains a separate authorised action.
 
 **Budget:** $0 / ₦0. No paid services or upgrades are required or authorised for this handoff.
+
+## Current in-app reviewer interface (updated 2026-12-12)
+
+The static reviewer copies above are reference documents only. The actual interactive review is performed by an authenticated clinical reviewer in NurseQuest under **Staff → Clinical review**, after an editor has imported the package and submitted its content versions to the protected review queue.
+
+The reviewer form now records, per content version/question:
+- professional designation;
+- question assessment (correct, needs correction, remove, or not applicable);
+- question-specific comments;
+- exact suggested corrected wording;
+- supporting evidence, guideline or local policy;
+- independent calculation working, units and rounding for calculation items;
+- overall approve, request changes, or reject decision and rationale.
+
+The findings are stored in the existing audited review-decision record as structured review notes. Reviewers recommend changes; they do not directly overwrite learner-facing content, alter private answer keys outside the controlled workflow, or publish. The content editor reconciles findings into a new draft version and resubmits it where required.
+
+Implementation: PR #93 was merged into this feature branch at commit `53577b4320f374d0213b58956b042831e494f79c`. GitHub Actions run #509 passed both `verify` and `database-migrations` on the exact PR head. This verifies CI only; it does not mean the code is merged to `main`, deployed, or that the new packages have entered the live review queue.
