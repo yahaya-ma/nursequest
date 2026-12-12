@@ -1,3 +1,9 @@
+## 2026-12-12 — Readable reviewer copies generated
+- Added reviewer-friendly copies for all 10 Foundations Guardian questions and all 15 Dosage Calculation Foundations questions.
+- Each question is shown in readable format with its options/items, current explanation/rationale and a simple accuracy/clarity/safety checklist with space for corrections.
+- Reviewers are not asked to create answer keys, edit JSON, upload content or use the database. These copies are for preliminary review only; formal in-app approval occurs after the project team imports the corrected content and verified private keys.
+- No clinical answers or approvals were fabricated.
+
 ## 2026-12-11 — Reviewer handoff prepared; exact code CI passed
 - Added `docs/CLINICAL_REVIEWER_HANDOFF.md` with reviewer assignments, private-overlay preparation/validation commands, import sequence and release safety gates.
 - Verified GitHub Actions run #495 (run ID `48889238021`) passed both `verify` and `database-migrations` on code commit `f50b3296dbd1659cc21bc6b1175855a0b1bcf458`.
