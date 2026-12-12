@@ -14,8 +14,8 @@ async function signIn(page, reviewer) {
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page).toHaveURL(/\/(onboarding|dashboard|staff)(?:\/|$)/);
   if (new URL(page.url()).pathname === "/onboarding") {
-    await page.getByLabel("What should we call you?").fill("NurseQuest CI Reviewer");
-    await page.getByLabel("Nursing Student").check();
+    await page.locator("#displayName").fill("NurseQuest CI Reviewer");
+    await page.locator('input[name="pathway"][value="nursing_student"]').check();
     await page.getByRole("button", { name: "Continue to NurseQuest" }).click();
   }
   await expect(page).toHaveURL(/\/(dashboard|staff)(?:\/|$)/);
