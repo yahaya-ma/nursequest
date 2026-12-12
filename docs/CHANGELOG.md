@@ -1149,3 +1149,12 @@
 - Recorded updated source-currency checks and explicit evidence gaps, including the FMoH 2024 policy PDF access limitation, NMCN Code edition-date uncertainty, IPC manual currency confirmation, and NAFDAC 2025/2026 Med Safety App reporting updates.
 - Dosage Calculation Foundations expanded in the draft branch to 15 items, including ten simulation-only calculation-format exercises. Private answer keys remain excluded from Git and require protected authoring plus two independent medication-calculation reviews.
 - No clinical approvals, production imports, migrations or publication.
+
+## 2026-12-12 — National FMoH/NCDC references adopted; ABUTH SOP request sent
+
+- Added the FMoH *National Guideline for Medical Laboratory on Biosafety and Biosecurity* (First Edition, March 2026) as a national reference for laboratory biosafety, specimen/laboratory interfaces and laboratory waste only, with printed section/page mapping and explicit scope limits.
+- Adopted the NCDC/FMoH *Nigerian Manual of Infection Prevention and Control* (September 2021) as the national IPC baseline while recording that its stated three-year review interval fell due around September 2024; current catalogue listing is not proof of revalidation.
+- Retained the FMoH 2024 Patient Safety and Care Quality Policy as a listed but not clause-verified source because the official Google Drive viewer did not expose the document text.
+- Sent an email request to ABUTH CMAC (`cmac@abuth.gov.ng`), copying CMD (`cmd@abuth.gov.ng`), for current approved nursing and clinical SOPs. Message ID: `1a26b6910addecb3`; response pending.
+- Updated the Foundations reference audit and project status. No clinical review decision, answer-key write, production migration/import, approval or publication was performed.
+
