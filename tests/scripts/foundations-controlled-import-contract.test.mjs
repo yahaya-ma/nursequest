@@ -42,3 +42,12 @@ test("boss-battle CLI validates both files before any authenticated write path",
   assert.match(importer, /No clinical review, approval or publication was performed/);
   assert.doesNotMatch(importer, /SUPABASE_SERVICE_ROLE_KEY/);
 });
+
+test("boss-battle CLI preflights lesson and every question reference before authentication or writes", () => {
+  const preflight=importer.indexOf("preflightPackageReferences(pkg.references");
+  const auth=importer.indexOf("signInWithPassword");
+  const firstWrite=importer.indexOf("ensure_foundations_quest_map");
+  assert.ok(preflight>=0 && auth>preflight && firstWrite>preflight);
+  assert.match(importer,/Boss briefing lesson/);
+  assert.match(importer,/Boss question /);
+});
