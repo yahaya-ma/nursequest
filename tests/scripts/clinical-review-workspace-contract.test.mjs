@@ -25,4 +25,6 @@ test("review form exposes structured clinical findings and independent decision"
   assert.match(actions, /allowedDecisions/);
   assert.match(actions, /assessment==="needs_correction"&&!correction\.trim\(\)&&!comment\.trim\(\)/);
   assert.match(actions, /record_content_review_decision/);
+  assert.match(actions, /get_content_review_packet/);
+  assert.match(actions, /complete review packet is unavailable\. No clinical review decision was recorded/);
 });
