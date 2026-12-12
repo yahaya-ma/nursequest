@@ -1242,3 +1242,14 @@ Verify GitHub Actions and Vercel status for corrected head `93e541cf8c35a9b4dcd8
 
 **Next action:** inspect and incorporate ABUTH's response and current approved SOPs when received; until then retain the local-policy blockers and keep all Foundations content draft/unpublished.
 
+## 2026-12-12 — Question-by-question national-source audit and draft remediation
+
+- Completed source-mapping audit of all 12 level packages, eight clinical-case decisions and ten Foundations Guardian questions: 123 scored items. The item-level register is `docs/FOUNDATIONS_NATIONAL_SOURCE_QUESTION_AUDIT.md`.
+- Corrected 12 previously undefined level headings in the clinical reviewer handover and added the national-source hierarchy, evidence limitations and package revisions.
+- Updated the clinical case handover and boss reviewer copy with item-specific jurisdiction/source limitations.
+- Revised draft content in Levels 7–9, Case 05 and Foundations Guardian: removed uninspected FMoH 2024 Patient Safety Policy as direct question-level evidence; narrowed patient-identification, documentation and specimen claims; added FMoH 2025 laboratory QMS source lead and FMoH 2026 laboratory biosafety reference where relevant.
+- Important evidence limits: the FMoH 2025 laboratory QMS PDF and 2024 Patient Safety Policy PDF remain not text-inspected; the MLSCN sample-management guideline is effective March 2018 with review date March 2020 and is historical only pending confirmation; NCDC IPC Manual's stated three-year review interval fell due around September 2024.
+- No private answer keys or scoring maps were modified. Any changed prompt/rationale must be reconciled against protected overlays before future import.
+- All packages remain draft/unreviewed/unpublished. No production migration/import, reviewer decision or approval was performed. Budget remains $0 / ₦0.
+
+**Next action:** run the complete exact-head CI and isolated browser recovery workflow for the revised branch; fix any regression before further content changes.
