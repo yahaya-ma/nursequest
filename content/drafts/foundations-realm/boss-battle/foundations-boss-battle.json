@@ -104,6 +104,21 @@
         "sample acceptance and rejection criteria"
       ],
       "localisation_caution": "The source identifies October 2025 as the publication month; the exact publication day is not stated. This guideline requires facility laboratory procedures but does not prescribe one universal bedside sequence for every specimen. Verify the exact sequence against the receiving facility's current laboratory SOP."
+    },
+    {
+      "key": "FMOH_NATIONAL_LAB_QMS_2025",
+      "title": "National Guideline for the Implementation of Medical Laboratory Quality Management System",
+      "issuing_organization": "Federal Ministry of Health and Social Welfare, Nigeria — Medical Laboratory Services Division",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://health.gov.ng/wp-content/uploads/2026/07/National-Guideline-for-the-implementation-of-medical-laboratory-quality-management-system.pdf",
+      "publication_date": "2025-10",
+      "accessed_on": "2026-12-12",
+      "supports": [
+        "documented pre-analytical procedures for sample collection and handling",
+        "sample transportation and storage procedures",
+        "sample acceptance and rejection criteria"
+      ],
+      "localisation_caution": "Official FMoH catalogue listing; PDF text was not inspected in this audit. Reviewer must retrieve exact clauses/pages. Laboratory scope only; no universal bedside sequence."
     }
   ],
   "lesson": {
@@ -179,7 +194,8 @@
       "is_required": true,
       "sort_order": 3,
       "reference_keys": [
-        "WHO_PHLEBOTOMY_2010"
+        "WHO_PHLEBOTOMY_2010",
+        "FMOH_NATIONAL_LAB_QMS_2025"
       ],
       "rationale": "Reliable identification matches the patient to the intended care or request using approved identifiers; room or bed location is not a patient identifier.",
       "content_json": {
@@ -282,7 +298,8 @@
       "sort_order": 6,
       "reference_keys": [
         "WHO_PHLEBOTOMY_2010",
-        "FMOH_NIGERIA_LAB_QMS_2025"
+        "FMOH_NIGERIA_LAB_QMS_2025",
+        "FMOH_NATIONAL_LAB_BIOSAFETY_2026"
       ],
       "rationale": "Correct identification and labelling are essential to specimen integrity; local laboratory procedures govern the exact process.",
       "content_json": {
