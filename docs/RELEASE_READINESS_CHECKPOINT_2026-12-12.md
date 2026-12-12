@@ -1,3 +1,17 @@
+# Follow-up verification — 2026-12-12
+
+The browser lost-response/retry gate listed below as outstanding has now passed on exact PR #92 head `bf1b4e447b62e2ca74a4971894a867ff93f66e8a`:
+
+- CI run #594 (`48993356375`) passed both `verify` and `database-migrations`.
+- Isolated browser recovery run #11 (`48993356467`) passed all steps: local Supabase startup, all migrations, disposable editor provisioning, production build/start, Chromium browser test, receipt/content reconciliation and stack cleanup.
+- Playwright reported `1 passed (3.7s)`. The browser test deliberately withheld the response only after the server action completed, then retried the exact package and received the original import receipt.
+- Database reconciliation required exactly one receipt, one content item and one version, and verified that anon/authenticated cannot directly read the protected receipt table.
+- This test used an ephemeral local Supabase stack and synthetic unpublished content. No production project or production data was changed.
+
+**Updated release gate:** browser import recovery is CLOSED. All other independent blockers below remain open, including qualified clinical review, private answer-key verification, recoverable production backup/restore, live cross-user RLS testing, explicit production migration/import approval, desktop/Android/PWA QA and pilot readiness. Release decision remains **NOT READY FOR PRODUCTION OR PUBLIC PILOT**.
+
+---
+
 # NurseQuest release-readiness checkpoint — 2026-12-12
 
 ## Verified current state
