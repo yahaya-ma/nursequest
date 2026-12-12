@@ -24,7 +24,8 @@
     "validate:dosage-calculations": "node scripts/validate-dosage-calculations.mjs",
     "test:dosage-calculations": "node --test tests/scripts/validate-dosage-calculations.test.mjs",
     "test:clinical-review-workspace": "node --test tests/scripts/clinical-review-workspace-contract.test.mjs",
-    "test:foundations-controlled-import": "node --test tests/scripts/foundations-controlled-import-contract.test.mjs"
+    "test:foundations-controlled-import": "node --test tests/scripts/foundations-controlled-import-contract.test.mjs",
+    "test:foundations-import-preflight": "node --test tests/scripts/foundations-import-preflight.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
