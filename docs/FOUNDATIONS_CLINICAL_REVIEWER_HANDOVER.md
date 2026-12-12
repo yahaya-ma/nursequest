@@ -27,9 +27,9 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ## Question-by-question handover
 
-### Purpose of Patient Assessment
+### Documentation and Patient Comfort
 
-- **Package:** `content/drafts/foundations-realm/vital-signs-patient-assessment/level-01-purpose-of-patient-assessment.json`
+- **Package:** `content/drafts/foundations-realm/basic-nursing-procedures/documentation-and-patient-comfort.json`
 - **Declared status:** draft / not_published / not_submitted
 - **Required reviewers:** 1
 - **Declared sources:** `NMCN_CODE` — Code of Professional Conduct for Nurses and Midwives in Nigeria (Current web edition; date to verify); `NIGERIA_PATIENT_SAFETY_POLICY_2024` — National Patient Safety and Care Quality Policy and Implementation Strategy (2024); `NIGERIA_NATIONAL_HEALTH_ACT_2014` — National Health Act, 2014 (Act No. 8 of 2014) (2014-10-31)
@@ -227,9 +227,9 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### Temperature and Pulse
+### Patient Identification and Preparation
 
-- **Package:** `content/drafts/foundations-realm/vital-signs-patient-assessment/level-02-temperature-and-pulse.json`
+- **Package:** `content/drafts/foundations-realm/basic-nursing-procedures/patient-identification-and-preparation.json`
 - **Declared status:** draft / not_published / not_submitted
 - **Required reviewers:** 1
 - **Declared sources:** `NIGERIA_PATIENT_SAFETY_POLICY_2024` — National Patient Safety and Care Quality Policy and Implementation Strategy (2024); `NMCN_CODE` — Code of Professional Conduct for Nurses and Midwives in Nigeria (Current web edition; date to verify)
@@ -427,9 +427,9 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### Respiration, Blood Pressure and Oxygenation
+### Specimen Collection Fundamentals
 
-- **Package:** `content/drafts/foundations-realm/vital-signs-patient-assessment/level-03-respiration-blood-pressure-oxygenation.json`
+- **Package:** `content/drafts/foundations-realm/basic-nursing-procedures/specimen-collection-fundamentals.json`
 - **Declared status:** draft / not_published / not_submitted
 - **Required reviewers:** 1
 - **Declared sources:** `WHO_PHLEBOTOMY_2010` — WHO Guidelines on Drawing Blood: Best Practices in Phlebotomy (2010); `NIGERIA_PATIENT_SAFETY_POLICY_2024` — National Patient Safety and Care Quality Policy and Implementation Strategy (2024); `NIGERIA_NCDC_IPC_2021` — The Nigerian Manual of Infection Prevention and Control (2021-09); `FMOH_NATIONAL_LAB_BIOSAFETY_2026` — National Guideline for Medical Laboratory on Biosafety and Biosecurity (2026-03)
@@ -627,9 +627,9 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### Principles of Infection Prevention
+### Aseptic Practice and Waste Management
 
-- **Package:** `content/drafts/foundations-realm/infection-prevention-control/level-01-principles-of-infection-prevention.json`
+- **Package:** `content/drafts/foundations-realm/infection-prevention-control/aseptic-practice-and-waste-management.json`
 - **Declared status:** draft / not_published / not_submitted
 - **Required reviewers:** 1
 - **Declared sources:** `NIGERIA_NCDC_IPC_2021` — The Nigerian Manual of Infection Prevention and Control (2021-09); `WHO_INJECTION_TOOLKIT_2010` — WHO best practices for injections and related procedures toolkit (2010-01-03)
@@ -823,9 +823,9 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### Hand Hygiene and PPE
+### Principles of Infection Prevention
 
-- **Package:** `content/drafts/foundations-realm/infection-prevention-control/level-02-hand-hygiene-and-ppe.json`
+- **Package:** `content/drafts/foundations-realm/infection-prevention-control/level-01-principles-of-infection-prevention.json`
 - **Declared status:** draft / not_published / not_submitted
 - **Required reviewers:** 1
 - **Declared sources:** `NCDC_NIGERIAN_IPC_MANUAL_2021` — The Nigerian Manual of Infection Prevention and Control (2021-09); `WHO_STANDARD_PRECAUTIONS_2022` — Standard precautions for the prevention and control of infections: aide-memoire (2022-06-20)
@@ -1239,9 +1239,9 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### Aseptic Practice and Waste Management
+### Hand Hygiene and Personal Protective Equipment
 
-- **Package:** `content/drafts/foundations-realm/infection-prevention-control/aseptic-practice-and-waste-management.json`
+- **Package:** `content/drafts/foundations-realm/infection-prevention-control/level-02-hand-hygiene-and-ppe.json`
 - **Declared status:** draft / not_published / not_submitted
 - **Required reviewers:** 1
 - **Declared sources:** `NCDC_NIGERIAN_IPC_MANUAL_2021` — The Nigerian Manual of Infection Prevention and Control (2021-09); `WHO_FIVE_MOMENTS_2021` — Five Moments for Hand Hygiene (2021-03-04); `WHO_STANDARD_PRECAUTIONS_2022` — Standard precautions for the prevention and control of infections: aide-memoire (2022-06-20)
@@ -1795,9 +1795,9 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### Patient Identification and Preparation
+### Dosage Calculation Foundations
 
-- **Package:** `content/drafts/foundations-realm/basic-nursing-procedures/patient-identification-and-preparation.json`
+- **Package:** `content/drafts/foundations-realm/medication-safety-fundamentals/dosage-calculation-foundations.json`
 - **Declared status:** draft / not_published / not_submitted
 - **Required reviewers:** 2
 - **Declared sources:** `WHO_MEDICATION_WITHOUT_HARM_2024` — Medication without harm: Policy brief (2024-03-07); `WHO_HIGH_RISK_MED_2019` — Medication safety in high-risk situations (2019-06-05); `NMCN_CODE` — Code of Professional Conduct for Nurses and Midwives in Nigeria (date not stated); `OPENRN_MATH_CALCULATIONS_2023` — Nursing Skills, 2nd edition — Chapter 5: Math Calculations (2023)
@@ -2222,9 +2222,9 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### Specimen Collection Fundamentals
+### Medication Orders and Safety Checks
 
-- **Package:** `content/drafts/foundations-realm/basic-nursing-procedures/specimen-collection-fundamentals.json`
+- **Package:** `content/drafts/foundations-realm/medication-safety-fundamentals/medication-orders-and-checks.json`
 - **Declared status:** draft / not_published / not_submitted
 - **Required reviewers:** 2
 - **Declared sources:** `NMCN_CODE` — Code of Professional Conduct for Nurses and Midwives in Nigeria (Current web edition; date to verify); `WHO_MEDICATION_WITHOUT_HARM_2024` — Medication without harm: Policy brief (2024-03-07)
@@ -2426,9 +2426,9 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### Documentation and Patient Comfort
+### Principles of Medication Safety
 
-- **Package:** `content/drafts/foundations-realm/basic-nursing-procedures/documentation-and-patient-comfort.json`
+- **Package:** `content/drafts/foundations-realm/medication-safety-fundamentals/medication-safety-principles.json`
 - **Declared status:** draft / not_published / not_submitted
 - **Required reviewers:** 2
 - **Declared sources:** `WHO_MEDICATION_WITHOUT_HARM_2024` — Medication without harm: Policy brief (2024-03-07); `WHO_HIGH_RISK_MED_2019` — Medication safety in high-risk situations (2019-06-05); `NMCN_CODE` — Code of Professional Conduct for Nurses and Midwives in Nigeria (Current web edition; date to verify); `NAFDAC_ADVERSE_REACTION_REPORTING_2024` — Nigerian Guidelines for Detecting and Reporting of Adverse Reactions for Pharmaceutical Products and Medical Devices (2024-10-14)
@@ -2626,9 +2626,9 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### Medication Safety Principles
+### Purpose of Patient Assessment
 
-- **Package:** `content/drafts/foundations-realm/medication-safety-fundamentals/medication-safety-principles.json`
+- **Package:** `content/drafts/foundations-realm/vital-signs-patient-assessment/level-01-purpose-of-patient-assessment.json`
 - **Declared status:** draft / not_published / not_submitted
 - **Required reviewers:** 1
 - **Declared sources:** `NMCN_CODE_OF_CONDUCT` — Code of Professional Conduct (date not stated); `STATPEARLS_NURSING_PROCESS` — Nursing Process (2023-04-10); `NICE_CG50` — Acutely ill adults in hospital: recognising and responding to deterioration (CG50) (2007-07-25); `OPENRN_NURSING_FUNDAMENTALS_2024` — Nursing Fundamentals, 2nd edition — Chapter 4: Nursing Process (2024)
@@ -3000,9 +3000,9 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### Medication Orders and Checks
+### Temperature and Pulse
 
-- **Package:** `content/drafts/foundations-realm/medication-safety-fundamentals/medication-orders-and-checks.json`
+- **Package:** `content/drafts/foundations-realm/vital-signs-patient-assessment/level-02-temperature-and-pulse.json`
 - **Declared status:** draft / not_published / not_submitted
 - **Required reviewers:** 1
 - **Declared sources:** `OPENRN_NURSING_SKILLS_2023` — Nursing Skills, 2nd edition — Chapter 1: General Survey (2023); `OPENSTAX_FUNDAMENTALS_VITAL_SIGNS` — Fundamentals of Nursing — Section 7.2: How to Perform Vital Signs (2023)
@@ -3449,9 +3449,9 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 ---
 
-### Dosage Calculation Foundations
+### Respiration, Blood Pressure and Oxygenation
 
-- **Package:** `content/drafts/foundations-realm/medication-safety-fundamentals/dosage-calculation-foundations.json`
+- **Package:** `content/drafts/foundations-realm/vital-signs-patient-assessment/level-03-respiration-blood-pressure-oxygenation.json`
 - **Declared status:** draft / not_published / not_submitted
 - **Required reviewers:** 1
 - **Declared sources:** `OPENSTAX_VITAL_SIGNS_2023` — Fundamentals of Nursing — Section 7.2: How to Perform Vital Signs (2023); `OPENRN_RESPIRATORY_ASSESSMENT_2021` — Nursing Skills — Chapter 10: Respiratory Assessment (2021); `WHO_PULSE_OXIMETRY_TRAINING_MANUAL_2011` — Pulse Oximetry Training Manual (2011); `FDA_PULSE_OXIMETER_ACCURACY` — Pulse Oximeters (Updated 2025-01-07)
