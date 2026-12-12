@@ -1062,3 +1062,8 @@
 - Added Open RN Nursing Skills (2nd edition, 2023), Chapter 5 Math Calculations, to dosage calculation content for general dimensional-analysis and calculation method only. The reference is explicitly not Nigerian clinical policy.
 - Current-head exact CI is pending after these package-reference and documentation changes. The earlier run #493 passed both jobs on the prior head only.
 - No private answer keys, clinical approvals or reviewer identities were created. Both packages remain draft and unpublished.
+
+
+## 2026-12-12
+- Hardened the clinical reviewer workspace: the review form is now unavailable unless the full review packet loaded successfully; corrected queue copy to distinguish eligible queue items from actual named assignments.
+- Added an automated reviewer-workspace contract test and wired it into CI.
