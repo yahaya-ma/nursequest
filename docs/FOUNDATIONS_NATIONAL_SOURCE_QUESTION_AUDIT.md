@@ -238,7 +238,7 @@
 
 ## Levels 11–12 and clinical cases
 
-### Level 1: medication-orders-and-checks
+### Level 11: medication-orders-and-checks
 
 **Package:** `content/drafts/foundations-realm/medication-safety-fundamentals/medication-orders-and-checks.json`  
 **Items:** 5
@@ -255,7 +255,7 @@
 - `NMCN_CODE` — Code of Professional Conduct for Nurses and Midwives in Nigeria; Nigeria; https://mail.nmcn.gov.ng/codec.html. Reviewer must verify that this remains the current official Code and the exact wording used.
 - `WHO_MEDICATION_WITHOUT_HARM_2024` — Medication without harm: Policy brief; International; https://www.who.int/publications/i/item/9789240062764/. International policy resource; not a Nigerian prescribing or administration protocol.
 
-### Level 2: dosage-calculation-foundations
+### Level 12: dosage-calculation-foundations
 
 **Package:** `content/drafts/foundations-realm/medication-safety-fundamentals/dosage-calculation-foundations.json`  
 **Items:** 15

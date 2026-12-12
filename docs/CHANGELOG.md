@@ -1,3 +1,16 @@
+## 2026-12-12 — Clinical reviewer handover mapping and backup restore verified
+
+- Corrected all 12 section titles and package paths in the Foundations clinical reviewer handover so each section matches the actual draft JSON package and its first question slug. Independently checked all 12 mappings; checked the eight clinical-case handover paths.
+- Exact PR #92 head `57bbc34461f5fd76571b98c8f785ad85969245f3` passed CI run #632 and isolated browser import recovery run #45. The disposable browser test applied all migrations, created a temporary editor, executed the real lost-response/retry flow, and reconciled the receipt and content records.
+- Created a fresh production database dump (670,886 bytes; SHA-256 `BA430E6DA0D3F189595D2ACFE913AA2C958A5D82C5CF8624C52645C472908389`) and restored it successfully into an isolated local PostgreSQL database with Vault entries excluded. All 11 checked table counts matched production; 31/31 public tables had RLS enabled, 45 policies were present, no unvalidated public constraints or invalid public indexes were found, and five critical content-workflow functions were present.
+- Recorded limitations: local restore used `--no-owner --no-acl`; Vault excluded because local `supabase_vault` is unavailable; Realtime logical publication not verified because local WAL configuration is insufficient; separate encrypted off-device copy not confirmed. This is not a full Supabase platform recovery test.
+- Refreshed clinical evidence status: FMoH 2025 laboratory QMS and March 2026 biosafety/biosecurity sources directly inspected; NAFDAC 2024 ADR guideline and June 2026 improved Med Safety App confirmed; FMoH 2024 Patient Safety PDF, NMCN Code edition date, IPC Manual revalidation and ABUTH facility SOPs remain external evidence gates.
+- Live production currently has two distinct active clinical-reviewer role accounts, but neither person's identity, credentials, competence, independence or consent has been verified. No clinical review submission, approval, production import, migration or publication occurred.
+
+## 2026-12-12 — National source audit numbering correction
+- Corrected the final two headings in the 12-level national-source audit to Level 11 (Medication Orders and Checks) and Level 12 (Dosage Calculation Foundations).
+- No clinical content or answer keys changed.
+
 ## 2026-12-12 — Production SQL-role isolation checks and backup runbook
 
 - Ran read-only SQL role-impersonation tests for two existing Auth identities; both could read only their own profile, reward ledger, attempts and quest progress. All checks ran in rolled-back transactions and made no production writes.
