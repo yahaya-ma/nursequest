@@ -41,6 +41,8 @@ jobs:
         run: npm run test:clinical-review-workspace
       - name: Test Foundations controlled import contracts
         run: npm run test:foundations-controlled-import
+      - name: Test Foundations reference preflight
+        run: npm run test:foundations-import-preflight
       - name: Validate PWA shell
         run: npm run validate:pwa-shell
       - name: Validate Foundations import map
