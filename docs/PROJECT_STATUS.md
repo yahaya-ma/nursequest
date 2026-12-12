@@ -1,3 +1,21 @@
+## 2026-12-12 — Exact-head CI and integrated preview verified (run #505)
+
+- Rechecked live PR heads: #90 `0c873cf1feabaef2bb1117b87133a8735f4cc4e3`, #91 `48ce3973c7359036db9ed8113a65b1b2314b51d0`, and #92 `51a554603a088e435f30d4487c6e3e5b8db4bee4`. All three remain open, draft and unmerged.
+- Exact-head GitHub Actions runs passed on all three PR heads: #90 run #343, #91 run #474, and #92 run #505 (run ID `48971586949`). Both `verify` and `database-migrations` jobs passed on each head. PR #92 additionally passed the dedicated boss-battle and dosage-calculation validators/contracts, private-overlay compatibility checks, production build, dependency audit and PostgreSQL migration/runtime tests.
+- Vercel preview for the integrated top-of-stack PR #92 exact head is READY: [preview](https://nursequest-pup4ls9fq-yahaya-ma.vercel.app), commit `51a5546`. This preview contains the cumulative PR #90 → #91 → #92 branch stack. Vercel returned no deployment for the individual exact heads of #90 and #91; the integrated #92 preview is not a substitute for independently testing those branch heads.
+- This confirms CI and an integrated preview build, not production readiness. No production deployment, production migration, content import, clinical review decision, approval or publication was performed.
+
+### Remaining gates
+- Independently test the READY preview on desktop and real Android/PWA installation, navigation, authentication, lesson flow, progress persistence and error reporting; no such end-to-end device test is evidenced by these CI results.
+- Run the repo-native private-overlay validator against the original package files in a trusted checkout. The locally prepared answer-key proposals remain structurally checked only and are not clinically approved.
+- Obtain one independent qualified Nigerian RN review for Foundations Guardian and two distinct qualified medication-calculation reviews for Dosage Calculation Foundations. Resolve local-policy-dependent specimen, escalation, documentation, medication-check, infusion/drop-rate and rounding items; remove unsupported items.
+- Complete live Supabase Auth-token isolation tests, verify recoverable backup/restore, and obtain explicit owner approval before any production migration/import.
+- Vercel production deployment, migration application, content import, publication, Android/offline QA and pilot remain outstanding. Budget remains $0 / ₦0.
+
+**Next single actionable task:** run a documented manual smoke test against the READY integrated preview on desktop and Android, recording each result; do not publish draft clinical content as part of that test.
+
+---
+
 ## 2026-12-12 — Exact-head verification complete (CI run #504)
 
 - GitHub Actions run #504 (ID `48971149301`) completed successfully on exact PR #92 head `f00f88069ede9f2e17f5e72963ae7cff2e1284df`.
