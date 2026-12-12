@@ -1110,3 +1110,9 @@
 - CI run #576 passed both verification and disposable database migration jobs for exact-payload lesson and clinical-case receipt replay.
 - Simulated lost-response retries returned the original receipt and created no duplicate content versions, decision questions or private answer keys.
 - Changed payload rejection and receipt table privilege isolation verified. Production migration remains unapplied.
+
+
+## 2026-12-12 — Browser recovery test syntax fix
+- Fixed invalid escaped-slash regular expressions in the real-browser onboarding URL assertions.
+- Previous workflow setup and production build succeeded, but Playwright could not parse the test file; no browser login, onboarding, import, lost-response retry or database reconciliation was completed in that run.
+- Corrected test commit: `93e541cf8c35a9b4dcd8a089710329374e77033e`. Exact-head rerun remains pending; no production changes.
