@@ -1,3 +1,9 @@
+## 2026-12-12 — Exact-head CI and integrated preview rechecked
+- Rechecked the current heads of stacked PRs #90, #91 and #92. Exact-head GitHub Actions runs #343, #474 and #505 respectively all passed both `verify` and `database-migrations` jobs.
+- PR #92 run #505 additionally passed the dedicated boss-battle and dosage-calculation checks, private-overlay compatibility tests, production build, dependency audit and disposable PostgreSQL migration/runtime suite.
+- Vercel preview for the cumulative #90 → #91 → #92 branch stack is READY on exact PR #92 head `51a554603a088e435f30d4487c6e3e5b8db4bee4`: https://nursequest-pup4ls9fq-yahaya-ma.vercel.app. No deployment was returned for the individual exact #90 or #91 heads.
+- These are CI/build and preview results only. No production deployment, production migration/import, clinical approval, publication or device-level end-to-end test was performed. Clinical reviewer, live security, backup/owner-approval and Android/PWA gates remain open.
+
 ## 2026-12-12 — Proposed private keys and reviewer identity workflow
 - Prepared an uncommitted local private-overlay bundle with proposed keys for 10 Foundations Guardian questions and 15 Dosage Calculation Foundations questions, including 10 worked arithmetic results.
 - Checked exact package coverage and answer structures; clinical correctness remains unverified and all keys remain proposals.
