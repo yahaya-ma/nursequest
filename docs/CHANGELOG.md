@@ -1,3 +1,9 @@
+## 2026-12-12 — Smoke-test gate recorded
+- Confirmed exact-head GitHub Actions run #506 passed both verify and database-migrations; Vercel preview for the same head reached READY.
+- Did not claim desktop or Android smoke-test success: available remote GUI testing creates a billable Vercel Sandbox desktop, outside the approved $0 / ₦0 budget; read-only web preview inspection was inaccessible.
+- Added `docs/SMOKE_TEST_CHECKLIST.md` for zero-cost owner-run desktop and real Android verification, with explicit evidence and defect-report requirements.
+- No UI defect was inferred or marked fixed. Manual device smoke test remains an open release gate.
+
 ## 2026-12-12 — Exact-head CI and integrated preview rechecked
 - Rechecked the current heads of stacked PRs #90, #91 and #92. Exact-head GitHub Actions runs #343, #474 and #505 respectively all passed both `verify` and `database-migrations` jobs.
 - PR #92 run #505 additionally passed the dedicated boss-battle and dosage-calculation checks, private-overlay compatibility tests, production build, dependency audit and disposable PostgreSQL migration/runtime suite.
