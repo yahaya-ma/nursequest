@@ -12,6 +12,12 @@ async function signIn(page, reviewer) {
   await page.getByLabel("Email address").fill(reviewer.email);
   await page.getByLabel("Password").fill(reviewer.password);
   await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page).toHaveURL(/\/(onboarding|dashboard|staff)(?:\/|$)/);
+  if (new URL(page.url()).pathname === "/onboarding") {
+    await page.getByLabel("What should we call you?").fill("NurseQuest CI Reviewer");
+    await page.getByLabel("Nursing Student").check();
+    await page.getByRole("button", { name: "Continue to NurseQuest" }).click();
+  }
   await expect(page).toHaveURL(/\/(dashboard|staff)(?:\/|$)/);
   await page.goto(baseURL + "/staff");
   await expect(page.getByRole("heading", { name: "Clinical content workbench" })).toBeVisible();
