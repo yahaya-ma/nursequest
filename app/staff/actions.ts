@@ -108,10 +108,25 @@ export async function submitForReviewAction(formData:FormData) {
 }
 
 export async function recordReviewAction(formData:FormData) {
+  const designation=field(formData,"reviewerDesignation");
+  const assessment=field(formData,"questionAssessment");
+  const comment=field(formData,"questionComment");
+  const overall=field(formData,"reviewNotes");
+  const allowedDesignations=["RN","RM","RN, RM","BNSc","MSc Nursing","PhD Nursing","Other qualified designation"];
+  const allowedAssessments=["correct","needs_correction","remove","not_applicable"];
+  if(!allowedDesignations.includes(designation)) back("Select your professional designation.");
+  if(!allowedAssessments.includes(assessment)) back("Select a valid question assessment.");
+  if(overall.length<5||overall.length>4000||comment.length>4000) back("Review comments must be between 5 and 4,000 characters (question comment is optional).");
+  const reviewRecord={
+    reviewer_designation:designation,
+    question_assessment:assessment,
+    question_comment:comment,
+    overall_comment:overall,
+  };
   await runRpc("record_content_review_decision",{
     p_content_version_id:field(formData,"versionId"),
     p_decision:field(formData,"decision"),
-    p_review_notes:field(formData,"reviewNotes"),
+    p_review_notes:JSON.stringify(reviewRecord),
   },"Clinical review decision recorded.");
 }
 
