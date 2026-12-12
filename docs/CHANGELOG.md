@@ -1,3 +1,12 @@
+## 2026-12-12 — Browser lost-response recovery verified
+
+- Verified the isolated local Supabase + Chromium recovery workflow on exact branch head `bf1b4e447b62e2ca74a4971894a867ff93f66e8a`; browser run #11 and CI run #594 both passed.
+- Real browser test: `1 passed (3.7s)`. A synthetic lesson import committed server-side, its response was intentionally aborted before reaching the browser, and an identical retry recovered the original receipt in the staff workbench.
+- Disposable database reconciliation passed exactly-one receipt/item/version assertions and confirmed anon/authenticated cannot directly SELECT protected import receipts.
+- Full PostgreSQL CI also passed receipt replay, changed-payload rejection, clinical-case replay, duplicate prevention, private answer-key uniqueness, concurrency and rollback assertions.
+- Pinned Supabase CLI 3.6.0 to avoid GitHub release API rate limiting, excluded unused Inbucket to avoid runner port collisions, and made cleanup resilient. No production services/data were changed; $0 / ₦0 spend.
+- This closes only the technical import-recovery verification milestone. Clinical review, production backup/restore, live Auth/RLS isolation, production migration/import approval, manual desktop/Android/PWA QA and pilot remain open.
+
 ## 2026-12-12 — Disposable Supabase + browser import recovery workflow
 
 - Added an ephemeral local Supabase stack and real Chromium end-to-end test to GitHub Actions; no cloud database, production credentials, paid service or new GitHub secret is required.
