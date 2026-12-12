@@ -1094,3 +1094,13 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Full end-to-end desktop and real Android/PWA tests, Auth-token cross-user isolation tests, release and pilot.
 
 No production database writes were performed. Budget remains $0 / ₦0.
+
+
+## 2026-12-12 — Server-side reviewer packet gate added (verification pending)
+
+- Added a server-action check that re-fetches the protected `get_content_review_packet` for the submitted version before calling `record_content_review_decision`. If the packet is unavailable, the action stops and records no decision. This protects against bypassing the client-side hidden form with a crafted request.
+- Added a regression assertion for the server-side packet gate to the clinical reviewer workspace contract test.
+- Clarified in the reviewer UI that the selected professional designation is a self-declaration, not credential verification; the owner must verify registration/qualifications before granting reviewer access.
+- Commits: `62ac627` (server-side packet gate), `52ffcf3` (test), `8033023` (credential-verification clarification).
+- The earlier UI guard/test passed CI #520, but these subsequent server-action/UI changes have not yet been verified by an exact-head CI run. Keep the milestone pending until TypeScript, build and all CI jobs pass.
+- No production database writes or clinical decisions were made.
