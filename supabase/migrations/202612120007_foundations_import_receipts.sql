@@ -23,27 +23,28 @@ create or replace function public.import_foundations_lesson_package(
 language plpgsql security definer set search_path = ''
 as $$
 declare
-  actor_id uuid:=(select auth.uid());
+  v_actor_id uuid:=(select auth.uid());
   payload jsonb;
-  payload_hash text;
+  v_payload_hash text;
   receipt public.foundation_import_receipts%rowtype;
+  v_receipt_id uuid;
   mapping jsonb; target record; mapped_refs jsonb; lesson_record jsonb;
   result jsonb;
 begin
-  if actor_id is null or not public.has_role('content_editor') then
+  if v_actor_id is null or not public.has_role('content_editor') then
     raise exception 'Content editor role required';
   end if;
   payload:=jsonb_build_object(
     'region_slug',p_region_slug,'level_slug',p_level_slug,
     'references',p_references,'lesson',p_lesson
   );
-  payload_hash:=md5(payload::text);
+  v_payload_hash:=md5(payload::text);
   perform pg_catalog.pg_advisory_xact_lock(
-    pg_catalog.hashtextextended(actor_id::text||':lesson:'||payload_hash,0)
+    pg_catalog.hashtextextended(v_actor_id::text||':lesson:'||payload_hash,0)
   );
   select * into receipt from public.foundation_import_receipts
-  where actor_id=import_foundations_lesson_package.actor_id
-    and import_kind='lesson' and foundation_import_receipts.payload_hash=import_foundations_lesson_package.payload_hash;
+  where foundation_import_receipts.actor_id=v_actor_id
+    and import_kind='lesson' and foundation_import_receipts.payload_hash=v_payload_hash;
   if found then
     if receipt.payload is distinct from payload then
       raise exception 'Import receipt hash collision; manual reconciliation required';
@@ -69,9 +70,9 @@ begin
     'replayed',false
   );
   insert into public.foundation_import_receipts(actor_id,import_kind,payload_hash,payload,result)
-  values(actor_id,'lesson',payload_hash,payload,result)
-  returning id into receipt.id;
-  return result||jsonb_build_object('receipt_id',receipt.id);
+  values(v_actor_id,'lesson',v_payload_hash,payload,result)
+  returning id into v_receipt_id;
+  return result||jsonb_build_object('receipt_id',v_receipt_id);
 end;
 $$;
 
@@ -83,14 +84,15 @@ create or replace function public.import_foundations_clinical_case_package(
 language plpgsql security definer set search_path = ''
 as $$
 declare
-  actor_id uuid:=(select auth.uid());
+  v_actor_id uuid:=(select auth.uid());
   payload jsonb;
-  payload_hash text;
+  v_payload_hash text;
   receipt public.foundation_import_receipts%rowtype;
+  v_receipt_id uuid;
   mapping jsonb; target record; mapped_refs jsonb; case_refs jsonb; decisions jsonb:='[]'::jsonb;
   d jsonb; result jsonb;
 begin
-  if actor_id is null or not public.has_role('content_editor') then
+  if v_actor_id is null or not public.has_role('content_editor') then
     raise exception 'Content editor role required';
   end if;
   payload:=jsonb_build_object(
@@ -99,14 +101,14 @@ begin
     'case_content_json',p_case_content_json,'case_reference_keys',p_case_reference_keys,
     'decision_points',p_decision_points,'evaluator_version',p_evaluator_version
   );
-  payload_hash:=md5(payload::text);
+  v_payload_hash:=md5(payload::text);
   perform pg_catalog.pg_advisory_xact_lock(
-    pg_catalog.hashtextextended(actor_id::text||':clinical_case:'||payload_hash,0)
+    pg_catalog.hashtextextended(v_actor_id::text||':clinical_case:'||payload_hash,0)
   );
   select * into receipt from public.foundation_import_receipts
-  where actor_id=import_foundations_clinical_case_package.actor_id
+  where foundation_import_receipts.actor_id=v_actor_id
     and import_kind='clinical_case'
-    and foundation_import_receipts.payload_hash=import_foundations_clinical_case_package.payload_hash;
+    and foundation_import_receipts.payload_hash=v_payload_hash;
   if found then
     if receipt.payload is distinct from payload then
       raise exception 'Import receipt hash collision; manual reconciliation required';
@@ -138,9 +140,9 @@ begin
     'replayed',false
   );
   insert into public.foundation_import_receipts(actor_id,import_kind,payload_hash,payload,result)
-  values(actor_id,'clinical_case',payload_hash,payload,result)
-  returning id into receipt.id;
-  return result||jsonb_build_object('receipt_id',receipt.id);
+  values(v_actor_id,'clinical_case',v_payload_hash,payload,result)
+  returning id into v_receipt_id;
+  return result||jsonb_build_object('receipt_id',v_receipt_id);
 end;
 $$;
 
