@@ -1121,3 +1121,13 @@ No production database writes were performed. Budget remains $0 / ₦0.
 - Added a disposable-Postgres rollback regression proving an invalid bundle leaves no newly created quest mappings or reference rows. Added CI execution and static client-contract checks.
 - Migration `202612120006_foundations_atomic_package_import.sql` is repository-only and has NOT been applied to production. Exact-head CI is pending.
 - Production Supabase remains untouched; no imports, approvals or publication performed.
+
+
+## Atomic import verification result — 2026-12-12
+- Exact application/migration head `b42681e52bf2a95b3200a6a28d000ae499ce982e` passed GitHub Actions run #564 (`48980341524`). Both `verify` and `database-migrations` passed.
+- `verify` passed TypeScript, lint, all existing content and private-overlay validators, controlled-import contracts, reference-preflight tests, PWA/import-map checks, production build and dependency audit.
+- `database-migrations` applied the complete migration chain on disposable PostgreSQL and passed the new atomic-import rollback regression plus existing migration, RLS, authorization, content-governance, assessment, case and boss-battle database tests.
+- The rollback regression runs before other database fixtures. It forces the assessment bundle to fail after curriculum mapping and reference registration have begun, then verifies the transaction leaves no new quest mappings, no new clinical-reference rows and no content rows behind.
+- Staff lesson, assessment and clinical-case actions and the boss CLI now each use one package RPC. Each RPC owns mapping, reference upsert/key resolution and the complete content bundle in one PostgreSQL transaction. Failure rolls back all writes in that call.
+- Migration `202612120006_foundations_atomic_package_import.sql` is committed to the PR branch but remains unapplied to production. PR #92 remains draft/open/unmerged. No production data was changed.
+- Remaining reconciliation caveat: assessment and boss bundle RPCs support exact-match idempotent re-import; the clinical-case bundle RPC still rejects an already-existing case slug rather than returning a stored import receipt after an ambiguous client timeout. A retry of that case requires inspection/manual reconciliation until receipt-based replay is added. Standalone lesson imports also do not yet have a stored receipt for ambiguous post-commit timeouts.
