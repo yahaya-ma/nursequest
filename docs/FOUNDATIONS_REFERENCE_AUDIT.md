@@ -254,3 +254,51 @@ The ten calculation prompts cover unit conversion, tablet quantity, liquid volum
 - Eight clinical cases have one scored decision point each.
 - This audit is not a complete clinical adjudication. Reviewer must inspect full primary-source pages and all question options, matching pairs, ordering steps, image assets (if later added), and private answer keys.
 - No reviewer names, qualifications, signatures, approval decisions, private answer keys, production imports or publication states were added.
+
+## 2026-12-12 — National FMoH/NCDC references adopted; ABUTH SOP request sent
+
+### National reference baseline
+
+**1. Federal Ministry of Health and Social Welfare — National Guideline for Medical Laboratory on Biosafety and Biosecurity, First Edition, March 2026**
+
+Official source: https://health.gov.ng/wp-content/uploads/2026/10/National-Guideline-for-Integration-of-Medical-Laboratory-On-Biosafety-and-Biosecurity.pdf  
+Official FMoH hospital-services listing: https://health.gov.ng/hospital-services-policy/
+
+- The title page identifies FMoH&S, Department of Hospital Services, Medical Laboratory Services Division, First Edition, March 2026.
+- The executive summary states that the guideline applies to public and private medical laboratories and covers specimen collection, testing, storage, transportation, waste management and disposal.
+- Section 6.2 covers laboratory waste management. Printed page 20, §6.2.2, requires waste bags to be sealed at about three-quarters full, sharps containers to be puncture-resistant/closable/leak-proof and sealed/disposed at about three-quarters full, waste transport routes to reduce exposure, and removed bags to be labelled with point of production and contents.
+- Printed page 21, §6.2.3, covers packaging/containment and packaging integrity during storage and transport.
+- Printed page 22, §6.2.6, addresses transportation of hazardous waste in labelled containers displaying the biohazard symbol, with spill-response supplies available.
+- Use this as a current national laboratory biosafety/biosecurity reference for the specimen/laboratory interface and laboratory waste questions. Do not stretch it into a general ward nursing procedure manual, a medication-administration policy, or a facility-specific SOP.
+
+**2. Federal Ministry of Health / Nigeria Centre for Disease Control — The Nigerian Manual of Infection Prevention and Control, September 2021**
+
+Official PDF: https://ncdc.gov.ng/themes/common/docs/protocols/296_1649340294.pdf  
+NCDC Guidelines & Protocols catalogue: https://www.ncdc.gov.ng/diseases/guidelines
+
+- The manual is published by FMoH/NCDC in September 2021. Its foreword distinguishes generic/prescriptive national requirements from facility-specific elements that each healthcare setting must adapt to its scope and services.
+- Relevant printed sections include §2.2 chain of infection (pp. 18–20); Standard Precautions (Policy 2, pp. 28–29); Hand Hygiene (Policy 3, pp. 29 onward); PPE (Policy 4); Healthcare Waste Management (Policy 11, pp. 120–125); transmission-based precautions (Policy 12, pp. 126–127); aseptic procedures (Policy 17, pp. 148–153); and phlebotomy (Policy 22, pp. 181–185).
+- The manual states that IPC policies and guidelines should be reviewed every three years or when new scientific evidence or relevant national/local developments indicate (printed p. 3). Its stated review interval fell due around September 2024. The NCDC public catalogue continues to list the manual, but catalogue presence is not proof of formal revalidation or that every clause remains current.
+- Use it as the national IPC baseline for draft review, subject to the above currency caveat, exact clause/page matching, current NCDC/FMoH confirmation where needed, and facility adaptation. Do not label it a newly reissued or formally revalidated 2026 manual.
+
+### Patient-safety policy still not clause-verified
+
+FMoH's official Hospital Services Policy page lists the **National Patient Safety and Care Quality Policy & Implementation Strategy 2024**: https://health.gov.ng/hospital-services-policy/. The download opens a Google Drive viewer that did not expose the PDF text for this audit. Until the actual document can be inspected, no exact policy clause or page is claimed for patient identifiers, documentation, escalation or other question-level claims. Do not infer a universal national two-identifier rule from the document title or an uninspected link.
+
+### ABUTH local SOP request
+
+- ABUTH's official contact page lists the CMD and CMAC email addresses and institutional phone number: https://www.abuth.gov.ng/contact.html. ABUTH's institutional description identifies the Chief Medical Director and Chairman, Medical Advisory Committee among the statutory officers: https://abuth.gov.ng/about.html.
+- On 2026-12-12, a request for current approved nursing and clinical SOPs was sent to `cmac@abuth.gov.ng`, copying `cmd@abuth.gov.ng`, with a request that it be forwarded to Nursing Services or the relevant policy owner.
+- Subject: **Request for Current Approved Nursing and Clinical SOPs – Educational Reference**.
+- Gmail sent-message ID: `1a26b6910addecb3`.
+- Requested documents include patient identification/documentation, medication administration/orders/high-alert medicines/calculations/infusions/rounding, IPC/hand hygiene/PPE/asepsis, waste/sharps, specimen collection/transport, deterioration/escalation, ADR/medication-error reporting and basic nursing procedures.
+- Status: request sent; ABUTH response and SOPs not yet received or verified. National sources do not substitute for the current ABUTH SOPs.
+
+### Reviewer instructions
+
+1. Use the FMoH 2026 laboratory biosafety guideline and NCDC/FMoH 2021 IPC manual as the national references within their stated scope; record exact printed section/page references against each affected question and case.
+2. For waste-management questions, compare the NCDC manual and FMoH 2026 laboratory guideline; where wording or setting differs, distinguish general healthcare IPC from laboratory-specific waste handling and defer local implementation details to ABUTH's current SOP.
+3. Keep the FMoH 2024 patient-safety policy as a source-discovery item, not an exact-clause authority, until its actual text is inspected.
+4. Keep medication-order/administration, high-alert medicine, IV calculation/rounding, deterioration escalation, patient-identification implementation and detailed charting claims blocked from facility-policy sign-off pending current approved ABUTH SOPs or another explicitly identified authoritative Nigerian source.
+5. Reviewers must still verify the full prompt, distractors, rationale, private answer key, calculation arithmetic/evaluator and population/jurisdiction fit. This addendum is a desk-research source update, not clinical approval.
+
