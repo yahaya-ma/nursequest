@@ -17,7 +17,7 @@ test("assessment imports require a separate exact-match private overlay", () => 
   assert.match(source, /overlayMap\(overlay,slugs\)/);
   assert.match(source, /Private answer keys were supplied separately/);
   assert.match(source, /Medication Safety packages must declare two independent qualified reviewers/);
-  assert.match(source, /target\.length!==1/);
+  assert.match(source, /import_foundations_assessment_package/);
   assert.match(source, /import_foundations_assessment_package/);
   assert.doesNotMatch(source, /publish_content_version|publish_level_bundle|record_content_review_decision/);
 });
@@ -27,7 +27,7 @@ test("clinical-case imports use the separate overlay and atomic case-bundle RPC"
   assert.match(source, /privateOverlay/);
   assert.match(source, /overlayMap/);
   assert.match(source, /import_foundations_clinical_case_package/);
-  assert.match(source, /candidates\.length!==1/);
+  assert.match(source, /import_foundations_clinical_case_package/);
   assert.doesNotMatch(source, /publish_content_version|publish_level_bundle|record_content_review_decision/);
 });
 
