@@ -36,11 +36,11 @@ BEGIN
  -- LESSON: deliberately discard the first successful response (simulated
  -- network timeout), then submit the exact same payload.
  first_result:=public.import_foundations_lesson_package(
-  'vital-signs-patient-assessment','purpose-of-patient-assessment',refs,lesson
+  'infection-prevention-control','hand-hygiene-and-ppe',refs,lesson
  );
  INSERT INTO ci_import_replay_results VALUES('lesson',1,first_result);
  replay_result:=public.import_foundations_lesson_package(
-  'vital-signs-patient-assessment','purpose-of-patient-assessment',refs,lesson
+  'infection-prevention-control','hand-hygiene-and-ppe',refs,lesson
  );
  INSERT INTO ci_import_replay_results VALUES('lesson',2,replay_result);
  IF coalesce((first_result->>'replayed')::boolean,true)<>false
@@ -55,7 +55,7 @@ BEGIN
   lesson->'content_json'||jsonb_build_object('body','Changed content must not be silently replayed.'));
  BEGIN
   PERFORM public.import_foundations_lesson_package(
-   'vital-signs-patient-assessment','purpose-of-patient-assessment',refs,changed_lesson
+   'infection-prevention-control','hand-hygiene-and-ppe',refs,changed_lesson
   );
   RAISE EXCEPTION 'Changed lesson payload unexpectedly imported';
  EXCEPTION WHEN raise_exception THEN
@@ -71,13 +71,13 @@ BEGIN
  ));
  -- CASE: first response is likewise intentionally treated as lost.
  case_result:=public.import_foundations_clinical_case_package(
-  'vital-signs-patient-assessment','vital-signs-patient-assessment',refs,
+  'infection-prevention-control','hand-hygiene-and-ppe',refs,
   'ci-receipt-case-01',60,case_content,
   jsonb_build_array('CI_RECEIPT_SHARED_REF'),decision,'format-evaluators-v1'
  );
  INSERT INTO ci_import_replay_results VALUES('clinical_case',1,case_result);
  case_replay:=public.import_foundations_clinical_case_package(
-  'vital-signs-patient-assessment','vital-signs-patient-assessment',refs,
+  'infection-prevention-control','hand-hygiene-and-ppe',refs,
   'ci-receipt-case-01',60,case_content,
   jsonb_build_array('CI_RECEIPT_SHARED_REF'),decision,'format-evaluators-v1'
  );
