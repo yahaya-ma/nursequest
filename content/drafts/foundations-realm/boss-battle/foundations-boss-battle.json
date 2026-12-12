@@ -74,6 +74,36 @@
         "protection and integrity of health records"
       ],
       "localisation_caution": "Do not infer detailed facility charting conventions beyond the Act; follow institutional record-management policy."
+    },
+    {
+      "key": "NMCN_CODE_CURRENT",
+      "title": "Code of Professional Conduct",
+      "issuing_organization": "Nursing and Midwifery Council of Nigeria",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://nmcn.gov.ng/codec.html",
+      "publication_date": "Current official web edition; revision date not stated on page",
+      "accessed_on": "2026-12-12",
+      "supports": [
+        "professional accountability",
+        "patient confidentiality",
+        "evidence-based professional practice"
+      ],
+      "localisation_caution": "Reviewer must confirm the currently applicable Council edition and avoid inferring detailed facility charting procedures from the Code."
+    },
+    {
+      "key": "FMOH_NIGERIA_LAB_QMS_2025",
+      "title": "National Guideline for the Implementation of Medical Laboratory Quality Management System",
+      "issuing_organization": "Federal Ministry of Health and Social Welfare, Nigeria — Medical Laboratory Services Division",
+      "jurisdiction": "Nigeria",
+      "source_url": "https://health.gov.ng/wp-content/uploads/2026/10/National-Guideline-for-the-Implementation-of-Medical-Laboratory-Quality-Management-System.pdf",
+      "publication_date": "2025-10",
+      "accessed_on": "2026-12-12",
+      "supports": [
+        "documented pre-analytical procedures for sample collection and handling",
+        "sample transportation and storage procedures",
+        "sample acceptance and rejection criteria"
+      ],
+      "localisation_caution": "This guideline requires facility laboratory procedures but does not prescribe one universal bedside sequence for every specimen. Verify the exact sequence against the receiving facility's current laboratory SOP."
     }
   ],
   "lesson": {
@@ -251,7 +281,8 @@
       "is_required": true,
       "sort_order": 6,
       "reference_keys": [
-        "WHO_PHLEBOTOMY_2010"
+        "WHO_PHLEBOTOMY_2010",
+        "FMOH_NIGERIA_LAB_QMS_2025"
       ],
       "rationale": "Correct identification and labelling are essential to specimen integrity; local laboratory procedures govern the exact process.",
       "content_json": {
@@ -320,7 +351,8 @@
       "sort_order": 8,
       "reference_keys": [
         "NATIONAL_HEALTH_ACT_2014",
-        "OPENRN_NURSING_PROCESS_2024"
+        "OPENRN_NURSING_PROCESS_2024",
+        "NMCN_CODE_CURRENT"
       ],
       "rationale": "Clinical records must be accurate and protected. Document observed facts and care provided, following the facility's auditable correction process.",
       "content_json": {
@@ -442,7 +474,8 @@
       "Verify the specimen sequence against current local laboratory procedure before publication.",
       "Check matching and ordering keys against exact learner-visible IDs.",
       "Confirm the question set is balanced and does not imply practical competence.",
-      "Confirm no answer key or scoring rule is present in the public package."
+      "Confirm no answer key or scoring rule is present in the public package.",
+      "Verify specimen identification, collection, labelling, transport and acceptance sequence against a current Nigerian facility/laboratory SOP; the national laboratory QMS guideline requires documented local procedures but does not replace them."
     ]
   }
 }
