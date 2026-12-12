@@ -961,3 +961,17 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Pre-review desk audit identified local SOP evidence still needed for escalation, specimen workflow, documentation, medication checks, infusion/drop-rate context and rounding. Reviewers must resolve these gaps or recommend removal/revision; no universal local policy is inferred.
 - No private answer keys were authored, no reviewer identities/credentials or approvals were fabricated, and no production migration/import/submission/publication occurred.
 - Next action: obtain the names and verified professional qualifications of one independent Foundations reviewer and two distinct medication-calculation reviewers, then grant appropriately scoped reviewer access.
+
+
+## 2026-12-12 — Proposed private keys prepared; exact-head CI passed
+
+- Prepared a local, uncommitted private overlay bundle containing proposed answer keys for the 10 Foundations Guardian questions and 15 Dosage Calculation Foundations questions (including 10 numerical results). The bundle is outside the public repository; no answer key was committed.
+- Checked package coverage and answer structures against the source package: MCQ option IDs, multiple-select IDs, true/false values, complete matching maps, complete ordering permutations, finite numerical values and exact requested units. These are structural checks only and do not establish clinical correctness.
+- Dosage arithmetic proposals: 750 mg; 1,250 mcg; 3 tablets; 2 mL; 50 mg/mL; 120 mL/hour; 90 minutes; 7.5 mL; 60 drops/min using the explicitly supplied fictional 60 drops/mL factor; and 2.5 mg.
+- Explicit holds remain: specimen sequence requires receiving-laboratory SOP confirmation; hourly-flow and drop-rate examples require two independent medication-safety reviewers to verify local policy context and rounding. All 15 dosage items require two independent reviewers; boss battle requires one.
+- Corrected both printable reviewer copies and the review packet so reviewers are asked for professional designation, not personal name. Authenticated account identity remains internal for audit; project owner must verify qualifications/registration out of band before access.
+- GitHub Actions run #502 (ID 48968485314) passed both jobs on exact PR #92 head `146f3cba5914fd247828fa5bef5715a37e67f59f`: `verify` passed TypeScript, lint, clinical/package validators, boss/dosage contracts, PWA/import-map/private-overlay tests, production build and dependency audit; `database-migrations` passed ordered migrations and runtime/RLS/grant/reward/boss-import regressions.
+- PR #92 remains draft and unmerged. No production import, migration, review submission, approval, publication or deployment was performed. No Vercel paid upgrade or other spend was authorised.
+- The prepared private bundle still needs the repository's own overlay validator run against the original package files in a trusted local checkout, followed by a controlled dry-run. Structural validation is not clinical verification.
+
+**Next action:** place the private overlays in the ignored local `content/private/foundations-realm/` directory, run the repository validators, and resolve the local-policy holds before any authenticated draft import.
