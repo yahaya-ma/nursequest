@@ -510,17 +510,7 @@ export async function importFoundationsClinicalCasePackageAction(formData:FormDa
   let successMessage="";
   try {
     const rpc=await authenticatedRpc();
-    const mapped=await rpc.rpc("ensure_foundations_quest_map",{});
-    if(mapped.error) throw new Error(mapped.error.message);
-    const mapData=mapped.data as {quests?:{region_slug:string;level_slug:string;quest_id:string}[]};
-    const candidates=(mapData.quests??[]).filter((item)=>
-      item.region_slug===pkg.region_slug&&item.level_slug===pkg.production_level_slug
-    );
-    if(candidates.length!==1) throw new Error("Clinical case must map to exactly one explicitly declared production level in its region.");
-    const target=candidates[0];
-    const refs=await resolvePackageReferences(rpc,packageRefs(pkg.references));
-    const caseRefs=idsForKeys(caseReferenceKeys,refs,"Case brief");
-    const caseNumber=Number(String(pkg.case_slug).match(/case-(\d+)/)?.[1]);
+    const caseNumber=Number(String(pkg.case_slug).match(/case-(\\d+)/)?.[1]);
     if(!Number.isInteger(caseNumber)||caseNumber<1||caseNumber>99) throw new Error("Case slug must contain a stable case number.");
     const baseSort=1000+caseNumber*20;
     const prepared=decisions.map((decision,index)=>{
@@ -531,15 +521,17 @@ export async function importFoundationsClinicalCasePackageAction(formData:FormDa
         item_type:"question",slug,sort_order:baseSort+index+1,is_required:decision.is_required!==false,
         content_json:decision.content_json,rationale:requiredString(decision.rationale,"Decision rationale"),
         answer_key:answer.answer_key,scoring_rules:answer.scoring_rules,
-        reference_ids:idsForKeys(decision.reference_keys,refs,"Decision point "+slug),
+        reference_keys:decision.reference_keys,
       };
     });
-    const result=await rpc.rpc("create_clinical_case_bundle",{
-      p_quest_id:target.quest_id,
+    const result=await rpc.rpc("import_foundations_clinical_case_package",{
+      p_region_slug:requiredString(pkg.region_slug,"Region slug"),
+      p_level_slug:requiredString(pkg.production_level_slug,"Production level slug"),
+      p_references:packageRefs(pkg.references),
       p_case_slug:requiredString(brief.slug,"Case slug"),
       p_case_sort_order:baseSort,
       p_case_content_json:brief.content_json,
-      p_case_reference_ids:caseRefs,
+      p_case_reference_keys:caseReferenceKeys,
       p_decision_points:prepared,
       p_evaluator_version:"format-evaluators-v1",
     });
