@@ -428,3 +428,29 @@
 6. **Image identification:** no image-identification item exists in the 12 levels. Do not fabricate one; image content needs a licensed asset and separate image-specific review.
 
 **Important:** this report audits the declared source mapping and prompt scope. It does not validate private answer keys, distractors, numerical tolerances, case findings, boss scoring, or clinical correctness. Unsupported items are held for revision/review, not silently treated as passed.
+
+
+## Post-audit draft corrections — 2026-12-12
+
+The following source and wording corrections were committed after inspecting the full package JSON:
+
+| Package | Change made | What remains blocked |
+|---|---|---|
+| Patient Identification and Preparation (Level 7) | Removed the uninspected FMoH 2024 Patient Safety Policy from the question-level references. Rewrote the lesson's identifier wording to defer to current facility-approved policy and explicitly state that no universal national identifier count is asserted. | The operational bedside identifier set and discrepancy workflow still lack a directly inspected Nigerian primary source. Related questions remain draft and require clinical reviewer decision; do not treat NMCN professional context as a procedural identifier standard. |
+| Documentation and Patient Comfort (Level 9) | Removed the uninspected FMoH 2024 policy from question references. Narrowed the lesson to the National Health Act's record existence, confidentiality/lawful access and integrity scope; detailed timing, attribution, charting and correction conventions now explicitly defer to current facility policy. | Reviewers must verify NMCN clauses and determine whether each item overstates statutory/professional support. Detailed charting and escalation workflows remain facility-dependent. |
+| Specimen Collection Fundamentals (Level 8) | Removed the uninspected FMoH 2024 policy from question references. Added the FMoH 2025 National Laboratory Quality Management System guideline as a Nigerian laboratory source, and expanded the specimen lesson to distinguish lab identifiers from universal bedside identification. | FMoH 2025 PDF text was not directly inspected in this audit; exact clauses/pages are required before approval. The MLSCN sample-management guide is historical (review date March 2020), not current policy. |
+| Case 05 — Two Records, One Patient | Removed the uninspected FMoH 2024 citation as direct support and replaced it with NMCN professional context plus an explicit evidence-gap rationale. | The scored identity-discrepancy decision remains blocked pending a directly applicable Nigerian primary source or current facility policy. |
+| Foundations Guardian boss battle | Added FMoH 2025 laboratory QMS as a Nigerian source for specimen workflow/two-sample-request matching context, and FMoH 2026 laboratory biosafety as a national source for the specimen workflow. | FMoH 2025 PDF exact clauses still need retrieval; no general bedside identifier rule is inferred. |
+
+These edits narrow claims and source mapping; they do not change private answer keys or scoring. Any altered public prompt/rationale must be reconciled with the protected private overlay before any future import.
+
+## Evidence source register — inspected or officially listed
+
+1. FMoH Hospital Services Policy catalogue: lists the 2024 Patient Safety and Care Quality Policy, National Clinical Guidelines on Oxygen Use, National Strategy for Scale-Up of Medical Oxygen (2023–2027), and the 2025/2026 laboratory guidelines. The Patient Safety and Oxygen documents open a Google Drive viewer and were not clause-inspected in this review. URL: https://health.gov.ng/hospital-services-policy/
+2. NCDC Guidelines & Protocols catalogue: currently lists the Nigerian IPC Manual and newer 2026 disease-specific guidance, including the second edition of Lassa fever case-management guidance. A disease-specific guideline does not replace the general IPC manual. URL: https://ncdc.gov.ng/diseases/guidelines
+3. NCDC/FMoH IPC Manual: the foreword distinguishes mandatory generic/prescriptive national elements from facility-specific policies that must be adapted to each facility's services. Exact source text: https://ncdc.gov.ng/themes/common/docs/protocols/296_1649340294.pdf
+4. MLSCN Guideline on Sample Management: effective March 2018, review date March 2020; it directs medical laboratories to maintain written sample-management policies and includes matching two personal identifiers between sample and request. It is overdue for review and is historical context only until MLSCN confirms current status. URL: https://admin.mlscn.gov.ng/storage/resources/seeded/mlscn-guideline-on-sample-management.pdf
+5. FMoH National Guideline for Implementation of Medical Laboratory Quality Management System: officially listed as First Edition, October 2025. The PDF was not text-accessible during this audit; use as a source lead, not verified clause-level support. URL: https://health.gov.ng/wp-content/uploads/2026/07/National-Guideline-for-the-implementation-of-medical-laboratory-quality-management-system.pdf
+6. FMoH National Guideline for Medical Laboratory on Biosafety and Biosecurity: First Edition, March 2026. National laboratory scope only. URL: https://health.gov.ng/wp-content/uploads/2026/10/National-Guideline-for-Integration-of-Medical-Laboratory-On-Biosafety-and-Biosecurity.pdf
+7. Nigeria Essential Medicines List for Adults, 8th Edition 2024: supports national medicines selection/rational-use context, not bedside administration, prescription verification or nurse calculation policy. URL: https://www.health.gov.ng/wp-content/uploads/2025/08/Final-NEML-Adult-8th-Edition.pdf
+
