@@ -1112,3 +1112,12 @@ No production database writes were performed. Budget remains $0 / ₦0.
 - Added Node regression tests for invalid metadata, HTTP URLs, invalid dates, duplicate definitions/keys, missing question/decision references, and preflight ordering in each importer.
 - Added the test command to CI. Exact-head run #542 is running on commit 17fdbb12f84a0b06bf3a7bb5ed2d12bb46a8465e; prior run #537 exposed a TypeScript declaration-resolution issue, corrected by including ESM declaration files in tsconfig. Do not mark this milestone CI-verified until #542 completes.
 - Production Supabase remains untouched. No content import, migration, reviewer decision, approval or publication was performed.
+
+
+## Cross-step import atomicity — 2026-12-12
+- Added one-transaction package RPCs for lesson, assessment, clinical-case and boss-battle imports. Each RPC now performs curriculum mapping, clinical-reference registration/key resolution and the complete content bundle within the same PostgreSQL transaction.
+- Updated the three staff import actions and boss-battle CLI to call one atomic package RPC instead of separate mapping/reference/content RPCs.
+- A failed mapping, reference resolution or content-bundle operation rolls back newly created quest mappings, clinical-reference rows and content rows/versions/keys together. Existing reference records are reused by source URL and are not overwritten by the reference upsert function.
+- Added a disposable-Postgres rollback regression proving an invalid bundle leaves no newly created quest mappings or reference rows. Added CI execution and static client-contract checks.
+- Migration `202612120006_foundations_atomic_package_import.sql` is repository-only and has NOT been applied to production. Exact-head CI is pending.
+- Production Supabase remains untouched; no imports, approvals or publication performed.
