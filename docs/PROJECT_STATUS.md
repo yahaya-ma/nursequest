@@ -1057,3 +1057,16 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 **Budget:** $0 / ₦0. No paid Vercel upgrade or paid test environment is authorised.
 
 **Next actionable task:** create and verify a fresh production backup/restore checkpoint, then proceed with the qualified human-review and controlled import gates. Continue repository work in parallel; do not treat the empty live review queue as reviewer failure.
+
+
+## 2026-12-12 — Reviewer submission guard and contract test added (CI pending)
+
+- Corrected reviewer queue wording from “assigned to you” to “available for independent clinical review”; the queue currently represents eligible in-review content, not named reviewer assignments.
+- Review decision form is now rendered only when the complete private review packet is available. If packet loading fails, the reviewer sees an explicit unavailable message and cannot submit a decision from an incomplete packet.
+- Added `tests/scripts/clinical-review-workspace-contract.test.mjs` covering accurate queue language, packet-gated form rendering, structured findings fields and server-side decision validation.
+- Added `npm run test:clinical-review-workspace` and included it in GitHub Actions verification.
+- Commits: `fe7e448` (UI guard), `1af2849` (contract test), `64cac75` (test script), `9fadb0b` (CI integration).
+- These changes are on PR #92's feature branch. Exact-head CI has not yet been checked; do not describe this milestone as verified until the new run passes.
+- No production database changes, migrations, imports, answer-key writes, review submissions, approvals or publications were made.
+
+**Next action:** inspect the exact latest CI run, fix any regression, then continue auditing and hardening the remaining repository-side import/review workflow.
