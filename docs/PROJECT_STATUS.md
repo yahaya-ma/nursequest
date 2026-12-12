@@ -1139,3 +1139,13 @@ No production database writes were performed. Budget remains $0 / ₦0.
 - Receipt insertion and content/reference writes occur in the same PostgreSQL transaction. Failed imports therefore cannot leave a success receipt, and successful commits retain a receipt even if the client never receives the response.
 - The staff actions now distinguish recovered receipts from first-time imports. Added disposable CI regression `tests/database/foundations_import_receipt_replay.sql`: it deliberately discards the first successful response to simulate a client timeout, retries the exact lesson and case payloads, checks stable receipt/content IDs, and verifies no duplicate content items, versions, or answer keys. It also verifies changed lesson payload rejection and that client roles cannot SELECT receipts.
 - Exact-head CI is pending. Production migration remains unapplied; production data untouched.
+
+
+## Protected import receipt verification — 2026-12-12
+- Exact code/test head `315899aa2649537e0f2b0afd0e54816ca147aa52` passed GitHub Actions run #576 (`48982117194`): `verify` and `database-migrations` both succeeded.
+- The database job applied migrations on disposable PostgreSQL and passed the exact-payload receipt replay regression for standalone lessons and clinical cases. The test intentionally discards each first successful RPC response to model a committed import whose client response is lost, then retries the identical payload.
+- Verified same receipt ID and original content result on replay; one lesson receipt and one case receipt; one lesson item, one case brief and one decision question; exactly three content versions and one private answer key; no duplicates after retries.
+- Changed lesson payload with the same natural content identity is rejected rather than replayed. Authenticated and anonymous roles cannot SELECT the receipt table directly.
+- The database replay test uses the published Level 1 fixture from the earlier validated-submission test and an isolated draft Hand Hygiene and PPE quest for import writes.
+- Staff UI now reports when it recovers an original successful receipt. Receipt rows and writes share a transaction; transaction-scoped advisory locks serialize concurrent identical payload attempts.
+- Production migration `202612120007_foundations_import_receipts.sql` remains unapplied. PR #92 remains draft/open/unmerged. Production Supabase untouched; no content imports or publication performed.
