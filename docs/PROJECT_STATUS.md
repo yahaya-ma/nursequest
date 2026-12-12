@@ -1,3 +1,15 @@
+## 2026-12-12 — Production SQL-role isolation checks added; backup runbook prepared
+
+- Ran read-only production role-impersonation tests for two existing Auth identities in rolled-back transactions. Both saw exactly one own profile and zero other-user rows in profiles, reward ledger, question attempts and quest progress. No production rows were changed.
+- This closes the database-role SELECT-isolation check for those tables only. Actual HTTP requests with two real signed Auth JWTs and cross-user write-denial tests remain outstanding.
+- Read-only counts: 3 Auth users, 3 profiles, 2 content items, 2 content versions, 0 private answer keys, 2 review decisions, 0 clinical error reports, 0 Storage buckets/objects and 0 Vault secrets.
+- Added `docs/PRODUCTION_BACKUP_RESTORE_RUNBOOK.md` using the owner's existing PostgreSQL 18.7 tools and the $0 budget. The fresh dump and isolated restore are not yet executed; the previous dump remains stale and prior restore partial.
+- No production data or settings were changed. No migrations, content imports, review submissions, approvals or publication were performed.
+
+**Next single actionable task:** execute the fresh backup export in the trusted local checkout and verify its archive before attempting an isolated restore; do not apply production migrations until restore evidence and explicit approval exist.
+
+---
+
 ## 2026-12-12 — Clinical pre-review and read-only production safety audit
 
 - Read the exact Foundations Guardian and Dosage Calculation Foundations public packages and reviewer copies on the integration branch.
