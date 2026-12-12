@@ -1076,3 +1076,10 @@
 - Applied preflight before database writes to lesson, assessment, clinical-case and boss-battle import paths.
 - Added regression coverage for malformed references, duplicate keys, unresolved question/case references and preflight-before-RPC ordering.
 - CI exact-head verification is pending run #542; production data was not changed.
+
+
+## 2026-12-12 — Atomic package imports
+- Added transaction-scoped import RPCs for lesson, assessment, clinical-case and boss-battle packages.
+- Combined curriculum mapping, reference upsert/key resolution and content bundle creation into one transaction per package.
+- Updated staff import actions and boss CLI to use one atomic RPC each.
+- Added disposable database rollback coverage and CI checks. Production migration remains unapplied.
