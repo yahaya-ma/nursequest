@@ -219,3 +219,38 @@ The official WHO Standard Precautions aide-memoire (2022) was checked. It explic
 ### Aseptic Practice and Waste Management — WHO toolkit URL corrected
 
 The package's `WHO_INJECTION_TOOLKIT_2010` reference previously pointed to the WHO 2010 phlebotomy book (NBK138665), despite naming the separate injection-safety toolkit. This was a metadata error. The URL now points to the official WHO publication page for *WHO best practices for injections and related procedures toolkit* (3 January 2010; WHO/EHT/10.02; 55 pages): https://www.who.int/publications/i/item/9789241599252. The toolkit covers safe injection practices, aseptic precautions, sharps-injury prevention and waste management. The package remains high-level and does not teach injection/venepuncture steps; facility protocols and current Nigerian IPC guidance take precedence.
+
+
+## Clinical-review preparation update — 2026-12-12
+
+**Status remains preliminary desk audit; no clinical approval, submission, import or publication.** The question-by-question handovers are now in:
+- `docs/FOUNDATIONS_CLINICAL_REVIEWER_HANDOVER.md` (all 12 level packages and every declared question prompt/rationale/reference key).
+- `docs/FOUNDATIONS_CLINICAL_CASE_REVIEWER_HANDOVER.md` (all eight case briefs and eight decision points).
+
+### Current source checks
+- The official FMoH Hospital Services Policy page still lists the 2024 National Patient Safety and Care Quality Policy. Its download opens a Google Drive viewer that did not expose the PDF text for clause-level inspection in this audit. Therefore the exact national patient-identifier and charting claims remain **unverified**; do not state a national two-identifier requirement without inspecting the actual PDF. Source: https://health.gov.ng/hospital-services-policy/.
+- NMCN's current public Code pages are accessible and state adult informed-consent, confidentiality, professional accountability and evidence-based nursing-process duties. The web pages do not clearly establish the edition/revision date; verify the current approved edition and exact clauses before sign-off. Sources: https://nmcn.gov.ng/codec.html and https://nmcn.gov.ng/codec2.html.
+- NCDC's current public Guidelines & Protocols catalogue still lists the Nigerian Manual of Infection Prevention and Control (2021). The catalogue also contains newer topic-specific guidance, including 2026 VHF materials, but this search did not identify a replacement general IPC manual. Listing does not prove formal revalidation; obtain written confirmation from NCDC/FMoH or the facility IPC lead. Sources: https://www.ncdc.gov.ng/diseases/guidelines and https://ncdc.gov.ng/themes/common/docs/protocols/296_1649340294.pdf.
+- NAFDAC's 2024 adverse-reaction reporting guideline is current by its printed review date (13 October 2029) and encourages healthcare professionals to report suspected adverse reactions. A separate NAFDAC regulatory directive effective 9 October 2025 (review due 8 October 2030) promotes the Med Safety App, and NAFDAC announced an improved app on 2 June 2026. Medication reviewers must verify the current reporting options and avoid teaching the 2024 paper form as the only pathway. Sources: https://nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/PVG_GUIDELINES/Nigerian-Guidelines-for-Detecting-and-Reporting-of-Adverse-Reactions-for-Pharmaceutical-Products-and-Medical-Devices.pdf ; https://nafdac.gov.ng/wp-content/uploads/Files/Resources/Regulatory_Directive/2025-2030/Regulatory-Directive-on-Safety-App.pdf ; https://nafdac.gov.ng/nafdac-launches-improved-med-safety-app-to-strengthen-reporting-of-substandard-and-falsified-medical-products-and-adverse-drug-reactions-in-nigeria/.
+
+### Explicit unresolved claim/source gaps
+1. FMoH 2024 patient-safety policy: PDF text unavailable to this audit; exact patient-ID and documentation clauses not verified.
+2. NMCN Code: current web page exists, but edition date/version and exact claim-to-clause mapping need confirmation.
+3. IPC Manual 2021: confirm current national status and local implementation; facility-specific waste streams, exposure response, disinfectant product/contact time and PPE matrix still require local SOP evidence.
+4. Patient identification: no universal national two-identifier rule is claimed until primary policy text is inspected; require facility-approved identifiers and local policy.
+5. Vital signs: NICE CG50 remains UK adult acute-hospital guidance with a 2007 recommendation set; retain explicit UK label and no UK threshold/response algorithm in Nigerian teaching. OpenStax/Open RN are US educational references only.
+6. Specimen collection: WHO 2010 phlebotomy guidance is older; current 2026 FMoH laboratory biosafety guideline and receiving-lab SOP must govern containers, labels, transport and rejection/recollection.
+7. Medication order and administration workflow: WHO 2019/2024 sources are risk/system frameworks, not Nigerian bedside SOPs. Require current facility medication policy, high-alert list, approved abbreviations, independent-check and rounding rules, and clear RN/prescriber/pharmacist scope.
+8. NAFDAC reporting: update reviewer assessment to include the 2025 Med Safety App directive and 2026 app availability; keep medication-error incident reporting distinct from suspected ADR pharmacovigilance reporting.
+9. Calculation: the current PR branch has 15 dosage-level items (five conceptual items plus ten simulation-only calculation items). No real drug or patient doses are used. Two independent medication-calculation reviewers must verify every numeric item, units, scoring tolerance and UI warnings before review completion.
+
+### Calculation exercise quality gate
+
+The ten calculation prompts cover unit conversion, tablet quantity, liquid volume, concentration, hourly flow arithmetic, time conversion, repeated-volume total and drop-rate arithmetic using an explicitly supplied training factor. They are training mathematics only. Reviewers must independently recompute each item, check dimensional cancellation, test edge cases/rounding policy, and ensure the UI never presents a training value as a real medication or infusion instruction. Private numeric answer keys remain outside the public repository and must be created/checked in the protected overlay workflow.
+
+### Coverage and limitations
+
+- Twelve level packages are enumerated in the level handover. The current branch includes 105 standalone questions after the dosage expansion (the previous 95-question inventory plus ten calculation-format items).
+- Eight clinical cases have one scored decision point each.
+- This audit is not a complete clinical adjudication. Reviewer must inspect full primary-source pages and all question options, matching pairs, ordering steps, image assets (if later added), and private answer keys.
+- No reviewer names, qualifications, signatures, approval decisions, private answer keys, production imports or publication states were added.
