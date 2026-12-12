@@ -34,7 +34,8 @@
 ## Learning and progression (later phases)
 - [x] Seven scored formats have server-side evaluation: MCQ, true/false, multiple-select, matching, ordering, calculation and image-identification.
 - [x] Structured clinical-case brief presentation is implemented as a non-scored content item; PR #36 CI contract check passed.
-- [ ] Case decision-point sequencing/branching, dedicated adaptive evaluator and clinical-case assessment tests (not implemented).
+- [x] Dedicated role-checked clinical-case bundle authoring RPC and disposable PostgreSQL regression test added in PR branch; clinical review/publication remain separate.
+- [ ] Case decision-point sequencing/branching and dedicated adaptive evaluator (not implemented).
 - [x] Image-identification question contract, attributed image presentation, HTTPS/alt/source/licence validation and server-side option-ID evaluator merged in PR #38; CI run #149 passed.
 - [ ] Verify actual image source rights and clinical correctness for each image before publication.
 - [ ] Correct answers are evaluated on a trusted server-side path.
