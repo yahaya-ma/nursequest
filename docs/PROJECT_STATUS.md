@@ -1,3 +1,17 @@
+## 2026-12-12 — Disposable Supabase browser-recovery workflow implemented; CI pending
+
+- Added `.github/workflows/isolated-browser-import.yml`: a pull-request/manual GitHub Actions workflow that starts a fresh local Supabase stack inside the ephemeral GitHub-hosted runner, applies the repository migrations, provisions a disposable confirmed content-editor identity, builds NurseQuest against the local stack, and runs a Chromium browser test.
+- Added `tests/e2e/foundations-import-retry.spec.mjs`: signs in through the actual NurseQuest login UI, opens the staff workbench, submits a synthetic unpublished lesson package, fetches the real server-action response to ensure the database transaction committed, deliberately aborts delivery of that response to the browser, reloads, retries the exact payload, and expects the UI to report recovery of the original receipt.
+- The workflow then queries the disposable database and requires exactly one lesson receipt, one content item and one content version; it also verifies anon/authenticated cannot directly SELECT protected receipts.
+- Test credentials are generated at runtime. The temporary Supabase service-role key is used only to provision the local test identity and is removed from subsequent step environments. No Vercel/Supabase cloud project, repository secret, production URL or production credential is used.
+- The workflow always attempts to stop the local Supabase stack. It uploads the Next.js log on failure.
+- Implementation commits: workflow `95b3a256`, browser test `8166dd8b`, subsequent workflow hardening `bd6950e6` and `79aeafcb`. Current branch head: `79aeafcbb61be513c48b06db25176eb148397517`.
+- GitHub Actions created the new isolated browser workflow run #3 (ID `48988334900`), but it was still pending when this status entry was written. The existing CI run #586 was also in progress. **Do not call the browser workflow passed until its job completes successfully and its database reconciliation step is green.**
+- No browser result is yet claimed. No cloud Supabase project, production database, Vercel deployment, clinical content or production account was changed.
+
+**Budget:** $0 / ₦0; uses ephemeral GitHub-hosted CI infrastructure under the repository's existing GitHub Actions allowance.
+
+**Next action:** inspect workflow run #3 and fix any startup, migration, authentication, Playwright or receipt-reconciliation failure before marking this milestone verified.
 ## 2026-12-12 — Smoke-test execution gate (CI #506 passed; manual devices not tested)
 
 - Exact current documentation/code branch head `52ddc18a99fa11394c3a09babc60a0e40a473d5c` passed GitHub Actions run #506 (ID `48972384186`); both `verify` and `database-migrations` completed successfully.
