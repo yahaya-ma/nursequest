@@ -14,7 +14,7 @@ GRANT ALL ON reviewer_e2e_ids TO authenticated;
 INSERT INTO reviewer_e2e_ids VALUES (
   'item',
   public.create_content_item(
-    (SELECT id FROM public.quests WHERE slug='foundations-temperature-and-pulse-quest'),
+    (SELECT id FROM public.quests WHERE slug='patient-assessment-intro'),
     'e2e-two-reviewer-calculation','question',91,true
   )
 );
