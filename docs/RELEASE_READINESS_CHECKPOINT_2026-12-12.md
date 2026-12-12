@@ -1,3 +1,16 @@
+# Follow-up — clinical and production-safety audit (2026-12-12)
+
+- Preliminary AI/editorial review completed for both source packages; it is explicitly not independent clinical sign-off. See `docs/CLINICAL_PRE_REVIEW_2026-12-12.md`.
+- Added current NMCN official source URL and the Nigerian 2025 laboratory QMS guideline to the relevant Foundations source records.
+- Candidate private overlays prepared outside Git; the one-RN and two-reviewer human gates remain open.
+- Read-only production inspection found the NurseQuest project healthy on the Free plan, 23 recorded migrations, no active branches, no critical Security Advisor findings, all 31 public tables with RLS enabled and no anon execution of inspected SECURITY DEFINER functions. Advisor warnings and live two-account isolation testing remain open.
+- Free plan has no automatic daily backup/PITR. The prior dump predates migrations 016/017 and the earlier restore was partial; a fresh complete backup/restore is still mandatory.
+- No production migrations, imports, reviews, approvals, publication or deployment were performed. Budget remains $0 / ₦0.
+
+**Release decision remains NOT READY FOR PRODUCTION OR PUBLIC PILOT.**
+
+---
+
 # Follow-up verification — 2026-12-12
 
 The browser lost-response/retry gate listed below as outstanding has now passed on exact PR #92 head `bf1b4e447b62e2ca74a4971894a867ff93f66e8a`:
