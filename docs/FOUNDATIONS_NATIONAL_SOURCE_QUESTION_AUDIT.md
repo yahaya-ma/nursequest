@@ -234,3 +234,151 @@
 - `WHO_HIGH_RISK_MED_2019` — Medication safety in high-risk situations; International; https://www.who.int/publications/i/item/medication-safety-in-high-risk-situations. International resource; local high-alert lists and safeguards must be verified.
 - `NMCN_CODE` — Code of Professional Conduct for Nurses and Midwives in Nigeria; Nigeria; https://mail.nmcn.gov.ng/codec.html. Reviewer must verify that this remains the current official Code and the exact wording used.
 - `NAFDAC_ADVERSE_REACTION_REPORTING_2024` — Nigerian Guidelines for Detecting and Reporting of Adverse Reactions for Pharmaceutical Products and Medical Devices; Nigeria; https://www.nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/PVG_GUIDELINES/Nigerian-Guidelines-for-Detecting-and-Reporting-of-Adverse-Reactions-for-Pharmaceutical-Products-and-Medical-Devices.pdf. 
+
+
+## Levels 11–12 and clinical cases
+
+### Level 1: medication-orders-and-checks
+
+**Package:** `content/drafts/foundations-realm/medication-safety-fundamentals/medication-orders-and-checks.json`  
+**Items:** 5
+
+| Item slug | Format | Declared source keys | National-source finding / required action |
+|---|---|---|---|
+| `order-unclear` | mcq | `NMCN_CODE`, `WHO_MEDICATION_WITHOUT_HARM_2024` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: A medication order is missing a required unit or contains conflicting instructions. What should the nurse do? |
+| `order-checks` | multiple_select | `NMCN_CODE`, `WHO_MEDICATION_WITHOUT_HARM_2024` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: Which checks are appropriate before acting on a medication order? Select all that apply. |
+| `high-alert-check` | true_false | `NMCN_CODE`, `WHO_MEDICATION_WITHOUT_HARM_2024` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: An independent double-check should be performed whenever required by the current facility policy for a high-alert medicine. |
+| `order-problem` | matching | `NMCN_CODE`, `WHO_MEDICATION_WITHOUT_HARM_2024` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: Match each order issue with the appropriate safety response. |
+| `med-order-sequence` | ordering | `NMCN_CODE`, `WHO_MEDICATION_WITHOUT_HARM_2024` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: Arrange a safe high-level workflow for reviewing a medication order. |
+
+**Package sources:**
+- `NMCN_CODE` — Code of Professional Conduct for Nurses and Midwives in Nigeria; Nigeria; https://mail.nmcn.gov.ng/codec.html. Reviewer must verify that this remains the current official Code and the exact wording used.
+- `WHO_MEDICATION_WITHOUT_HARM_2024` — Medication without harm: Policy brief; International; https://www.who.int/publications/i/item/9789240062764/. International policy resource; not a Nigerian prescribing or administration protocol.
+
+### Level 2: dosage-calculation-foundations
+
+**Package:** `content/drafts/foundations-realm/medication-safety-fundamentals/dosage-calculation-foundations.json`  
+**Items:** 15
+
+| Item slug | Format | Declared source keys | National-source finding / required action |
+|---|---|---|---|
+| `calc-not-enough` | mcq | `WHO_MEDICATION_WITHOUT_HARM_2024`, `WHO_HIGH_RISK_MED_2019`, `NMCN_CODE` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: Why does a mathematically correct medication calculation not automatically prove that an administration is safe? |
+| `calc-before` | multiple_select | `WHO_MEDICATION_WITHOUT_HARM_2024`, `WHO_HIGH_RISK_MED_2019`, `NMCN_CODE` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: Which information must be clear before a medication calculation is attempted? Select all that apply. |
+| `calc-units` | true_false | `WHO_MEDICATION_WITHOUT_HARM_2024`, `WHO_HIGH_RISK_MED_2019`, `NMCN_CODE` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: Writing units throughout a calculation helps detect dimensional errors. |
+| `calc-safety` | matching | `WHO_MEDICATION_WITHOUT_HARM_2024`, `WHO_HIGH_RISK_MED_2019`, `NMCN_CODE` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: Match each calculation safety check with its purpose. |
+| `calc-safe-workflow` | ordering | `WHO_MEDICATION_WITHOUT_HARM_2024`, `WHO_HIGH_RISK_MED_2019`, `NMCN_CODE` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: Arrange the high-level medication calculation safety workflow. |
+| `calc-convert-grams-mg` | calculation | `WHO_MEDICATION_WITHOUT_HARM_2024`, `WHO_HIGH_RISK_MED_2019`, `NMCN_CODE`, `OPENRN_MATH_CALCULATIONS_2023` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: A fictional calculation worksheet asks you to convert 0.75 g into mg. Enter the numerical result only; the required unit is mg. |
+| `calc-convert-mg-mcg` | calculation | `WHO_MEDICATION_WITHOUT_HARM_2024`, `WHO_HIGH_RISK_MED_2019`, `NMCN_CODE`, `OPENRN_MATH_CALCULATIONS_2023` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: A fictional calculation worksheet asks you to convert 1.25 mg into micrograms (mcg). Enter the numerical result only; the required unit is mcg. |
+| `calc-tablet-quantity` | calculation | `WHO_MEDICATION_WITHOUT_HARM_2024`, `WHO_HIGH_RISK_MED_2019`, `NMCN_CODE`, `OPENRN_MATH_CALCULATIONS_2023` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: Simulation only: a worksheet gives a target quantity of 375 mg and a fictional tablet strength of 125 mg per tablet. Calculate the number of tablets as a mathematics exercise. Required unit: tablets. |
+| `calc-liquid-volume` | calculation | `WHO_MEDICATION_WITHOUT_HARM_2024`, `WHO_HIGH_RISK_MED_2019`, `NMCN_CODE`, `OPENRN_MATH_CALCULATIONS_2023` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: Simulation only: a worksheet gives a target quantity of 100 mg and a fictional liquid concentration of 250 mg in 5 mL. Calculate the corresponding volume. Required unit: mL. |
+| `calc-concentration` | calculation | `WHO_MEDICATION_WITHOUT_HARM_2024`, `WHO_HIGH_RISK_MED_2019`, `NMCN_CODE`, `OPENRN_MATH_CALCULATIONS_2023` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: A fictional laboratory-style arithmetic exercise contains 400 mg of a substance in a total volume of 8 mL. Calculate the concentration per mL. Required unit: mg/mL. |
+| `calc-hourly-flow-rate` | calculation | `WHO_MEDICATION_WITHOUT_HARM_2024`, `WHO_HIGH_RISK_MED_2019`, `NMCN_CODE`, `OPENRN_MATH_CALCULATIONS_2023` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: Simulation only: calculate the hourly rate for a fictional total volume of 600 mL delivered evenly over 5 hours. Required unit: mL/hour. |
+| `calc-time-conversion` | calculation | `WHO_MEDICATION_WITHOUT_HARM_2024`, `WHO_HIGH_RISK_MED_2019`, `NMCN_CODE`, `OPENRN_MATH_CALCULATIONS_2023` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: A fictional calculation worksheet asks you to convert 1.5 hours into minutes. Required unit: minutes. |
+| `calc-volume-total` | calculation | `WHO_MEDICATION_WITHOUT_HARM_2024`, `WHO_HIGH_RISK_MED_2019`, `NMCN_CODE`, `OPENRN_MATH_CALCULATIONS_2023` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: A fictional worksheet lists three equal measured volumes of 2.5 mL. Calculate their combined volume. Required unit: mL. |
+| `calc-drop-rate` | calculation | `WHO_MEDICATION_WITHOUT_HARM_2024`, `WHO_HIGH_RISK_MED_2019`, `NMCN_CODE`, `OPENRN_MATH_CALCULATIONS_2023` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: Simulation only: a fictional fluid-flow exercise uses 120 mL over 2 hours and an explicitly supplied training giving-set factor of 60 drops/mL. Calculate drops per minute. Required unit: drops/min. Do not apply this value to a real infusion. |
+| `calc-microgram-to-mg` | calculation | `WHO_MEDICATION_WITHOUT_HARM_2024`, `WHO_HIGH_RISK_MED_2019`, `NMCN_CODE`, `OPENRN_MATH_CALCULATIONS_2023` | Nigerian professional source mapped; confirm current Code edition and exact clause; not a detailed procedure. Prompt: A fictional calculation worksheet asks you to convert 2,500 micrograms (mcg) into mg. Required unit: mg. |
+
+**Package sources:**
+- `WHO_MEDICATION_WITHOUT_HARM_2024` — Medication without harm: Policy brief; International; https://www.who.int/publications/i/item/9789240062764/. International policy resource; not a Nigerian prescribing or administration protocol.
+- `WHO_HIGH_RISK_MED_2019` — Medication safety in high-risk situations; International; https://www.who.int/publications/i/item/medication-safety-in-high-risk-situations. International resource; local high-alert lists and safeguards must be verified.
+- `NMCN_CODE` — Code of Professional Conduct for Nurses and Midwives in Nigeria; Nigeria; https://nmcn.gov.ng/codec.html. Reviewer must verify that this remains the current official Code and the exact wording used.
+- `OPENRN_MATH_CALCULATIONS_2023` — Nursing Skills, 2nd edition — Chapter 5: Math Calculations; United States; general nursing education reference; https://www.ncbi.nlm.nih.gov/books/NBK596732/. Use only for general mathematical method and unit reasoning. It is not Nigerian prescribing, administration, rounding or infusion policy; current Nigerian facility SOPs and qualified clinical review take precedence.
+
+### Clinical case 1: A Change in Breathing Pattern
+
+**Package:** `content/drafts/foundations-realm/clinical-cases/case-01-respiratory-change.json`  
+**Items:** 1
+
+| Item slug | Format | Declared source keys | National-source finding / required action |
+|---|---|---|---|
+| `case-01-respiratory-change-decision-01` | mcq | `OPENRN_RESPIRATORY_ASSESSMENT_2021` | SUPPLEMENTARY ONLY: international/US educational source, not Nigerian national policy; retain jurisdiction label and qualified review. Prompt: What is the safest immediate nursing response? |
+
+**Package sources:**
+- `OPENRN_RESPIRATORY_ASSESSMENT_2021` — Nursing Skills — Respiratory Assessment; United States; general nursing education; https://www.ncbi.nlm.nih.gov/books/NBK593192/. 
+
+### Clinical case 2: An Unexpected Blood Pressure Reading
+
+**Package:** `content/drafts/foundations-realm/clinical-cases/case-02-blood-pressure-technique.json`  
+**Items:** 1
+
+| Item slug | Format | Declared source keys | National-source finding / required action |
+|---|---|---|---|
+| `case-02-blood-pressure-technique-decision-01` | mcq | `OPENSTAX_VITAL_SIGNS_2023` | SUPPLEMENTARY ONLY: international/US educational source, not Nigerian national policy; retain jurisdiction label and qualified review. Prompt: What should the nurse do before interpreting the unexpected value, provided the patient is not acutely unwell? |
+
+**Package sources:**
+- `OPENSTAX_VITAL_SIGNS_2023` — Fundamentals of Nursing — How to Perform Vital Signs; United States; general nursing education; https://openstax.org/books/fundamentals-nursing/pages/7-2-how-to-perform-vital-signs. 
+
+### Clinical case 3: A Break in Aseptic Practice
+
+**Package:** `content/drafts/foundations-realm/clinical-cases/case-03-contaminated-key-part.json`  
+**Items:** 1
+
+| Item slug | Format | Declared source keys | National-source finding / required action |
+|---|---|---|---|
+| `case-03-contaminated-key-part-decision-01` | mcq | `NIGERIA_NCDC_IPC_2021` | National IPC source mapped; verify exact clause and manual currency; WHO supplementary only. Prompt: What is the safest response? |
+
+**Package sources:**
+- `NIGERIA_NCDC_IPC_2021` — The Nigerian Manual of Infection Prevention and Control; Nigeria; https://ncdc.gov.ng/themes/common/docs/protocols/296_1649340294.pdf. 
+
+### Clinical case 4: Waste at the Point of Care
+
+**Package:** `content/drafts/foundations-realm/clinical-cases/case-04-waste-segregation.json`  
+**Items:** 1
+
+| Item slug | Format | Declared source keys | National-source finding / required action |
+|---|---|---|---|
+| `case-04-waste-segregation-decision-01` | mcq | `NIGERIA_NCDC_IPC_2021` | National IPC source mapped; verify exact clause and manual currency; WHO supplementary only. Prompt: Which response best supports safety? |
+
+**Package sources:**
+- `NIGERIA_NCDC_IPC_2021` — The Nigerian Manual of Infection Prevention and Control; Nigeria; https://ncdc.gov.ng/themes/common/docs/protocols/296_1649340294.pdf. 
+
+### Clinical case 5: Two Records, One Patient
+
+**Package:** `content/drafts/foundations-realm/clinical-cases/case-05-identity-discrepancy.json`  
+**Items:** 1
+
+| Item slug | Format | Declared source keys | National-source finding / required action |
+|---|---|---|---|
+| `case-05-identity-discrepancy-decision-01` | mcq | `NIGERIA_PATIENT_SAFETY_POLICY_2024` | BLOCKED: FMoH 2024 policy is listed but exact PDF text/clause has not been inspected; cannot substantiate claim yet. Prompt: What should the nurse do? |
+
+**Package sources:**
+- `NIGERIA_PATIENT_SAFETY_POLICY_2024` — National Patient Safety and Care Quality Policy and Implementation Strategy; Nigeria; https://health.gov.ng/hospital-services-policy/. 
+
+### Clinical case 6: The Unlabelled Specimen
+
+**Package:** `content/drafts/foundations-realm/clinical-cases/case-06-specimen-label.json`  
+**Items:** 1
+
+| Item slug | Format | Declared source keys | National-source finding / required action |
+|---|---|---|---|
+| `case-06-specimen-label-decision-01` | mcq | `WHO_PHLEBOTOMY_2010`, `FMOH_NATIONAL_LAB_BIOSAFETY_2026` | National laboratory source mapped; restrict to laboratory/specimen scope; local lab procedures still apply. Prompt: What is the safest action? |
+
+**Package sources:**
+- `WHO_PHLEBOTOMY_2010` — WHO Guidelines on Drawing Blood: Best Practices in Phlebotomy; International; https://www.ncbi.nlm.nih.gov/books/NBK138665/. 
+- `FMOH_NATIONAL_LAB_BIOSAFETY_2026` — National Guideline for Medical Laboratory on Biosafety and Biosecurity; Nigeria; https://www.health.gov.ng/wp-content/uploads/2026/10/National-Guideline-for-Integration-of-Medical-Laboratory-On-Biosafety-and-Biosecurity.pdf. 
+
+### Clinical case 7: A Medication List Discrepancy
+
+**Package:** `content/drafts/foundations-realm/clinical-cases/case-07-medication-transition.json`  
+**Items:** 1
+
+| Item slug | Format | Declared source keys | National-source finding / required action |
+|---|---|---|---|
+| `case-07-medication-transition-decision-01` | mcq | `WHO_MEDICATION_WITHOUT_HARM_2024` | SUPPLEMENTARY ONLY: international/US educational source, not Nigerian national policy; retain jurisdiction label and qualified review. Prompt: What is the safest next step? |
+
+**Package sources:**
+- `WHO_MEDICATION_WITHOUT_HARM_2024` — Medication without harm: Policy brief; International; https://www.who.int/publications/i/item/9789240062764/. 
+- `WHO_HIGH_RISK_MED_2019` — Medication safety in high-risk situations; International; https://www.who.int/publications/i/item/medication-safety-in-high-risk-situations. 
+
+### Clinical case 8: The Incomplete Medication Order
+
+**Package:** `content/drafts/foundations-realm/clinical-cases/case-08-incomplete-medication-order.json`  
+**Items:** 1
+
+| Item slug | Format | Declared source keys | National-source finding / required action |
+|---|---|---|---|
+| `case-08-incomplete-medication-order-decision-01` | mcq | `WHO_HIGH_RISK_MED_2019` | SUPPLEMENTARY ONLY: international/US educational source, not Nigerian national policy; retain jurisdiction label and qualified review. Prompt: What should the nurse do? |
+
+**Package sources:**
+- `WHO_HIGH_RISK_MED_2019` — Medication safety in high-risk situations; International; https://www.who.int/publications/i/item/medication-safety-in-high-risk-situations. 
+- `NMCN_CODE` — Code of Professional Conduct for Nurses and Midwives in Nigeria; Nigeria; https://www.nmcn.gov.ng/codec.html. 
