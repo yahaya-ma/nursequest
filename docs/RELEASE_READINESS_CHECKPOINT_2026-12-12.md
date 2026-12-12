@@ -5,7 +5,7 @@
 - Repository: `yahaya-ma/nursequest`.
 - Active integration branch: `feat/foundations-boss-battle-package`.
 - PR #92 remains open, draft, mergeable and unmerged; it targets PR #91's branch, not `main`.
-- Exact PR head checked: `3bf0a64725d317c289f8d7442c349120cd1b510e`.
+- Code/test head verified by CI: `3bf0a64725d317c289f8d7442c349120cd1b510e`. The current documentation-only checkpoint commit is `e26619c5c64e930ce43aa17e132269300d404465`; its CI run is pending.
 - GitHub Actions CI run #581 (ID `48985840507`) completed successfully on that exact head.
 - Both CI jobs passed:
   - `verify`: TypeScript, lint, clinical draft validators, boss/dosage validators and contracts, reviewer workspace contract, controlled import/preflight tests, PWA shell, import-map checks, private-overlay tests, clinical-case and image-identification contracts, production build and dependency audit.
