@@ -336,7 +336,7 @@ export default async function StaffContentPage({
           {!versionsLoadError&&!reviewDecisionLoadError&&!reviewableVersions.length?<p className="muted">
             {versions.some((version)=>version.status==="in_review")
               ? "There are submitted versions, but none are eligible for your account. They may be your own submissions or versions you have already reviewed."
-              : "No content versions have been submitted for independent review yet. Draft content does not appear here. A content editor must import the approved draft package, attach its private answer key and references, then submit the version for review."}
+              : "There are currently no content versions awaiting your review. No action is required from you right now. Draft items are not shown here, and versions already reviewed or published leave this queue."}
           </p>:null}
         </div>
       </section>:null}
