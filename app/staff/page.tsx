@@ -15,7 +15,7 @@ type VersionRow={id:string;version_number:number;status:string;created_by:string
 type ReferenceRow={id:string;title:string;issuing_organization:string;jurisdiction:string;source_url:string};
 type TopicRow={id:string;slug:string;title:string};
 type StaffRow={user_id:string;email:string;display_name:string;role:string;granted_at:string};
-type ClinicalErrorReportRow={id:string;reporter_id:string;content_version_id:string|null;category:string;description:string;status:string;resolution_notes:string|null;reviewed_by:string|null;reviewed_at:string|null;resolved_by:string|null;resolved_at:string|null;created_at:string};
+type ClinicalErrorReportRow={id:string;reporter_id:string;content_version_id:string|null;category:string;description:string;status:string;resolution_notes:string|null;resolved_by:string|null;resolved_at:string|null;created_at:string};
 type ReviewPacket={
   content_json:Record<string,unknown>;
   rationale:string;
@@ -55,7 +55,7 @@ export default async function StaffContentPage({
     supabase.from("clinical_references").select("id,title,issuing_organization,jurisdiction,source_url").order("created_at",{ascending:false}).limit(100),
     supabase.from("learning_topics").select("id,slug,title").order("title"),
     roleMap.administrator?supabase.rpc("list_staff_roles"):Promise.resolve({data:[] as StaffRow[],error:null}),
-    supabase.from("clinical_error_reports").select("id,reporter_id,content_version_id,category,description,status,resolution_notes,reviewed_by,reviewed_at,resolved_by,resolved_at,created_at").order("created_at",{ascending:false}).limit(100),
+    supabase.from("clinical_error_reports").select("id,reporter_id,content_version_id,category,description,status,resolution_notes,resolved_by,resolved_at,created_at").order("created_at",{ascending:false}).limit(100),
   ]);
   const levels=(levelsResult.data??[]) as unknown as LevelRow[];
   const quests=(questsResult.data??[]) as unknown as QuestRow[];
@@ -353,7 +353,6 @@ export default async function StaffContentPage({
               <p>{report.description}</p>
               <p className="muted">Submitted {new Date(report.created_at).toLocaleString()} · Reporter {report.reporter_id.slice(0,8)}…</p>
               {report.content_version_id?<p>Content version: <code>{report.content_version_id}</code></p>:<p className="muted">No content version was attached.</p>}
-              {report.reviewed_at?<p className="muted">Last reviewed {new Date(report.reviewed_at).toLocaleString()} by {report.reviewed_by?.slice(0,8)}…</p>:null}
               {report.resolution_notes?<p><strong>Review/resolution notes:</strong> {report.resolution_notes}</p>:null}
               {report.resolved_at?<p className="muted">Closed {new Date(report.resolved_at).toLocaleString()} by {report.resolved_by?.slice(0,8)}…</p>:null}
             </div>
