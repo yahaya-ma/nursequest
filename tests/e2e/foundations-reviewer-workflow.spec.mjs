@@ -25,7 +25,7 @@ async function signIn(page, reviewer) {
 
 async function approveCalculation(page, reviewerLabel) {
   await expect(page.getByText("e2e-two-reviewer-calculation · v1")).toBeVisible();
-  await expect(page.getByText("Synthetic CI calculation: calculate the test volume.")).toBeVisible();
+  await expect(page.locator(".review-content").getByText("Synthetic CI calculation: calculate the test volume.", { exact: true })).toBeVisible();
   await expect(page.getByText("Proposed answer (private — for reviewer verification)")).toBeVisible();
   await expect(page.getByText("Independent approvals required: 2")).toBeVisible();
   await page.getByLabel("Your professional designation").selectOption("RN");
@@ -33,7 +33,9 @@ async function approveCalculation(page, reviewerLabel) {
   await page.getByLabel("Overall decision").selectOption("approved");
   await page.getByLabel("Overall review note").fill(reviewerLabel + " independently reviewed the synthetic calculation fixture.");
   await page.getByRole("button", { name: "Submit my clinical review" }).click();
-  await expect(page.getByRole("status")).toContainText("Clinical review decision recorded", { timeout: 20000 });
+  await expect(page).toHaveURL(/\/staff\?success=/, { timeout: 20000 });
+  await expect(page.getByRole("status")).toContainText("Clinical review decision recorded");
+  await expect(page.getByRole("alert")).toHaveCount(0);
 }
 
 test.describe.serial("independent clinical reviewer workflow", () => {
