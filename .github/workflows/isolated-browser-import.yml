@@ -62,12 +62,12 @@ jobs:
           text = config.read_text()
           def update_port(section, key, port):
               global text
-              pattern = re.compile(rf"(?ms)(^\\[{re.escape(section)}\\]\\s*\\n)(.*?)(?=^\\[|\\Z)")
+              pattern = re.compile(r"(?ms)(^\\[" + re.escape(section) + r"\\]\\s*\\n)(.*?)(?=^\\[|\\Z)")
               match = pattern.search(text)
               if not match:
                   raise SystemExit(f"Missing [{section}] section in {config}")
               body = match.group(2)
-              body, count = re.subn(rf"(?m)^{re.escape(key)}\\s*=\\s*\\d+\\s*$", f"{key} = {port}", body, count=1)
+              body, count = re.subn(r"(?m)^" + re.escape(key) + r"\\s*=\\s*\\d+\\s*$", f"{key} = {port}", body, count=1)
               if count != 1:
                   raise SystemExit(f"Missing {key} in [{section}] section")
               text = text[:match.start(2)] + body + text[match.end(2):]
