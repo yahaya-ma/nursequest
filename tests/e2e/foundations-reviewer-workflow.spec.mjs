@@ -81,11 +81,33 @@ test.describe.serial("level-wide independent clinical reviewer workflow", () => 
     await signIn(page, editor);
     const feedback = page.locator("#reviewer-feedback");
     await expect(feedback.getByRole("heading", { name: "Comments from clinical reviewers" })).toBeVisible();
-    await expect(feedback.getByText("Reviewer one item-level reviewer comment.", { exact: true })).toBeVisible();
-    await expect(feedback.getByText("Reviewer two item-level reviewer comment.", { exact: true })).toBeVisible();
-    await expect(feedback.getByText("Synthetic CI fixture evidence; not clinical guidance.", { exact: true })).toHaveCount(2);
-    await expect(feedback.getByText("Synthetic independent working: 1 + 1 = 2 mL.", { exact: true })).toHaveCount(2);
-    await expect(feedback.getByText("Reviewer one independently reviewed both synthetic items in this level.", { exact: true })).toHaveCount(2);
-    await expect(feedback.getByText("Reviewer two independently reviewed both synthetic items in this level.", { exact: true })).toHaveCount(2);
+
+    // The feedback card renders labels (e.g. "Comment:") in <strong> nodes,
+    // so assert against each complete item card rather than an exact text node.
+    const reviewerOneCalculation = feedback.locator(".staff-review-card")
+      .filter({ hasText: "e2e-two-reviewer-calculation · v1" })
+      .filter({ hasText: "Reviewer one item-level reviewer comment." });
+    await expect(reviewerOneCalculation).toHaveCount(1);
+    await expect(reviewerOneCalculation).toContainText("Synthetic CI fixture evidence; not clinical guidance.");
+    await expect(reviewerOneCalculation).toContainText("Synthetic independent working: 1 + 1 = 2 mL.");
+    await expect(reviewerOneCalculation).toContainText("Reviewer one independently reviewed both synthetic items in this level.");
+
+    const reviewerOneMcq = feedback.locator(".staff-review-card")
+      .filter({ hasText: "e2e-two-reviewer-mcq · v1" })
+      .filter({ hasText: "Reviewer one independently reviewed both synthetic items in this level." });
+    await expect(reviewerOneMcq).toHaveCount(1);
+
+    const reviewerTwoCalculation = feedback.locator(".staff-review-card")
+      .filter({ hasText: "e2e-two-reviewer-calculation · v1" })
+      .filter({ hasText: "Reviewer two item-level reviewer comment." });
+    await expect(reviewerTwoCalculation).toHaveCount(1);
+    await expect(reviewerTwoCalculation).toContainText("Synthetic CI fixture evidence; not clinical guidance.");
+    await expect(reviewerTwoCalculation).toContainText("Synthetic independent working: 1 + 1 = 2 mL.");
+    await expect(reviewerTwoCalculation).toContainText("Reviewer two independently reviewed both synthetic items in this level.");
+
+    const reviewerTwoMcq = feedback.locator(".staff-review-card")
+      .filter({ hasText: "e2e-two-reviewer-mcq · v1" })
+      .filter({ hasText: "Reviewer two independently reviewed both synthetic items in this level." });
+    await expect(reviewerTwoMcq).toHaveCount(1);
   });
 });
