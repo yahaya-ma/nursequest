@@ -58,7 +58,7 @@ INSERT INTO reviewer_e2e_ids VALUES (
   'version_two',
   public.create_content_version(
     (SELECT id FROM reviewer_e2e_ids WHERE kind='item_two'),
-    '{"schema_version":1,"question_format":"multiple_choice","prompt":"Synthetic CI question two: choose the test option.","options":[{"id":"a","text":"Option A"},{"id":"b","text":"Option B"}],"clinical_risk":"low"}'::jsonb,
+    '{"schema_version":1,"question_format":"mcq","prompt":"Synthetic CI question two: choose the test option.","options":[{"id":"a","text":"Option A"},{"id":"b","text":"Option B"}],"clinical_risk":"low"}'::jsonb,
     'Synthetic test rationale for the second item. This is not clinical teaching content.',
     '{"answer":"a"}'::jsonb,
     '{"partial_credit":false}'::jsonb,
