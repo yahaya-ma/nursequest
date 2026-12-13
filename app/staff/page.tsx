@@ -287,10 +287,14 @@ export default async function StaffContentPage({
                     {typeof reviewPacketMap.get(version.id)?.content_json.scenario_title==="string"?<p><strong>Scenario:</strong> {String(reviewPacketMap.get(version.id)?.content_json.scenario_title)}</p>:null}
                   </div>
                   <h4>Clinical rationale</h4><p>{reviewPacketMap.get(version.id)?.rationale}</p>
+                  <details className="review-packet">
+                    <summary>Inspect complete submitted content data</summary>
+                    <pre>{JSON.stringify(reviewPacketMap.get(version.id)?.content_json,null,2)}</pre>
+                  </details>
                   {reviewPacketMap.get(version.id)?.answer_key!==null&&reviewPacketMap.get(version.id)?.answer_key!==undefined?<><h4>Proposed answer (private — for reviewer verification)</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.answer_key,null,2)}</pre><h4>Scoring rules</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.scoring_rules,null,2)}</pre></>:<p className="muted">No proposed answer key is attached to this content version.</p>}
                   <p>Independent approvals required: {reviewPacketMap.get(version.id)?.required_independent_reviews}</p>
                   <h4>Clinical references</h4>
-                  {reviewPacketMap.get(version.id)?.references.map((reference,index)=><p key={index}><strong>{reference.title}</strong> · {reference.issuing_organization} · {reference.jurisdiction}<br/><a href={reference.source_url} target="_blank" rel="noreferrer">{reference.source_url}</a></p>)}
+                  {reviewPacketMap.get(version.id)?.references.map((reference,index)=><p key={index}><strong>{reference.title}</strong> · {reference.issuing_organization} · {reference.jurisdiction}{reference.publication_date?` · Published ${reference.publication_date}`: " · Publication date not supplied"}{reference.updated_date?` · Updated ${reference.updated_date}`:null}<br/><a href={reference.source_url} target="_blank" rel="noreferrer">{reference.source_url}</a>{reference.notes?<span className="muted">Source notes: {reference.notes}</span>:null}</p>)}
                 </details>:<p className="form-error">Review packet unavailable: {reviewPacketErrors.get(version.id)??"Unknown packet-loading error"}. No decision form is available until this is resolved.</p>}
               </div>
               {reviewPacketMap.has(version.id)?<form action={recordReviewAction} className="staff-form">
@@ -324,12 +328,14 @@ export default async function StaffContentPage({
                 <label>Evidence / policy / reference<textarea name="supportingEvidence" rows={3} maxLength={4000} placeholder="Give the guideline, source, page/section, or facility SOP that supports your finding."/></label>
                 <label>Independent calculation and working (calculation items only)<textarea name="calculationWorking" rows={4} maxLength={4000} placeholder="Show formula, conversions, working, units, final answer and rounding. Leave blank for non-calculation items."/></label>
                 <label>Overall decision
-                  <select name="decision" defaultValue="changes_requested" required>
-                    <option value="approved">Approve this content version</option>
-                    <option value="changes_requested">Request changes and resubmission</option>
-                    <option value="rejected">Reject this content version</option>
+                  <select name="decision" defaultValue="" required>
+                    <option value="" disabled>Select your decision after assessing the evidence</option>
+                    <option value="approved">Approve — question assessed as correct / lesson acceptable</option>
+                    <option value="changes_requested">Request changes — correction required</option>
+                    <option value="rejected">Reject — question/content should be removed</option>
                   </select>
                 </label>
+                <p className="muted">Decision consistency: “Needs correction” must pair with “Request changes”; “Remove” must pair with “Reject”; “Correct” must not pair with “Reject”. The server checks this before recording a decision.</p>
                 <label>Overall review note<textarea name="reviewNotes" rows={3} required minLength={5} maxLength={4000} placeholder="Summarise the reason for your overall decision and any package-level concerns."/></label>
                 <p className="muted">Submitting records your independent review against this version. It does not edit or publish learner content. The content editor receives your findings and prepares a revised version where required.</p>
                 <button className="primary-button" type="submit">Submit my clinical review</button>
