@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { validateReviewDecision } from "../../lib/review-decision-validation.mjs";
 
 const page = await readFile(new URL("../../app/staff/page.tsx", import.meta.url), "utf8");
 const actions = await readFile(new URL("../../app/staff/actions.ts", import.meta.url), "utf8");
@@ -27,4 +28,54 @@ test("review form exposes structured clinical findings and independent decision"
   assert.match(actions, /record_content_review_decision/);
   assert.match(actions, /get_content_review_packet/);
   assert.match(actions, /complete review packet is unavailable\. No clinical review decision was recorded/);
+});
+
+test("review decision validation rejects contradictory correction approvals", () => {
+  assert.match(
+    validateReviewDecision({ itemType: "question", assessment: "needs_correction", decision: "approved" }),
+    /cannot receive an overall approval/
+  );
+  assert.equal(
+    validateReviewDecision({ itemType: "question", assessment: "needs_correction", decision: "changes_requested" }),
+    null
+  );
+  assert.equal(
+    validateReviewDecision({ itemType: "question", assessment: "needs_correction", decision: "rejected" }),
+    null
+  );
+});
+
+test("review decision validation requires removal recommendations to reject the version", () => {
+  assert.match(
+    validateReviewDecision({ itemType: "question", assessment: "remove", decision: "approved" }),
+    /requires an overall rejection/
+  );
+  assert.match(
+    validateReviewDecision({ itemType: "question", assessment: "remove", decision: "changes_requested" }),
+    /requires an overall rejection/
+  );
+  assert.equal(
+    validateReviewDecision({ itemType: "question", assessment: "remove", decision: "rejected" }),
+    null
+  );
+});
+
+test("not-applicable assessment is limited to non-question content", () => {
+  assert.match(
+    validateReviewDecision({ itemType: "question", assessment: "not_applicable", decision: "approved" }),
+    /only be selected for non-question/
+  );
+  assert.equal(
+    validateReviewDecision({ itemType: "lesson", assessment: "not_applicable", decision: "approved" }),
+    null
+  );
+  assert.equal(
+    validateReviewDecision({ itemType: "lesson", assessment: "not_applicable", decision: "changes_requested" }),
+    null
+  );
+});
+
+test("server action enforces consistency after loading the protected review packet", () => {
+  assert.match(actions, /validateReviewDecision\(\{itemType:reviewPacket\.item_type,assessment,decision\}\)/);
+  assert.match(actions, /if\(decisionError\) back\(decisionError\)/);
 });
