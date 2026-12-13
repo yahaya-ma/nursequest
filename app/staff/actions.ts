@@ -1,6 +1,7 @@
 "use server";
 
 import { preflightPackageReferences } from "@/lib/foundations-import-preflight.mjs";
+import { validateReviewDecision } from "@/lib/review-decision-validation";
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -144,6 +145,8 @@ export async function recordReviewAction(formData:FormData) {
     scoring_rules?:unknown;
     references?:unknown;
   };
+  const decisionError=validateReviewDecision({itemType:reviewPacket.item_type,assessment,decision});
+  if(decisionError) back(decisionError);
   if(typeof reviewPacket.rationale!=="string"||reviewPacket.rationale.trim().length<10) {
     back("The review packet has no complete clinical rationale. The editor must correct it before review.");
   }
