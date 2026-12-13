@@ -1,3 +1,17 @@
+## 2026-12-13 — Production Foundations import migrations installed
+
+- Applied the seven additive Foundations import/review migrations to the production Supabase project in dependency order: lesson bundle import, Foundations package mapping/reference registration, assessment bundle import, boss-battle bundle import, clinical error-report review, atomic package import wrappers, and protected import receipts.
+- Supabase recorded all seven migrations as versions 20261213064615 through 20261213064627. Read-only verification confirmed the expected lesson/assessment/case/boss import RPCs, `ensure_foundations_quest_map`, and `resolve_clinical_error_report` exist in production.
+- No content was imported, no answer keys were written, no reviewer decision was created, and no content was approved or published by these migrations. Existing published lesson version 2 and its two recorded approvals remain unchanged.
+- Production content inventory after migration: 2 content items, 2 content versions, 0 private answer keys, 0 published Foundations levels, 0 published Foundations quests, and 0 import receipts. Level 1's published lesson item is attached to a draft quest under a draft level; therefore it remains inaccessible through the learner route until the assessment package and its review/publication gates are completed.
+- Exact PR #97 head `bba6f7f879ff71490babc0851c9f004682b908b9` passed CI run #651 and isolated browser import-recovery run #64. Browser run passed the lost-response/retry test, two-reviewer clinical-review browser workflow, and disposable-database receipt/review/content reconciliation. This verifies the tested code path on disposable infrastructure, not a production learner session.
+- The reviewer-workbench empty-queue wording correction and clinical-error-report compatibility changes are deployed in Vercel READY deployment `dpl_J6RrV55MNdpE9eLL4bzu6GxRUEJW` for the exact PR head. Authenticated visual verification in the owner's browser remains unconfirmed because preview access is protected.
+- Budget remains $0 / ₦0. No paid service or plan change was made.
+
+**Next single actionable task:** import the exact Level 1 assessment package into its existing draft quest using the new production RPC, with a validated private answer-key overlay; then reconcile the imported question versions against the reviewer's already-completed question-level findings before any submission or publication. Do not duplicate the published lesson, and do not infer approval of question items from the two approvals recorded against the lesson alone.
+
+---
+
 ## 2026-12-12 — Clinical evidence, reviewer handover and production-backup checkpoint
 
 - Created fresh production database archive `nursequest-production-full.dump` (670,886 bytes; SHA-256 `BA430E6DA0D3F189595D2ACFE913AA2C958A5D82C5CF8624C52645C472908389`; 960 TOC entries). Inspected the archive and restored it into isolated local PostgreSQL 17.11 with Vault entries excluded. Restore exit code was 0.
