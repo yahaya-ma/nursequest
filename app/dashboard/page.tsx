@@ -32,6 +32,18 @@ export default async function DashboardPage() {
     ? await supabase.from("regions").select("id,title,slug").eq("world_id", featuredWorld.id).eq("publication_status", "published").order("sort_order")
     : { data: [] };
   const firstRegion = featuredRegions?.[0] ?? null;
+  const regionIds = featuredRegions?.map((region) => region.id) ?? [];
+  const { data: publishedLevels } = regionIds.length
+    ? await supabase.from("levels").select("id,region_id").in("region_id", regionIds).eq("publication_status", "published")
+    : { data: [] };
+  const levelIds = publishedLevels?.map((level) => level.id) ?? [];
+  const { data: publishedQuests } = levelIds.length
+    ? await supabase.from("quests").select("id,level_id").in("level_id", levelIds).eq("publication_status", "published")
+    : { data: [] };
+  const regionsWithLiveQuests = new Set(
+    publishedLevels?.filter((level) => publishedQuests?.some((quest) => quest.level_id === level.id)).map((level) => level.region_id) ?? []
+  );
+  const firstReadyRegion = featuredRegions?.find((region) => regionsWithLiveQuests.has(region.id)) ?? null;
 
   return (
     <main className="dashboard-shell">
@@ -50,25 +62,27 @@ export default async function DashboardPage() {
         <h1>Welcome, {name}.</h1>
         <p>{pathwayTitle} · Your next challenge starts with strong foundations.</p>
       </section>
-      {firstRegion ? (
-        <section className="world-panel" aria-labelledby="next-step-heading">
-          <div>
-            <p className="eyebrow">YOUR NEXT STEP</p>
-            <h2 id="next-step-heading">Start with {firstRegion.title}</h2>
-            <p className="muted">Begin your Foundations journey with the first learning region.</p>
-          </div>
-          <Link className="world-action" href={`/regions/${firstRegion.slug}`}>Start learning <span aria-hidden="true">→</span></Link>
-        </section>
-      ) : (
-        <section className="world-panel" aria-labelledby="next-step-heading">
-          <div>
-            <p className="eyebrow">YOUR NEXT STEP</p>
-            <h2 id="next-step-heading">Your learning path is being prepared</h2>
-            <p className="muted">The Foundations learning regions will appear here when they are available.</p>
-          </div>
-          <Link className="world-action" href="/worlds">View learning map <span aria-hidden="true">→</span></Link>
-        </section>
-      )}
+      <section className="world-panel" aria-labelledby="next-step-heading">
+        <div>
+          <p className="eyebrow">YOUR NEXT STEP</p>
+          {firstReadyRegion ? (
+            <>
+              <h2 id="next-step-heading">Continue with {firstReadyRegion.title}</h2>
+              <p className="muted">This region has published learning activities ready to explore.</p>
+            </>
+          ) : (
+            <>
+              <h2 id="next-step-heading">Your first learning activities are in preparation</h2>
+              <p className="muted">We're completing clinical review before opening lessons. You can explore the Foundations topics below.</p>
+            </>
+          )}
+        </div>
+        {firstReadyRegion ? (
+          <Link className="world-action" href={`/regions/${firstReadyRegion.slug}`}>Start learning <span aria-hidden="true">→</span></Link>
+        ) : (
+          <span className="world-action" aria-disabled="true">Coming soon</span>
+        )}
+      </section>
       <section className="dashboard-regions" aria-labelledby="regions-heading">
         <div className="section-heading">
           <div><p className="eyebrow">YOUR STARTING POINT</p><h2 id="regions-heading">Foundations regions</h2></div>
@@ -76,9 +90,15 @@ export default async function DashboardPage() {
         </div>
         <div className="region-grid">
           {featuredRegions?.length ? featuredRegions.map((region, index) => (
-            <Link className="region-card region-card-link" href={`/regions/${region.slug}`} key={region.id}>
-              <span>{String(index + 1).padStart(2, "0")}</span><h3>{region.title}</h3><p>Open region overview</p>
-            </Link>
+            regionsWithLiveQuests.has(region.id) ? (
+              <Link className="region-card region-card-link" href={`/regions/${region.slug}`} key={region.id}>
+                <span>{String(index + 1).padStart(2, "0")}</span><h3>{region.title}</h3><p>Explore available learning activities</p>
+              </Link>
+            ) : (
+              <article className="region-card" key={region.id}>
+                <span>{String(index + 1).padStart(2, "0")}</span><h3>{region.title}</h3><p>Learning content in clinical review</p>
+              </article>
+            )
           )) : <article className="region-card"><h3>Learning map is being prepared</h3><p>Published regions will appear here when available.</p></article>}
         </div>
       </section>
