@@ -93,6 +93,28 @@ export default async function StaffContentPage({
     else if(packet&&typeof packet==="object") reviewPacketMap.set(version.id,packet as unknown as ReviewPacket);
     else reviewPacketErrors.set(version.id,"The protected review packet returned no content.");
   });
+  type ReviewGroup={id:string;title:string;regionTitle:string;items:LevelReviewItem[];blockedReasons:string[];alreadyReviewedCount:number};
+  const groupMap=new Map<string,ReviewGroup>();
+  for(const version of reviewableVersions) {
+    const content=firstRelation(version.content_items);
+    const quest=firstRelation(content?.quests);
+    const level=firstRelation(quest?.levels);
+    if(!content||!quest||!level) continue;
+    const regionTitle=relationTitle(level.regions)||"Foundations";
+    if(!groupMap.has(level.id)) groupMap.set(level.id,{id:level.id,title:level.title,regionTitle,items:[],blockedReasons:[],alreadyReviewedCount:0});
+    const group=groupMap.get(level.id)!;
+    const packet=reviewPacketMap.get(version.id);
+    if(!packet) { group.blockedReasons.push(content.slug+": "+(reviewPacketErrors.get(version.id)??"Review packet unavailable.")); continue; }
+    group.items.push({versionId:version.id,versionNumber:version.version_number,itemSlug:content.slug,itemType:content.item_type,questTitle:quest.title,contentJson:packet.content_json,rationale:packet.rationale,answerKey:packet.answer_key,scoringRules:packet.scoring_rules,references:packet.references,requiredReviews:packet.required_independent_reviews});
+  }
+  for(const version of versions) {
+    if(version.status!=="in_review"||version.created_by===user.id||!reviewedVersionIds.has(version.id)) continue;
+    const level=firstRelation(firstRelation(version.content_items)?.quests)?.levels;
+    const resolved=firstRelation(level);
+    if(resolved&&groupMap.has(resolved.id)) groupMap.get(resolved.id)!.alreadyReviewedCount+=1;
+  }
+  const levelReviewGroups=[...groupMap.values()].sort((a,b)=>a.regionTitle.localeCompare(b.regionTitle)||a.title.localeCompare(b.title));
+  const unmappedReviewCount=reviewableVersions.filter((version)=>!firstRelation(firstRelation(version.content_items)?.quests)?.levels).length;
 
   return (
     <main className="dashboard-shell staff-shell">
