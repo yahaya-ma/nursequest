@@ -22,7 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
-      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
       NURSEQUEST_E2E_EMAIL: editor@nursequest.test
       NURSEQUEST_LEARNER_EMAIL: learner@nursequest.test
     steps:
