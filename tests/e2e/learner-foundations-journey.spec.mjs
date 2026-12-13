@@ -19,7 +19,7 @@ async function completeJourney(page, viewportLabel) {
   });
 
   await page.goto(baseURL + "/login");
-  await expect(page.getByRole("heading", { name: /welcome back|sign in/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Continue your journey." })).toBeVisible();
   await page.getByLabel("Email address").fill(learner.email);
   await page.getByLabel("Password").fill(learner.password);
   await page.getByRole("button", { name: "Sign in" }).click();
