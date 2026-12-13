@@ -61,7 +61,7 @@ jobs:
           text = config.read_text()
           def update_number(key, old_value, new_value):
               global text
-              pattern = re.compile('("' + re.escape(key) + '\\s*:\\s*)' + str(old_value) + '(\\s*[,}])')
+              pattern = re.compile('("' + re.escape(key) + '"\\s*:\\s*)' + str(old_value) + '(\\s*[,}])')
               text, count = pattern.subn(lambda match: match.group(1) + str(new_value) + match.group(2), text, count=1)
               if count != 1:
                   raise SystemExit(f"Could not update {key}={old_value} in {config}")
