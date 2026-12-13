@@ -98,3 +98,18 @@ test("server action enforces consistency after loading the protected review pack
   assert.match(actions, /validateReviewDecision\(\{itemType:reviewPacket\.item_type,assessment,decision\}\)/);
   assert.match(actions, /if\(decisionError\) back\(decisionError\)/);
 });
+
+test("reviewer sees the complete submitted content and dated source metadata", () => {
+  assert.match(page, /Inspect complete submitted content data/);
+  assert.match(page, /JSON\.stringify\(reviewPacketMap\.get\(version\.id\)\?\.content_json,null,2\)/);
+  assert.match(page, /Publication date not supplied/);
+  assert.match(page, /reference\.updated_date/);
+  assert.match(page, /reference\.notes/);
+});
+
+test("overall decision requires an explicit reviewer choice and explains consistency rules", () => {
+  assert.match(page, /defaultValue=""/);
+  assert.match(page, /Select your decision after assessing the evidence/);
+  assert.match(page, /Decision consistency:/);
+  assert.match(page, /The server checks this before recording a decision/);
+});
