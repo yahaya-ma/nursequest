@@ -28,6 +28,16 @@ test("reviewer completes a level through one consolidated form", () => {
   assert.doesNotMatch(page, /action=\{recordReviewAction\}/);
 });
 
+test("content authors receive every structured reviewer comment against the exact item", () => {
+  assert.match(page, /Comments from clinical reviewers/);
+  assert.match(page, /content_review_decisions/);
+  assert.match(page, /question_comment/);
+  assert.match(page, /suggested_correction/);
+  assert.match(page, /supporting_evidence/);
+  assert.match(page, /independent_calculation_working/);
+  assert.match(page, /overall_comment/);
+});
+
 test("level submission validates every item and its protected packet before one atomic RPC", () => {
   assert.match(actions, /recordLevelReviewAction/);
   assert.match(actions, /Choose an assessment for every question in this level/);
