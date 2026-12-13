@@ -11,6 +11,7 @@ const migration = await readFile(new URL("../../supabase/migrations/202612140001
 test("review queue groups all eligible content into its curriculum level", () => {
   assert.match(page, /Review content by level/);
   assert.match(page, /levelReviewGroups/);
+  assert.match(page, /group\.items\.sort\(\(a,b\)=>a\.questSortOrder-b\.questSortOrder\|\|a\.itemSortOrder-b\.itemSortOrder/);
   assert.match(page, /levels\(id,slug,title,regions\(title\)\)/);
   assert.match(page, /No partial level submission is allowed/);
   assert.doesNotMatch(page, /Clinical reviews assigned to you/);
