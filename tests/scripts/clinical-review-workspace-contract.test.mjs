@@ -39,9 +39,9 @@ test("review decision validation rejects contradictory correction approvals", ()
     validateReviewDecision({ itemType: "question", assessment: "needs_correction", decision: "changes_requested" }),
     null
   );
-  assert.equal(
+  assert.match(
     validateReviewDecision({ itemType: "question", assessment: "needs_correction", decision: "rejected" }),
-    null
+    /must request changes/
   );
 });
 
