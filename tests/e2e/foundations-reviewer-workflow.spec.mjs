@@ -37,7 +37,7 @@ async function submitWholeLevel(page, reviewerLabel, checkAtomicGuard = false) {
   if (checkAtomicGuard) {
     await group.locator('input[name="versionId"]').nth(1).evaluate((node) => node.remove());
     await group.getByRole("button", { name: "Submit review for this entire level (2 items)" }).click();
-    await expect(page).toHaveURL(/\\/staff\\?error=/, { timeout: 20000 });
+    await expect(page).toHaveURL(/\/staff\?error=/, { timeout: 20000 });
     await expect(page.getByRole("alert")).toContainText("level review is incomplete or has changed");
     await page.goto(baseURL + "/staff");
     await expect(page.locator(".level-review-group").locator('input[name="versionId"]')).toHaveCount(2);
