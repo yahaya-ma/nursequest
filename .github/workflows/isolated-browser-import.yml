@@ -54,25 +54,22 @@ jobs:
           DB_PORT=$((54322 + OFFSET))
           python3 - "$API_PORT" "$DB_PORT" <<'PY'
           from pathlib import Path
+          import re
           import sys
 
-          config = Path("supabase/config.toml")
-          lines = config.read_text().splitlines(keepends=True)
-          def update_port(section, key, port):
-              start = next((i for i, line in enumerate(lines) if line.strip() == f"[{section}]"), None)
-              if start is None:
-                  raise SystemExit(f"Missing [{section}] section in {config}")
-              end = next((i for i in range(start + 1, len(lines)) if lines[i].lstrip().startswith("[")), len(lines))
-              for index in range(start + 1, end):
-                  left, separator, _ = lines[index].partition("=")
-                  if separator and left.strip() == key:
-                      lines[index] = f"{key} = {port}" + chr(10)
-                      break
-              else:
-                  raise SystemExit(f"Missing {key} in [{section}] section")
-          update_port("api", "port", int(sys.argv[1]))
-          update_port("db", "port", int(sys.argv[2]))
-          config.write_text("".join(lines))
+          config = Path("supabase/config.jsonc")
+          text = config.read_text()
+          def update_number(key, old_value, new_value):
+              global text
+              pattern = re.compile(r'("' + re.escape(key) + r'"\\s*:\\s*)' + str(old_value) + r'(\\s*[,}])')
+              text, count = pattern.subn(lambda match: match.group(1) + str(new_value) + match.group(2), text, count=1)
+              if count != 1:
+                  raise SystemExit(f"Could not update {key}={old_value} in {config}")
+          update_number("port", 54321, int(sys.argv[1]))
+          update_number("port", 54322, int(sys.argv[2]))
+          update_number("shadow_port", 54320, int(sys.argv[2]) - 2)
+          config.write_text(text)
+          PY
           PY
           echo "DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:$DB_PORT/postgres" >> "$GITHUB_ENV"
           echo "Allocated isolated API/DB ports for run $GITHUB_RUN_ID."
