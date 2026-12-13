@@ -65,7 +65,7 @@ export default async function StaffContentPage({
     supabase.from("levels").select("id,slug,title,regions(title)").eq("publication_status","draft").order("sort_order"),
     supabase.from("quests").select("id,slug,title,levels(title)").eq("publication_status","draft").order("sort_order"),
     supabase.from("content_items").select("id,slug,item_type,quests(title)").order("created_at",{ascending:false}).limit(100),
-    supabase.from("content_versions").select("id,version_number,status,created_by,content_json,rationale,content_items(slug,item_type,sort_order,quests(title,sort_order,levels(id,slug,title,regions(title))))").in("status",["draft","in_review","reviewed"]).order("created_at",{ascending:false}).limit(500),
+    supabase.from("content_versions").select("id,version_number,status,created_by,content_json,rationale,content_items(slug,item_type,sort_order,quests(title,sort_order,levels(id,slug,title,regions(title))))").in("status",["draft","in_review","reviewed","published"]).order("created_at",{ascending:false}).limit(500),
     supabase.from("clinical_references").select("id,title,issuing_organization,jurisdiction,source_url").order("created_at",{ascending:false}).limit(100),
     supabase.from("learning_topics").select("id,slug,title").order("title"),
     roleMap.administrator?supabase.rpc("list_staff_roles"):Promise.resolve({data:[] as StaffRow[],error:null}),
