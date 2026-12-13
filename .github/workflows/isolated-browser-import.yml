@@ -55,25 +55,25 @@ jobs:
           DB_PORT=$((54322 + OFFSET))
           python3 - "$API_PORT" "$DB_PORT" <<'PY'
           from pathlib import Path
-          import re
           import sys
 
           config = Path("supabase/config.toml")
-          text = config.read_text()
+          lines = config.read_text().splitlines(keepends=True)
           def update_port(section, key, port):
-              global text
-              pattern = re.compile("(?ms(^\\[" + re.escape(section) + r"\\]\\s*\\n)(.*?)(?=^\\[|\\Z)")
-              match = pattern.search(text)
-              if not match:
+              start = next((i for i, line in enumerate(lines) if line.strip() == f"[{section}]"), None)
+              if start is None:
                   raise SystemExit(f"Missing [{section}] section in {config}")
-              body = match.group(2)
-              body, count = re.subn("(?m)^" + re.escape(key) + r"\\s*=\\s*\\d+\\s*$", f"{key} = {port}", body, count=1)
-              if count != 1:
+              end = next((i for i in range(start + 1, len(lines)) if lines[i].lstrip().startswith("[")), len(lines))
+              for index in range(start + 1, end):
+                  left, separator, _ = lines[index].partition("=")
+                  if separator and left.strip() == key:
+                      lines[index] = f"{key} = {port}" + chr(10)
+                      break
+              else:
                   raise SystemExit(f"Missing {key} in [{section}] section")
-              text = text[:match.start(2)] + body + text[match.end(2):]
           update_port("api", "port", int(sys.argv[1]))
           update_port("db", "port", int(sys.argv[2]))
-          config.write_text(text)
+          config.write_text("".join(lines))
           PY
           echo "DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:$DB_PORT/postgres" >> "$GITHUB_ENV"
           echo "Allocated isolated API/DB ports for run $GITHUB_RUN_ID."
