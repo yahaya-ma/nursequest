@@ -24,6 +24,7 @@ jobs:
     env:
       DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
       NURSEQUEST_E2E_EMAIL: editor@nursequest.test
+      NURSEQUEST_LEARNER_EMAIL: learner@nursequest.test
     steps:
       - name: Check out PR source
         uses: actions/checkout@v4
@@ -103,6 +104,11 @@ jobs:
             -v reviewer_one_id="$REVIEWER_ONE_ID" \
             -v reviewer_two_id="$REVIEWER_TWO_ID" \
             -f tests/database/foundations_reviewer_e2e_seed.sql
+          LEARNER_PASSWORD="$(openssl rand -hex 24)"
+          echo "::add-mask::$LEARNER_PASSWORD"
+          echo "NURSEQUEST_LEARNER_PASSWORD=$LEARNER_PASSWORD" >> "$GITHUB_ENV"
+          LEARNER_ID="$(create_user "$NURSEQUEST_LEARNER_EMAIL" "$LEARNER_PASSWORD" /tmp/e2e-learner.json)"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -v learner_id="$LEARNER_ID" -f tests/database/learner_browser_e2e_seed.sql
           echo "SUPABASE_SERVICE_ROLE_KEY=" >> "$GITHUB_ENV"
 
       - name: Install Playwright browser
@@ -127,6 +133,9 @@ jobs:
 
       - name: Run two-reviewer clinical review browser workflow
         run: npx playwright test tests/e2e/foundations-reviewer-workflow.spec.mjs --reporter=line
+
+      - name: Run isolated learner desktop and mobile journey
+        run: npx playwright test tests/e2e/learner-foundations-journey.spec.mjs --reporter=line
 
       - name: Verify receipt, review decisions and content records in disposable database
         run: |
@@ -163,6 +172,11 @@ jobs:
             IF receipt_count <> 1 OR item_count <> 1 OR version_count <> 1 THEN
               RAISE EXCEPTION 'Expected exactly one receipt/item/version; got %, %, %',
                 receipt_count,item_count,version_count;
+            END IF;
+            IF (SELECT count(*) FROM public.levels WHERE slug='e2e-learner-level' AND publication_status='published') <> 1
+               OR (SELECT count(*) FROM public.quests WHERE slug='e2e-learner-quest' AND publication_status='published') <> 1
+               OR (SELECT count(*) FROM public.content_versions cv JOIN public.content_items ci ON ci.id=cv.content_item_id WHERE ci.slug='e2e-learner-lesson' AND cv.status='published') <> 1 THEN
+              RAISE EXCEPTION 'Synthetic learner fixture missing or duplicated';
             END IF;
             IF has_table_privilege('authenticated','public.foundation_import_receipts','SELECT')
                OR has_table_privilege('anon','public.foundation_import_receipts','SELECT') THEN
