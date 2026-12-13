@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 const baseURL = "http://127.0.0.1:3000";
+const editor = { email: "editor@nursequest.test", password: process.env.NURSEQUEST_E2E_PASSWORD };
 const reviewers = [
   { email: "reviewer-one@nursequest.test", password: process.env.NURSEQUEST_REVIEWER_ONE_PASSWORD },
   { email: "reviewer-two@nursequest.test", password: process.env.NURSEQUEST_REVIEWER_TWO_PASSWORD }
@@ -34,6 +35,10 @@ async function submitWholeLevel(page, reviewerLabel, checkAtomicGuard = false) {
   await group.getByLabel("Your professional designation").selectOption("RN");
   await group.locator('select[name^="assessment_"]').nth(0).selectOption("correct");
   await group.locator('select[name^="assessment_"]').nth(1).selectOption("correct");
+  const firstItem = group.locator(".level-review-item").first();
+  await firstItem.getByText("Add a comment, correction or evidence (optional unless requesting changes)").click();
+  await firstItem.getByLabel("Comment / issue").fill(reviewerLabel + " item-level reviewer comment.");
+  await firstItem.getByLabel("Evidence / source / policy").fill("Synthetic CI fixture evidence; not clinical guidance.");
   await group.locator('textarea[name^="calculation_"]').fill("Synthetic independent working: 1 + 1 = 2 mL.");
   if (checkAtomicGuard) {
     await group.locator('input[name="versionId"]').nth(1).evaluate((node) => node.remove());
@@ -45,6 +50,9 @@ async function submitWholeLevel(page, reviewerLabel, checkAtomicGuard = false) {
     await group.getByLabel("Your professional designation").selectOption("RN");
     await group.locator('select[name^="assessment_"]').nth(0).selectOption("correct");
     await group.locator('select[name^="assessment_"]').nth(1).selectOption("correct");
+    await firstItem.getByText("Add a comment, correction or evidence (optional unless requesting changes)").click();
+    await firstItem.getByLabel("Comment / issue").fill(reviewerLabel + " item-level reviewer comment.");
+    await firstItem.getByLabel("Evidence / source / policy").fill("Synthetic CI fixture evidence; not clinical guidance.");
     await group.locator('textarea[name^="calculation_"]').fill("Synthetic independent working: 1 + 1 = 2 mL.");
   }
   await group.getByLabel("Overall level comment (optional)").fill(
@@ -67,5 +75,17 @@ test.describe.serial("level-wide independent clinical reviewer workflow", () => 
   test("second distinct reviewer submits the same level and completes both independent review gates", async ({ page }) => {
     await signIn(page, reviewers[1]);
     await submitWholeLevel(page, "Reviewer two");
+  });
+
+  test("content author sees each reviewer comment, evidence and calculation working", async ({ page }) => {
+    await signIn(page, editor);
+    const feedback = page.locator("#reviewer-feedback");
+    await expect(feedback.getByRole("heading", { name: "Comments from clinical reviewers" })).toBeVisible();
+    await expect(feedback.getByText("Reviewer one item-level reviewer comment.", { exact: true })).toBeVisible();
+    await expect(feedback.getByText("Reviewer two item-level reviewer comment.", { exact: true })).toBeVisible();
+    await expect(feedback.getByText("Synthetic CI fixture evidence; not clinical guidance.", { exact: true })).toHaveCount(2);
+    await expect(feedback.getByText("Synthetic independent working: 1 + 1 = 2 mL.", { exact: true })).toHaveCount(2);
+    await expect(feedback.getByText("Reviewer one independently reviewed both synthetic items in this level.", { exact: true })).toHaveCount(2);
+    await expect(feedback.getByText("Reviewer two independently reviewed both synthetic items in this level.", { exact: true })).toHaveCount(2);
   });
 });
