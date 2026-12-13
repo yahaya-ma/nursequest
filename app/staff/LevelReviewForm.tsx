@@ -53,19 +53,22 @@ function renderContent(item: LevelReviewItem) {
           <pre>{JSON.stringify(item.scoringRules, null, 2)}</pre>
         </> : <p className="muted">No private answer key is attached.</p>}
       </details>
-      <h4>Clinical rationale</h4>
-      <p>{item.rationale}</p>
-      <h4>Clinical references</h4>
-      {item.references.map((reference, index) => (
-        <p key={index}>
-          <strong>{reference.title}</strong> · {reference.issuing_organization} · {reference.jurisdiction}
-          {reference.publication_date ? " · Published " + reference.publication_date : " · Publication date not supplied"}
-          {reference.updated_date ? " · Updated " + reference.updated_date : null}
-          <br />
-          <a href={reference.source_url} target="_blank" rel="noreferrer">{reference.source_url}</a>
-          {reference.notes ? <span className="muted">Source notes: {reference.notes}</span> : null}
-        </p>
-      ))}
+      <details className="review-packet">
+        <summary>Clinical rationale and source evidence</summary>
+        <h4>Clinical rationale</h4>
+        <p>{item.rationale}</p>
+        <h4>Clinical references</h4>
+        {item.references.map((reference, index) => (
+          <p key={index}>
+            <strong>{reference.title}</strong> · {reference.issuing_organization} · {reference.jurisdiction}
+            {reference.publication_date ? " · Published " + reference.publication_date : " · Publication date not supplied"}
+            {reference.updated_date ? " · Updated " + reference.updated_date : null}
+            <br />
+            <a href={reference.source_url} target="_blank" rel="noreferrer">{reference.source_url}</a>
+            {reference.notes ? <span className="muted">Source notes: {reference.notes}</span> : null}
+          </p>
+        ))}
+      </details>
     </>
   );
 }
@@ -143,18 +146,21 @@ export default function LevelReviewForm({
                 </select>
               </label>
             )}
-            <label>Comment / issue (optional for acceptable content)
-              <textarea name={"comment_" + item.versionId} rows={2} maxLength={4000} placeholder="Point to the exact statement, option, clinical issue or omission." />
-            </label>
-            <label>Suggested correction (optional)
-              <textarea name={"correction_" + item.versionId} rows={2} maxLength={8000} placeholder="Provide replacement wording only when a change is needed." />
-            </label>
-            <label>Evidence / source / policy (optional)
-              <textarea name={"evidence_" + item.versionId} rows={2} maxLength={4000} placeholder="Source title, section/page, guideline or facility SOP." />
-            </label>
-            {item.itemType === "question" ? (
-              <label>Independent calculation working (calculation questions only)
-                <textarea name={"calculation_" + item.versionId} rows={2} maxLength={4000} placeholder="Formula, conversions, working, units and rounding. Leave blank otherwise." />
+            <details className="review-packet">
+              <summary>Add a comment, correction or evidence (optional unless requesting changes)</summary>
+              <label>Comment / issue
+                <textarea name={"comment_" + item.versionId} rows={2} maxLength={4000} placeholder="Point to the exact statement, option, clinical issue or omission." />
+              </label>
+              <label>Suggested correction
+                <textarea name={"correction_" + item.versionId} rows={2} maxLength={8000} placeholder="Provide replacement wording only when a change is needed." />
+              </label>
+              <label>Evidence / source / policy
+                <textarea name={"evidence_" + item.versionId} rows={2} maxLength={4000} placeholder="Source title, section/page, guideline or facility SOP." />
+              </label>
+            </details>
+            {item.itemType === "question" && item.contentJson.question_format === "calculation" ? (
+              <label>Independent calculation working (required for calculation questions)
+                <textarea name={"calculation_" + item.versionId} rows={3} maxLength={4000} required placeholder="Show your independent formula, conversions, working, units and rounding." />
               </label>
             ) : null}
           </section>
