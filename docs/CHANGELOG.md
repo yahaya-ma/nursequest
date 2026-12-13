@@ -1,3 +1,9 @@
+## 2026-12-13
+- Installed seven additive Foundations import/review migrations in production (lesson/package mapping/assessment/boss import, clinical error-report review, atomic package imports, protected receipts). Verified production RPC availability and migration history.
+- No production content, private answer keys, review decisions or publication state changed during migration.
+- PR #97 exact head passed CI and isolated browser recovery run #64, including lost-response retry and two-reviewer review-flow tests on disposable Supabase.
+- Production Level 1 remains incomplete: the already-published lesson is attached to a draft level/quest; the ten-question assessment package and private answer keys have not been imported.
+
 ## 2026-12-12 — Clinical reviewer handover mapping and backup restore verified
 
 - Corrected all 12 section titles and package paths in the Foundations clinical reviewer handover so each section matches the actual draft JSON package and its first question slug. Independently checked all 12 mappings; checked the eight clinical-case handover paths.
