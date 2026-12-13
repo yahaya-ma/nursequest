@@ -1204,3 +1204,10 @@
 - Reconfirmed NAFDAC 2024 ADR reporting scope and explicitly separated pharmacovigilance from internal medication-error reporting.
 - Added `docs/FOUNDATIONS_REVIEWER_READINESS_TRACKER.md` and updated the clinical review packet, pre-review and reference audit. Marked the older static handover reference lists as potentially stale; package JSON is authoritative for current content.
 - No reviewer has been assigned or credential-verified; one existing clinical-reviewer role account is not yet linked to verified identity/qualification/consent. No human clinical decisions, private key approvals or publication occurred.
+
+## 2026-12-13 — Clinical evidence/package reconciliation
+
+- Corrected the Level 8 specimen package to record exact inspected FMoH 2025 National Laboratory QMS sections and printed pages (Chapter 6 §6.2 p.32; Chapters 7–9 pp.33–35), and clarified that these provisions require laboratory procedures rather than a universal bedside sequence.
+- Removed a duplicate FMoH QMS source entry from the Foundations Guardian package.
+- Added an evidence-reconciliation addendum documenting superseded audit rows and the remaining FMoH Patient Safety Policy, NMCN edition, IPC manual revalidation, ABUTH SOP, private answer-key and reviewer-credential gaps.
+- Updated PROJECT_STATUS.md. No production migrations, imports, reviewer decisions or publication occurred.
