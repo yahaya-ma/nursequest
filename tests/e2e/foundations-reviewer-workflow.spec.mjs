@@ -34,6 +34,7 @@ async function submitWholeLevel(page, reviewerLabel, checkAtomicGuard = false) {
   await group.getByLabel("Your professional designation").selectOption("RN");
   await group.locator('select[name^="assessment_"]').nth(0).selectOption("correct");
   await group.locator('select[name^="assessment_"]').nth(1).selectOption("correct");
+  await group.locator('textarea[name^="calculation_"]').fill("Synthetic independent working: 1 + 1 = 2 mL.");
   if (checkAtomicGuard) {
     await group.locator('input[name="versionId"]').nth(1).evaluate((node) => node.remove());
     await group.getByRole("button", { name: "Submit review for this entire level (2 items)" }).click();
@@ -44,6 +45,7 @@ async function submitWholeLevel(page, reviewerLabel, checkAtomicGuard = false) {
     await group.getByLabel("Your professional designation").selectOption("RN");
     await group.locator('select[name^="assessment_"]').nth(0).selectOption("correct");
     await group.locator('select[name^="assessment_"]').nth(1).selectOption("correct");
+    await group.locator('textarea[name^="calculation_"]').fill("Synthetic independent working: 1 + 1 = 2 mL.");
   }
   await group.getByLabel("Overall level comment (optional)").fill(
     reviewerLabel + " independently reviewed both synthetic items in this level."
