@@ -20,6 +20,7 @@ type ReferenceRow={id:string;title:string;issuing_organization:string;jurisdicti
 type TopicRow={id:string;slug:string;title:string};
 type StaffRow={user_id:string;email:string;display_name:string;role:string;granted_at:string};
 type ClinicalErrorReportRow={id:string;reporter_id:string;content_version_id:string|null;category:string;description:string;status:string;resolution_notes:string|null;resolved_by:string|null;resolved_at:string|null;created_at:string};
+type ReviewFeedbackRow={content_version_id:string;decision:string;review_notes:string;reviewed_at:string};
 type ReviewPacket={
   content_json:Record<string,unknown>;
   rationale:string;
@@ -29,6 +30,13 @@ type ReviewPacket={
   references:{title:string;issuing_organization:string;jurisdiction:string;source_url:string;publication_date:string|null;updated_date:string|null;notes:string}[];
   required_independent_reviews:number;
 };
+
+function parseReviewNotes(value:string):Record<string,unknown> {
+  try {
+    const parsed=JSON.parse(value);
+    return parsed&&typeof parsed==="object"&&!Array.isArray(parsed)?parsed as Record<string,unknown>:{legacy_note:value};
+  } catch { return {legacy_note:value}; }
+}
 
 function firstRelation<T>(value:T|T[]|null|undefined):T|null { return Array.isArray(value)?value[0]??null:value??null; }
 
@@ -68,6 +76,19 @@ export default async function StaffContentPage({
   const items=(itemsResult.data??[]) as unknown as ItemRow[];
   const versions=(versionsResult.data??[]) as unknown as VersionRow[];
   const versionsLoadError=versionsResult.error?.message??null;
+  const authorVersionIds=versions.filter((version)=>version.created_by===user.id).map((version)=>version.id);
+  const reviewerFeedbackResult=roleMap.content_editor&&authorVersionIds.length
+    ? await supabase.from("content_review_decisions").select("content_version_id,decision,review_notes,reviewed_at").in("content_version_id",authorVersionIds).order("reviewed_at",{ascending:true})
+    : {data:[] as ReviewFeedbackRow[],error:null};
+  const reviewerFeedback=(reviewerFeedbackResult.data??[]) as ReviewFeedbackRow[];
+  const reviewerFeedbackLoadError=reviewerFeedbackResult.error?.message??null;
+  const feedbackItems=reviewerFeedback.map((decision)=>{
+    const version=versions.find((entry)=>entry.id===decision.content_version_id);
+    const content=firstRelation(version?.content_items);
+    const quest=firstRelation(content?.quests);
+    const level=firstRelation(quest?.levels);
+    return {decision,version,content,quest,level,notes:parseReviewNotes(decision.review_notes)};
+  });
   const references=(referencesResult.data??[]) as unknown as ReferenceRow[];
   const topics=(topicsResult.data??[]) as unknown as TopicRow[];
   const staff=(staffResult.data??[]) as unknown as StaffRow[];
@@ -284,6 +305,30 @@ export default async function StaffContentPage({
             })}
             {!versions.some((version)=>version.status==="draft"&&version.created_by===user.id)?<p className="muted">No draft versions waiting for submission.</p>:null}
           </div>
+        </section>
+        <section className="progress-section" id="reviewer-feedback">
+          <div className="section-heading"><div><p className="eyebrow">REVIEW FEEDBACK</p><h2>Comments from clinical reviewers</h2><p className="muted">Every reviewer comment is attached to its exact lesson, question or case item. Use the suggested correction and evidence when preparing a new version.</p></div></div>
+          {reviewerFeedbackLoadError?<p className="form-error" role="alert">Reviewer feedback could not be loaded: {reviewerFeedbackLoadError}</p>:null}
+          {feedbackItems.map((entry,index)=>{
+            const notes=entry.notes;
+            const value=(key:string)=>typeof notes[key]==="string"?String(notes[key]):"";
+            return <article className="staff-review-card" key={entry.decision.content_version_id+entry.decision.reviewed_at+index}>
+              <div>
+                <span className="mission-status">{entry.decision.decision.replaceAll("_"," ").toUpperCase()}</span>
+                <h3>{entry.content?.slug??"Content item"} · v{entry.version?.version_number??"?"}</h3>
+                <p className="muted">{entry.level?.title??"Unmapped level"} · {entry.quest?.title??"Unmapped quest"} · {new Date(entry.decision.reviewed_at).toLocaleString()}</p>
+                {value("reviewer_designation")?<p>Reviewer designation: {value("reviewer_designation")}</p>:null}
+                {value("question_assessment")&&value("question_assessment")!=="not_applicable"?<p>Assessment: {value("question_assessment").replaceAll("_"," ")}</p>:null}
+                {value("question_comment")?<p><strong>Comment:</strong> {value("question_comment")}</p>:null}
+                {value("suggested_correction")?<p><strong>Suggested correction:</strong> {value("suggested_correction")}</p>:null}
+                {value("supporting_evidence")?<p><strong>Evidence / source:</strong> {value("supporting_evidence")}</p>:null}
+                {value("independent_calculation_working")?<p><strong>Calculation working:</strong> {value("independent_calculation_working")}</p>:null}
+                {value("overall_comment")?<p><strong>Overall level comment:</strong> {value("overall_comment")}</p>:null}
+                {value("legacy_note")?<p><strong>Reviewer note:</strong> {value("legacy_note")}</p>:null}
+              </div>
+            </article>;
+          })}
+          {!reviewerFeedbackLoadError&&!feedbackItems.length?<p className="muted">No clinical reviewer comments have been submitted for your content yet.</p>:null}
         </section>
       </>:null}
 
