@@ -8,6 +8,8 @@ export type LevelReviewItem = {
   itemSlug: string;
   itemType: string;
   questTitle: string;
+  questSortOrder: number;
+  itemSortOrder: number;
   contentJson: Record<string, unknown>;
   rationale: string;
   answerKey: unknown;
