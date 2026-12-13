@@ -31,7 +31,6 @@ export default async function DashboardPage() {
   const { data: featuredRegions } = featuredWorld
     ? await supabase.from("regions").select("id,title,slug").eq("world_id", featuredWorld.id).eq("publication_status", "published").order("sort_order")
     : { data: [] };
-  const firstRegion = featuredRegions?.[0] ?? null;
   const regionIds = featuredRegions?.map((region) => region.id) ?? [];
   const { data: publishedLevels } = regionIds.length
     ? await supabase.from("levels").select("id,region_id").in("region_id", regionIds).eq("publication_status", "published")
