@@ -99,7 +99,9 @@ jobs:
 
       - name: Generate ephemeral disposable editor password
         run: |
-          echo "NURSEQUEST_E2E_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+          EDITOR_PASSWORD="$(openssl rand -hex 24)"
+          echo "::add-mask::$EDITOR_PASSWORD"
+          echo "NURSEQUEST_E2E_PASSWORD=$EDITOR_PASSWORD" >> "$GITHUB_ENV"
 
       - name: Create disposable editor and independent reviewer accounts
         shell: bash
@@ -107,6 +109,8 @@ jobs:
           set -euo pipefail
           REVIEWER_ONE_PASSWORD="$(openssl rand -hex 24)"
           REVIEWER_TWO_PASSWORD="$(openssl rand -hex 24)"
+          echo "::add-mask::$REVIEWER_ONE_PASSWORD"
+          echo "::add-mask::$REVIEWER_TWO_PASSWORD"
           echo "NURSEQUEST_REVIEWER_ONE_PASSWORD=$REVIEWER_ONE_PASSWORD" >> "$GITHUB_ENV"
           echo "NURSEQUEST_REVIEWER_TWO_PASSWORD=$REVIEWER_TWO_PASSWORD" >> "$GITHUB_ENV"
 
