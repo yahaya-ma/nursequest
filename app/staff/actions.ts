@@ -252,7 +252,9 @@ export async function recordLevelReviewAction(formData:FormData) {
       independent_calculation_working:calculation,
       overall_comment:levelComment,
     };
-    reviews.push({content_version_id:versionId,decision,review_notes:JSON.stringify(notes)});
+    const reviewNotes=JSON.stringify(notes);
+    if(reviewNotes.length>16000) back("The combined comments for one item are too long. Shorten the notes and submit the level again.");
+    reviews.push({content_version_id:versionId,decision,review_notes:reviewNotes});
   }
 
   const {data,error}=await rpcClient.rpc("record_level_content_review",{
