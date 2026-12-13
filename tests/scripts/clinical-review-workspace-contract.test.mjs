@@ -60,10 +60,14 @@ test("review decision validation requires removal recommendations to reject the 
   );
 });
 
-test("not-applicable assessment is limited to non-question content", () => {
+test("not-applicable assessment is required for non-question content", () => {
   assert.match(
     validateReviewDecision({ itemType: "question", assessment: "not_applicable", decision: "approved" }),
     /only be selected for non-question/
+  );
+  assert.match(
+    validateReviewDecision({ itemType: "lesson", assessment: "correct", decision: "approved" }),
+    /select not applicable/
   );
   assert.equal(
     validateReviewDecision({ itemType: "lesson", assessment: "not_applicable", decision: "approved" }),
@@ -71,6 +75,21 @@ test("not-applicable assessment is limited to non-question content", () => {
   );
   assert.equal(
     validateReviewDecision({ itemType: "lesson", assessment: "not_applicable", decision: "changes_requested" }),
+    null
+  );
+});
+
+test("question assessment and overall decision must agree", () => {
+  assert.match(
+    validateReviewDecision({ itemType: "question", assessment: "needs_correction", decision: "rejected" }),
+    /must request changes/
+  );
+  assert.match(
+    validateReviewDecision({ itemType: "question", assessment: "correct", decision: "rejected" }),
+    /cannot be rejected/
+  );
+  assert.equal(
+    validateReviewDecision({ itemType: "question", assessment: "correct", decision: "approved" }),
     null
   );
 });
