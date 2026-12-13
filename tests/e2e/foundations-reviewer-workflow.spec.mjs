@@ -23,32 +23,36 @@ async function signIn(page, reviewer) {
   await expect(page.getByRole("heading", { name: "Clinical content workbench" })).toBeVisible();
 }
 
-async function approveCalculation(page, reviewerLabel) {
-  await expect(page.getByText("e2e-two-reviewer-calculation · v1")).toBeVisible();
-  await expect(page.locator(".review-content").getByText("Synthetic CI calculation: calculate the test volume.", { exact: true })).toBeVisible();
-  await expect(page.getByText("Proposed answer (private — for reviewer verification)")).toBeVisible();
-  await expect(page.getByText("Independent approvals required: 2")).toBeVisible();
-  await page.getByLabel("Your professional designation").selectOption("RN");
-  await page.getByLabel("Question assessment").selectOption("correct");
-  await page.getByLabel("Overall decision").selectOption("approved");
-  await page.getByLabel("Overall review note").fill(reviewerLabel + " independently reviewed the synthetic calculation fixture.");
-  await page.getByRole("button", { name: "Submit my clinical review" }).click();
+async function submitWholeLevel(page, reviewerLabel) {
+  const group = page.locator(".level-review-group");
+  await expect(group).toHaveCount(1);
+  await expect(group.getByText("e2e-two-reviewer-calculation · v1")).toBeVisible();
+  await expect(group.getByText("e2e-two-reviewer-mcq · v1")).toBeVisible();
+  await expect(group.locator('select[name^="assessment_"]')).toHaveCount(2);
+  await expect(group.getByRole("button", { name: "Submit review for this entire level (2 items)" })).toHaveCount(1);
+
+  await group.getByLabel("Your professional designation").selectOption("RN");
+  await group.locator('select[name^="assessment_"]').nth(0).selectOption("correct");
+  await group.locator('select[name^="assessment_"]').nth(1).selectOption("correct");
+  await group.getByLabel("Overall level comment (optional)").fill(
+    reviewerLabel + " independently reviewed both synthetic items in this level."
+  );
+  await group.getByRole("button", { name: "Submit review for this entire level (2 items)" }).click();
+
   await expect(page).toHaveURL(/\/staff\?success=/, { timeout: 20000 });
-  await expect(page.getByRole("status")).toContainText("Clinical review decision recorded");
-  // Staff panels may independently expose alerts; the success URL and status above
-  // are the submission-specific assertions for this action.
+  await expect(page.getByRole("status")).toContainText("independent review for this level was recorded");
+  await expect(page.getByText("e2e-two-reviewer-calculation · v1")).toHaveCount(0);
+  await expect(page.getByText("e2e-two-reviewer-mcq · v1")).toHaveCount(0);
 }
 
-test.describe.serial("independent clinical reviewer workflow", () => {
-  test("first reviewer sees the complete packet and records approval without releasing it", async ({ page }) => {
+test.describe.serial("level-wide independent clinical reviewer workflow", () => {
+  test("first reviewer submits all items in one level action without releasing them", async ({ page }) => {
     await signIn(page, reviewers[0]);
-    await approveCalculation(page, "Reviewer one");
-    await expect(page.getByText("e2e-two-reviewer-calculation · v1")).toHaveCount(0);
+    await submitWholeLevel(page, "Reviewer one");
   });
 
-  test("second distinct reviewer independently approves and completes the two-review gate", async ({ page }) => {
+  test("second distinct reviewer submits the same level and completes both independent review gates", async ({ page }) => {
     await signIn(page, reviewers[1]);
-    await approveCalculation(page, "Reviewer two");
-    await expect(page.getByText("e2e-two-reviewer-calculation · v1")).toHaveCount(0);
+    await submitWholeLevel(page, "Reviewer two");
   });
 });
