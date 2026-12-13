@@ -19,6 +19,17 @@ export default async function WorldsPage() {
   const { data: regions } = await supabase.from("regions")
     .select("id,world_id,slug,title,description,sort_order")
     .eq("publication_status", "published").order("sort_order");
+  const regionIds = regions?.map((region) => region.id) ?? [];
+  const { data: levels } = regionIds.length
+    ? await supabase.from("levels").select("id,region_id").in("region_id", regionIds).eq("publication_status", "published")
+    : { data: [] };
+  const levelIds = levels?.map((level) => level.id) ?? [];
+  const { data: quests } = levelIds.length
+    ? await supabase.from("quests").select("id,level_id").in("level_id", levelIds).eq("publication_status", "published")
+    : { data: [] };
+  const regionsWithLiveQuests = new Set(
+    levels?.filter((level) => quests?.some((quest) => quest.level_id === level.id)).map((level) => level.region_id) ?? []
+  );
 
   return (
     <main className="dashboard-shell">
@@ -48,13 +59,20 @@ export default async function WorldsPage() {
             </div>
             {worldRegions.length ? (
               <div className="map-region-grid">
-                {worldRegions.map((region, regionIndex) => (
+                {worldRegions.map((region, regionIndex) => regionsWithLiveQuests.has(region.id) ? (
                   <Link className="map-region-card" href={`/regions/${region.slug}`} key={region.id}>
                     <span className="map-index">REGION {String(regionIndex + 1).padStart(2, "0")}</span>
                     <h3>{region.title}</h3>
                     <p>{region.description || "Explore the learning pathway for this topic."}</p>
                     <span className="map-card-link">Explore region <span aria-hidden="true">→</span></span>
                   </Link>
+                ) : (
+                  <article className="map-region-card" key={region.id} aria-label={`${region.title}, learning content in clinical review`}>
+                    <span className="map-index">REGION {String(regionIndex + 1).padStart(2, "0")}</span>
+                    <h3>{region.title}</h3>
+                    <p>Learning content in clinical review.</p>
+                    <span className="map-card-link">Coming soon</span>
+                  </article>
                 ))}
               </div>
             ) : <p className="map-empty">Regions are being prepared for this world.</p>}
