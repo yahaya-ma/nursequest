@@ -69,14 +69,6 @@ export default async function DashboardPage() {
           <Link className="world-action" href="/worlds">View learning map <span aria-hidden="true">→</span></Link>
         </section>
       )}
-      <section className="world-panel">
-        <div>
-          <p className="eyebrow">YOUR FIRST WORLD</p>
-          <h2>{featuredWorld?.title ?? "The Foundations Realm"}</h2>
-          <p className="muted">{featuredWorld?.description || "Build the knowledge behind safe, confident nursing practice."}</p>
-        </div>
-        <Link className="world-action" href="/worlds">Open learning map <span aria-hidden="true">→</span></Link>
-      </section>
       <section className="dashboard-regions" aria-labelledby="regions-heading">
         <div className="section-heading">
           <div><p className="eyebrow">YOUR STARTING POINT</p><h2 id="regions-heading">Foundations regions</h2></div>
