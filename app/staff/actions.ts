@@ -231,7 +231,7 @@ export async function recordLevelReviewAction(formData:FormData) {
     if(packetError||!packet||typeof packet!=="object") {
       back("One review packet is unavailable. No decisions were submitted. Refresh the queue and try again.");
     }
-    const reviewPacket=packet as {item_type?:unknown;rationale?:unknown;answer_key?:unknown;scoring_rules?:unknown;references?:unknown};
+    const reviewPacket=packet as {item_type?:unknown;content_json?:Record<string,unknown>;rationale?:unknown;answer_key?:unknown;scoring_rules?:unknown;references?:unknown};
     if(reviewPacket.item_type!==itemType||typeof reviewPacket.rationale!=="string"||reviewPacket.rationale.trim().length<10||
        !Array.isArray(reviewPacket.references)||reviewPacket.references.length===0) {
       back("One item is missing its complete rationale or clinical references. No decisions were submitted.");
@@ -239,6 +239,9 @@ export async function recordLevelReviewAction(formData:FormData) {
     if(itemType==="question"&&(reviewPacket.answer_key===null||reviewPacket.answer_key===undefined||
        reviewPacket.scoring_rules===null||reviewPacket.scoring_rules===undefined)) {
       back("A question is missing its protected answer key or scoring rules. No decisions were submitted.");
+    }
+    if(itemType==="question"&&reviewPacket.content_json?.question_format==="calculation"&&!calculation.trim()) {
+      back("Show your independent calculation working for every calculation question before submitting this level.");
     }
     const notes={
       reviewer_designation:designation,
