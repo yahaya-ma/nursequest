@@ -77,14 +77,14 @@
         "sample transportation and storage procedures",
         "sample acceptance and rejection criteria"
       ],
-      "localisation_caution": "Official FMoH catalogue listing identifies this national laboratory QMS guideline, but the PDF was not text-inspected in this audit. Reviewer must retrieve exact clauses/pages before using it as direct evidence. It requires laboratory procedures and does not prescribe one universal bedside sequence."
+      "localisation_caution": "Directly inspected: Chapter 6 §6.2 (printed p. 32) requires documented laboratory procedures for request forms, sample collection/handling, transport, storage and acceptance/rejection criteria; Chapters 7–9 (printed pp. 33–35) cover document/record control, information management and non-conforming events. This supports laboratory process governance, not a universal bedside collection or dispatch sequence. Verify the receiving laboratory's current SOP."
     }
   ],
   "lesson": {
     "slug": "specimen-collection-fundamentals-lesson",
     "item_type": "lesson",
     "title": "Specimen Collection Fundamentals",
-    "rationale": "Foundational specimen safety principles for requests, identity, labelling, handling and transport. FMoH 2025/2026 laboratory guidance is the Nigerian national evidence base within laboratory scope; the 2025 PDF still requires exact clause verification. Local laboratory acceptance/rejection and transport procedures govern.",
+    "rationale": "Foundational specimen safety principles for requests, identity, labelling, handling and transport. FMoH 2025 laboratory QMS Chapter 6 §6.2 (printed p. 32) requires documented pre-analytical procedures; Chapters 7–9 (printed pp. 33–35) cover document/record control, information management and non-conforming events. Local laboratory acceptance/rejection and transport procedures govern.",
     "reference_keys": [
       "WHO_PHLEBOTOMY_2010",
       "NIGERIA_NCDC_IPC_2021",
@@ -94,7 +94,7 @@
     "content_json": {
       "schema_version": 1,
       "title": "Specimen Collection Fundamentals",
-      "body": "Foundational specimen safety principles for requests, identity, labelling, handling and transport. FMoH 2025/2026 laboratory guidance is the Nigerian national evidence base within laboratory scope; the 2025 PDF still requires exact clause verification. Local laboratory acceptance/rejection and transport procedures govern.",
+      "body": "Foundational specimen safety principles for requests, identity, labelling, handling and transport. FMoH 2025 laboratory QMS Chapter 6 §6.2 (printed p. 32) requires documented pre-analytical procedures; Chapters 7–9 (printed pp. 33–35) cover document/record control, information management and non-conforming events. Local laboratory acceptance/rejection and transport procedures govern.",
       "sections": [
         {
           "heading": "Before collection",
