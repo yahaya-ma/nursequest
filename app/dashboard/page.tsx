@@ -51,7 +51,8 @@ export default async function DashboardPage() {
         <nav className="dashboard-nav" aria-label="Account navigation">
           <Link href="/dashboard" aria-current="page">Dashboard</Link>
           <Link href="/progress">Progress</Link>
-          {isStaff ? <><Link href="/review">Review queue</Link><Link href="/staff">Content workbench</Link></> : null}
+          <Link href="/review">Review questions</Link>
+          {isStaff ? <Link href="/staff">Content workbench</Link> : null}
           <Link href="/profile">Profile</Link>
           <form action={signOut}><button className="text-button" type="submit">Sign out</button></form>
         </nav>
