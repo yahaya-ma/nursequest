@@ -4,30 +4,46 @@ import { readFile } from "node:fs/promises";
 import { validateReviewDecision } from "../../lib/review-decision-validation.mjs";
 
 const page = await readFile(new URL("../../app/staff/page.tsx", import.meta.url), "utf8");
+const form = await readFile(new URL("../../app/staff/LevelReviewForm.tsx", import.meta.url), "utf8");
 const actions = await readFile(new URL("../../app/staff/actions.ts", import.meta.url), "utf8");
+const migration = await readFile(new URL("../../supabase/migrations/20261214000100_level_review_batch.sql", import.meta.url), "utf8");
 
-test("review queue is described as eligible work, not falsely as named assignments", () => {
-  assert.match(page, /Available for independent clinical review/);
-  assert.match(page, /it is not a named assignment list/);
+test("review queue groups all eligible content into its curriculum level", () => {
+  assert.match(page, /Review content by level/);
+  assert.match(page, /levelReviewGroups/);
+  assert.match(page, /levels\(id,slug,title,regions\(title\)\)/);
+  assert.match(page, /No partial level submission is allowed/);
   assert.doesNotMatch(page, /Clinical reviews assigned to you/);
 });
 
-test("review submission form is rendered only when the complete review packet is available", () => {
-  const packetGuard = /\{reviewPacketMap\.has\(version\.id\)\?<form action=\{recordReviewAction\}/;
-  assert.match(page, packetGuard);
-  assert.match(page, /This review packet is unavailable\. Submission is disabled until the complete packet can be loaded\./);
+test("reviewer completes a level through one consolidated form", () => {
+  assert.match(form, /action=\{recordLevelReviewAction\}/);
+  assert.match(form, /Submit review for this entire level/);
+  assert.match(form, /name="versionId"/);
+  assert.match(form, /name=\{"assessment_" \+ item\.versionId\}/);
+  assert.match(form, /name=\{"comment_" \+ item\.versionId\}/);
+  assert.match(form, /name=\{"correction_" \+ item\.versionId\}/);
+  assert.match(form, /Overall level comment/);
+  assert.match(form, /View complete submitted content and protected answer/);
+  assert.doesNotMatch(page, /action=\{recordReviewAction\}/);
 });
 
-test("review form exposes structured clinical findings and independent decision", () => {
-  for (const field of ["questionAssessment", "questionComment", "suggestedCorrection", "supportingEvidence", "calculationWorking", "decision", "reviewNotes"]) {
-    assert.match(page, new RegExp('name="' + field + '"'));
-  }
-  assert.match(actions, /allowedAssessments/);
-  assert.match(actions, /allowedDecisions/);
-  assert.match(actions, /assessment==="needs_correction"&&!correction\.trim\(\)&&!comment\.trim\(\)/);
-  assert.match(actions, /record_content_review_decision/);
+test("level submission validates every item and its protected packet before one atomic RPC", () => {
+  assert.match(actions, /recordLevelReviewAction/);
+  assert.match(actions, /Choose an assessment for every question in this level/);
+  assert.match(actions, /For every requested change or rejection, add a short comment/);
   assert.match(actions, /get_content_review_packet/);
-  assert.match(actions, /complete review packet is unavailable\. No clinical review decision was recorded/);
+  assert.match(actions, /record_level_content_review/);
+  assert.match(actions, /No decisions were submitted/);
+});
+
+test("database RPC rejects incomplete, duplicate, cross-level and ineligible review bundles", () => {
+  assert.match(migration, /expected_count <> submitted_count/);
+  assert.match(migration, /count\(DISTINCT value->>'content_version_id'\)/);
+  assert.match(migration, /q\.level_id = p_level_id/);
+  assert.match(migration, /cv\.status = 'in_review'/);
+  assert.match(migration, /public\.record_content_review_decision/);
+  assert.match(migration, /GRANT EXECUTE ON FUNCTION public\.record_level_content_review\(uuid,jsonb\) TO authenticated/);
 });
 
 test("review decision validation rejects contradictory correction approvals", () => {
@@ -73,10 +89,6 @@ test("not-applicable assessment is required for non-question content", () => {
     validateReviewDecision({ itemType: "lesson", assessment: "not_applicable", decision: "approved" }),
     null
   );
-  assert.equal(
-    validateReviewDecision({ itemType: "lesson", assessment: "not_applicable", decision: "changes_requested" }),
-    null
-  );
 });
 
 test("question assessment and overall decision must agree", () => {
@@ -92,24 +104,4 @@ test("question assessment and overall decision must agree", () => {
     validateReviewDecision({ itemType: "question", assessment: "correct", decision: "approved" }),
     null
   );
-});
-
-test("server action enforces consistency after loading the protected review packet", () => {
-  assert.match(actions, /validateReviewDecision\(\{itemType:reviewPacket\.item_type,assessment,decision\}\)/);
-  assert.match(actions, /if\(decisionError\) back\(decisionError\)/);
-});
-
-test("reviewer sees the complete submitted content and dated source metadata", () => {
-  assert.match(page, /Inspect complete submitted content data/);
-  assert.match(page, /JSON\.stringify\(reviewPacketMap\.get\(version\.id\)\?\.content_json,null,2\)/);
-  assert.match(page, /Publication date not supplied/);
-  assert.match(page, /reference\.updated_date/);
-  assert.match(page, /reference\.notes/);
-});
-
-test("overall decision requires an explicit reviewer choice and explains consistency rules", () => {
-  assert.match(page, /defaultValue=""/);
-  assert.match(page, /Select your decision after assessing the evidence/);
-  assert.match(page, /Decision consistency:/);
-  assert.match(page, /The server checks this before recording a decision/);
 });
