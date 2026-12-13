@@ -81,9 +81,13 @@ export default async function StaffContentPage({
     supabase.rpc("get_content_review_packet",{p_content_version_id:version.id})
   ));
   const reviewPacketMap=new Map<string,ReviewPacket>();
+  const reviewPacketErrors=new Map<string,string>();
   reviewableVersions.forEach((version,index)=>{
-    const packet=reviewPacketResults[index].data;
-    if(packet&&typeof packet==="object") reviewPacketMap.set(version.id,packet as unknown as ReviewPacket);
+    const result=reviewPacketResults[index];
+    const packet=result.data;
+    if(result.error) reviewPacketErrors.set(version.id,result.error.message);
+    else if(packet&&typeof packet==="object") reviewPacketMap.set(version.id,packet as unknown as ReviewPacket);
+    else reviewPacketErrors.set(version.id,"The protected review packet returned no content.");
   });
 
   return (
@@ -268,7 +272,7 @@ export default async function StaffContentPage({
           {reviewableVersions.map((version)=>{
             const item=Array.isArray(version.content_items)?version.content_items[0]:version.content_items;
             return <article className="staff-review-card" key={version.id}>
-              <div><span className="mission-status">IN REVIEW</span><h3>{item?.slug??"Content item"} · v{version.version_number}</h3><p>{item?.item_type} · {relationTitle(item?.quests)}</p><code>{version.id}</code>
+              <div><span className="mission-status">IN REVIEW</span><h3>{item?.slug??"Content item"} · v{version.version_number}</h3><p>{item?.item_type} · {relationTitle(item?.quests)}</p><p className="muted">Review requirement: {reviewPacketMap.get(version.id)?.required_independent_reviews??"Checking"} independent approval(s).</p><code>{version.id}</code>
                 {reviewPacketMap.has(version.id)?<details className="review-packet" open>
                   <summary>Review content, proposed answer and clinical evidence</summary>
                   <h4>Question / learning content</h4>
@@ -287,7 +291,7 @@ export default async function StaffContentPage({
                   <p>Independent approvals required: {reviewPacketMap.get(version.id)?.required_independent_reviews}</p>
                   <h4>Clinical references</h4>
                   {reviewPacketMap.get(version.id)?.references.map((reference,index)=><p key={index}><strong>{reference.title}</strong> · {reference.issuing_organization} · {reference.jurisdiction}<br/><a href={reference.source_url} target="_blank" rel="noreferrer">{reference.source_url}</a></p>)}
-                </details>:<p className="form-error">Review packet unavailable. Authors cannot review their own work.</p>}
+                </details>:<p className="form-error">Review packet unavailable: {reviewPacketErrors.get(version.id)??"Unknown packet-loading error"}. No decision form is available until this is resolved.</p>}
               </div>
               {reviewPacketMap.has(version.id)?<form action={recordReviewAction} className="staff-form">
                 <input type="hidden" name="versionId" value={version.id}/>
@@ -307,11 +311,12 @@ export default async function StaffContentPage({
                 </label>
                 <p className="muted">This designation is a reviewer declaration, not credential verification. Reviewer access must be granted only after the project owner independently verifies relevant professional registration and qualifications.</p>
                 <label>Question assessment
-                  <select name="questionAssessment" defaultValue="correct" required>
-                    <option value="correct">Question and proposed answer are correct</option>
-                    <option value="needs_correction">Needs correction</option>
-                    <option value="remove">Remove this question</option>
-                    <option value="not_applicable">Not applicable (lesson/content item)</option>
+                  <select name="questionAssessment" defaultValue={item?.item_type==="question"?"correct":"not_applicable"} required>
+                    {item?.item_type==="question"?<>
+                      <option value="correct">Question and proposed answer are correct</option>
+                      <option value="needs_correction">Needs correction</option>
+                      <option value="remove">Remove this question</option>
+                    </>:<option value="not_applicable">Not applicable — review lesson/content using the overall note</option>}
                   </select>
                 </label>
                 <label>What needs attention? (question-specific comment)<textarea name="questionComment" rows={3} maxLength={4000} placeholder="Identify the exact clinical, factual, wording, option, explanation or safety issue."/></label>
