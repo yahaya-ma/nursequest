@@ -41,7 +41,7 @@ test("review decision validation rejects contradictory correction approvals", ()
   );
   assert.match(
     validateReviewDecision({ itemType: "question", assessment: "needs_correction", decision: "rejected" }),
-    /must request changes/
+    /request changes and resubmission/
   );
 });
 
@@ -82,7 +82,7 @@ test("not-applicable assessment is required for non-question content", () => {
 test("question assessment and overall decision must agree", () => {
   assert.match(
     validateReviewDecision({ itemType: "question", assessment: "needs_correction", decision: "rejected" }),
-    /must request changes/
+    /request changes and resubmission/
   );
   assert.match(
     validateReviewDecision({ itemType: "question", assessment: "correct", decision: "rejected" }),
