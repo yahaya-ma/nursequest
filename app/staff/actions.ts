@@ -1,7 +1,7 @@
 "use server";
 
 import { preflightPackageReferences } from "@/lib/foundations-import-preflight.mjs";
-import { validateReviewDecision } from "@/lib/review-decision-validation";
+import { validateReviewDecision } from "@/lib/review-decision-validation.mjs";
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
