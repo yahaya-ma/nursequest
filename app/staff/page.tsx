@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/auth/actions";
+import LevelReviewForm, { type LevelReviewItem } from "./LevelReviewForm";
 import {
   createQuestAction,createItemAction,createReferenceAction,createVersionAction,
   submitForReviewAction,recordReviewAction,publishVersionAction,publishLevelAction,
@@ -11,7 +12,10 @@ import {
 type LevelRow={id:string;slug:string;title:string;regions:{title:string}|{title:string}[]|null};
 type QuestRow={id:string;slug:string;title:string;levels:{title:string}|{title:string}[]|null};
 type ItemRow={id:string;slug:string;item_type:string;quests:{title:string}|{title:string}[]|null};
-type VersionRow={id:string;version_number:number;status:string;created_by:string|null;content_json:Record<string,unknown>;rationale:string;content_items:{slug:string;item_type:string;quests:{title:string}|{title:string}[]|null}|{slug:string;item_type:string;quests:{title:string}|{title:string}[]|null}[]|null};
+type ReviewLevelRelation={id:string;slug:string;title:string;regions:{title:string}|{title:string}[]|null};
+type ReviewQuestRelation={title:string;levels:ReviewLevelRelation|ReviewLevelRelation[]|null};
+type ReviewContentRelation={slug:string;item_type:string;quests:ReviewQuestRelation|ReviewQuestRelation[]|null};
+type VersionRow={id:string;version_number:number;status:string;created_by:string|null;content_json:Record<string,unknown>;rationale:string;content_items:ReviewContentRelation|ReviewContentRelation[]|null};
 type ReferenceRow={id:string;title:string;issuing_organization:string;jurisdiction:string;source_url:string};
 type TopicRow={id:string;slug:string;title:string};
 type StaffRow={user_id:string;email:string;display_name:string;role:string;granted_at:string};
@@ -25,6 +29,8 @@ type ReviewPacket={
   references:{title:string;issuing_organization:string;jurisdiction:string;source_url:string;publication_date:string|null;updated_date:string|null;notes:string}[];
   required_independent_reviews:number;
 };
+
+function firstRelation<T>(value:T|T[]|null|undefined):T|null { return Array.isArray(value)?value[0]??null:value??null; }
 
 function relationTitle(value:{title:string}|{title:string}[]|null|undefined):string {
   if(Array.isArray(value)) return value[0]?.title??"";
@@ -51,7 +57,7 @@ export default async function StaffContentPage({
     supabase.from("levels").select("id,slug,title,regions(title)").eq("publication_status","draft").order("sort_order"),
     supabase.from("quests").select("id,slug,title,levels(title)").eq("publication_status","draft").order("sort_order"),
     supabase.from("content_items").select("id,slug,item_type,quests(title)").order("created_at",{ascending:false}).limit(100),
-    supabase.from("content_versions").select("id,version_number,status,created_by,content_json,rationale,content_items(slug,item_type,quests(title))").in("status",["draft","in_review","reviewed"]).order("created_at",{ascending:false}).limit(100),
+    supabase.from("content_versions").select("id,version_number,status,created_by,content_json,rationale,content_items(slug,item_type,quests(title,levels(id,slug,title,regions(title))))").in("status",["draft","in_review","reviewed"]).order("created_at",{ascending:false}).limit(500),
     supabase.from("clinical_references").select("id,title,issuing_organization,jurisdiction,source_url").order("created_at",{ascending:false}).limit(100),
     supabase.from("learning_topics").select("id,slug,title").order("title"),
     roleMap.administrator?supabase.rpc("list_staff_roles"):Promise.resolve({data:[] as StaffRow[],error:null}),
@@ -74,9 +80,7 @@ export default async function StaffContentPage({
   const myReviewDecisions=reviewDecisionsResult.data;
   const reviewDecisionLoadError=reviewDecisionsResult.error?.message??null;
   const reviewedVersionIds=new Set((myReviewDecisions??[]).map((decision)=>decision.content_version_id));
-  const reviewableVersions=versions.filter((version)=>version.status==="in_review"&&
-    (!roleMap.clinical_reviewer||version.created_by!==user.id)&&
-    !reviewedVersionIds.has(version.id));
+  const reviewableVersions=reviewDecisionLoadError?[]:versions.filter((version)=>version.status==="in_review"&&version.created_by!==user.id&&!reviewedVersionIds.has(version.id));
   const reviewPacketResults=await Promise.all(reviewableVersions.map((version)=>
     supabase.rpc("get_content_review_packet",{p_content_version_id:version.id})
   ));
