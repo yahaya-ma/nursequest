@@ -47,7 +47,27 @@ INSERT INTO reviewer_e2e_ids VALUES (
     ARRAY[(SELECT id FROM reviewer_e2e_ids WHERE kind='reference')]
   )
 );
+INSERT INTO reviewer_e2e_ids VALUES (
+  'item_two',
+  public.create_content_item(
+    (SELECT id FROM reviewer_e2e_ids WHERE kind='quest'),
+    'e2e-two-reviewer-mcq','question',92,true
+  )
+);
+INSERT INTO reviewer_e2e_ids VALUES (
+  'version_two',
+  public.create_content_version(
+    (SELECT id FROM reviewer_e2e_ids WHERE kind='item_two'),
+    '{"schema_version":1,"question_format":"multiple_choice","prompt":"Synthetic CI question two: choose the test option.","options":[{"id":"a","text":"Option A"},{"id":"b","text":"Option B"}],"clinical_risk":"low"}'::jsonb,
+    'Synthetic test rationale for the second item. This is not clinical teaching content.',
+    '{"answer":"a"}'::jsonb,
+    '{"partial_credit":false}'::jsonb,
+    'format-evaluators-v1',
+    ARRAY[(SELECT id FROM reviewer_e2e_ids WHERE kind='reference')]
+  )
+);
 SELECT public.submit_content_for_review((SELECT id FROM reviewer_e2e_ids WHERE kind='version'));
+SELECT public.submit_content_for_review((SELECT id FROM reviewer_e2e_ids WHERE kind='version_two'));
 RESET ROLE;
 
 SELECT id AS reviewer_test_version_id
