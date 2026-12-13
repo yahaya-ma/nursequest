@@ -23,7 +23,7 @@ async function signIn(page, reviewer) {
   await expect(page.getByRole("heading", { name: "Clinical content workbench" })).toBeVisible();
 }
 
-async function submitWholeLevel(page, reviewerLabel) {
+async function submitWholeLevel(page, reviewerLabel, checkAtomicGuard = false) {
   const group = page.locator(".level-review-group");
   await expect(group).toHaveCount(1);
   await expect(group.getByText("e2e-two-reviewer-calculation · v1")).toBeVisible();
@@ -34,6 +34,17 @@ async function submitWholeLevel(page, reviewerLabel) {
   await group.getByLabel("Your professional designation").selectOption("RN");
   await group.locator('select[name^="assessment_"]').nth(0).selectOption("correct");
   await group.locator('select[name^="assessment_"]').nth(1).selectOption("correct");
+  if (checkAtomicGuard) {
+    await group.locator('input[name="versionId"]').nth(1).evaluate((node) => node.remove());
+    await group.getByRole("button", { name: "Submit review for this entire level (2 items)" }).click();
+    await expect(page).toHaveURL(/\\/staff\\?error=/, { timeout: 20000 });
+    await expect(page.getByRole("alert")).toContainText("level review is incomplete or has changed");
+    await page.goto(baseURL + "/staff");
+    await expect(page.locator(".level-review-group").locator('input[name="versionId"]')).toHaveCount(2);
+    await group.getByLabel("Your professional designation").selectOption("RN");
+    await group.locator('select[name^="assessment_"]').nth(0).selectOption("correct");
+    await group.locator('select[name^="assessment_"]').nth(1).selectOption("correct");
+  }
   await group.getByLabel("Overall level comment (optional)").fill(
     reviewerLabel + " independently reviewed both synthetic items in this level."
   );
@@ -48,7 +59,7 @@ async function submitWholeLevel(page, reviewerLabel) {
 test.describe.serial("level-wide independent clinical reviewer workflow", () => {
   test("first reviewer submits all items in one level action without releasing them", async ({ page }) => {
     await signIn(page, reviewers[0]);
-    await submitWholeLevel(page, "Reviewer one");
+    await submitWholeLevel(page, "Reviewer one", true);
   });
 
   test("second distinct reviewer submits the same level and completes both independent review gates", async ({ page }) => {
