@@ -142,23 +142,31 @@ jobs:
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
           DO $$
           DECLARE editor_id uuid;
-          DECLARE review_version_id uuid;
-          DECLARE reviewer_count integer;
-          DECLARE review_status text;
+          DECLARE reviewed_version_count integer;
+          DECLARE fully_approved_version_count integer;
           DECLARE receipt_count integer;
           DECLARE item_count integer;
           DECLARE version_count integer;
           BEGIN
             SELECT id INTO editor_id FROM auth.users WHERE email='editor@nursequest.test';
-            SELECT cv.id,cv.status INTO review_version_id,review_status
+            SELECT count(*) INTO reviewed_version_count
               FROM public.content_versions cv
               JOIN public.content_items ci ON ci.id=cv.content_item_id
-             WHERE ci.slug='e2e-two-reviewer-calculation';
-            SELECT count(distinct reviewer_id) INTO reviewer_count
-              FROM public.content_review_decisions
-             WHERE content_version_id=review_version_id AND decision='approved';
-            IF review_status <> 'reviewed' OR reviewer_count <> 2 THEN
-              RAISE EXCEPTION 'Expected reviewed status and two independent approvals; got %, %',review_status,reviewer_count;
+             WHERE ci.slug IN ('e2e-two-reviewer-calculation','e2e-two-reviewer-mcq')
+               AND cv.status='reviewed';
+            SELECT count(*) INTO fully_approved_version_count
+              FROM (
+                SELECT cv.id
+                  FROM public.content_versions cv
+                  JOIN public.content_items ci ON ci.id=cv.content_item_id
+                  JOIN public.content_review_decisions d ON d.content_version_id=cv.id
+                 WHERE ci.slug IN ('e2e-two-reviewer-calculation','e2e-two-reviewer-mcq')
+                   AND d.decision='approved'
+                 GROUP BY cv.id
+                HAVING count(DISTINCT d.reviewer_id)=2
+              ) approved;
+            IF reviewed_version_count <> 2 OR fully_approved_version_count <> 2 THEN
+              RAISE EXCEPTION 'Expected two reviewed items with two independent approvals each; got %, %',reviewed_version_count,fully_approved_version_count;
             END IF;
             SELECT count(*) INTO receipt_count
               FROM public.foundation_import_receipts
