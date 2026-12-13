@@ -13,8 +13,8 @@ type LevelRow={id:string;slug:string;title:string;regions:{title:string}|{title:
 type QuestRow={id:string;slug:string;title:string;levels:{title:string}|{title:string}[]|null};
 type ItemRow={id:string;slug:string;item_type:string;quests:{title:string}|{title:string}[]|null};
 type ReviewLevelRelation={id:string;slug:string;title:string;regions:{title:string}|{title:string}[]|null};
-type ReviewQuestRelation={title:string;levels:ReviewLevelRelation|ReviewLevelRelation[]|null};
-type ReviewContentRelation={slug:string;item_type:string;quests:ReviewQuestRelation|ReviewQuestRelation[]|null};
+type ReviewQuestRelation={title:string;sort_order:number;levels:ReviewLevelRelation|ReviewLevelRelation[]|null};
+type ReviewContentRelation={slug:string;item_type:string;sort_order:number;quests:ReviewQuestRelation|ReviewQuestRelation[]|null};
 type VersionRow={id:string;version_number:number;status:string;created_by:string|null;content_json:Record<string,unknown>;rationale:string;content_items:ReviewContentRelation|ReviewContentRelation[]|null};
 type ReferenceRow={id:string;title:string;issuing_organization:string;jurisdiction:string;source_url:string};
 type TopicRow={id:string;slug:string;title:string};
@@ -65,7 +65,7 @@ export default async function StaffContentPage({
     supabase.from("levels").select("id,slug,title,regions(title)").eq("publication_status","draft").order("sort_order"),
     supabase.from("quests").select("id,slug,title,levels(title)").eq("publication_status","draft").order("sort_order"),
     supabase.from("content_items").select("id,slug,item_type,quests(title)").order("created_at",{ascending:false}).limit(100),
-    supabase.from("content_versions").select("id,version_number,status,created_by,content_json,rationale,content_items(slug,item_type,quests(title,levels(id,slug,title,regions(title))))").in("status",["draft","in_review","reviewed"]).order("created_at",{ascending:false}).limit(500),
+    supabase.from("content_versions").select("id,version_number,status,created_by,content_json,rationale,content_items(slug,item_type,sort_order,quests(title,sort_order,levels(id,slug,title,regions(title))))").in("status",["draft","in_review","reviewed"]).order("created_at",{ascending:false}).limit(500),
     supabase.from("clinical_references").select("id,title,issuing_organization,jurisdiction,source_url").order("created_at",{ascending:false}).limit(100),
     supabase.from("learning_topics").select("id,slug,title").order("title"),
     roleMap.administrator?supabase.rpc("list_staff_roles"):Promise.resolve({data:[] as StaffRow[],error:null}),
@@ -126,7 +126,7 @@ export default async function StaffContentPage({
     const group=groupMap.get(level.id)!;
     const packet=reviewPacketMap.get(version.id);
     if(!packet) { group.blockedReasons.push(content.slug+": "+(reviewPacketErrors.get(version.id)??"Review packet unavailable.")); continue; }
-    group.items.push({versionId:version.id,versionNumber:version.version_number,itemSlug:content.slug,itemType:content.item_type,questTitle:quest.title,contentJson:packet.content_json,rationale:packet.rationale,answerKey:packet.answer_key,scoringRules:packet.scoring_rules,references:packet.references,requiredReviews:packet.required_independent_reviews});
+    group.items.push({versionId:version.id,versionNumber:version.version_number,itemSlug:content.slug,itemType:content.item_type,questTitle:quest.title,questSortOrder:quest.sort_order,itemSortOrder:content.sort_order,contentJson:packet.content_json,rationale:packet.rationale,answerKey:packet.answer_key,scoringRules:packet.scoring_rules,references:packet.references,requiredReviews:packet.required_independent_reviews});
   }
   for(const version of versions) {
     if(version.status!=="in_review"||version.created_by===user.id||!reviewedVersionIds.has(version.id)) continue;
@@ -134,6 +134,7 @@ export default async function StaffContentPage({
     const resolved=firstRelation(level);
     if(resolved&&groupMap.has(resolved.id)) groupMap.get(resolved.id)!.alreadyReviewedCount+=1;
   }
+  for(const group of groupMap.values()) group.items.sort((a,b)=>a.questSortOrder-b.questSortOrder||a.itemSortOrder-b.itemSortOrder||a.itemSlug.localeCompare(b.itemSlug));
   const levelReviewGroups=[...groupMap.values()].sort((a,b)=>a.regionTitle.localeCompare(b.regionTitle)||a.title.localeCompare(b.title));
   const unmappedReviewCount=reviewableVersions.filter((version)=>!firstRelation(firstRelation(version.content_items)?.quests)?.levels).length;
 
