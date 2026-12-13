@@ -42,6 +42,7 @@ test("level submission validates every item and its protected packet before one 
   assert.match(actions, /recordLevelReviewAction/);
   assert.match(actions, /Choose an assessment for every question in this level/);
   assert.match(actions, /For every requested change or rejection, add a short comment/);
+  assert.match(actions, /Show your independent calculation working for every calculation question/);
   assert.match(actions, /get_content_review_packet/);
   assert.match(actions, /record_level_content_review/);
   assert.match(actions, /No decisions were submitted/);
