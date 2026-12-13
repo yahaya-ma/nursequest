@@ -72,7 +72,7 @@ export default async function DashboardPage() {
           ) : (
             <>
               <h2 id="next-step-heading">Your first learning activities are in preparation</h2>
-              <p className="muted">We're completing clinical review before opening lessons. You can explore the Foundations topics below.</p>
+              <p className="muted">We&apos;re completing clinical review before opening lessons. You can explore the Foundations topics below.</p>
             </>
           )}
         </div>
