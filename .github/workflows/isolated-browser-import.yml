@@ -70,7 +70,6 @@ jobs:
           update_number("shadow_port", 54320, int(sys.argv[2]) - 2)
           config.write_text(text)
           PY
-          PY
           echo "DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:$DB_PORT/postgres" >> "$GITHUB_ENV"
           echo "Allocated isolated API/DB ports for run $GITHUB_RUN_ID."
       
