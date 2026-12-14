@@ -746,3 +746,19 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Production remains on the prior production commit; no release promotion has occurred.
 
 **Next:** verify CI and create a READY preview for the latest source commit, then perform authenticated learner testing and visual review.
+
+
+# Latest Nori verification update — 2026-12-14 17:57 UTC
+
+- Fresh Nori preview deployment is now available: `https://nursequest-78bt9kyu6-yahaya-ma.vercel.app`.
+- Deployment ID `dpl_JApxaZfAyuaa5wYo8ceuU37Kbj7i`, state `READY`, built from `8049c6a282e88aa719505c8006df7599c3f47e12`.
+- The preview build completed successfully. The only lint warnings were two unused voice-state variables; those variables were removed in `34f0f8c365e2b6b91e20367bf56042151908499c`.
+- GitHub Actions run `49353833526` passed both `verify` and `database-migrations` for `34f0f8c365e2b6b91e20367bf56042151908499c`.
+- Subsequent commits `68463428a2cbfa980d5d9c4cc6f3121105fe1729` and `5ff39a3468cf6e2a75f0cc52f5bb2a7c3be209aa` update documentation only. A new preview build for the docs-only head was blocked by the Vercel free daily deployment quota.
+- Protected preview fetch returned HTTP 200 for the login page; unauthenticated dashboard access redirects to login as expected. No authenticated learner session is available to this verification process, so actual dashboard rendering and in-quest interactions remain to be checked by the account owner in the preview.
+- Production is confirmed READY at `https://nursequest-rho.vercel.app`, commit `34cf2cc550478e2f50f88125eb0bd41c2c5837bb`. Production was not changed.
+- PR #99 remains open and draft. Do not merge/promote until owner review and authenticated learner/device checks are complete.
+
+**Current phase:** learner-experience preview verification.
+**Next single action:** owner signs into the preview using their existing account and completes one quest walkthrough, then reports any interaction failures for repair.
+**Budget:** $0 / ₦0; no paid services added.
