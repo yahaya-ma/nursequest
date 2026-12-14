@@ -11,7 +11,8 @@
     "validate:content-drafts": "node scripts/validate-content-drafts.mjs",
     "validate:pwa-shell": "node scripts/validate-pwa-shell.mjs",
     "validate:clinical-case": "node scripts/validate-clinical-case-contract.mjs",
-    "validate:image-identification": "node scripts/validate-image-identification-contract.mjs"
+    "validate:image-identification": "node scripts/validate-image-identification-contract.mjs",
+    "validate:foundations-import-map": "node scripts/validate-foundations-import-map.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
