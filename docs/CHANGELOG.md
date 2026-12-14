@@ -1,3 +1,12 @@
+## 2026-12-14 — Level-based clinical reviewer workflow
+- Grouped all submitted content items by learning level and curriculum order; one consolidated review form and submit action per level.
+- Added per-item assessment, comment, suggested correction, evidence and calculation working, plus one reviewer designation and optional overall level comment.
+- Added atomic `record_level_content_review(uuid,jsonb)` RPC. It rejects incomplete/duplicate/cross-level/ineligible bundles and preserves existing per-item review and independent-approval rules.
+- Added a content-author feedback section showing each reviewer's item-specific and level-level feedback.
+- Required independent calculation working for calculation questions.
+- Exact-head CI run #106 and isolated browser recovery run #106 passed, including partial-submission rejection, two independent reviewers, author feedback visibility, learner desktop/mobile journey, retry recovery and database reconciliation.
+- The new migration was applied only to disposable CI Supabase. Production data, review decisions and publication state were unchanged.
+
 ## 2026-12-14 — PR #97 reviewer workflow and learner browser journey verified
 
 - Fixed the reviewer-feedback Playwright assertion to inspect each feedback card, matching the UI's labelled paragraph structure and proving each comment/evidence/calculation/overall note is attached to the correct content item and reviewer.
