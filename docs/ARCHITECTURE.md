@@ -38,6 +38,16 @@
 - Do not store secrets in Git.
 - Use server-side validation for all privileged state transitions and reward operations.
 
+## Clinical content review path
+
+- The staff workbench groups every eligible submitted content version by its Foundations level and preserves quest/item curriculum order.
+- A client-side `LevelReviewForm` presents each item, protected reviewer packet, required assessment/decision, optional item-specific notes and one optional level-wide comment. The reviewer enters professional designation once per level.
+- `recordLevelReviewAction` validates the authenticated clinical-reviewer role, complete item set, no self-review, protected answer/scoring data, required notes for changes/rejection, and independent calculation working for calculation questions.
+- `record_level_content_review(uuid,jsonb)` is a narrowly granted authenticated RPC. It verifies that the submitted list exactly matches the caller's currently eligible items for the level, then calls the existing per-version decision function within one PostgreSQL transaction. Any invalid or stale entry aborts the whole submission.
+- The existing per-version decision function remains authoritative for item-level decisions, reviewer uniqueness, independent-review thresholds and status transitions. The level RPC does not publish content or bypass human clinical review.
+- Content authors can read review decisions for their own content under RLS. The workbench displays each decision and structured reviewer feedback against its exact content item.
+- The migration is validated in disposable CI Supabase only; production migration and merge require explicit owner approval.
+
 ## Explicit exclusions
 No paid services, AI Nori, multiplayer, global leagues, advanced simulation or institutional dashboard in the MVP.
 
