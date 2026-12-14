@@ -4,15 +4,17 @@
 INSERT INTO auth.users(id,email,email_confirmed_at,raw_user_meta_data) VALUES
 ('00000000-0000-4000-8000-000000000002','editor@nursequest.test',now(),'{"display_name":"CI Content Editor"}'),
 ('00000000-0000-4000-8000-000000000003','reviewer-one@nursequest.test',now(),'{"display_name":"CI Reviewer One"}'),
-('00000000-0000-4000-8000-000000000004','reviewer-two@nursequest.test',now(),'{"display_name":"CI Reviewer Two"}'),
 ('00000000-0000-4000-8000-000000000005','publisher@nursequest.test',now(),'{"display_name":"CI Publisher"}');
 
 INSERT INTO public.user_roles(user_id,role) VALUES
 ('00000000-0000-4000-8000-000000000002','content_editor'),
 ('00000000-0000-4000-8000-000000000002','clinical_reviewer'),
 ('00000000-0000-4000-8000-000000000003','clinical_reviewer'),
-('00000000-0000-4000-8000-000000000004','clinical_reviewer'),
 ('00000000-0000-4000-8000-000000000005','publisher');
+
+INSERT INTO public.learning_topics(slug,title)
+VALUES ('ci-foundations-topic','CI Foundations Topic')
+ON CONFLICT (slug) DO NOTHING;
 
 CREATE TEMP TABLE ci_content_workflow_ids(kind text primary key,id uuid not null);
 GRANT ALL ON ci_content_workflow_ids TO authenticated;
@@ -120,7 +122,7 @@ SELECT public.record_content_review_decision(
   (SELECT id FROM ci_content_workflow_ids WHERE kind='mcq_version'),'approved','Ordinary question approved.'
 );
 SELECT public.record_content_review_decision(
-  (SELECT id FROM ci_content_workflow_ids WHERE kind='calculation_version'),'approved','First independent calculation approval.'
+  (SELECT id FROM ci_content_workflow_ids WHERE kind='calculation_version'),'approved','Qualified independent calculation approval.'
 );
 SELECT public.record_content_review_decision(
   (SELECT id FROM ci_content_workflow_ids WHERE kind='lesson_version'),'approved','Lesson approved.'
