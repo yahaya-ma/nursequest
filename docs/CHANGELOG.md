@@ -1,3 +1,5 @@
+> **Current governance policy (2026-12-14):** One qualified independent clinical reviewer is required for every content type. Historical two-reviewer statements in older entries below reflect prior policy and are superseded. Medication and high-risk content still require relevant specialist competence, stronger evidence scrutiny and a separate authorized publisher action.
+
 ## 2026-12-12 — Clinical reviewer handover mapping and backup restore verified
 
 - Corrected all 12 section titles and package paths in the Foundations clinical reviewer handover so each section matches the actual draft JSON package and its first question slug. Independently checked all 12 mappings; checked the eight clinical-case handover paths.
