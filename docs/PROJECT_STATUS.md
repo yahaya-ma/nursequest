@@ -623,3 +623,37 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 **Budget:** $0 / ₦0. No paid services or dependencies introduced.
 
 **Next single action:** complete authenticated owner-side visual and learner-flow verification on the READY preview; do not merge/promote until those user-session-dependent checks pass.
+
+
+
+# Latest verified checkpoint — 2026-12-14 (learner dashboard corrections and MVP inventory audit)
+
+## Code and deployment
+- Latest learner-experience branch commit: `92ea4f69e268c9b4ca38085b25baf878d35c4f21`.
+- Exact-head GitHub Actions run #754 passed `verify` and `database-migrations`, including TypeScript, lint, clinical/PWA/case/image validators, production build, dependency audit and disposable migration/evaluator regression tests.
+- Vercel preview `dpl_GZbehXi6h87tRnfkr9FmopX6j3nZ` reached READY for the exact head commit.
+- Learner dashboard corrections include responsive mobile navigation, current-local-date mission filtering/deduplication, persisted Foundations region progress, contextual Nori encouragement and a separate learning tip. An unused quest-player map index was removed.
+- PR #99 remains open/draft and mergeable. No production promotion occurred.
+
+## Production Foundations inventory — read-only verified
+- Supabase project `siuwpuftfvvsiwsyqzaf` is ACTIVE_HEALTHY.
+- 1 world published (7 planned worlds remain draft), 4 regions published, 12/12 levels published, 12/12 quests published, and 117 content versions published (plus 1 reviewed version).
+- The 117 published content items comprise 12 lessons and 105 questions.
+- Production has **zero published clinical-case content items** and the published quest inventory contains only `lesson` quest types; no boss-battle quest is currently published. Eight clinical-case JSON packages exist in the repository as drafts and are not live learner content. Boss-battle completion code/tests exist, but this is not evidence of a published boss-battle content package.
+- Therefore the MVP's 8–10 clinical cases and one boss battle are not complete. Do not call the full Foundations MVP content-complete.
+
+## PWA and security audit
+- Preview manifest, service worker, offline routes and 192/512 SVG app icons returned HTTP 200. This is endpoint verification only; Android installation and airplane-mode save/read/remove remain untested.
+- Supabase Security Advisor reports 34 authenticated SECURITY DEFINER RPC warnings, 3 RLS-enabled tables with no policies, and leaked-password protection disabled. The no-policy tables include private/deny-by-default surfaces; do not add broad policies or revoke functions blindly. Review each SECURITY DEFINER function's caller/role/ownership checks individually. Leaked-password protection requires owner-side Auth configuration.
+- No database schema, clinical content, answer keys, review decisions, publication states, reward rules or production learner records were changed by this UI work.
+
+## Remaining release gates
+- Owner-side authenticated visual review of the latest preview at mobile/tablet/desktop widths.
+- Real learner-only and staff identity checks, including learner quest start/resume, correct/incorrect submissions, feedback, attempt persistence, reward idempotency, revision scheduling and answer-key denial.
+- Import the eight case packages as drafts through the authorized workflow, complete qualified clinical review, then publish only after reviewer approval; implement/verify the intended case decision flow. Prepare and clinically review a boss-battle package, then publish through the approved workflow.
+- Owner-side enablement of leaked-password protection; complete the targeted SECURITY DEFINER audit and real separate-identity Supabase API isolation tests.
+- Live clinical error-report submission/review, backup/restore evidence, real Android PWA/offline tests and the 20–30-person pilot.
+
+**Budget:** $0 / ₦0. No paid services or dependencies introduced.
+
+**Next single action:** authenticated owner review and learner-only E2E on the READY preview; do not merge/promote until this gate and the clinical case/boss content gates are resolved.

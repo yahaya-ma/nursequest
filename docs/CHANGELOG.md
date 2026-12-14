@@ -772,3 +772,12 @@
 - Exact-head CI run #749 passed both verification and database-migrations jobs; Vercel preview `dpl_JBgJybr8QeCNuB7fmgi7nySocV3b` is READY for commit `391b5e2c431b2ce3b37cefd782d8f0e951039b8f`.
 - Static preview checks returned HTTP 200 for the landing page, PWA manifest, service worker, offline fallback routes and app icons. Authenticated visual/E2E and real Android offline checks remain outstanding.
 - No clinical content, answer keys, review history, publication state, database schema, reward rules or production learner records changed. No paid services/dependencies added.
+
+
+
+## 2026-12-14 — final learner dashboard and inventory checkpoint
+- Mobile navigation overflow corrected; daily missions now show only today's unique mission definitions; Foundations region cards show persisted completion progress; Nori gives progress/revision-aware encouragement and a separate learning tip.
+- Removed the unused quest-player map index reported by the production build lint step.
+- Exact-head CI run #754 passed; Vercel preview deployment `dpl_GZbehXi6h87tRnfkr9FmopX6j3nZ` is READY for `92ea4f69e268c9b4ca38085b25baf878d35c4f21`.
+- Read-only production inventory confirms 12 published lessons and 105 published questions across 12 levels/12 quests; no clinical-case content items or boss-battle quest are currently published. Eight case packages remain repository drafts.
+- Security Advisor findings and authenticated/Android/pilot gates are recorded in PROJECT_STATUS.md. No production clinical content or database state changed.

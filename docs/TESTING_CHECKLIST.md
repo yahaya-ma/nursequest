@@ -141,3 +141,16 @@
 - [ ] Run authenticated learner quest start/resume, correct/incorrect submission, explanation, attempt persistence, reward idempotency and revision scheduling tests.
 - [ ] Install on real Android device(s) and test saved lesson read/remove in airplane mode.
 - [ ] Complete separate-identity API isolation, live clinical issue-report submission/review, backup/restore and pilot acceptance.
+
+
+
+## Latest learner dashboard and MVP inventory checkpoint — 2026-12-14
+- [x] Exact-head CI run #754 passed both verification and database-migrations jobs for `92ea4f69e268c9b4ca38085b25baf878d35c4f21`.
+- [x] Exact-head Vercel preview deployment reached READY.
+- [x] Production read-only inventory: 12 published levels, 12 published quests, 117 published content versions (12 lessons, 105 questions).
+- [x] Confirmed eight clinical-case packages are repository drafts, not published production case content; no boss-battle quest is published.
+- [ ] Import cases through authorized draft workflow, obtain qualified clinical review and publish only after approval; implement/verify case decision flow.
+- [ ] Prepare, clinically review and publish the boss-battle package through the approved workflow.
+- [ ] Authenticated owner visual review and learner/staff E2E on latest preview.
+- [ ] Owner enablement of leaked-password protection; function-by-function SECURITY DEFINER audit and real separate-identity API isolation.
+- [ ] Android install/offline tests, live clinical error-report submission/review, backup/restore and pilot gates.
