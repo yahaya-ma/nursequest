@@ -711,3 +711,25 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Pending: exact-head CI, Vercel preview readiness, browser testing of voice/audio, responsive and accessibility review, authenticated learner E2E. Do not merge or promote to production until these gates are verified.
 - The browser's installed speech engine supplies the voice; voice availability and accent vary by device. This is not a recorded proprietary Nori voice.
 - Budget remains $0 / ₦0; no paid API, service or dependency added.
+
+
+# Nori companion — verified code checkpoint (2026-12-14)
+
+## Implemented
+- Shared Nori companion component with five expressive states and an original human-like nurse illustration.
+- Dashboard now uses the shared component instead of the CSS placeholder.
+- Quest player displays Nori and reacts to restored progress, correct/incorrect answers, boss-battle retry outcomes and quest/revision completion.
+- Contextual hint button provides format-aware reasoning prompts without exposing answer keys.
+- Learner-initiated browser speech synthesis and opt-in Web Audio effects are implemented. Sound defaults off; voice is never autoplayed. Text remains visible.
+- Reduced-motion support included. No paid service, API or dependency introduced.
+
+## Verification
+- Nori feature PR #101 merged into the learner-experience preview branch (not main/production): merge commit `014c9b3ec498da359b8016dc9a5e97dce125ffc6`.
+- PR #101 exact-head CI run `49350460619` passed `verify` and `database-migrations` on `30b9bd1622b617491b3195877ce5e6a6e6391710`.
+- Updated PR #99 exact-head CI run `49350762051` passed `verify` and `database-migrations` on `014c9b3ec498da359b8016dc9a5e97dce125ffc6`. TypeScript, lint, production build, dependency audit and migration/evaluator tests passed.
+- No preview deployment exists for the new commit yet. Manual Vercel preview creation was blocked by Vercel's `api-deployments-free-per-day` limit (more than 100 deployments; retry after 24 hours). Existing READY preview is for older commit `32e260258e26989c5bfb69352e87e3344828b61e` and does not contain Nori changes.
+- Browser voice/sound playback, screen-reader behaviour, mobile/desktop visual review and authenticated learner E2E remain unverified. Browser speech uses device-provided voices; accent and availability vary.
+- Production remains unchanged. Do not merge/promote this draft PR until preview and owner-side checks pass.
+
+**Budget:** $0 / ₦0. No paid service or dependency added.
+**Next action:** create the preview after Vercel's daily deployment quota resets, then verify the Nori interactions on real mobile and desktop browsers.
