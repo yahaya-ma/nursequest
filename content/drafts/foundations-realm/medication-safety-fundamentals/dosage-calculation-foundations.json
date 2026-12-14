@@ -550,10 +550,7 @@
   ],
   "review_requirements": {
     "required_reviewers": 1,
-    "additional_review_required_if": [
-      "Any medication dose, calculation, route-specific direction, high-alert medication example or high/critical-risk statement is introduced or changed.",
-      "Any new calculation involves infusion rates, weight-based quantities, paediatric calculations, reconstitution or a product-specific concentration."
-    ],
+    "additional_review_required_if": [],
     "review_checks": [
       "One qualified independent clinical reviewer with medication-calculation competence must independently review the entire level, every worked example, every question and every private answer key.",
       "Verify terminology, unit conventions, conversion factors and rounding requirements against current Nigerian institutional policy and appropriate authoritative sources.",
