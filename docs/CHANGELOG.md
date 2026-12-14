@@ -1,4 +1,14 @@
 ## 2026-12-14 — Learner experience refinement (PR #99, preview only)
+- Rebuilt the learner dashboard around a data-backed next action, Nori companion, persisted XP/coins/streak, due revisions, level completion, daily missions and Foundations shortcuts.
+- Added shared role-aware learner navigation; renamed learner spaced repetition to **Revision practice**, distinct from the staff content-review workflow.
+- Added persisted completed/in-progress/available/locked states to region and level views, completed-level indicators to world cards, and question progress to the quest player.
+- Reworked the progress page with revision reminders, mission progress, mastery evidence bars, achievements and recent validated reward-ledger activity.
+- Replaced generic placeholder fallback descriptions in region/level/quest screens with neutral learner guidance; authored clinical content was not rewritten.
+- Exact-head CI run #740 passed both verify and database-migrations on `7a3f05e443bd581173dc0bcd4ed7414964e2115a`.
+- Vercel preview `dpl_89mQTczJLyuov8MFmBWdHxNAmw8J` reached READY for the same commit.
+- Vercel Deployment Protection blocks automated visual inspection. PR #99 remains draft; no production merge or deployment occurred.
+
+## 2026-12-14 — Learner experience refinement (PR #99, preview only)
 - Rebuilt the learner dashboard around a clear next action, Nori companion, persisted XP/coins/streak, revision due count, level completion, daily missions and Foundations shortcuts.
 - Added a shared role-aware learner navigation across dashboard, learning map, region, level, quest, revision practice, progress and profile.
 - Renamed learner-facing "Review queue" to "Revision practice" while preserving spaced-repetition behaviour.
