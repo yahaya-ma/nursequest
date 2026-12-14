@@ -9,8 +9,13 @@ VALUES ('00000000-0000-4000-8000-000000000002','content_editor')
 ON CONFLICT DO NOTHING;
 
 -- The clean CI schema contains the published curriculum shell but not the
--- manually authored production quests. Seed one published quest for each
--- already-published level so the mapper can exercise its production invariant.
+-- manually authored production quests. Promote its single draft fixture quest
+-- for each already-published level, then seed a quest only where none exists.
+UPDATE public.quests q
+SET publication_status='published'
+FROM public.levels l
+WHERE l.id=q.level_id AND l.publication_status='published' AND q.publication_status='draft';
+
 INSERT INTO public.quests(level_id,slug,title,description,quest_type,sort_order,publication_status)
 SELECT l.id,'ci-published-quest-'||l.slug,'CI published quest: '||l.title,
        'Disposable fixture representing the existing published quest invariant.',
