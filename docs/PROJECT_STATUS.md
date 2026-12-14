@@ -803,3 +803,17 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 **Current phase:** learner-experience preview verification.
 **Next single action:** owner signs into the preview using their existing account and completes one quest walkthrough, then reports any interaction failures for repair.
 **Budget:** $0 / ₦0; no paid services added.
+
+
+# Production migration ledger reconciliation — 2026-12-14
+
+- Read-only Supabase `list_migrations` returned 33 production versions.
+- The prior `main` migration directory contained 26 files, including three stale 021–023 prefixes, the lesson-bundle file under a prefix that did not match its recorded production version, and eight applied migration sources absent from `main`.
+- Created reconciliation branch `fix/reconcile-production-migration-ledger-current` from current main. Renamed the three 2026-12-11 migration files to their exact live version prefixes, restored the seven 2026-12-13 applied migration sources and the 2026-12-14 level-review batch source from their implementation branches, and renamed the lesson-bundle file to the exact production version/name pair.
+- Branch directory now has 33 migration files; a programmatic filename comparison against the live 33-row Supabase ledger returned 33 matches, 0 missing, 0 extras.
+- The migration ledger stores version/name but not SQL body hashes. Filename reconciliation does not independently prove the recovered SQL body is byte-identical to the production backup. Exact-head CI and careful SQL review remain required.
+- No production SQL, migrations, clinical content, answer keys, reviewer decisions or learner records were changed. No migration was applied.
+- Updated `docs/DATABASE_MIGRATION_RUNBOOK.md` to show the 33-row production inventory and current reconciliation caveat.
+- Budget remains $0 / ₦0.
+
+**Next:** open a PR and run exact-head CI against all 33 recovered migration files; do not merge until both jobs pass and the migration bodies are reviewed.

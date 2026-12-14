@@ -809,3 +809,9 @@
 - Updated `docs/PROJECT_STATUS.md` to identify current main commit `009db6eb3b28196f23138d5d6a2a79dc7b427df3`, the merged learner experience/Nori work, production deployment mismatch and the outstanding MVP gates.
 - No production data, clinical content, answer keys, review decisions, migrations or learner records changed in this documentation and test-only checkpoint.
 - Budget remains $0 / ₦0.
+
+## 2026-12-14 — Production migration ledger source reconciliation
+- Recovered and renamed the 33 migration source files to match the live Supabase version/name ledger exactly.
+- Added the seven applied Foundation importer/error-report migrations and the level-review batch migration that were absent from main.
+- Updated the migration runbook with the full production ledger and explicit SQL-body verification caveat.
+- No live SQL or production data was changed.
