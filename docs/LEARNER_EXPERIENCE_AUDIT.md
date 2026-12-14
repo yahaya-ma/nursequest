@@ -4,32 +4,34 @@
 NurseQuest should feel like a gamified nursing learning academy, not a conventional website with lessons and quizzes. The curriculum remains the learning substance; the interface should make the next action obvious and reward consistent learning without implying clinical competence.
 
 ## Implemented in PR #99
-- Shared role-aware learner navigation across dashboard, learning worlds, region, level, quest, revision practice, progress and profile. Staff content workbench appears only for authorized staff roles.
-- Learner-facing spaced repetition is named **Revision practice**. It is separate from the professional content-review and publication workflow.
-- Dashboard includes a next-learning action, Nori companion illustration, persisted XP/coins/streak, due revision count, level completion, daily missions and Foundations region shortcuts.
-- Continue action resumes the most recent in-progress quest; otherwise it selects an incomplete quest in the next eligible published level, using persisted learner progression.
-- Learning map and region/level pages display actual completed, in-progress, available and locked states from user progress records and curriculum unlock rules.
-- World cards show persisted level-completion counts; quest cards show status; quest player shows answered-question progress.
-- Visual styling supports mobile and desktop, focus visibility and reduced-motion preferences.
+- Shared role-aware navigation across dashboard, learning worlds, region, level, quest, revision practice, progress and profile. The staff content workbench is shown only to users with an authorized staff role.
+- Learner spaced repetition is labelled **Revision practice** and remains separate from professional content review and publication.
+- Dashboard provides a data-backed next-learning action, Nori companion illustration, persisted XP/coins/streak, due-revision count, published-level completion, daily missions and Foundations shortcuts.
+- Continue action resumes the latest in-progress quest; otherwise it selects an incomplete quest in the next eligible published level, based on persisted learner progression.
+- Learning-world cards show completed-level counts; region/level screens show completed, in-progress, available and locked states based on user progress and the existing server-side unlock rule.
+- Quest cards display real completion state; quest player displays question progress without changing server-side evaluation.
+- Progress page surfaces XP/coins/streaks, due revisions, daily missions, mastery evidence, achievements and recent validated reward-ledger events.
+- Generic placeholder-style description fallbacks are replaced with neutral, accurate learner guidance. Authored clinical content remains unchanged.
+- Visual treatment supports responsive desktop/mobile layouts, focus visibility and reduced-motion preferences.
 
 ## Guardrails preserved
-- XP, coins, streaks and quiz results remain learning rewards/records, never evidence of clinical competence.
-- Level unlocking and quest completion continue to be server-governed; UI states reflect persisted records and the existing session RPC checks.
+- XP, coins, streaks and quiz results are learning rewards/records, never proof of clinical competence.
+- Level unlocking and quest completion remain server-governed.
 - Answer keys remain server-side; no answer keys are passed to learner pages.
-- No clinical content, evaluator, reviewer decision, publication status, database schema or production learner record was changed.
-- Revision practice retains the existing spaced-repetition session and interval scheduling actions.
-- No paid dependency, API or service added.
+- Revision practice retains existing spaced-repetition session and interval-scheduling actions.
+- No clinical content, evaluator, reviewer decision, publication state, database schema, Supabase policy or production learner record was changed.
+- No paid dependencies, APIs or services added.
 
 ## Verification
-- Exact-head CI run #736 passed TypeScript, lint, clinical content/PWA/case/image validators, production build, dependency audit, database migration tests, RLS/grant checks and question-submission/reward regression checks.
-- Vercel preview deployment `dpl_BZnevLaC7mCJ7PXezDizoXSvRwSV` is READY for commit `42ab1e667f46afb3086536e2b38a11b543fb69a7`.
-- Automated browser visual inspection was redirected to Vercel sign-in by Deployment Protection. Authenticated desktop/mobile visual inspection is therefore not verified.
+- Exact-head CI run #740 passed TypeScript, lint, clinical-content/PWA/case/image validators, production build, dependency audit, migration tests, RLS/grant assertions and question-submission/reward regression tests.
+- Vercel preview deployment `dpl_89mQTczJLyuov8MFmBWdHxNAmw8J` is READY for commit `7a3f05e443bd581173dc0bcd4ed7414964e2115a`.
+- Automated browser visual inspection is redirected to Vercel sign-in by Deployment Protection. Authenticated desktop/mobile review is not yet verified.
 - PR #99 remains draft/open; no production merge or promotion occurred.
 
 ## Remaining work
-1. Owner visually reviews preview on desktop and mobile, including dashboard, region/level progression, quest player, revision practice, progress and staff workbench.
-2. Run authenticated learner E2E: resume/start quest, submit supported question formats, inspect feedback/explanation, verify rewards and revision scheduling.
-3. Check staff-role visibility and ensure standard learner cannot see the content workbench link.
-4. Improve progress recommendations/history after verifying available persisted data; keep mastery evidence distinct from clinical competence.
-5. Replace the CSS Nori illustration with a separately approved original mascot asset when artwork is ready.
+1. Owner reviews the preview on desktop and mobile: dashboard, learning map, region/level progression, quest player, revision practice, progress and staff workbench.
+2. Run authenticated learner E2E: start/resume quest, submit supported formats, inspect feedback/explanation, verify reward records and revision scheduling.
+3. Verify role-specific navigation for learner versus staff accounts.
+4. Continue deeper learning-history recommendations only where backed by persisted data.
+5. Replace the CSS Nori illustration with a separately approved original mascot artwork asset when available.
 
