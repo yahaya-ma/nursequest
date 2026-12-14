@@ -5,7 +5,7 @@ UPDATE public.levels SET publication_status='published'
 WHERE slug='vital-signs-patient-assessment';
 
 INSERT INTO public.quests(level_id,slug,title,sort_order,publication_status)
-SELECT id,'ci-question-quest','CI question quest',1,'published'
+SELECT id,'ci-question-quest','CI question quest',2,'published'
 FROM public.levels WHERE slug='vital-signs-patient-assessment';
 
 INSERT INTO public.content_items(quest_id,item_type,slug,sort_order,is_required)
