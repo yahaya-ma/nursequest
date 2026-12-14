@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import Image from "next/image";
 import { completeQuestSession, completeSpacedRepetitionReview, startQuestSession, startSpacedRepetitionSession, submitQuestion } from "./actions";
 import ReportContentForm from "./report-content-form";
 import OfflineSaveButton from "./offline-save-button";
+import { queueOfflineAttempt } from "@/lib/offline-attempts";
 
 type LessonSection = { heading?: string; body?: string };
 type QuestionOption = { id: string; text: string };
@@ -52,12 +53,14 @@ function hasAnswer(value: AnswerValue | undefined): boolean {
 }
 
 export default function QuestPlayer({
+  userId,
   questId,
   items,
   mode = "quest",
   reviewItemId,
   questType = "practice",
 }: {
+  userId: string;
   questId: string;
   items: PlayerItem[];
   mode?: "quest" | "review";
@@ -69,6 +72,8 @@ export default function QuestPlayer({
   const [results, setResults] = useState<Record<string, { isCorrect: boolean; xpAwarded: number }>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [attemptFeedback, setAttemptFeedback] = useState<Record<string, string>>({});
+  const [queuedOffline, setQueuedOffline] = useState<Record<string, boolean>>({});
+  const resultsRef = useRef(results);
   const bossBattle = questType === "boss_battle";
   const requiredQuestionCount = items.filter((item) => item.itemType === "question" && item.isRequired).length;
   const bossCompletedCount = items.filter((item) => item.itemType === "question" && item.isRequired && results[item.id]?.isCorrect).length;
@@ -94,6 +99,7 @@ export default function QuestPlayer({
           const saved = result.results[item.versionId];
           if (saved && (!bossBattle || saved.isCorrect)) restored[item.id] = saved;
         }
+        resultsRef.current = restored;
         setResults(restored);
         const requiredQuestions = items.filter((item) => item.itemType === "question" && item.isRequired);
         if (requiredQuestions.length > 0 && requiredQuestions.every((item) => Boolean(result.results[item.versionId]))) {
@@ -127,6 +133,51 @@ export default function QuestPlayer({
     return () => { active = false; };
   }, [questId, items, mode, reviewItemId, bossBattle]);
 
+  useEffect(() => {
+    function handleOfflineAttemptSynced(event: Event) {
+      const detail = (event as CustomEvent<{ userId: string; contentVersionId: string; isCorrect: boolean; xpAwarded: number }>).detail;
+      if (!detail || detail.userId !== userId) return;
+      const item = items.find((candidate) => candidate.versionId === detail.contentVersionId);
+      if (!item) return;
+      setQueuedOffline((current) => ({ ...current, [item.id]: false }));
+      setErrors((current) => ({ ...current, [item.id]: "" }));
+      if (bossBattle && !detail.isCorrect) {
+        setAttemptFeedback((current) => ({ ...current, [item.id]: "Not quite. Review the question and try again. This offline attempt was checked by the server; incorrect boss battle attempts do not award XP." }));
+        return;
+      }
+      setAttemptFeedback((current) => ({ ...current, [item.id]: "" }));
+      const nextResults = {
+        ...resultsRef.current,
+        [item.id]: { isCorrect: detail.isCorrect, xpAwarded: detail.xpAwarded },
+      };
+      resultsRef.current = nextResults;
+      resultsRef.current = nextResults;
+      setResults(nextResults);
+      const requiredQuestions = items.filter((candidate) => candidate.itemType === "question" && candidate.isRequired);
+      if (requiredQuestions.length > 0 && requiredQuestions.every((candidate) => Boolean(nextResults[candidate.id])) && sessionId) {
+        if (mode === "review") {
+          completeSpacedRepetitionReview(sessionId).then((completion) => {
+            setCompletionMessage(completion.ok
+              ? "Review completed. Your next review is scheduled in " + completion.intervalDays + " days."
+              : completion.error);
+          });
+        } else {
+          completeQuestSession(sessionId).then((completion) => {
+            setCompletionMessage(completion.ok
+              ? completion.levelCompleted
+                ? "Quest completed. You have also completed this level."
+                : completion.nextLevelUnlocked
+                  ? "Quest completed. The next level is now unlocked."
+                  : "Quest completed. Your progress has been saved."
+              : completion.error);
+          });
+        }
+      }
+    }
+    window.addEventListener("nursequest:offline-attempt-synced", handleOfflineAttemptSynced);
+    return () => window.removeEventListener("nursequest:offline-attempt-synced", handleOfflineAttemptSynced);
+  }, [userId, items, bossBattle, mode, sessionId]);
+
   function choose(itemId: string, value: AnswerValue) {
     if (results[itemId]) return;
     setAnswers((current) => ({ ...current, [itemId]: value }));
@@ -146,7 +197,30 @@ export default function QuestPlayer({
     }
     const submissionId = crypto.randomUUID();
     startTransition(async () => {
-      const result = await submitQuestion(item.versionId, answer, submissionId, sessionId);
+      if (!navigator.onLine) {
+        try {
+          await queueOfflineAttempt({ userId, sessionId, contentVersionId: item.versionId, clientSubmissionId: submissionId, answer });
+          setQueuedOffline((current) => ({ ...current, [item.id]: true }));
+          setErrors((current) => ({ ...current, [item.id]: "" }));
+        } catch (reason) {
+          setErrors((current) => ({ ...current, [item.id]: reason instanceof Error ? reason.message : "Could not save this answer offline." }));
+        }
+        return;
+      }
+      let result;
+      try {
+        result = await submitQuestion(item.versionId, answer, submissionId, sessionId);
+      } catch {
+        try {
+          await queueOfflineAttempt({ userId, sessionId, contentVersionId: item.versionId, clientSubmissionId: submissionId, answer });
+          setQueuedOffline((current) => ({ ...current, [item.id]: true }));
+          setAttemptFeedback((current) => ({ ...current, [item.id]: "" }));
+          setErrors((current) => ({ ...current, [item.id]: "" }));
+        } catch (reason) {
+          setErrors((current) => ({ ...current, [item.id]: reason instanceof Error ? reason.message : "We could not confirm or save this answer. Keep the quest open and retry when connected." }));
+        }
+        return;
+      }
       if (!result.ok) {
         setErrors((current) => ({ ...current, [item.id]: result.error }));
         return;
@@ -219,7 +293,7 @@ export default function QuestPlayer({
         const format = content.question_format;
         const options = content.options ?? (format === "true_false" ? [{ id: "true", text: "True" }, { id: "false", text: "False" }] : []);
         const selected = answers[item.id] ?? (format === "ordering" ? (content.items ?? []).map((entry) => entry.id) : undefined);
-        const locked = Boolean(result) || pending;
+        const locked = Boolean(result) || Boolean(queuedOffline[item.id]) || pending;
         const matchingComplete = format !== "matching" || Boolean(content.left_items?.length) && (content.left_items ?? []).every((entry) => {
           const mapping = selected && !Array.isArray(selected) && typeof selected === "object" ? selected as Record<string, string> : {};
           return Boolean(mapping[entry.id]);
@@ -365,7 +439,8 @@ export default function QuestPlayer({
                       </div>
                     ) : null}
 
-                    {!result && <button className="primary-button" type="button" onClick={() => submit(item)} disabled={pending || !sessionId || !hasAnswer(selected) || !matchingComplete}>{pending ? "Checking…" : bossBattle ? "Submit challenge answer" : "Check answer"}</button>}
+                    {!result && !queuedOffline[item.id] && <button className="primary-button" type="button" onClick={() => submit(item)} disabled={pending || !sessionId || !hasAnswer(selected) || !matchingComplete}>{pending ? "Checking…" : bossBattle ? "Submit challenge answer" : "Check answer"}</button>}
+                    {queuedOffline[item.id] && <div className="answer-feedback queued" role="status"><strong>Saved on this device</strong><p>Your answer is waiting for a connection. NurseQuest will check it against the server answer key and award any XP only after synchronization. Keep this device and sign in to the same account.</p></div>}
                     {attemptFeedback[item.id] && <div className="answer-feedback incorrect" role="status"><strong>Try again</strong><p>{attemptFeedback[item.id]}</p></div>}
                     {errors[item.id] && <p className="form-error" role="alert">{errors[item.id]}</p>}
                     {result && (
