@@ -5,6 +5,15 @@ INSERT INTO public.user_roles(user_id,role) VALUES
   (:'reviewer_two_id'::uuid,'clinical_reviewer')
 ON CONFLICT DO NOTHING;
 
+-- Keep the reviewer fixture outside the canonical 12-level map. The import
+-- recovery browser test calls ensure_foundations_quest_map() in the same DB.
+INSERT INTO public.levels(
+  region_id,slug,title,description,sort_order,difficulty,unlock_requirements,publication_status
+)
+SELECT r.id,'e2e-reviewer-workflow-level','E2E Reviewer Workflow Level',
+       'Disposable draft level for isolated clinical review browser tests.',102,1,'{}'::jsonb,'draft'
+FROM public.regions r WHERE r.slug='vital-signs-patient-assessment';
+
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub', :'editor_id', false);
 
@@ -14,7 +23,7 @@ GRANT ALL ON reviewer_e2e_ids TO authenticated;
 INSERT INTO reviewer_e2e_ids VALUES (
   'quest',
   public.create_content_quest(
-    (SELECT id FROM public.levels WHERE slug='vital-signs-patient-assessment'),
+    (SELECT id FROM public.levels WHERE slug='e2e-reviewer-workflow-level'),
     'e2e-reviewer-workflow','Reviewer workflow CI fixture',
     'Synthetic disposable quest for isolated reviewer browser tests.',
     'practice',91
@@ -24,7 +33,7 @@ INSERT INTO reviewer_e2e_ids VALUES (
   'item',
   public.create_content_item(
     (SELECT id FROM reviewer_e2e_ids WHERE kind='quest'),
-    'e2e-two-reviewer-calculation','question',91,true
+    'e2e-one-reviewer-calculation','question',91,true
   )
 );
 INSERT INTO reviewer_e2e_ids VALUES (
