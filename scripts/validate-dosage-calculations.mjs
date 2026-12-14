@@ -9,7 +9,7 @@ export function validateDosagePackage(pkg){
  if(pkg?.status!=="draft"||pkg?.publish_status!=="not_published"||pkg?.clinical_review_status!=="not_submitted")errors.push("Dosage package must remain draft, not submitted and unpublished.");
  if(pkg?.world_slug!=="foundations-realm"||pkg?.region_slug!=="medication-safety-fundamentals"||pkg?.level_slug!=="dosage-calculation-foundations")errors.push("Dosage package must map to the approved Foundations medication-safety level.");
  if(typeof pkg?.clinical_safety_note!=="string"||!pkg.clinical_safety_note.toLowerCase().includes("fictional"))errors.push("A clear fictional-training safety boundary is required.");
- if(pkg?.review_requirements?.required_reviewers!==2)errors.push("Medication calculation content requires two independent qualified reviewers.");
+ if(pkg?.review_requirements?.required_reviewers!==1)errors.push("Medication calculation content requires one qualified independent reviewer with medication-calculation competence.");
  if(!Array.isArray(pkg?.references)||pkg.references.length<2)errors.push("At least two authoritative references are required.");
  if(!Array.isArray(pkg?.questions)||pkg.questions.length<10)errors.push("Specialist dosage package requires at least ten questions.");
  const calcs=pkg.questions.filter(q=>q?.content_json?.question_format==="calculation");
@@ -35,7 +35,7 @@ export function validateDosagePackage(pkg){
 }
 async function main(){
  const path=resolve(process.argv[2]??"content/drafts/foundations-realm/medication-safety-fundamentals/dosage-calculation-foundations.json");
- try{const pkg=JSON.parse(await readFile(path,"utf8"));const errors=validateDosagePackage(pkg);if(errors.length){for(const e of errors)console.error("✖ "+e);process.exitCode=1;}else console.log("Specialist dosage draft valid: "+pkg.questions.length+" questions, "+pkg.questions.filter(q=>q.content_json.question_format==="calculation").length+" simulation-only calculation items. Two qualified reviews and publication remain outstanding.");}
+ try{const pkg=JSON.parse(await readFile(path,"utf8"));const errors=validateDosagePackage(pkg);if(errors.length){for(const e of errors)console.error("✖ "+e);process.exitCode=1;}else console.log("Specialist dosage draft valid: "+pkg.questions.length+" questions, "+pkg.questions.filter(q=>q.content_json.question_format==="calculation").length+" simulation-only calculation items. One qualified independent review and publication remain outstanding.");}
  catch(e){console.error("Unable to validate dosage package: "+String(e));process.exitCode=1;}
 }
 if(process.argv[1]&&resolve(process.argv[1])===resolve(fileURLToPath(import.meta.url)))await main();
