@@ -98,6 +98,7 @@
       "Confirm the action is within nursing scope and follows facility escalation policy.",
       "Check that the case brief remains context only and each decision point is stored as a separate required question item.",
       "Medication-related case requires one qualified independent reviewer with medication-safety competence; no real doses or administration instructions are included."
-    ]
+    ],
+    "additional_review_required_if": []
   }
 }
