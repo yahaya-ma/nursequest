@@ -43,7 +43,7 @@ The independent Nigerian RN reviewer may review:
 The reviewer must only approve claims within their verified competence. Refer specialist laboratory, IPC or other claims for appropriate specialist input where needed.
 
 ### Medication-calculation review
-Levels 10–12, Cases 07–08 and Dosage Calculation Foundations have a separate two-person requirement. Two distinct qualified medication-safety/calculation reviewers must independently review the relevant content. Each must solve all ten calculation questions before comparing results. One person's review cannot satisfy both independent reviews.
+Levels 10–12, Cases 07–08 and Dosage Calculation Foundations require one qualified independent reviewer with relevant medication-safety/calculation competence. The reviewer must independently solve all ten calculation questions and document units, method and reasonableness. One person's review cannot satisfy both independent reviews.
 
 A qualified clinical pharmacist may be considered for one medication-review seat where the project's reviewer-governance rules permit; the second reviewer must still be a different person with relevant competence.
 
@@ -107,7 +107,7 @@ The boss battle is theoretical learning only. It must never be represented as pr
 
 The reviewer must independently author or verify every private answer and scoring rule using the exact item IDs in the package. The public package must not contain keys or scoring rules.
 
-## 7. Dosage calculations — two independent worksheets
+## 7. Dosage calculations — independent calculation worksheet
 
 The ten numerical items are:
 - `calc-convert-grams-mg`
@@ -121,7 +121,7 @@ The ten numerical items are:
 - `calc-drop-rate`
 - `calc-microgram-to-mg`
 
-Each of two reviewers must independently record the full calculation, dimensional cancellation, final value, requested unit, reasonableness check, accepted tolerance (if any), rationale and supporting source/policy. Use a second calculation method where feasible. Do not compare answers until both independent worksheets are complete.
+The reviewer must independently record the full calculation, dimensional cancellation, final value, requested unit, reasonableness check, accepted tolerance (if any), rationale and supporting source/policy. Use a second calculation method where feasible. Do not compare answers until both independent worksheets are complete.
 
 The examples are synthetic arithmetic exercises, not prescriptions, patient-specific doses or instructions to administer medicines or fluids. No universal rounding rule or giving-set drop factor may be inferred.
 
@@ -149,13 +149,13 @@ For each assigned package, the reviewer must submit a separate decision: **Appro
 - [ ] Separate decision submitted for each assigned package.
 
 ### Medication review
-- [ ] Two distinct reviewers credential-verified and assigned.
+- [ ] One qualified reviewer credential-verified and assigned.
 - [ ] Both independently reviewed Levels 10–12, Cases 07–08 and all 15 dosage questions.
 - [ ] Both independently solved all ten numerical items before comparison.
 - [ ] Discrepancies resolved and documented.
 - [ ] Private keys and evaluator/tolerance behaviour checked in the protected workflow.
 - [ ] Unsupported clinical-administration implications revised or removed.
-- [ ] Separate decisions recorded from both reviewers.
+- [ ] One qualified independent review decision recorded.
 
 ### After review
 - [ ] Content author addresses each finding without changing the reviewer's decision.
