@@ -108,11 +108,8 @@ jobs:
         run: |
           set -euo pipefail
           REVIEWER_ONE_PASSWORD="$(openssl rand -hex 24)"
-          REVIEWER_TWO_PASSWORD="$(openssl rand -hex 24)"
           echo "::add-mask::$REVIEWER_ONE_PASSWORD"
-          echo "::add-mask::$REVIEWER_TWO_PASSWORD"
           echo "NURSEQUEST_REVIEWER_ONE_PASSWORD=$REVIEWER_ONE_PASSWORD" >> "$GITHUB_ENV"
-          echo "NURSEQUEST_REVIEWER_TWO_PASSWORD=$REVIEWER_TWO_PASSWORD" >> "$GITHUB_ENV"
 
           create_user() {
             local email="$1" password="$2" output="$3"
@@ -181,7 +178,7 @@ jobs:
             SELECT count(*) INTO reviewed_version_count
               FROM public.content_versions cv
               JOIN public.content_items ci ON ci.id=cv.content_item_id
-             WHERE ci.slug IN ('e2e-single-reviewer-calculation','e2e-two-reviewer-mcq')
+             WHERE ci.slug IN ('e2e-single-reviewer-calculation','e2e-single-reviewer-mcq')
                AND cv.status='reviewed';
             SELECT count(*) INTO fully_approved_version_count
               FROM (
@@ -189,7 +186,7 @@ jobs:
                   FROM public.content_versions cv
                   JOIN public.content_items ci ON ci.id=cv.content_item_id
                   JOIN public.content_review_decisions d ON d.content_version_id=cv.id
-                 WHERE ci.slug IN ('e2e-two-reviewer-calculation','e2e-two-reviewer-mcq')
+                 WHERE ci.slug IN ('e2e-single-reviewer-calculation','e2e-single-reviewer-mcq')
                    AND d.decision='approved'
                  GROUP BY cv.id
                 HAVING count(DISTINCT d.reviewer_id)=1
