@@ -3,7 +3,7 @@
 > This section is the current source of truth. Older dated checkpoints below are historical; later entries supersede their deployment, reviewer-count and production-inventory statements.
 
 ## Current repository and deployment truth
-- Current `main` commit: `526436eb7d09fd14a4ad399a933af91ef14c3320`. Exact-head CI run #951 passed both `verify` and `database-migrations`.
+- Main code baseline before this documentation-only checkpoint: `526436eb7d09fd14a4ad399a933af91ef14c3320`; exact-head CI run #951 passed both `verify` and `database-migrations`. The checkpoint documentation commits are layered on top of that verified code baseline; consult the live `main` branch head for the latest documentation commit.
 - The latest previously verified production Vercel deployment remains READY at `85702c60d882a9dc9a39d21afd880f697eedc337`; it is behind current `main`. No deployment of the current commit has been verified.
 - PR #96 (reviewer-decision consistency) head `d28b1bf8004f30dc8e29add34d6ee1a8bda5c287`: CI run #952 passed both jobs. Disposable browser recovery run #245 was still in progress at this checkpoint; it is not yet counted as passed.
 - PR #97 (dashboard/learner journey) latest head `d10dcf7315344fa480d920b595b5fdc40d9c33a4`. CI run #953 passed on the immediately preceding head `cb7dd0461f9310e326ff4a1bc326dc4699654c8c`; the subsequent PWA test syntax correction has not yet received exact-head CI verification. Browser recovery run #246 was still in progress on the preceding head. Do not describe the latest PR #97 head as fully verified.
