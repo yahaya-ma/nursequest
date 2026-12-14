@@ -1,7 +1,7 @@
 ## 2026-12-15 — Database fixture isolation and PWA test syntax correction
-- Main commit `526436eb7d09fd14a4ad399a933af91ef14c3320` passed exact-head CI run #951 (`verify` and `database-migrations`).
-- PR #96 head `d28b1bf8004f30dc8e29add34d6ee1a8bda5c287` passed CI run #952; isolated browser recovery run #245 remained in progress at checkpoint.
-- PR #97 CI run #953 passed on preceding head `cb7dd0461f9310e326ff4a1bc326dc4699654c8c`. The latest PR #97 head `d10dcf7315344fa480d920b595b5fdc40d9c33a4` removes TypeScript-only `Promise<void>` syntax from a JavaScript `.mjs` PWA test; exact-head CI/browser verification remains outstanding.
+- Main code baseline `526436eb7d09fd14a4ad399a933af91ef14c3320` passed exact-head CI run #951 (`verify` and `database-migrations`). Documentation checkpoint commits also passed CI runs #955 and #956 before the final wording-only status adjustment.
+- PR #96 head `d28b1bf8004f30dc8e29add34d6ee1a8bda5c287` passed CI run #952 and isolated browser recovery run #245.
+- PR #97 latest head `d10dcf7315344fa480d920b595b5fdc40d9c33a4` passed exact-head CI run #954. The PWA test correction removes TypeScript-only `Promise<void>` syntax from a JavaScript `.mjs` file. Browser recovery run #247 is in progress on this exact head; prior run #246 failed on the preceding commit due to the syntax defect.
 - Repaired SQL fixture delimiter, isolated boss-battle and question-format fixtures from canonical Level 1, preserved combined mastery evidence coverage, made shared governance user inserts idempotent and explicitly unlocked the disposable image-identification test level.
 - These changes affect automated test fixtures/test code only. No production clinical content, reviewer decisions, learner records or publication state was changed.
 - Production deployment remains last verified READY at `85702c60d882a9dc9a39d21afd880f697eedc337`; current main is not verified deployed. NurseQuest remains not launch-ready.
