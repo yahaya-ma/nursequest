@@ -75,7 +75,7 @@ export default async function ReviewItemPage({params}:{params:Promise<{reviewIte
         <h1>Strengthen your recall</h1>
         <p className="muted">Answer this question to complete the review and calculate your next interval.</p>
       </section>
-      <QuestPlayer questId={item.quest_id} items={[playerItem]} mode="review" reviewItemId={review.id}/>
+      <QuestPlayer userId={user.id} questId={item.quest_id} items={[playerItem]} mode="review" reviewItemId={review.id}/>
     </main>
   );
 }
