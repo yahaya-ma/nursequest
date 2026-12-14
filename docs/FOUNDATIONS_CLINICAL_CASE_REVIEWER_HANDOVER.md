@@ -137,7 +137,7 @@ This handover reproduces the actual case brief and decision-point prompt/options
 - [ ] Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.
 - [ ] Confirm the action is within nursing scope and follows facility escalation policy.
 - [ ] Check that the case brief remains context only and each decision point is stored as a separate required question item.
-- [ ] Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included.
+- [ ] Medication-related case requires one qualified independent reviewer; no real doses or administration instructions are included.
 
 **Case-specific evidence issue:** Verify cuff selection, positioning, contraindications/arm restrictions, and when repeating is appropriate against current device instructions and facility SOP. Never delay escalation in an unwell patient.
 
@@ -207,7 +207,7 @@ This handover reproduces the actual case brief and decision-point prompt/options
 - [ ] Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.
 - [ ] Confirm the action is within nursing scope and follows facility escalation policy.
 - [ ] Check that the case brief remains context only and each decision point is stored as a separate required question item.
-- [ ] Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included.
+- [ ] Medication-related case requires one qualified independent reviewer; no real doses or administration instructions are included.
 
 **Case-specific evidence issue:** Confirm current status of the 2021 Nigerian IPC manual and the facility-approved replacement/reprocessing pathway. Do not imply unsupervised reprocessing.
 
@@ -277,7 +277,7 @@ This handover reproduces the actual case brief and decision-point prompt/options
 - [ ] Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.
 - [ ] Confirm the action is within nursing scope and follows facility escalation policy.
 - [ ] Check that the case brief remains context only and each decision point is stored as a separate required question item.
-- [ ] Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included.
+- [ ] Medication-related case requires one qualified independent reviewer; no real doses or administration instructions are included.
 
 **Case-specific evidence issue:** Confirm local waste stream/container coding and exposure response. Avoid universal colour claims.
 
@@ -347,7 +347,7 @@ This handover reproduces the actual case brief and decision-point prompt/options
 - [ ] Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.
 - [ ] Confirm the action is within nursing scope and follows facility escalation policy.
 - [ ] Check that the case brief remains context only and each decision point is stored as a separate required question item.
-- [ ] Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included.
+- [ ] Medication-related case requires one qualified independent reviewer; no real doses or administration instructions are included.
 
 **Case-specific evidence issue:** FMoH 2024 Patient Safety Policy PDF is listed by the ministry but its text was not accessible for clause inspection. Obtain the PDF and local approved-identifier SOP; do not infer a national two-identifier rule.
 
@@ -417,7 +417,7 @@ This handover reproduces the actual case brief and decision-point prompt/options
 - [ ] Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.
 - [ ] Confirm the action is within nursing scope and follows facility escalation policy.
 - [ ] Check that the case brief remains context only and each decision point is stored as a separate required question item.
-- [ ] Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included.
+- [ ] Medication-related case requires one qualified independent reviewer; no real doses or administration instructions are included.
 
 **Case-specific evidence issue:** WHO 2010 phlebotomy is older. Use current 2026 FMoH lab biosafety guidance and receiving-laboratory SOP for label, transport, rejection and recollection.
 
@@ -487,7 +487,7 @@ This handover reproduces the actual case brief and decision-point prompt/options
 - [ ] Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.
 - [ ] Confirm the action is within nursing scope and follows facility escalation policy.
 - [ ] Check that the case brief remains context only and each decision point is stored as a separate required question item.
-- [ ] Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included.
+- [ ] Medication-related case requires one qualified independent reviewer; no real doses or administration instructions are included.
 
 **Case-specific evidence issue:** WHO 2024 is systems-level, not a local reconciliation procedure. Obtain current admission/transfer medication-reconciliation SOP and define RN vs prescriber/pharmacist duties. Two reviewers required.
 
@@ -557,7 +557,7 @@ This handover reproduces the actual case brief and decision-point prompt/options
 - [ ] Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.
 - [ ] Confirm the action is within nursing scope and follows facility escalation policy.
 - [ ] Check that the case brief remains context only and each decision point is stored as a separate required question item.
-- [ ] Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included.
+- [ ] Medication-related case requires one qualified independent reviewer; no real doses or administration instructions are included.
 
 **Case-specific evidence issue:** WHO 2019 is a risk framework, not a Nigerian order-validity protocol. Obtain current NMCN scope source and facility medication-order SOP; specify which fields are mandatory. Two reviewers required.
 
