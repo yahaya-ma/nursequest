@@ -5,8 +5,8 @@
 ## Current repository and deployment truth
 - Main code baseline before this documentation-only checkpoint: `526436eb7d09fd14a4ad399a933af91ef14c3320`; exact-head CI run #951 passed both `verify` and `database-migrations`. The checkpoint documentation commits are layered on top of that verified code baseline; consult the live `main` branch head for the latest documentation commit.
 - The latest previously verified production Vercel deployment remains READY at `85702c60d882a9dc9a39d21afd880f697eedc337`; it is behind current `main`. No deployment of the current commit has been verified.
-- PR #96 (reviewer-decision consistency) head `d28b1bf8004f30dc8e29add34d6ee1a8bda5c287`: CI run #952 passed both jobs. Disposable browser recovery run #245 was still in progress at this checkpoint; it is not yet counted as passed.
-- PR #97 (dashboard/learner journey) latest head `d10dcf7315344fa480d920b595b5fdc40d9c33a4`. CI run #953 passed on the immediately preceding head `cb7dd0461f9310e326ff4a1bc326dc4699654c8c`; the subsequent PWA test syntax correction has not yet received exact-head CI verification. Browser recovery run #246 was still in progress on the preceding head. Do not describe the latest PR #97 head as fully verified.
+- PR #96 (reviewer-decision consistency) head `d28b1bf8004f30dc8e29add34d6ee1a8bda5c287`: CI run #952 and disposable browser recovery run #245 both passed.
+- PR #97 (dashboard/learner journey) latest head `d10dcf7315344fa480d920b595b5fdc40d9c33a4`: exact-head CI run #954 passed, including the corrected JavaScript `.mjs` PWA test syntax. Browser recovery run #247 is in progress on this exact head; earlier run #246 failed on the preceding head because of the now-corrected syntax. Do not claim browser recovery is complete until #247 passes.
 - PRs #91 and #92 remain open on older stacked branches; their latest heads have not received fresh exact-head CI in this checkpoint. PRs #91/#92 are not merge-ready. Do not force-merge the stacked branches or reintroduce duplicate migration filenames; port unique work onto current `main` after exact-head verification.
 - PR #103 is closed. Do not treat its earlier mapping branch or deployment as current main.
 
@@ -34,7 +34,7 @@
 - One qualified independent clinical reviewer is required for every content type. Medication and high-risk material additionally require relevant specialist competence and heightened evidence scrutiny; publication remains a separate authorized human action.
 
 ## Priority release gates
-1. Finish disposable browser recovery runs #245 and #246, then rerun the PWA browser test against the exact latest PR #97 head.
+1. Finish disposable browser recovery run #247 on the exact latest PR #97 head.
 2. Obtain fresh exact-head CI and browser recovery for PRs #91 and #92 before considering any port or merge.
 3. Port unique importer, boss-battle, reviewer-workflow and learner-journey changes onto current `main`, excluding migrations already applied and preserving the existing production history.
 4. Obtain a preview deployment for an exact verified commit, test it, then deploy and verify the same commit on the stable production alias.
@@ -47,7 +47,7 @@
 - **NurseQuest is not launch-ready.** Passing CI and disposable browser tests do not replace live learner testing, qualified human review, security verification or device testing.
 
 **Current phase:** MVP completion and release-gate closure.  
-**Next single action:** finish exact-head disposable browser recovery for PR #96 and PR #97, including the corrected PWA test, before porting remaining stacked work onto current `main`.
+**Next single action:** finish PR #97 exact-head browser recovery run #247, then port the remaining stacked work only after fresh verification.
 ---
 
 # Latest verified checkpoint — 2026-12-14 (post-merge security CI and production deployment verified)
