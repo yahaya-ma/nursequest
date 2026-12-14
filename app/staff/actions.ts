@@ -261,9 +261,9 @@ export async function importFoundationsLessonPackageAction(formData:FormData) {
     },
   });
   if(imported.error) back(imported.error.message);
-  const result=imported.data as {references_resolved?:number;created_count?:number;quest_id?:string};
-  back("Imported the lesson atomically into its mapped draft quest and resolved "+
-    (result?.references_resolved??0)+" clinical references. "+
+  const result=imported.data as {references_resolved?:number;replayed?:boolean};
+  back((result?.replayed?"Recovered the original successful lesson import receipt. ":"Imported the lesson atomically into its mapped draft quest. ")+
+    "Resolved "+(result?.references_resolved??0)+" clinical references. "+
     (Array.isArray(pkg.questions)?pkg.questions.length:0)+
     " scored questions remain outside the database until their private answer keys and scoring rules are supplied. Nothing was submitted or published.","success");
 }
