@@ -188,7 +188,7 @@ Use separate test identities for learner, editor, reviewer, publisher, assessor 
 ## 12. Outstanding decisions before SQL generation/application
 
 The following are implementation choices, not reasons to block the design:
-- Whether high-risk content requires one or two independent clinical approvals.
+- Approved policy: one qualified independent clinical reviewer for every content type; high-risk content requires specialist competence and enhanced scrutiny.
 - Exact assessor eligibility evidence and whether it is verified outside NurseQuest before granting the assessor role.
 - Exact timezone policy for daily streak boundaries.
 - Exact mastery formula and minimum evidence thresholds.
@@ -284,7 +284,7 @@ Migration 013 and review lifecycle tests are pending CI verification. No live Su
 - Every version requires at least one registered HTTPS clinical reference. Question versions require a private answer key and one of the implemented evaluator formats; unsupported clinical-case/image-identification formats are rejected.
 - `submit_content_for_review` is author-only and moves a draft version into `in_review`.
 - `record_content_review_decision` is clinical-reviewer-only, append-only, and rejects author self-review. A reviewer may submit only one decision per version.
-- Routine content requires one independent approval. Calculation questions, Medication Safety Fundamentals content and explicitly high/critical-risk content require two distinct clinical reviewers.
+- Every content type requires one qualified independent clinical reviewer. Calculation questions, Medication Safety Fundamentals content and explicitly high/critical-risk content require relevant specialist competence and enhanced scrutiny, not a second reviewer.
 - Requested changes or rejection return the version to draft; the author must create a new version before resubmission.
 - `publish_content_version` requires publisher/administrator role, reviewed status, the latest version, required independent approvals, references and a private answer key for questions.
 - `publish_level_bundle` atomically publishes the level and its quests only when every quest has content, every quest has a required question, all latest versions are published and all question answer keys exist.
