@@ -1,3 +1,13 @@
+## 2026-12-14 — One-qualified-reviewer policy and publication readiness
+- Applied production migration `20261214134537_one_qualified_reviewer_policy_and_reconcile_approved_content`; the helper now requires one qualified reviewer for every content version.
+- Verified production review history remains 118 decisions by one distinct reviewer identity; no historical decision rows or reviewer identities were changed.
+- Reconciled production inventory to 89 published, 29 reviewed and 0 in_review content versions.
+- Identified three draft medication-safety level bundles containing 28 reviewed latest versions; read-only publication preflight confirmed references, private answer keys, required questions and draft parent quests.
+- Corrected the database governance CI test, which still expected two approvals for a high-risk calculation. The updated test verifies the approved one-reviewer policy also permits high-risk calculation publication through the publisher RPC.
+- PR #98 updated on `fix/one-qualified-reviewer-policy`; database-migrations CI passed. Verify job was still completing production build/dependency audit at checkpoint time. Exact-head Vercel preview reached READY.
+- No level bundles or content versions were published in this checkpoint. Publication and learner E2E remain gated on an authenticated owner browser session; do not bypass Vercel protection or impersonate staff identities.
+- Budget remains $0 / ₦0.
+
 ## 2026-12-11 — Authorized clinical-case authoring RPC happy-path verified
 - Live production test executed the `create_clinical_case_bundle` SECURITY DEFINER RPC as the existing content-editor role, using a synthetic case brief and a synthetic MCQ decision point attached to the existing draft quest.
 - The RPC returned the expected case item/version and one decision item/version, all with draft status. The test ran inside an explicit transaction and was rolled back.

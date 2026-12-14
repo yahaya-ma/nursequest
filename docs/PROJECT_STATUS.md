@@ -1,3 +1,39 @@
+# Latest verified checkpoint — 2026-12-14 (one-reviewer policy and publication readiness)
+
+> This checkpoint supersedes earlier entries below where they conflict. Production checks were read-only unless explicitly stated.
+
+## Production governance and migration
+- Supabase project `siuwpuftfvvsiwsyqzaf` is ACTIVE_HEALTHY.
+- Migration `20261214134537_one_qualified_reviewer_policy_and_reconcile_approved_content` is recorded in production.
+- The policy is one qualified clinical reviewer for every content type, including high-risk calculations and Medication Safety content.
+- Production review history remains 118 decisions by one distinct reviewer identity (`3fcc17fb-4798-4383-938b-972ac81a6148`). No decision rows or reviewer identities were rewritten or deleted.
+- Production content-version inventory: 89 published, 29 reviewed, 0 in_review.
+
+## Foundations publication readiness
+- The 12-level Foundations Realm inventory currently has 9 published levels and 3 draft medication-safety levels.
+- The three draft levels contain 28 latest reviewed versions: Medication Safety Principles (6), Medication Orders and Safety Checks (6), and Dosage Calculation Foundations (16).
+- Read-only preflight confirmed all 28 have latest versions, at least one clinical reference, private answer keys for all question items, required questions, and draft parent quests. No content was published by this preflight.
+- Nine other levels remain published. The three outstanding bundles still require an authenticated publisher/administrator session and the existing publication RPCs.
+
+## Repository and CI
+- PR #98 updates the one-reviewer migration and aligns the database governance regression test with the approved one-reviewer policy.
+- On head commit `cd1ba0c362e1d5320c2b284ef345e4a8c20720de`, database-migrations CI passed; verify job passed TypeScript, lint, content/PWA/case/image validators and was still completing production build/dependency audit at this checkpoint.
+- Exact-head Vercel preview for `cd1ba0c362e1d5320c2b284ef345e4a8c20720de` reached READY.
+- PR #98 remains open pending final CI result and merge.
+
+## Outstanding and blocked verification
+- Authenticated staff publication of the 28 reviewed versions and three level bundles remains outstanding.
+- Production learner journey is not yet verified: the prior browser attempt reached Vercel Deployment Protection sign-in. Complete Vercel sign-in and, if prompted, NurseQuest administrator sign-in in the live browser session before testing staff publication and learner access.
+- Do not impersonate a publisher/admin through SQL Editor, bypass deployment protection, or write publication statuses directly. Use the existing authenticated UI and publication RPCs.
+- After publication, verify all 12 levels appear to learners, content/questions/explanations load, submissions work, and answer keys remain private.
+- Real separate-identity Supabase API isolation, Android PWA/offline, backup/restore, clinical error-reporting and pilot gates remain outstanding unless separately evidenced.
+
+**Budget:** $0 / ₦0. No paid services or upgrades introduced.
+
+**Next single action:** finish exact-head CI and merge PR #98; then use the owner's authenticated production browser session to publish the three ready bundles through the approved workflow and complete learner E2E verification.
+
+---
+
 # Latest verified checkpoint — 2026-12-11 (pre-clinical-review readiness)
 
 > This checkpoint supersedes earlier entries below where they conflict.
