@@ -1,3 +1,11 @@
+## 2026-12-14 — Read-only production reconciliation
+- Confirmed production migrations `20261214010028_level_review_batch`, `20261214134537_one_qualified_reviewer_policy_and_reconcile_approved_content` and `20261214154303_restrict_learner_attempt_table_grants` are already applied.
+- Reconciled live production inventory: 12/12 published levels, 12/12 published quests, 117 latest published versions, 105 private question answer keys, 118 review decisions from one distinct reviewer identity, zero boss-battle quests and zero import receipts.
+- Verified the historical reviewed version `why-nurses-assess-patients v1` is superseded by published version 2; all 117 latest versions are published.
+- Verified direct client access to private answer keys, import receipts and staff-role rows is denied; learner attempt tables are RLS-enabled and authenticated SELECT-only.
+- Security Advisor findings were triaged: authenticated-callable SECURITY DEFINER RPC warnings remain under function-by-function audit; leaked-password protection remains disabled and requires owner action. Performance findings were recorded without speculative index/policy changes.
+- Read-only inspection only. No production migration, content, answer key, review decision, publication or configuration was changed.
+
 ## 2026-12-14 — Import, mapping and reviewer regression hardening
 - Updated Foundations quest mapping so boss-battle quests are treated as separate additional quests and do not count as the canonical ordinary quest for a level.
 - Isolated question-format and boss-completion database fixtures from the canonical Level 1 quest map; kept the test levels unlocked for their intended learner-session tests.
