@@ -284,6 +284,10 @@ Migration 013 and review lifecycle tests are pending CI verification. No live Su
 - Every version requires at least one registered HTTPS clinical reference. Question versions require a private answer key and one of the implemented evaluator formats; unsupported clinical-case/image-identification formats are rejected.
 - `submit_content_for_review` is author-only and moves a draft version into `in_review`.
 - `record_content_review_decision` is clinical-reviewer-only, append-only, and rejects author self-review. A reviewer may submit only one decision per version.
+- `record_level_content_review(p_level_id uuid, p_reviews jsonb)` is a clinical-reviewer-only SECURITY DEFINER RPC with an empty search path. It verifies the complete eligible item set for one level, rejects duplicate/cross-level/stale/incomplete bundles, and calls `record_content_review_decision` for every item inside one transaction. It is executable by `authenticated`, not `anon` or `PUBLIC`.
+- Review notes remain stored on each `content_review_decisions` row as structured JSON text: reviewer designation, question assessment, item comment, suggested correction, evidence, calculation working and optional overall level comment. Authors can read decisions for their own versions under the existing author-read RLS policy.
+- Migration `20261214000100_level_review_batch.sql` is validated in disposable CI Supabase only. It has not been applied to production.
+
 - Routine content requires one independent approval. Calculation questions, Medication Safety Fundamentals content and explicitly high/critical-risk content require two distinct clinical reviewers.
 - Requested changes or rejection return the version to draft; the author must create a new version before resubmission.
 - `publish_content_version` requires publisher/administrator role, reviewed status, the latest version, required independent approvals, references and a private answer key for questions.
