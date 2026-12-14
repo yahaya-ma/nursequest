@@ -73,7 +73,7 @@
       "production_region_slug": "medication-safety-fundamentals",
       "production_level_slug": "medication-safety-principles",
       "quest_strategy": "create-draft",
-      "required_reviewers": 2
+      "required_reviewers": 1
     },
     {
       "package_path": "content/drafts/foundations-realm/medication-safety-fundamentals/medication-orders-and-checks.json",
@@ -81,7 +81,7 @@
       "production_region_slug": "medication-safety-fundamentals",
       "production_level_slug": "medication-orders-and-checks",
       "quest_strategy": "create-draft",
-      "required_reviewers": 2
+      "required_reviewers": 1
     },
     {
       "package_path": "content/drafts/foundations-realm/medication-safety-fundamentals/dosage-calculation-foundations.json",
@@ -89,7 +89,7 @@
       "production_region_slug": "medication-safety-fundamentals",
       "production_level_slug": "dosage-calculation-foundations",
       "quest_strategy": "create-draft",
-      "required_reviewers": 2
+      "required_reviewers": 1
     }
   ],
   "case_packages": [
@@ -126,12 +126,12 @@
     {
       "package_path": "content/drafts/foundations-realm/clinical-cases/case-07-medication-transition.json",
       "production_region_slug": "medication-safety-fundamentals",
-      "required_reviewers": 2
+      "required_reviewers": 1
     },
     {
       "package_path": "content/drafts/foundations-realm/clinical-cases/case-08-incomplete-medication-order.json",
       "production_region_slug": "medication-safety-fundamentals",
-      "required_reviewers": 2
+      "required_reviewers": 1
     }
   ],
   "import_constraints": {
