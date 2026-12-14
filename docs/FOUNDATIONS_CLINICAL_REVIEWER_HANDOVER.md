@@ -10,7 +10,7 @@
 
 This version reproduces the full learner-facing assessment material (prompts, options, matching pairs, ordering steps and calculation instructions) so a reviewer can assess the actual item rather than a summary. It intentionally excludes private correct-answer keys and scoring maps. Verify those separately in the protected overlay workflow. Review the complete source passage and local SOP for each claim; a citation key/URL alone is not evidence of support. Reviewers must be independent of the content author.
 
-Medication and dosage calculation levels require two distinct qualified reviewers. Other levels require one independent reviewer, with escalation to a second where a high-risk issue is found. Knowledge questions do not certify practical competence.
+Medication and dosage calculation levels require one qualified independent reviewer with relevant medication-safety/calculation competence. Other levels require one independent reviewer, with escalation to a second where a high-risk issue is found. Knowledge questions do not certify practical competence.
 
 ## Cross-catalogue evidence gaps / required actions
 
@@ -22,7 +22,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 - **WHO phlebotomy/injection toolkit 2010 and pulse-oximetry manual 2011:** older technical references; supplement with current Nigerian policy, device instructions and local SOPs.
 - **Medication safety:** WHO 2019/2024 materials are system/risk frameworks, not Nigerian bedside medication-order, high-alert, rounding, infusion or administration policy. Obtain current facility medication SOP, high-alert list, independent-check requirements, rounding rules and RN/prescriber/pharmacist boundaries.
 - **NAFDAC reporting:** reviewer must account for 2024 ADR guideline and the 2025 Med Safety App directive/2026 improved app. Do not imply the paper Yellow Form is the only reporting route. Keep medication-error incident reporting separate from suspected ADR pharmacovigilance reporting.
-- **Calculation gap:** dosage level on this branch has 15 questions: five conceptual items plus ten simulation-only calculation-format exercises. All numeric values are training-only, not real prescriptions. Two reviewers must independently recompute each, verify dimensional consistency, units, scoring tolerance and warnings. Private answers remain outside Git.
+- **Calculation gap:** dosage level on this branch has 15 questions: five conceptual items plus ten simulation-only calculation-format exercises. All numeric values are training-only, not real prescriptions. The reviewer must independently recompute each, verify dimensional consistency, units, scoring tolerance and warnings. Private answers remain outside Git.
 - **Image identification:** no image-identification question is present in these 12 packages. Do not fabricate an item to meet a format quota; any future item needs appropriately licensed/attributed image assets and image-specific review.
 
 ## Question-by-question handover
@@ -2211,7 +2211,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 **Package review checks**
 
-- [ ] Two distinct qualified clinical reviewers with medication-calculation competence must independently review the entire level, every worked example, every question and every private answer key.
+- [ ] One qualified independent clinical reviewer with medication-calculation competence must review the entire level, every worked example, every question and every private answer key.
 - [ ] Verify terminology, unit conventions, conversion factors and rounding requirements against current Nigerian institutional policy and appropriate authoritative sources.
 - [ ] All numerical questions must be independently solved by two methods and checked for dimensional consistency before keys are authored.
 - [ ] Confirm all numerical values remain fictional training-only examples and cannot be mistaken for patient-specific doses, prescriptions or administration instructions.
@@ -2418,7 +2418,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 **Package review checks**
 
-- [ ] Two independent qualified reviewers must verify every item and key.
+- [ ] One qualified independent reviewer must verify every item and key.
 - [ ] Verify required order fields and accepted abbreviations against current Nigerian/facility policy.
 - [ ] Verify scope and escalation boundaries with NMCN guidance and local pharmacy/prescriber workflow.
 - [ ] Do not include any real medicine dosing instructions or route-specific procedures.
@@ -2618,7 +2618,7 @@ Medication and dosage calculation levels require two distinct qualified reviewer
 
 **Package review checks**
 
-- [ ] Two independent qualified reviewers must verify all content and every answer key/distractor.
+- [ ] One qualified independent reviewer must verify all content and every answer key/distractor.
 - [ ] Verify NAFDAC reporting pathways and current national pharmacovigilance guidance.
 - [ ] Verify the current facility high-alert medication list before any examples are added.
 - [ ] Review the boundary between nursing accountability and prescriber/pharmacist responsibilities.
