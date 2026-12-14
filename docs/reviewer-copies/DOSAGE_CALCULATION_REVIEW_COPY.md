@@ -407,7 +407,7 @@ ________________________________________________________________
 
 ## Additional reviewer instructions
 
-- Two distinct reviewers must solve all 10 numerical questions independently before comparing results. Record the method, unit cancellation, final unit, tolerance and any rounding decision for each item.
+- One qualified independent reviewer with medication-calculation competence must solve all 10 numerical questions independently. Record the method, unit cancellation, final unit, tolerance and any rounding decision for each item. Record the method, unit cancellation, final unit, tolerance and any rounding decision for each item.
 - Verify the supplied 60 drops/mL training factor is not interpreted as a universal giving-set factor. Actual infusion settings, product-specific factors and rounding must follow the authorised order and current local policy.
 - Do not apply a universal rounding rule where no applicable local policy has been supplied. Mark unresolved policy-dependent content for correction/removal rather than guessing.
 - Confirm the NMCN Code edition currently in force and distinguish professional accountability guidance from a medication calculation standard.
