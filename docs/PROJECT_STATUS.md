@@ -733,3 +733,16 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 
 **Budget:** $0 / ₦0. No paid service or dependency added.
 **Next action:** create the preview after Vercel's daily deployment quota resets, then verify the Nori interactions on real mobile and desktop browsers.
+
+
+# Nori preview deployment checkpoint — 2026-12-14
+
+- Triggered a fresh Vercel preview deployment for commit `8049c6a282e88aa719505c8006df7599c3f47e12` after the previous free daily deployment limit cleared.
+- Preview deployment `dpl_JApxaZfAyuaa5wYo8ceuU37Kbj7i` reached `READY`; production was not changed.
+- Vercel build completed successfully: Next.js compilation succeeded, lint/type checking completed with two unused voice-state warnings (subsequently removed in commit `34f0f8c365e2b6b91e20367bf56042151908499c`), and all 17 static pages generated.
+- Protected preview route fetch redirects unauthenticated users to `/login`, as expected. The preview share link works for fetching the login route. An authenticated learner session is still required to verify the rendered dashboard and exercise quest interactions.
+- Newest source commit `34f0f8c365e2b6b91e20367bf56042151908499c` removes the unused voice state. It needs its own CI and deployment verification; do not treat the prior READY deployment as containing this tiny follow-up commit.
+- Voice and sound are optional; no autoplay, paid APIs or added dependencies. Sound defaults off.
+- Production remains on the prior production commit; no release promotion has occurred.
+
+**Next:** verify CI and create a READY preview for the latest source commit, then perform authenticated learner testing and visual review.
