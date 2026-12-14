@@ -792,3 +792,9 @@
 - Replaced index-based mission keys with stable mission IDs.
 - Exact-head CI run #759 passed both verification and database-migrations jobs for `f272e3a58cad413aa27736e60ec9c154e91a404a`. Vercel preview build generated all static pages; final READY state and authenticated visual/E2E checks tracked separately.
 - No clinical content, answer keys, publication states, database schema, reward ledger or production learner records changed. No paid services/dependencies added.
+
+
+## 2026-12-14 — Nori companion
+- Introduced the shared Nori companion illustration and event-driven quest feedback.
+- Added optional, user-initiated browser speech and opt-in sound effects; no paid services or dependencies.
+- Replaced the dashboard's CSS placeholder character with the shared companion.
