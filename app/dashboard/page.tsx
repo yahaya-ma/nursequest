@@ -76,6 +76,9 @@ export default async function DashboardPage() {
       : streak?.current_streak
         ? `You're on a ${streak.current_streak}-day learning streak. Keep the habit steady with your next challenge.`
         : "Your first quest is waiting. Start with one challenge today; steady practice beats rushing.";
+  const noriTip = dueCount > 0
+    ? "Try revisiting one due question before moving on to a new topic. Read the rationale, not just the correct option."
+    : "After each challenge, read the explanation. Understanding why an answer is safe matters as much as choosing it.";
 
   const featuredWorld = featuredWorldResult.data;
   const { data: featuredRegions } = featuredWorld
