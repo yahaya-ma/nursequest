@@ -35,7 +35,21 @@ function openDatabase(): Promise<IDBDatabase> {
 
 type OfflineAttemptInput = Omit<PendingOfflineAttempt, "createdAt" | "lastError" | "answer"> & { answer: unknown };
 
+function containsSensitiveField(value: unknown): boolean {
+  if (Array.isArray(value)) return value.some(containsSensitiveField);
+  if (value && typeof value === "object") {
+    return Object.entries(value as Record<string, unknown>).some(([key, nested]) =>
+      ["answer_key", "scoring_rules", "correct_answer", "rationale", "feedback_json"].includes(key.toLowerCase()) ||
+      containsSensitiveField(nested),
+    );
+  }
+  return false;
+}
+
 function validateAttempt(input: OfflineAttemptInput): OfflineAnswer {
+  if (containsSensitiveField(input.answer)) {
+    throw new Error("Private answer keys, scoring rules and feedback cannot be queued offline.");
+  }
   if (!UUID_PATTERN.test(input.clientSubmissionId) ||
       !UUID_PATTERN.test(input.userId) ||
       !UUID_PATTERN.test(input.sessionId) ||
