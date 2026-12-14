@@ -3,6 +3,23 @@
 
 The approved policy is one qualified independent clinical reviewer for every content type, including medication and dosage-calculation content. Older two-reviewer statements later in this status history are superseded. Review remains human-led, credential verification is required, and publication remains a separate publisher-controlled action.
 
+## 2026-12-14 — Live production verification and current release state
+
+- Read-only Supabase inspection confirms the production project is healthy and its migration history is applied through `20261214154303`. No production migration, content import, review submission, approval or publication was performed during this audit.
+- Production hierarchy: 8 worlds, 4 pathways, 4 regions, 12 published Foundations levels and 12 published regular quests.
+- Production content: 117 published content items, 118 content versions, 105 private question answer keys and 118 review decisions. One content version remains in reviewed status. No boss-battle quest or Foundation import receipt exists in production.
+- Production currently has one active `clinical_reviewer` role row, one active `content_editor` role row and one active `admin` role row. The reviewer account's identity, current registration, competence, independence and consent are not verified; role assignment is not credential verification.
+- Read-only privilege checks confirm anon/authenticated cannot directly SELECT private answer keys or import receipts. The boss-battle package RPC is not executable by anon; authenticated execution is subject to the content-editor authorization check.
+- Supabase Security Advisor still reports authenticated-callable SECURITY DEFINER warnings requiring reviewed disposition and leaked-password protection disabled. Do not treat these warnings as automatic vulnerabilities or ignore the password-protection setting.
+- A local database archive restore was previously completed with Vault excluded; this is not full Supabase platform recovery. Realtime logical publication and a separate encrypted off-device backup remain unverified.
+- Latest verified production Vercel deployment is READY at commit `85702c60d882a9dc9a39d21afd880f697eedc337`; current `main` is `d9bbfe4874d92138434c625beba2b8378db034fa`, so production is behind the repository. The current mapping PR has been reconciled with main and is awaiting exact-head CI.
+- The boss-battle importer, one-reviewer workflow and authenticated learner browser journeys remain under disposable CI verification. New clinical content remains draft. Private answer-key authoring and qualified human clinical review are not fabricated or substituted by AI.
+- Release status: **not launch-ready**. Outstanding gates include exact-head CI/browser verification, a clean port of the stacked importer/reviewer work onto current main, current-head preview/production deployment, authenticated REST/JWT and cross-user write-isolation tests, leaked-password protection, physical Android/PWA/offline testing, and a real 20–30-person pilot.
+- Budget remains $0 / ₦0. No paid service or upgrade has been introduced.
+
+**Next single actionable task:** complete exact-head CI and disposable browser verification on the reconciled mapping branch, then port the stacked importer/reviewer work onto the current main baseline without duplicating already-applied migrations.
+
+
 ## 2026-12-12 — Clinical evidence, reviewer handover and production-backup checkpoint
 
 - Created fresh production database archive `nursequest-production-full.dump` (670,886 bytes; SHA-256 `BA430E6DA0D3F189595D2ACFE913AA2C958A5D82C5CF8624C52645C472908389`; 960 TOC entries). Inspected the archive and restored it into isolated local PostgreSQL 17.11 with Vault entries excluded. Restore exit code was 0.
