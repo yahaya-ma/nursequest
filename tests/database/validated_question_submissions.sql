@@ -32,7 +32,6 @@ BEGIN
   END IF;
 END;
 $;
-
 INSERT INTO public.content_items(quest_id,item_type,slug,sort_order,is_required)
 SELECT id,'question','ci-mcq',1,true
 FROM public.quests WHERE slug='ci-question-quest';
