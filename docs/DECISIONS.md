@@ -1,3 +1,15 @@
+## 2026-12-14 — Boss battles remain separate from canonical level mapping
+**Decision:** Each mapped Foundations level has one canonical ordinary learning quest. A `boss_battle` quest is a separate additional quest and must not make the ordinary quest map ambiguous.
+
+**Implementation:** `ensure_foundations_quest_map` counts/selects only quests whose `quest_type <> 'boss_battle'`. The boss importer creates and retries its own boss quest atomically without renaming or reusing the ordinary quest.
+
+**Verification:** Disposable database regression tests cover first import, exact retry, private-answer-key failure rollback, role authorization and preservation of the regular quest. Production content is not imported or published by these tests.
+
+## 2026-12-14 — Synthetic reviewer verification follows one-reviewer policy
+**Decision:** Automated reviewer tests must reflect the approved one-qualified-independent-reviewer threshold. A second synthetic reviewer may be used to verify queue exclusion after the first approval, but must not be required to submit a second approval.
+
+**Qualification:** Synthetic reviewer identities prove software behavior only. Human identity, registration, competence, independence and consent remain separate clinical-governance requirements.
+
 ## 2026-12-14 — One qualified reviewer for all clinical content
 **Decision:** Apply one qualified independent clinical reviewer to every content type, including Medication Safety Fundamentals, dosage calculations, high-risk items and clinical cases. This supersedes the earlier 2026-12-08 two-reviewer threshold retained in the historical log below.
 
