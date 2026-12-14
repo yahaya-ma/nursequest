@@ -125,7 +125,7 @@ jobs:
       - name: Run real-browser lost-response and retry test
         run: npx playwright test tests/e2e/foundations-import-retry.spec.mjs --reporter=line
 
-      - name: Run two-reviewer clinical review browser workflow
+      - name: Run one-reviewer approval and second-reviewer queue-exclusion workflow
         run: npx playwright test tests/e2e/foundations-reviewer-workflow.spec.mjs --reporter=line
 
       - name: Verify receipt, review decisions and content records in disposable database
@@ -144,12 +144,12 @@ jobs:
             SELECT cv.id,cv.status INTO review_version_id,review_status
               FROM public.content_versions cv
               JOIN public.content_items ci ON ci.id=cv.content_item_id
-             WHERE ci.slug='e2e-two-reviewer-calculation';
+             WHERE ci.slug='e2e-one-reviewer-calculation';
             SELECT count(distinct reviewer_id) INTO reviewer_count
               FROM public.content_review_decisions
              WHERE content_version_id=review_version_id AND decision='approved';
-            IF review_status <> 'reviewed' OR reviewer_count <> 2 THEN
-              RAISE EXCEPTION 'Expected reviewed status and two independent approvals; got %, %',review_status,reviewer_count;
+            IF review_status <> 'reviewed' OR reviewer_count <> 1 THEN
+              RAISE EXCEPTION 'Expected reviewed status and one qualified independent approval; got %, %',review_status,reviewer_count;
             END IF;
             SELECT count(*) INTO receipt_count
               FROM public.foundation_import_receipts
