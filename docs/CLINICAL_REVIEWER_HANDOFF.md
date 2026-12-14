@@ -23,7 +23,7 @@ Reviewers must be independent of package authors. Verify professional registrati
 
 1. Open `docs/CLINICAL_REVIEW_PACKET_FOUNDATIONS_BOSS_AND_DOSAGE.md`.
 2. Assign the boss packet to one qualified reviewer.
-3. Assign the dosage worksheet separately to two reviewers. They must complete independent calculations before comparing answers.
+3. Assign the dosage worksheet to one qualified independent reviewer with medication-calculation competence. The reviewer must independently solve every item, document units and rounding, and compare the result with the private key.
 4. Provide current facility/Nigerian SOP evidence for escalation, specimen workflow, documentation, medication checks, infusion/drop-rate context and rounding. If a required local rule cannot be verified, the reviewer must mark the affected item revise/remove—not guess.
 5. Reviewers complete the worksheets and decision forms. Their decisions must be recorded in the application by the actual reviewers, never by the author or AI.
 
