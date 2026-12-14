@@ -821,3 +821,10 @@
 - Main now has 33 migration files matching all 33 live Supabase version/name ledger entries; no production SQL was executed.
 - Recorded targeted Security Advisor checks and the remaining leaked-password-protection owner action.
 - Post-merge CI and production deployment remain separate verification gates.
+
+
+## 2026-12-14 — Foundations mapping ported to current main
+- Ported the idempotent 12-level quest map, clinical-reference upsert, staff workbench actions, draft-only import manifest and CI validator onto a fresh current-main branch.
+- Aligned medication and case reviewer metadata with the approved one-qualified-reviewer decision.
+- Updated the clinical governance fixture to verify one reviewer for high-risk calculations.
+- All imports remain draft-only; no production content or review state changed.
