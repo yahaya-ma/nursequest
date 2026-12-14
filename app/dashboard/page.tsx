@@ -69,6 +69,14 @@ export default async function DashboardPage() {
   const totalLevels = publishedLevelResult.count ?? 0;
   const completionPercent = totalLevels > 0 ? Math.min(100, Math.round((completedLevels / totalLevels) * 100)) : 0;
 
+  const noriMessage = dueCount > 0
+    ? `You have ${dueCount} questions ready for revision. A quick review can strengthen what you remember.`
+    : completedLevels > 0
+      ? `You have completed ${completedLevels} level${completedLevels === 1 ? "" : "s"}. Keep building on that progress, one challenge at a time.`
+      : streak?.current_streak
+        ? `You're on a ${streak.current_streak}-day learning streak. Keep the habit steady with your next challenge.`
+        : "Your first quest is waiting. Start with one challenge today; steady practice beats rushing.";
+
   const featuredWorld = featuredWorldResult.data;
   const { data: featuredRegions } = featuredWorld
     ? await supabase.from("regions").select("id,title,slug,description")
@@ -170,7 +178,7 @@ export default async function DashboardPage() {
             <span className="nori-body"><i /></span>
           </div>
           <span className="nori-name">NORI</span>
-          <p>Small steps. Strong foundations.</p>
+          <p>{noriMessage}</p>
         </div>
       </section>
 
@@ -233,7 +241,7 @@ export default async function DashboardPage() {
 
       <aside className="nori-tip">
         <span className="nori-tip-mark" aria-hidden="true">N</span>
-        <div><p className="eyebrow">A NOTE FROM NORI</p><p>Take one challenge at a time. Read to understand, then use questions to check what you remember.</p></div>
+        <div><p className="eyebrow">A NOTE FROM NORI</p><p>{noriMessage}</p></div>
       </aside>
       <p className="dashboard-note">XP, coins, streaks and learning scores are motivational records. They do not certify clinical competence or replace clinical supervision, professional judgement or local protocols.</p>
     </main>
