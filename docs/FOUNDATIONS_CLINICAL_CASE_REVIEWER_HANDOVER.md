@@ -489,7 +489,7 @@ This handover reproduces the actual case brief and decision-point prompt/options
 - [ ] Check that the case brief remains context only and each decision point is stored as a separate required question item.
 - [ ] Medication-related case requires one qualified independent reviewer; no real doses or administration instructions are included.
 
-**Case-specific evidence issue:** WHO 2024 is systems-level, not a local reconciliation procedure. Obtain current admission/transfer medication-reconciliation SOP and define RN vs prescriber/pharmacist duties. Two reviewers required.
+**Case-specific evidence issue:** WHO 2024 is systems-level, not a local reconciliation procedure. Obtain current admission/transfer medication-reconciliation SOP and define RN vs prescriber/pharmacist duties. One qualified independent reviewer with medication-safety competence is required; the case remains draft until review and separate authorized publication.
 
 **Finding:** [ ] Supported  [ ] Revise  [ ] Unsupported  [ ] Escalate  
 **Reviewer comments:** record in protected workflow.
@@ -559,7 +559,7 @@ This handover reproduces the actual case brief and decision-point prompt/options
 - [ ] Check that the case brief remains context only and each decision point is stored as a separate required question item.
 - [ ] Medication-related case requires one qualified independent reviewer; no real doses or administration instructions are included.
 
-**Case-specific evidence issue:** WHO 2019 is a risk framework, not a Nigerian order-validity protocol. Obtain current NMCN scope source and facility medication-order SOP; specify which fields are mandatory. Two reviewers required.
+**Case-specific evidence issue:** WHO 2019 is a risk framework, not a Nigerian order-validity protocol. Obtain current NMCN scope source and facility medication-order SOP; specify which fields are mandatory. One qualified independent reviewer with medication-safety competence is required; the case remains draft until review and separate authorized publication.
 
 **Finding:** [ ] Supported  [ ] Revise  [ ] Unsupported  [ ] Escalate  
 **Reviewer comments:** record in protected workflow.
