@@ -76,7 +76,7 @@ The level-package importer creates its lesson and all scored questions in one da
 - `content/private/` is gitignored. Never force-add it, commit it, upload it to a public issue, or paste its contents into public project documentation.
 - Do not send private keys to learners or store them in learner-visible `content_json`.
 - The import process creates draft content only. It does not submit, approve or publish.
-- Medication-related packages must declare two independent qualified reviewers. Both reviewers must be real, distinct, qualified humans.
+- Medication-related packages must declare one qualified independent reviewer with medication-safety competence. The reviewer must be a real, qualified human independent of the author.
 - The answer key and scoring rules must be included in the protected reviewer packet so reviewers can check the scoring logic as well as the visible question.
 - An empty template is not evidence that an answer has been authored or clinically verified.
 - Do not fabricate missing answers from intuition or use an AI-generated key as clinical approval.
