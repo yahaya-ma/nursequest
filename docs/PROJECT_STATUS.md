@@ -1,3 +1,13 @@
+# Latest verified checkpoint — 2026-12-14 (post-merge security CI and production deployment verified)
+
+- PR #100 merged to `main` as `a95c914c6293dd07816c306970dde95d8d0b1b07`.
+- Exact-head GitHub Actions run #744 passed both `verify` and `database-migrations` on that commit.
+- Production Vercel deployment `dpl_mNHKgjuHFmff5bRPfreWE4WMmTKk` reached READY for the exact same commit and is aliased to `nursequest-rho.vercel.app`.
+- Production migration `20261214154303_restrict_learner_attempt_table_grants` is applied and verified; learner answer-key and attempt-table grants are least-privilege.
+- Authenticated learner browser E2E is still pending owner login; no synthetic learner submissions were created.
+
+---
+
 # Latest verified checkpoint — 2026-12-14 (medication publication complete; learner table privileges hardened)
 
 > Production publication and a least-privilege database migration are verified. Authenticated learner browser submission is the remaining immediate test gate.
@@ -16,7 +26,7 @@
 - Verified `anon` and `authenticated` have no SELECT/INSERT/UPDATE/DELETE/TRUNCATE/TRIGGER/REFERENCES privileges on `question_answer_keys`.
 - Verified `anon` has no privileges on attempt tables. `authenticated` can SELECT attempts only, constrained by existing read-own RLS policies; no write, truncate, trigger or reference privileges remain.
 - Submission still uses the SECURITY DEFINER `submit_question_attempt` evaluator. The publisher RPCs retain an explicit `auth.uid()` and publisher/administrator role check; no direct publication-status writes were used.
-- Repository migration and production migration are recorded in PR #100 pending CI/merge.
+- Repository migration is merged through PR #100 as `a95c914c6293dd07816c306970dde95d8d0b1b07`; exact-head post-merge CI run #744 passed both `verify` and `database-migrations`, and production Vercel deployment `dpl_mNHKgjuHFmff5bRPfreWE4WMmTKk` reached READY for the same commit.
 
 ## Remaining immediate verification
 - Actual authenticated learner browser test remains outstanding: sign in as a non-staff learner, start a published quest, submit questions, inspect correctness and explanation feedback, and reconcile the resulting attempt and reward records.
@@ -27,7 +37,7 @@
 
 **Budget:** $0 / ₦0. No paid services or dependencies introduced.
 
-**Next single action:** owner signs in to the production browser session with a non-staff learner account so the real question submission and feedback path can be tested end to end.
+**Next single action:** owner signs in to the production browser session with a non-staff learner account so the real question submission and feedback path can be tested end to end. The current isolated browser session remains at the login form.
 
 **Production project:** `siuwpuftfvvsiwsyqzaf`.
 
