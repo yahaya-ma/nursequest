@@ -1,45 +1,53 @@
-# Current execution checkpoint — 2026-12-14 (live production audit and exact-head CI)
+# Current execution checkpoint — 2026-12-15 (CI fixture isolation and reviewer/PWA verification)
 
 > This section is the current source of truth. Older dated checkpoints below are historical; later entries supersede their deployment, reviewer-count and production-inventory statements.
 
 ## Current repository and deployment truth
-- Current `main` commit: `d9bbfe4874d92138434c625beba2b8378db034fa`.
-- Latest verified production Vercel deployment is READY at `85702c60d882a9dc9a39d21afd880f697eedc337`. Production is behind current `main`; no claim is made that the current branch is deployed.
-- Foundations mapping PR #103 is based on `main`, currently mergeable and still draft. The code head immediately before this status update was `0b9aa923b958c4d59b049323106b64a96cf0e8de`; CI run #894 was in progress. The branch includes current mapping/reference registration, one-reviewer policy alignment, clinical package validation and an atomic, receipt-aware lesson import action. This documentation update advances the branch, so a fresh exact-head CI run is required before merge. It is not merged or deployed.
-- Stacked importer/reviewer/learner PRs #92/#96/#97 remain on an older branch chain. Do not force-merge them or reintroduce duplicate historical migration filenames. Port their unique scripts, content packages, reviewer workflow and learner journey changes onto the current main baseline after the mapping milestone is verified.
-- The latest preview deployment is not verified against the current PR #103 head. Do not claim current-head browser preview verification until its SHA matches.
+- Current `main` commit: `526436eb7d09fd14a4ad399a933af91ef14c3320`. Exact-head CI run #951 passed both `verify` and `database-migrations`.
+- The latest previously verified production Vercel deployment remains READY at `85702c60d882a9dc9a39d21afd880f697eedc337`; it is behind current `main`. No deployment of the current commit has been verified.
+- PR #96 (reviewer-decision consistency) head `d28b1bf8004f30dc8e29add34d6ee1a8bda5c287`: CI run #952 passed both jobs. Disposable browser recovery run #245 was still in progress at this checkpoint; it is not yet counted as passed.
+- PR #97 (dashboard/learner journey) latest head `d10dcf7315344fa480d920b595b5fdc40d9c33a4`. CI run #953 passed on the immediately preceding head `cb7dd0461f9310e326ff4a1bc326dc4699654c8c`; the subsequent PWA test syntax correction has not yet received exact-head CI verification. Browser recovery run #246 was still in progress on the preceding head. Do not describe the latest PR #97 head as fully verified.
+- PRs #91 and #92 remain open on older stacked branches; their latest heads have not received fresh exact-head CI in this checkpoint. PRs #91/#92 are not merge-ready. Do not force-merge the stacked branches or reintroduce duplicate migration filenames; port unique work onto current `main` after exact-head verification.
+- PR #103 is closed. Do not treat its earlier mapping branch or deployment as current main.
+
+## Automated test corrections and verification
+- Fixed a malformed dollar-quoted SQL assertion in the disposable learner-submission fixture.
+- Isolated the boss-battle and question-format evaluator test fixtures on their own disposable levels, preserving the canonical Level 1 one-quest mapping.
+- Corrected the mastery test's topic association so it continues to measure the combined distinct-item and format evidence from both test quests.
+- Made shared governance CI user inserts idempotent where required.
+- Explicitly unlock the disposable image-identification test level for its CI learner before starting the quest session.
+- Corrected TypeScript-only `Promise<void>` syntax in the JavaScript `.mjs` PWA browser test. This last edit is committed on PR #97 but remains unverified on its exact head.
+- These are test-fixture and test-code changes. They do not modify clinical teaching content, reviewer decisions, production records or publication state.
 
 ## Read-only production verification
-- Production hierarchy: 8 worlds, 4 pathways, 4 regions, 12 published Foundations levels and 12 published regular quests.
-- Production content: 117 published content items (12 lessons and 105 questions), 118 content versions, 105 private question answer keys and 118 review decisions. One version remains in reviewed status. No boss-battle quest or Foundations import receipt exists in production.
-- Production has one active `clinical_reviewer` role row, one `content_editor` role row and one `admin` role row. The reviewer account's identity, current registration, competence, independence and consent are unverified; role assignment is not credential verification.
-- Read-only privilege checks confirm anon/authenticated cannot directly SELECT private answer keys or Foundations import receipts; direct INSERT/UPDATE/DELETE on learner-attempt tables is denied. RLS policies scope learning sessions, question attempts and attempt responses to `auth.uid()`; content review decisions are visible to the author or authorized reviewer/publisher/admin roles; content versions are visible only when published or to authorized staff. The boss-battle package RPC is not executable by anon and applies a separate content-editor authorization check. Live two-user JWT/REST isolation testing is still outstanding.
-- Supabase Security Advisor reports 34 authenticated-callable SECURITY DEFINER functions and leaked-password protection disabled. Catalog screening confirms all 34 have an empty `search_path`, none is executable by `anon`, and 33 reference `auth.uid()` or `has_role`; the sole exception, `is_published_learning_item(uuid)`, returns only a publication-state boolean. This is an inventory/source screen, not a complete function-by-function authorization audit. The three RLS-enabled/no-policy tables (`question_answer_keys`, `foundation_import_receipts`, `user_roles`) have no direct anon/authenticated table privileges. Performance Advisor reports 24 unindexed foreign keys, 12 multiple permissive policy pairs and 3 unused indexes; Health Advisor has no findings. Leaked-password protection remains disabled.
-- A local database archive restore was previously completed with Vault excluded. Full Supabase platform recovery, Realtime restoration and an independent off-device backup remain unverified.
+- Last verified production hierarchy: 8 worlds, 4 pathways, 4 regions, 12 published Foundations levels and 12 published regular quests.
+- Last verified production content: 117 published content items (12 lessons and 105 questions), 118 content versions, 105 private question answer keys and 118 review decisions. One version remained in reviewed status. No boss-battle quest or Foundations import receipt was present in that audit.
+- Production reviewer identity, current registration, competence, independence and consent remain unverified; role assignment is not credential verification.
+- Previously verified privilege/RLS checks confirmed anon/authenticated cannot directly SELECT private answer keys or Foundations import receipts; direct INSERT/UPDATE/DELETE on learner-attempt tables is denied. Live two-user JWT/REST isolation testing remains outstanding.
+- The last recorded Supabase Security Advisor screen found 34 authenticated-callable SECURITY DEFINER functions with empty `search_path`, none executable by `anon`; this is not a complete function-by-function authorization audit. Leaked-password protection remains disabled.
 - No production migration, import, reviewer decision, clinical approval or publication was performed during this continuation.
 
 ## Current content and safety position
-- The existing 12 published Foundations bundles must be preserved; do not re-import or duplicate them.
-- New case, medication and boss-battle package material remains draft. The new boss-battle package's private answer-key overlay is not available for import. Do not invent answer keys or publish draft material.
+- Preserve the existing 12 published Foundations bundles; do not re-import or duplicate them.
+- New case, medication and boss-battle package material remains draft unless a fresh production audit proves otherwise. Do not invent answer keys or publish draft material.
 - Automated reviewer and learner browser tests use disposable accounts and data. They do not constitute real clinical reviewer submissions, learner submissions, credential verification or clinical approval.
 - One qualified independent clinical reviewer is required for every content type. Medication and high-risk material additionally require relevant specialist competence and heightened evidence scrutiny; publication remains a separate authorized human action.
 
 ## Priority release gates
-1. Pass exact-head CI run #889 and the current disposable browser recovery tests.
-2. Port the unique importer, boss-battle, reviewer-workflow and learner-journey changes from PRs #92/#96/#97 onto current `main`, excluding migrations already applied and preserving the current migration history.
-3. Obtain a preview deployment for an exact verified commit, test it, then deploy and verify the same commit on the stable production alias.
-4. Complete live Supabase REST/JWT cross-user and role-isolation tests, function-by-function SECURITY DEFINER review, and enable leaked-password protection.
-5. Prepare the new private answer-key overlay through qualified human authorship/review; keep all new clinical content in draft until review and separate publication authorization.
+1. Finish disposable browser recovery runs #245 and #246, then rerun the PWA browser test against the exact latest PR #97 head.
+2. Obtain fresh exact-head CI and browser recovery for PRs #91 and #92 before considering any port or merge.
+3. Port unique importer, boss-battle, reviewer-workflow and learner-journey changes onto current `main`, excluding migrations already applied and preserving the existing production history.
+4. Obtain a preview deployment for an exact verified commit, test it, then deploy and verify the same commit on the stable production alias.
+5. Complete live Supabase REST/JWT cross-user and role-isolation tests, function-by-function SECURITY DEFINER review, and enable leaked-password protection.
 6. Complete physical Android installation, PWA/offline behavior and progress-sync testing. Offline content synchronization is not yet verified.
 7. Run a real 20–30-person pilot, close critical defects and make a documented launch decision.
 
 ## Budget and release decision
 - Approved budget remains $0 / ₦0. No paid service, deployment upgrade, API or domain purchase is authorized.
-- **NurseQuest is not launch-ready.** Automated tests and a healthy production database do not replace live learner testing, qualified human review, security verification or device testing.
+- **NurseQuest is not launch-ready.** Passing CI and disposable browser tests do not replace live learner testing, qualified human review, security verification or device testing.
 
 **Current phase:** MVP completion and release-gate closure.  
-**Next single action:** finish exact-head CI run #889 and disposable browser verification for PR #103, then port the remaining stacked work onto the current main baseline without duplicating migrations.
-
+**Next single action:** finish exact-head disposable browser recovery for PR #96 and PR #97, including the corrected PWA test, before porting remaining stacked work onto current `main`.
 ---
 
 # Latest verified checkpoint — 2026-12-14 (post-merge security CI and production deployment verified)
