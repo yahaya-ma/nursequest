@@ -16,7 +16,8 @@ SELECT l.id,'ci-format-quest','CI format quest',1,'published'
 FROM public.levels l WHERE l.slug='ci-format-level';
 
 INSERT INTO public.learning_topics(slug,title)
-VALUES ('ci-foundations-topic','CI Foundations Topic');
+VALUES ('ci-foundations-topic','CI Foundations Topic')
+ON CONFLICT (slug) DO NOTHING;
 
 INSERT INTO public.quest_topics(quest_id,topic_id)
 SELECT q.id,t.id
