@@ -23,7 +23,7 @@ INSERT INTO reviewer_e2e_ids VALUES (
   'item',
   public.create_content_item(
     (SELECT id FROM reviewer_e2e_ids WHERE kind='quest'),
-    'e2e-two-reviewer-calculation','question',91,true
+    'e2e-single-reviewer-calculation','question',91,true
   )
 );
 INSERT INTO reviewer_e2e_ids VALUES (
@@ -50,7 +50,7 @@ INSERT INTO reviewer_e2e_ids VALUES (
   'item_two',
   public.create_content_item(
     (SELECT id FROM reviewer_e2e_ids WHERE kind='quest'),
-    'e2e-two-reviewer-mcq','question',92,true
+    'e2e-single-reviewer-mcq','question',92,true
   )
 );
 INSERT INTO reviewer_e2e_ids VALUES (
@@ -71,4 +71,4 @@ RESET ROLE;
 
 SELECT id AS reviewer_test_version_id
 FROM public.content_versions
-WHERE content_item_id=(SELECT id FROM public.content_items WHERE slug='e2e-two-reviewer-calculation');
+WHERE content_item_id=(SELECT id FROM public.content_items WHERE slug='e2e-single-reviewer-calculation');
