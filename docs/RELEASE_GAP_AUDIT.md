@@ -8,6 +8,26 @@
 
 This is an implementation audit, not a declaration of launch readiness. A feature is only complete when its required behavior is implemented, tested at the relevant boundary, and documented. CI success does not substitute for live Auth, clinical review, Android, or pilot evidence.
 
+## Latest verification update — 2026-12-14
+
+The earlier baseline and PR/deployment references below are historical snapshots. Use this update for current production and branch status.
+
+- Current `main`: `d9bbfe4874d92138434c625beba2b8378db034fa`.
+- Latest verified production Vercel deployment: READY at `85702c60d882a9dc9a39d21afd880f697eedc337`. Production remains behind current main; the stable alias has not been verified against the current main commit.
+- PR #103 is the current-main-based Foundations mapping/import port. It is mergeable and still draft at head `3b91b0ca05bb02cf307896d63badaac1809a91f3`; exact-head CI run #896 is in progress. It includes one-reviewer policy alignment and atomic, receipt-aware lesson package import. No current-head preview deployment has been verified.
+- PRs #92/#96/#97 remain a stacked branch chain based on older migration history. Do not force-merge them or reintroduce duplicate migration filenames. Their unique importer, boss-battle, reviewer and learner changes must be ported onto current main after the mapping milestone is verified.
+- Read-only production database snapshot: 8 worlds, 4 pathways, 4 regions, 12 published Foundations levels, 12 published regular quests, 117 published content items (12 lessons and 105 questions), 118 content versions, 105 private question answer keys and 118 review decisions. One version remains in reviewed status. No boss-battle quest or Foundations import receipt exists in production.
+- Production has one active clinical-reviewer role row, one content-editor role row and one admin role row. The reviewer's identity, registration, competence, independence and consent are not verified.
+- Read-only privilege checks confirm anon/authenticated cannot directly SELECT private answer keys or import receipts. The boss-battle import RPC is not executable by anon and enforces a content-editor check.
+- Supabase Security Advisor still reports 34 authenticated-callable SECURITY DEFINER warnings requiring reviewed disposition and leaked-password protection disabled. These are review items, not automatic proof of exploitability.
+- A local database archive restore was completed with Vault excluded; full platform recovery, Realtime restoration and independent off-device backup remain unverified.
+- No production migration, import, reviewer decision, clinical approval or publication occurred during this continuation. Automated reviewer/learner browser tests remain disposable evidence only.
+- New case, medication and boss-battle packages remain drafts. The new boss-battle private answer-key overlay is not available for import. Real human clinical review, real learner submissions, physical Android/offline verification and the 20–30-person pilot remain outstanding.
+- Approved budget remains $0 / ₦0. NurseQuest is **not launch-ready**.
+
+**Next single action:** pass exact-head CI run #896 and the current disposable browser recovery checks, then port the remaining stacked work onto current main without duplicating migrations.
+
+
 ## Current verified baseline
 
 - PR #99 (learner experience refresh and Nori) is merged to `main` as `03ba477da11e6196257c2442a45944e538e70c79`.
