@@ -1,3 +1,13 @@
+## 2026-12-15 — PWA offline fallback repair and migration reconciliation
+
+- PR #97 run #249 exposed a real offline fallback defect: the cached Next.js page raised a client-side exception when its JS chunks were unavailable offline. A test-only cache-busting change did not resolve it.
+- Added standalone `public/offline.html` and `public/offline-library.html` documents. The latter reads the existing `nursequest-offline/published-lessons` IndexedDB store directly, renders saved lesson text safely via `textContent`, and supports removal without Next.js hydration.
+- Updated `public/sw.js` to precache the static offline documents, use cache version `nursequest-shell-v3`, and route offline `/offline-library` navigations to the standalone library. Updated the browser test to open the saved-lesson library for the first time while offline.
+- Exact-head CI run #966 passed both jobs, including production build, dependency audit and disposable database migration/runtime checks. Browser recovery run #251 remains pending; PWA offline behavior is not yet verified.
+- Reconciled old PR #91/#92 migration SQL against current-main production-renumbered files. Six pairs are byte-for-byte identical; the old version filenames must be excluded from integration, preserving only the production versions. Shared reviewer and level-review migrations were also verified identical.
+- PR #97 is stacked on importer/boss-battle work and is not a self-contained current-main integration. PR #104 remains a draft mapping/reference foundation, not the full importer or boss package.
+- No production migration, content import, reviewer decision, answer-key creation or publication was performed.
+
 ## 2026-12-15 — Release verification and integration recovery
 
 - Verified current main code baseline `526436eb7d09fd14a4ad399a933af91ef14c3320` is deployed to the Vercel production aliases and is READY. Current main documentation updates do not change the deployed application code.
