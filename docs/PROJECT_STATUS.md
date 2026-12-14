@@ -699,3 +699,15 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - No clinical content, answer keys, database schema, learner rewards or production data were changed.
 
 **Budget:** $0 / ₦0. No paid APIs or dependencies added.
+
+
+# Nori companion update — 2026-12-14
+
+- Added a contextual **Need a hint?** action in the quest player. Hints are question-format-aware and guide reasoning without disclosing answer keys.
+- Added Nori feedback for learner answer outcomes and quest/review completion. The companion is present in the dashboard and quest player.
+- Shared audio controls are opt-in: speech is started only by the learner, and sound effects are disabled by default.
+- Latest implementation branch: `feature/nori-companion-interactions-2026-12-14`.
+- Latest implementation commit before this status update: `64c88619fe05a16c763a9eda1e0ccc6a0bdd5e16`.
+- Pending: exact-head CI, Vercel preview readiness, browser testing of voice/audio, responsive and accessibility review, authenticated learner E2E. Do not merge or promote to production until these gates are verified.
+- The browser's installed speech engine supplies the voice; voice availability and accent vary by device. This is not a recorded proprietary Nori voice.
+- Budget remains $0 / ₦0; no paid API, service or dependency added.
