@@ -21,7 +21,6 @@ export default function NoriCompanion({
   showControls = true,
   onHintRequest,
 }: NoriCompanionProps) {
-  const [voiceEnabled, setVoiceEnabled] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [voiceAvailable, setVoiceAvailable] = useState(false);
   const previousEvent = useRef("");
