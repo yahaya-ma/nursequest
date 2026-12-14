@@ -169,7 +169,7 @@ This source sheet replaces earlier blanket statements that the FMoH October 2025
 
 ### Reviewer recruitment and qualification checks (owner-only, not stored in public repository)
 - Verify each reviewer identity and current Nigerian professional registration/licence status through the appropriate official professional register or Council verification channel before granting reviewer access. Record the verification date and evidence location in a restricted owner record, not in Git or the learner-facing database.
-- Verify relevant recent practice/teaching competence in the assigned content area. For dosage reviewers, verify medication-calculation competence and medication-safety experience; a second reviewer must be a distinct person.
+- Verify relevant recent practice/teaching competence in the assigned content area. For dosage reviewers, verify medication-calculation competence and medication-safety experience. One qualified independent reviewer is required; publication remains a separate publisher-controlled action.
 - Obtain a conflict-of-interest declaration: not an author of the package/key; no financial or personal conflict affecting independent judgment; no shared answer-key discussion before each dosage reviewer completes their independent worksheet.
 - Do not ask reviewers to publish their registration number, home address, personal phone or other unnecessary sensitive data in GitHub. Use an authenticated reviewer account and restricted access; designation self-selection alone is not credential verification.
 - Reviewer decisions must be made by the reviewers themselves through the protected workflow. The owner may verify identity/credentials and manage access but must not submit decisions on their behalf.
