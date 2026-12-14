@@ -4,7 +4,7 @@
 
 ## Verified engineering progress
 - Current `main` commit: `d9bbfe4874d92138434c625beba2b8378db034fa`; exact push CI run #872 passed.
-- PR #96 current head at this checkpoint: `941579c090c60bd4afa8c1f559f52949e9bb143e`. Exact-head CI run #885 passed both `verify` and `database-migrations`. Its isolated browser run #201 was still in progress at checkpoint.
+- PR #96 exact head `941579c090c60bd4afa8c1f559f52949e9bb143e` passed exact-head CI run #885 (`verify` and `database-migrations`) and isolated browser run #201. Every browser step passed: disposable Supabase setup, migrations, lost-response import retry, one-reviewer approval, second-reviewer queue exclusion, receipt/review/content reconciliation and cleanup.
 - PR #97 previously tested head: `f0875bdb0a42cc564b0c640a64b52f0f25c0f770`. CI run #880 passed; isolated browser run #197 passed. The browser workflow applied all migrations to disposable Supabase, exercised lost-response import retry, the one-reviewer level-wide workflow, author feedback, and the authenticated learner desktop/mobile journey; its final database reconciliation passed.
 - PR #97 current head is now `48f601e573c234bf40982d16bfa77e2cd3bce8bd`. This head adds an isolated reviewer test level and makes database-fixture changes trigger browser verification. Exact-head CI/browser rerun has not yet been observed; do not attribute the earlier #880/#197 results to this newer SHA.
 - The Foundations boss-battle importer regression suite passed in PR #96 database CI: atomic bundle creation, exact-payload idempotent replay, rollback after invalid private answer key, private answer-key protection and editor-role authorization.
