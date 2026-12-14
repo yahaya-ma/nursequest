@@ -1,3 +1,44 @@
+# Current execution checkpoint — 2026-12-14 (comprehensive release gap audit)
+
+> This section supersedes older conflicting status statements below. Use `docs/RELEASE_GAP_AUDIT.md` as the current detailed, prioritized work ledger.
+
+## Current repository and deployment truth
+- Current main commit after merging PR #86: `009db6eb3b28196f23138d5d6a2a79dc7b427df3`.
+- Learner experience PR #99 (dashboard refresh and Nori) is merged to main as parent commit `03ba477da11e6196257c2442a45944e538e70c79`.
+- PR #86 (two-identity PostgreSQL RLS regression test) is merged as `009db6eb3b28196f23138d5d6a2a79dc7b427df3`. Its exact PR-head CI run #48811124942 passed both verify and database-migrations. This is disposable PostgreSQL/JWT-claim simulation, not live Supabase REST/API isolation.
+- Main CI run #49355997486 passed on parent commit `03ba477da11e6196257c2442a45944e538e70c79`. A post-merge push run for merge commit `009db6eb3b28196f23138d5d6a2a79dc7b427df3` was not returned by the current workflow-run lookup; verify exact merge-commit CI before claiming it passed.
+- Permanent production alias: `https://nursequest-rho.vercel.app`.
+- Latest verified production deployment still runs old commit `34cf2cc550478e2f50f88125eb0bd41c2c5837bb`. The new main commit has not yet been verified deployed. Vercel's free daily deployment API limit previously returned HTTP 402 with a 24-hour retry; do not upgrade or spend without explicit approval.
+- New audit ledger created: `docs/RELEASE_GAP_AUDIT.md` at commit `488d9d7cb95a5251c6571b8a0dfeccedb559e6d1`.
+
+## Verified completed baseline
+- Production Foundations inventory documented as 12/12 levels, 12/12 quests and 117/117 latest content versions published (12 lessons and 105 questions).
+- Seven scored question formats have server-evaluator implementation: MCQ, true/false, multiple-select, matching, ordering, calculation and image-identification. Full live learner E2E across all formats remains unverified.
+- Dashboard refresh and Nori implementation are merged into main. Nori is a predefined/event-driven MVP companion, not an AI tutor or rigged 3D avatar. Optional browser speech and sound are implemented; device-level voice/audio and accessibility verification remain.
+- Server-side reward/progression and spaced-review components exist; complete authenticated learner reconciliation and retention/mastery validation remain.
+
+## Priority release blockers
+1. Production deployment of exact main commit and stable-alias verification.
+2. Authenticated non-staff learner end-to-end flow and private answer-key API denial.
+3. Resolve and integrate Foundations package mapping/importer PR chain #90 → #91 → #92; PR #90 and PR #94 are dirty/diverged and must not be force-merged.
+4. Import eight case briefs/decision questions and boss package as drafts; implement/verify case decision evaluation; obtain qualified human review and explicit publisher release before publication.
+5. Resolve reviewer workflow PR chain #95/#96/#97 and rerun exact-head CI/browser recovery after branch reconciliation.
+6. Real Supabase REST/API identity isolation; owner enablement of leaked-password protection; function-by-function SECURITY DEFINER audit; backup/restore rehearsal.
+7. Real Android install/offline testing; offline question/answer synchronization is not implemented.
+8. Clinical issue-report live submission/review; accessibility and responsive review.
+9. 20–30-person pilot, defect closure and launch decision.
+
+## Budget and safety
+- Approved budget remains $0 / ₦0. No paid deployment upgrade, API, service or domain purchase is authorized.
+- No production clinical content, private answer keys, reviewer decisions or learner records were changed by the audit documentation or PR #86 merge.
+- Clinical approval and publication remain human-controlled. Automated tests are not clinical review.
+- Do not fabricate learner submissions, reviewer decisions, answer keys or competency claims.
+
+**Current phase:** MVP completion and release-gate closure.  
+**Next engineering action:** verify exact main merge-commit CI, then reconcile the Foundations mapping/importer branch chain without force-merging stale branches.
+
+---
+
 # Latest verified checkpoint — 2026-12-14 (post-merge security CI and production deployment verified)
 
 - PR #100 merged to `main` as `a95c914c6293dd07816c306970dde95d8d0b1b07`.
