@@ -1,3 +1,12 @@
+## 2026-12-14 — One qualified reviewer for all clinical content
+**Decision:** Apply the approved threshold of one qualified clinical reviewer to every content type, including high-risk calculations and Medication Safety content.
+
+**Preservation:** Existing review decisions and reviewer identities are immutable historical evidence. The production migration must preserve all 118 existing decision rows and the single distinct reviewer identity; reconciliation may only move already-approved `in_review` versions to `reviewed`.
+
+**Publication boundary:** Review approval is not publication. Reviewed content and level bundles must still pass the existing publisher/administrator authorization checks, content readiness checks and publication RPCs. Never set publication statuses directly or use SQL identity impersonation as a substitute for authenticated staff actions.
+
+**Verification:** CI must assert that one qualified reviewer is sufficient for high-risk calculations, while retaining author self-review prevention, private answer-key protection and publisher-only publication.
+
 # Decisions Log
 
 ## 2026-12-08 — Separate codebase
