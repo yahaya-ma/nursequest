@@ -61,4 +61,4 @@ RESET ROLE;
 
 SELECT id AS reviewer_test_version_id
 FROM public.content_versions
-WHERE content_item_id=(SELECT id FROM public.content_items WHERE slug='e2e-two-reviewer-calculation');
+WHERE content_item_id=(SELECT id FROM public.content_items WHERE slug='e2e-one-reviewer-calculation');
