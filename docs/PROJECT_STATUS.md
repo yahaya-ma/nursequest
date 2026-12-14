@@ -5,7 +5,7 @@
 ## Current repository and deployment truth
 - Current `main` commit: `d9bbfe4874d92138434c625beba2b8378db034fa`.
 - Latest verified production Vercel deployment is READY at `85702c60d882a9dc9a39d21afd880f697eedc337`. Production is behind current `main`; no claim is made that the current branch is deployed.
-- Foundations mapping PR #103 is based on `main`, currently mergeable, still draft, and at exact head `75c0d6366eaa444bef27a4fd482d1bcf3471be92`. Exact-head CI run #889 is in progress. The branch includes current mapping/reference registration, one-reviewer policy alignment, clinical package validation and an atomic, receipt-aware lesson import action. It is not merged or deployed.
+- Foundations mapping PR #103 is based on `main`, currently mergeable and still draft. The code head immediately before this status update was `0b9aa923b958c4d59b049323106b64a96cf0e8de`; CI run #894 was in progress. The branch includes current mapping/reference registration, one-reviewer policy alignment, clinical package validation and an atomic, receipt-aware lesson import action. This documentation update advances the branch, so a fresh exact-head CI run is required before merge. It is not merged or deployed.
 - Stacked importer/reviewer/learner PRs #92/#96/#97 remain on an older branch chain. Do not force-merge them or reintroduce duplicate historical migration filenames. Port their unique scripts, content packages, reviewer workflow and learner journey changes onto the current main baseline after the mapping milestone is verified.
 - The latest preview deployment is not verified against the current PR #103 head. Do not claim current-head browser preview verification until its SHA matches.
 
