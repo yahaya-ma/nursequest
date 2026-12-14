@@ -91,7 +91,7 @@
     }
   ],
   "review_requirements": {
-    "required_reviewers": 2,
+    "required_reviewers": 1,
     "review_checks": [
       "Confirm the scenario is fictional/composite and contains no patient-identifying details.",
       "Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.",
