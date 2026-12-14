@@ -115,7 +115,8 @@ export default async function DashboardPage() {
         hasActiveQuest = true;
       }
     }
-  } else if (featuredRegions?.length) {
+  }
+  if (!hasActiveQuest && featuredRegions?.length) {
     const firstRegion = featuredRegions[0];
     const { data: regionLevels } = await supabase.from("levels")
       .select("id,slug,title,sort_order").eq("region_id", firstRegion.id)
@@ -173,7 +174,7 @@ export default async function DashboardPage() {
           <h2 id="continue-heading">{continueTitle}</h2>
           <p>{continueDescription}</p>
           <Link className="hero-continue-button" href={continueHref}>
-            {activeQuestId ? "Continue learning" : "Start learning"} <span aria-hidden="true">→</span>
+            {hasActiveQuest ? "Continue learning" : "Start learning"} <span aria-hidden="true">→</span>
           </Link>
         </div>
         <div className="nori-card" aria-label="Nori, your NurseQuest learning companion">
@@ -209,12 +210,12 @@ export default async function DashboardPage() {
         <div className="section-heading"><div><p className="eyebrow">BUILD A DAILY HABIT</p><h2>Today&apos;s missions</h2></div><Link href="/progress">View progress →</Link></div>
         {missionAssignmentError ? <p className="dashboard-inline-note">Missions could not refresh just now. Your learning progress is unaffected.</p> : null}
         <div className="dashboard-mission-grid">
-          {missions.length ? missions.map((mission, index) => {
+          {missions.length ? missions.map((mission) => {
             const details = Array.isArray(mission.daily_missions) ? mission.daily_missions[0] : mission.daily_missions;
             const current = Number(mission.progress?.count ?? 0);
             const target = Math.max(1, Number(mission.progress?.target ?? 1));
             const percent = Math.min(100, Math.round((current / target) * 100));
-            return <article className="dashboard-mission" key={mission.assigned_date + "-" + index}>
+            return <article className="dashboard-mission" key={mission.mission_id}>
               <span className={mission.completed_at ? "mission-status mission-done" : "mission-status"}>{mission.completed_at ? "COMPLETED" : "IN PROGRESS"}</span>
               <h3>{details?.title ?? "Daily learning mission"}</h3><p>{details?.description ?? "Build a steady learning habit."}</p>
               <div className="mission-progress-line"><span style={{ width: `${percent}%` }} /></div>
@@ -234,13 +235,19 @@ export default async function DashboardPage() {
             const isComplete = regionLevels.length > 0 && completedCount === regionLevels.length;
             return (
               <Link className="dashboard-region-card" href={`/regions/${region.slug}`} key={region.id}>
-                <span className="map-index">REGION {String(index + 1).padStart(2, "0")}</span>
-                <h3>{region.title}</h3>
-                <div className="dashboard-region-progress" aria-label={`${completedCount} of ${regionLevels.length} levels completed`}>
-                  <div className="dashboard-region-progress-track"><span style={{ width: `${percent}%` }} /></div>
-                  <span>{completedCount}/{regionLevels.length} levels completed</span>
+                <div className="dashboard-region-topline">
+                  <span className="dashboard-region-number">{String(index + 1).padStart(2, "0")}</span>
+                  <span className={isComplete ? "dashboard-region-state is-complete" : completedCount ? "dashboard-region-state is-started" : "dashboard-region-state"}>{isComplete ? "COMPLETED" : completedCount ? "IN PROGRESS" : "READY TO EXPLORE"}</span>
                 </div>
-                <span className="dashboard-region-action">{isComplete ? "Region completed" : completedCount ? "Continue region" : "Start region"} <b aria-hidden="true">→</b></span>
+                <div className="dashboard-region-copy">
+                  <h3>{region.title}</h3>
+                  {region.description ? <p>{region.description}</p> : null}
+                </div>
+                <div className="dashboard-region-progress" aria-label={\`${completedCount} of ${regionLevels.length} levels completed\`}>
+                  <div className="dashboard-region-progress-meta"><span>{completedCount} of {regionLevels.length} levels</span><strong>{percent}%</strong></div>
+                  <div className="dashboard-region-progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={regionLevels.length} aria-valuenow={completedCount}><span style={{ width: \`${percent}%\` }} /></div>
+                </div>
+                <span className="dashboard-region-action">{isComplete ? "Review region" : completedCount ? "Continue learning" : "Explore region"} <b aria-hidden="true">→</b></span>
               </Link>
             );
           }) : <p className="muted">Published learning regions will appear here.</p>}
