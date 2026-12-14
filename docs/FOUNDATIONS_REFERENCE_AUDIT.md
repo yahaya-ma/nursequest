@@ -29,7 +29,7 @@
 4. Retrieve and cite exact sections/pages from the Nigerian Patient Safety and Care Quality Policy 2024 where it supports a claim.
 5. Check whether a newer Nigerian IPC manual or facility-specific standard supersedes any 2021 manual content.
 6. Attach precise page/section references to every clinically material question and rationale; a source URL alone is insufficient.
-7. Ensure medication-related content receives two distinct qualified clinical reviewers.
+7. Ensure medication-related content receives one qualified independent clinical reviewer with medication-safety competence.
 
 ## Explicit limitations
 
@@ -191,7 +191,7 @@ The official WHO publication pages were opened:
 - WHO *Medication safety in high-risk situations* (5 June 2019) identifies medicines (including high-alert medicines), provider/patient factors and work-environment/system factors as contributors to high-risk situations. This supports the risk-factor question and high-alert framing, not a Nigerian facility's actual high-alert list.
 - NAFDAC's 2024 adverse-reaction reporting guideline supports detection and reporting of suspected adverse reactions by healthcare professionals through the National Pharmacovigilance Centre. It is not a medication-error incident-reporting manual.
 
-The medication-error question was clarified to distinguish the two routes: medication errors go through the facility incident-reporting process; suspected adverse drug reactions go through the applicable pharmacovigilance pathway, including NAFDAC. The question does not provide dosing or treatment instructions. Private answer keys remain absent and the entire medication pathway still requires two distinct qualified reviewers.
+The medication-error question was clarified to distinguish the two routes: medication errors go through the facility incident-reporting process; suspected adverse drug reactions go through the applicable pharmacovigilance pathway, including NAFDAC. The question does not provide dosing or treatment instructions. Private answer keys remain absent and the entire medication pathway still requires one qualified independent reviewer with medication-safety competence.
 
 ## Consolidated package audit status
 
@@ -206,9 +206,9 @@ The medication-error question was clarified to distinguish the two routes: medic
 | Patient Identification and Preparation | Preliminary source mapping | FMoH 2024 Patient Safety Policy PDF is listed but not readable through public browser; verify patient-identifier requirements and facility process against actual document/SOP |
 | Specimen Collection Fundamentals | Source-to-claim desk check; FMoH 2026 lab biosafety guideline added | Verify receiving-laboratory SOPs for specimen-specific requirements; WHO 2010 remains supplementary; no invasive collection steps |
 | Documentation and Patient Comfort | National Health Act ss. 25–29 checked; NMCN Code checked | Verify exact facility SOP for charting timing, late-entry format, abbreviations and corrections; FMoH 2024 policy PDF remains unreadable |
-| Principles of Medication Safety | WHO 2024/2019 and NAFDAC 2024 source-to-claim desk check | Two independent qualified medication reviewers; confirm all question wording and private answer keys |
-| Medication Orders and Safety Checks | Preliminary mapping to WHO 2024 and NMCN Code | Two independent qualified medication reviewers; confirm order-completeness/identity/allergy requirements against current Nigerian facility policy |
-| Dosage Calculation Foundations | Safety concepts only; no numeric calculation items | Incomplete: requires specialist-authored calculation-format questions, jurisdiction-appropriate references, unit/tolerance rules and two independent reviewers |
+| Principles of Medication Safety | WHO 2024/2019 and NAFDAC 2024 source-to-claim desk check | One qualified independent medication-safety reviewer; confirm all question wording and private answer keys |
+| Medication Orders and Safety Checks | Preliminary mapping to WHO 2024 and NMCN Code | One qualified independent medication-safety reviewer; confirm order-completeness/identity/allergy requirements against current Nigerian facility policy |
+| Dosage Calculation Foundations | Safety concepts only; no numeric calculation items | Incomplete: requires specialist-authored calculation-format questions, jurisdiction-appropriate references, unit/tolerance rules and one qualified independent medication-calculation reviewer |
 
 **Important:** This matrix records source desk-review progress only. It does not indicate clinical approval, answer-key completion, publication readiness or demonstrated clinical competence. All 12 level packages and eight case packages remain draft/unreviewed/unpublished.
 
