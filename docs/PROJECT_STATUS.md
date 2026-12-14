@@ -1,3 +1,33 @@
+# Current execution checkpoint — 2026-12-14 (continued integration verification)
+
+> This section supersedes older conflicting status entries below. It records only the latest repository/CI evidence available in this continuation. Production was not modified in this work.
+
+## Verified engineering progress
+- Current `main` commit: `d9bbfe4874d92138434c625beba2b8378db034fa`; exact push CI run #872 passed.
+- PR #96 current head at this checkpoint: `941579c090c60bd4afa8c1f559f52949e9bb143e`. Exact-head CI run #885 passed both `verify` and `database-migrations`. Its isolated browser run #201 was still in progress at checkpoint.
+- PR #97 previously tested head: `f0875bdb0a42cc564b0c640a64b52f0f25c0f770`. CI run #880 passed; isolated browser run #197 passed. The browser workflow applied all migrations to disposable Supabase, exercised lost-response import retry, the one-reviewer level-wide workflow, author feedback, and the authenticated learner desktop/mobile journey; its final database reconciliation passed.
+- PR #97 current head is now `48f601e573c234bf40982d16bfa77e2cd3bce8bd`. This head adds an isolated reviewer test level and makes database-fixture changes trigger browser verification. Exact-head CI/browser rerun has not yet been observed; do not attribute the earlier #880/#197 results to this newer SHA.
+- The Foundations boss-battle importer regression suite passed in PR #96 database CI: atomic bundle creation, exact-payload idempotent replay, rollback after invalid private answer key, private answer-key protection and editor-role authorization.
+- `ensure_foundations_quest_map` now counts only non-boss quests when validating the canonical one-ordinary-quest-per-level mapping. A separate `boss_battle` quest may coexist without making the regular mapping ambiguous.
+- Database fixtures were isolated from canonical Level 1: question-format and boss-completion tests use disposable levels; governance test identities are idempotent; malformed SQL dollar quoting was repaired. The PR #96 exact-head database CI passed after these corrections.
+- Reviewer policy remains one qualified independent clinical reviewer for every content type. PR #97's level-wide browser test uses one synthetic reviewer and two synthetic items, and verifies one approval per item. This is software verification only, not a real clinician's review.
+
+## Integration and release blockers
+- PRs #91, #92, #96 and #97 remain open and draft in a stacked branch chain. Their base references are stale; PR #90, the original mapping PR, is closed and unmerged. Do not force-merge or assume the stack is integrated into `main`.
+- PR #103 is a separate mapping/reference-import branch against `main` and overlaps files with the older stacked chain. Its current head has no exact-head passing CI result in this checkpoint. Reconcile the duplicate migration/code paths before merging either route.
+- The private boss-battle answer-key overlay is intentionally gitignored and is not part of the repository. No real overlay was inspected or imported in this continuation. Do not invent clinical answers or scoring keys.
+- No production Supabase migration, content import, reviewer submission, approval, publication or learner submission was performed in this continuation.
+- Real reviewer identity, current registration, competence, independence and consent remain human-verification requirements. Synthetic CI accounts do not satisfy them.
+- Production deployment is not re-verified for the current repository head. The previously recorded Vercel free-tier daily deployment limit remains a constraint; do not upgrade or spend without explicit approval.
+- Real Android-device installation, offline content availability/synchronization, live Supabase REST/JWT cross-user isolation, backup/restore rehearsal, and a 20–30-person pilot remain open. Desktop/mobile browser widths are not Android-device verification.
+- Budget remains $0 / ₦0.
+
+**Current phase:** integration hardening and release-gate closure; not launch-ready.
+
+**Next single actionable task:** complete PR #96's isolated browser workflow #201, then reconcile the stacked importer/reviewer branches with PR #103 onto one current-main integration path without duplicate migrations or force-merging stale branches.
+
+---
+
 
 # Superseding clinical review policy — 2026-12-14
 
