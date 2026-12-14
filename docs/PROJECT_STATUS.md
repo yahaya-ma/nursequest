@@ -1,7 +1,7 @@
 # Latest implementation and release checkpoint — 2026-12-15
 
 ## Verified repository and deployment state
-- Current `main` is `5c1b62915f637562ae9f2adc0b1938ec621ee0e8`. Its latest change after the code baseline `526436eb7d09fd14a4ad399a933af91ef14c3320` is documentation-only.
+- The current main code baseline is `526436eb7d09fd14a4ad399a933af91ef14c3320`; subsequent main commits in this checkpoint update documentation only and do not change application code.
 - Exact-main CI run #959 passed both `verify` and `database-migrations` on `5c1b62915f637562ae9f2adc0b1938ec621ee0e8`.
 - Production Vercel deployment `dpl_GThAm2R5snF9DE9gepoAzfuNHyaz` is `READY`, target `production`, commit `526436eb7d09fd14a4ad399a933af91ef14c3320`, with aliases `nursequest-rho.vercel.app` and `nursequest-yahaya-ma.vercel.app`. The production code baseline is deployed; the newer main commit changes documentation only.
 - PR #97 latest branch head is `9cff2d7cf7f4fa649d72cac449f1439786d280ba`. Exact-head CI run #961 passed both jobs. Isolated browser recovery run #249 is still running; do not mark its browser gate passed until the run completes.
