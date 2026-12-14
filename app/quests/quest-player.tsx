@@ -124,7 +124,7 @@ export default function QuestPlayer({
         setSessionError(result.error);
       } else {
         setSessionId(result.sessionId);
-        const restored: Record<string, { isCorrect: boolean; xpAwarded: number }> = {};
+        const restored: Record<string, { isCorrect: boolean; xpAwarded: number }> = { ...resultsRef.current };
         for (const item of items) {
           const saved = result.results[item.versionId];
           if (saved && (!bossBattle || saved.isCorrect)) restored[item.id] = saved;
@@ -132,7 +132,7 @@ export default function QuestPlayer({
         resultsRef.current = restored;
         setResults(restored);
         const requiredQuestions = items.filter((item) => item.itemType === "question" && item.isRequired);
-        if (requiredQuestions.length > 0 && requiredQuestions.every((item) => Boolean(result.results[item.versionId]))) {
+        if (requiredQuestions.length > 0 && requiredQuestions.every((item) => Boolean(restored[item.id]))) {
           void finalizeSession(result.sessionId);
         }
       }
