@@ -1,3 +1,20 @@
+## 2026-12-14 — Level-based reviewer workflow and browser verification passed
+
+- PR #97 exact application head `647c4f0e57949d4659c9b4d084acd1f6835aa2ea` passed exact-head CI run #106 (`49181745789`): verification and database-migrations jobs both succeeded.
+- Isolated browser recovery run #106 (`49181745793`) completed successfully against disposable Supabase. It applied all repository migrations, created disposable editor/reviewer/learner accounts, built and started the application, and shut the database stack down successfully.
+- Reviewer workspace now groups all submitted items by Foundations level and preserves curriculum order across quests and items. Each level has one consolidated form and one submit action; each item retains its own assessment/decision and optional comment, correction and evidence. Reviewer designation and an overall level comment are entered once.
+- The database RPC `record_level_content_review(uuid,jsonb)` validates the entire level bundle and calls the existing per-version decision function inside one transaction. Incomplete, duplicate, cross-level or no-longer-eligible bundles are rejected without partial decisions. Existing independent-review thresholds remain authoritative. Calculation questions require independent calculation working.
+- Content authors have a reviewer-feedback section showing each item's decision, reviewer designation, assessment, comment, suggested correction, evidence, calculation working and overall level comment.
+- Real-browser verification passed: incomplete level submission was rejected; the first reviewer submitted all items in one action without prematurely releasing them; a second independent reviewer completed both approval gates; the author could see both reviewers' item-specific and level comments; the existing lost-response/retry workflow passed; learner sign-in and region → level → quest navigation passed at desktop and mobile widths; staff-only links were absent for the learner; browser console, uncaught page errors and failed network requests were clear.
+- Disposable database reconciliation passed: both synthetic reviewer items reached `reviewed` with two distinct independent approvals each; learner fixture and import receipt/content records matched expected counts. Synthetic test content was removed with the disposable environment.
+- Migration `20261214000100_level_review_batch.sql` is in PR #97 and was applied only to disposable CI Supabase. It has **not** been applied to production. No production content, answer keys, review decisions or publication state were changed.
+- Production Foundations inventory remains as previously recorded: 0 published Foundations levels, 0 published Foundations quests and 0 private answer keys. The synthetic learner lesson is a test fixture, not live clinical content.
+- PR #97 remains open, draft and unmerged. Budget remains $0 / ₦0; no paid services or plan changes were made.
+
+**Next single actionable task:** obtain explicit owner approval to apply the new level-review migration to production and merge PR #97 after the protected preview is reviewed. Do not apply the migration or merge without that approval.
+
+---
+
 ## 2026-12-14 — PR #97 reviewer and learner browser verification complete
 
 - Exact PR #97 head `647c4f0e57949d4659c9b4d084acd1f6835aa2ea` passed CI run #49181745789 (both `verify` and `database-migrations`) and isolated browser run #49181745793.
