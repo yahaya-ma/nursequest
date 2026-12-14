@@ -1,3 +1,11 @@
+## 2026-12-14 — PR #97 reviewer workflow and learner browser journey verified
+
+- Fixed the reviewer-feedback Playwright assertion to inspect each feedback card, matching the UI's labelled paragraph structure and proving each comment/evidence/calculation/overall note is attached to the correct content item and reviewer.
+- Exact PR #97 head `647c4f0e57949d4659c9b4d084acd1f6835aa2ea` passed CI run #49181745789 and isolated browser run #49181745793.
+- Browser results: import retry 1/1 passed; two-reviewer workflow 3/3 passed; learner desktop/mobile journey 2/2 passed. Disposable DB reconciliation and Supabase cleanup passed.
+- Exact-head Vercel preview deployment `dpl_2tAhhEiwhjkjGmPSiXuEmPxV46ih` reached READY.
+- No production content, answer keys, review decisions or publication state changed. PR #97 remains draft/unmerged; real clinician qualification and clinical-content approval remain separate gates.
+
 ## 2026-12-13
 - Installed seven additive Foundations import/review migrations in production (lesson/package mapping/assessment/boss import, clinical error-report review, atomic package imports, protected receipts). Verified production RPC availability and migration history.
 - No production content, private answer keys, review decisions or publication state changed during migration.
