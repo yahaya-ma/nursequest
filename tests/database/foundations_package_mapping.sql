@@ -26,6 +26,11 @@ WHERE r.slug IN ('vital-signs-patient-assessment','infection-prevention-control'
   AND l.publication_status='published'
   AND NOT EXISTS (SELECT 1 FROM public.quests q WHERE q.level_id=l.id);
 
+SELECT l.slug,l.publication_status,count(q.id) AS quest_count,count(q.id) FILTER (WHERE q.publication_status='published') AS published_quest_count
+FROM public.levels l JOIN public.regions r ON r.id=l.region_id LEFT JOIN public.quests q ON q.level_id=l.id
+WHERE r.slug IN ('vital-signs-patient-assessment','infection-prevention-control','basic-nursing-procedures','medication-safety-fundamentals')
+GROUP BY l.id,l.slug,l.publication_status ORDER BY l.slug;
+
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
 CREATE TEMP TABLE ci_foundations_map_first AS SELECT public.ensure_foundations_quest_map() result;
