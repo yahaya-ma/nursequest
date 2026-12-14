@@ -83,7 +83,7 @@ test("queues a response offline and awards XP only after server validation on re
 
   await expect(page.getByText("Saved on this device")).toBeVisible();
   await expect(page.getByText(/XP awarded/)).toHaveCount(0);
-  await expect(page.getByText(/waiting for a connection/i)).toBeVisible();
+  await expect(page.getByText(/^Your answer is waiting for a connection\./)).toBeVisible();
 
   let droppedCommittedResponse = false;
   await page.route("**/regions/**", async (route) => {
