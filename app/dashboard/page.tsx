@@ -5,6 +5,7 @@ import LearnerNav from "@/components/learner-nav";
 
 type MissionRow = {
   assigned_date: string;
+  mission_id: string;
   completed_at: string | null;
   progress: { count?: number; target?: number } | null;
   daily_missions: { title: string; description: string } | { title: string; description: string }[] | null;
@@ -44,8 +45,10 @@ export default async function DashboardPage() {
     supabase.from("learner_reward_summary").select("total_xp,total_coins").eq("user_id", user.id).maybeSingle(),
     supabase.from("user_streaks").select("current_streak,best_streak").eq("user_id", user.id).maybeSingle(),
     supabase.from("user_daily_missions")
-      .select("assigned_date,completed_at,progress,daily_missions(title,description)")
-      .eq("user_id", user.id).order("assigned_date", { ascending: false }).limit(3),
+      .select("assigned_date,mission_id,completed_at,progress,daily_missions(title,description)")
+      .eq("user_id", user.id).eq("assigned_date", new Intl.DateTimeFormat("en-CA", {
+        timeZone: profile.timezone || "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit",
+      }).format(new Date())).order("mission_id"),
     supabase.from("spaced_repetition_items").select("id", { count: "exact", head: true })
       .eq("user_id", user.id).lte("due_at", new Date().toISOString()),
     supabase.from("user_level_progress").select("level_id").eq("user_id", user.id).eq("status", "completed"),
@@ -58,7 +61,9 @@ export default async function DashboardPage() {
 
   const reward = rewardResult.data;
   const streak = streakResult.data;
-  const missions = (missionResult.data ?? []) as unknown as MissionRow[];
+  const missionRows = (missionResult.data ?? []) as unknown as MissionRow[];
+  // Today's assignments only, with one card per mission definition.
+  const missions = Array.from(new Map(missionRows.map((mission) => [mission.mission_id, mission])).values());
   const dueCount = dueResult.count ?? 0;
   const completedLevels = completedLevelResult.data?.length ?? 0;
   const totalLevels = publishedLevelResult.count ?? 0;
@@ -69,6 +74,20 @@ export default async function DashboardPage() {
     ? await supabase.from("regions").select("id,title,slug,description")
         .eq("world_id", featuredWorld.id).eq("publication_status", "published").order("sort_order")
     : { data: [] };
+
+  // Region progress is derived from published levels and the learner's saved completion records.
+  const regionIds = (featuredRegions ?? []).map((region) => region.id);
+  const { data: foundationLevels } = regionIds.length
+    ? await supabase.from("levels").select("id,region_id")
+        .in("region_id", regionIds).eq("publication_status", "published")
+    : { data: [] as { id: string; region_id: string }[] };
+  const foundationLevelIds = (foundationLevels ?? []).map((level) => level.id);
+  const { data: foundationProgress } = foundationLevelIds.length
+    ? await supabase.from("user_level_progress").select("level_id,status")
+        .eq("user_id", user.id).in("level_id", foundationLevelIds)
+    : { data: [] as { level_id: string; status: string }[] };
+  const completedFoundationIds = new Set((foundationProgress ?? [])
+    .filter((row) => row.status === "completed").map((row) => row.level_id));
 
   // Resume a real active session first. Otherwise offer the first incomplete quest
   // whose preceding level is actually completed (or which is the region's first level).
@@ -192,13 +211,23 @@ export default async function DashboardPage() {
       <section className="dashboard-section">
         <div className="section-heading"><div><p className="eyebrow">EXPLORE YOUR CURRICULUM</p><h2>The Foundations Realm</h2></div><Link href="/worlds">Open learning map →</Link></div>
         <div className="dashboard-region-grid">
-          {featuredRegions?.length ? featuredRegions.map((region, index) => (
-            <Link className="dashboard-region-card" href={`/regions/${region.slug}`} key={region.id}>
-              <span className="map-index">REGION {String(index + 1).padStart(2, "0")}</span>
-              <h3>{region.title}</h3>
-              <span>Explore region <b aria-hidden="true">→</b></span>
-            </Link>
-          )) : <p className="muted">Published learning regions will appear here.</p>}
+          {featuredRegions?.length ? featuredRegions.map((region, index) => {
+            const regionLevels = (foundationLevels ?? []).filter((level) => level.region_id === region.id);
+            const completedCount = regionLevels.filter((level) => completedFoundationIds.has(level.id)).length;
+            const percent = regionLevels.length ? Math.round(completedCount / regionLevels.length * 100) : 0;
+            const isComplete = regionLevels.length > 0 && completedCount === regionLevels.length;
+            return (
+              <Link className="dashboard-region-card" href={`/regions/${region.slug}`} key={region.id}>
+                <span className="map-index">REGION {String(index + 1).padStart(2, "0")}</span>
+                <h3>{region.title}</h3>
+                <div className="dashboard-region-progress" aria-label={`${completedCount} of ${regionLevels.length} levels completed`}>
+                  <div className="dashboard-region-progress-track"><span style={{ width: `${percent}%` }} /></div>
+                  <span>{completedCount}/{regionLevels.length} levels completed</span>
+                </div>
+                <span className="dashboard-region-action">{isComplete ? "Region completed" : completedCount ? "Continue region" : "Start region"} <b aria-hidden="true">→</b></span>
+              </Link>
+            );
+          }) : <p className="muted">Published learning regions will appear here.</p>}
         </div>
       </section>
 

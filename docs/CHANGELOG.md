@@ -753,3 +753,12 @@
 ## 2026-12-11
 
 - Added secure atomic bulk lesson import to the staff workbench, backed by a content-editor-only Supabase RPC. Imported lesson versions remain drafts and retain per-lesson clinical references.
+
+
+## 2026-12-14 — learner dashboard finishing corrections
+- Mobile learner navigation changed from a single horizontal row to a responsive two-column navigation layout at tablet/mobile widths; the brand remains separate and the staff workspace link is visually distinguished.
+- Staff workbench remains visible only when the authenticated user has one of the authorized staff roles. It is not a general learner destination.
+- Dashboard daily missions are now filtered to the learner's current local date using the profile timezone (Africa/Lagos fallback), and duplicate mission definitions are collapsed so old assignments cannot fill today's cards.
+- Foundations dashboard region cards now show published-level completion counts and progress bars derived from the learner's persisted level-progress records.
+- No schema, clinical content, answer keys, reviewer decisions, publication state, reward rules, or production learner records were changed. No paid services or dependencies added.
+- Verification pending: exact-head CI, Vercel preview build, narrow-viewport browser inspection, and authenticated learner/staff E2E. This commit is not a production release.

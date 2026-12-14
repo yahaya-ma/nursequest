@@ -28,7 +28,7 @@ export default async function LearnerNav({ active }: { active: ActivePage }) {
             {link.label}
           </Link>
         ))}
-        {isStaff ? <Link href="/staff">Content workbench</Link> : null}
+        {isStaff ? <Link className="dashboard-nav-staff" href="/staff">Staff workbench</Link> : null}
         <form action={signOut}><button className="text-button" type="submit">Sign out</button></form>
       </nav>
     </header>

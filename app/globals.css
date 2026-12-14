@@ -968,3 +968,30 @@ button, a { touch-action: manipulation; }
   .activity-row { grid-template-columns:12px minmax(0,1fr) auto;gap:9px;padding:13px; }
   .activity-reward { font-size:10px; }
 }
+
+
+/* Final responsive learner navigation and progression polish */
+.dashboard-header { min-width: 0; gap: 18px; }
+.dashboard-nav { min-width: 0; flex-wrap: wrap; justify-content: flex-end; row-gap: 12px; }
+.dashboard-nav > a, .dashboard-nav .text-button { white-space: nowrap; }
+.dashboard-nav .dashboard-nav-staff { margin-left: 4px; padding-left: 16px; border-left: 1px solid #d8e2e8; color: #2b7a78; }
+.dashboard-region-card { min-height: 190px; }
+.dashboard-region-progress { display: grid; gap: 7px; margin: 18px 0 16px; color: #667085; font-size: 11px; }
+.dashboard-region-progress-track { height: 7px; overflow: hidden; border-radius: 999px; background: #eaf0f3; }
+.dashboard-region-progress-track > span { display: block; height: 100%; border-radius: inherit; background: #2b7a78; transition: width .2s ease; }
+.dashboard-region-action { margin-top: auto; color: #2b7a78; font-size: 12px; font-weight: 800; }
+@media (max-width: 760px) {
+  .dashboard-header { align-items: stretch; flex-direction: column; padding-bottom: 16px; }
+  .dashboard-header > .brand-mark { align-self: flex-start; }
+  .dashboard-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .dashboard-nav > a, .dashboard-nav > form { display: flex; align-items: center; min-width: 0; min-height: 40px; padding: 9px 10px; border-radius: 9px; background: #fff; font-size: 12px; }
+  .dashboard-nav > a[aria-current="page"] { background: #eaf3f2; }
+  .dashboard-nav > form { padding: 0 10px; }
+  .dashboard-nav > form .text-button { padding: 0; }
+  .dashboard-nav .dashboard-nav-staff { margin: 0; padding: 9px 10px; border: 1px solid #d8e2e8; color: #2b7a78; }
+}
+@media (max-width: 380px) {
+  .dashboard-shell { width: min(100% - 24px, 1080px); }
+  .dashboard-nav { grid-template-columns: 1fr 1fr; }
+  .dashboard-nav > a, .dashboard-nav > form { font-size: 11px; }
+}

@@ -585,3 +585,12 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Existing question and clinical-case RPCs remain the authoring path for scored questions and case briefs/decision points. Question answer keys remain private and must be supplied separately.
 - Not yet verified: migration execution on a disposable database, TypeScript/lint/build CI, production migration, full Foundations package import, review-queue population, and reviewer UI/API test.
 - No production database writes or deployments were performed in this milestone.
+
+
+## 2026-12-14 — learner dashboard finishing corrections
+- Mobile learner navigation changed from a single horizontal row to a responsive two-column navigation layout at tablet/mobile widths; the brand remains separate and the staff workspace link is visually distinguished.
+- Staff workbench remains visible only when the authenticated user has one of the authorized staff roles. It is not a general learner destination.
+- Dashboard daily missions are now filtered to the learner's current local date using the profile timezone (Africa/Lagos fallback), and duplicate mission definitions are collapsed so old assignments cannot fill today's cards.
+- Foundations dashboard region cards now show published-level completion counts and progress bars derived from the learner's persisted level-progress records.
+- No schema, clinical content, answer keys, reviewer decisions, publication state, reward rules, or production learner records were changed. No paid services or dependencies added.
+- Verification pending: exact-head CI, Vercel preview build, narrow-viewport browser inspection, and authenticated learner/staff E2E. This commit is not a production release.

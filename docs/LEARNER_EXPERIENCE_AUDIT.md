@@ -35,3 +35,10 @@ NurseQuest should feel like a gamified nursing learning academy, not a conventio
 4. Continue deeper learning-history recommendations only where backed by persisted data.
 5. Replace the CSS Nori illustration with a separately approved original mascot artwork asset when available.
 
+
+
+## Follow-up corrections — 2026-12-14
+- Mobile navigation now switches to a compact two-column layout rather than relying on a horizontally overflowing row. The staff workspace remains role-gated and is visually separated from learner destinations.
+- Dashboard missions are limited to the learner's current local date and de-duplicated by mission definition; prior-day assignments no longer appear as today's missions.
+- Foundations region cards display persisted published-level completion counts and visual progress bars.
+- Still required before acceptance: inspect widths at 320px, 360px, 390px and tablet/desktop; verify staff/learner role navigation; run real authenticated quest start/resume/submission/reward/revision tests; verify revision practice, progress and PWA installation/offline behaviour.
