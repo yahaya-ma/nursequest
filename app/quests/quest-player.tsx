@@ -204,6 +204,25 @@ export default function QuestPlayer({
     });
   }
 
+  function requestNoriHint() {
+    const target = items.find((item) => item.itemType === "question" && !results[item.id]);
+    const format = target?.content.question_format;
+    const hint = format === "calculation"
+      ? "Check the unit requested and write down the known values before choosing the operation."
+      : format === "matching"
+        ? "Work through one pair at a time. Match each term to the description that uniquely defines it."
+        : format === "ordering"
+          ? "Think about what must happen first to keep the patient safe, then follow the sequence asked for."
+          : format === "image_identification"
+            ? "Inspect the visible features carefully and compare them with exactly what the prompt asks you to identify."
+            : format === "multiple_select"
+              ? "Evaluate every option independently. More than one option may be appropriate, so do not stop at the first plausible choice."
+              : "Return to the patient details. Identify the most important clue, then eliminate options that do not address it.";
+    setNoriMessage(hint);
+    setNoriMood("thinking");
+    setNoriEvent(crypto.randomUUID());
+  }
+
   function moveOrder(item: PlayerItem, index: number, direction: -1 | 1) {
     const current = answers[item.id] ?? item.content.items?.map((entry) => entry.id);
     if (!Array.isArray(current)) return;
@@ -222,7 +241,7 @@ export default function QuestPlayer({
 
   return (
     <div className="quest-player">
-      <NoriCompanion message={completionMessage ? "Quest complete! You have finished this challenge. Take a moment to reflect on what you learned." : noriMessage} mood={completionMessage ? "celebrating" : noriMood} eventKey={noriEvent} showControls />
+      <NoriCompanion message={completionMessage ? "Quest complete! You have finished this challenge. Take a moment to reflect on what you learned." : noriMessage} mood={completionMessage ? "celebrating" : noriMood} eventKey={noriEvent} showControls onHintRequest={requestNoriHint} />
       {bossBattle && mode === "quest" && (
         <section className="boss-battle-banner" aria-label="Boss battle progress">
           <p className="eyebrow">FINAL CHALLENGE · BOSS BATTLE</p>
