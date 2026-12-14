@@ -21,7 +21,7 @@ VALUES ('ci-foundations-topic','CI Foundations Topic');
 INSERT INTO public.quest_topics(quest_id,topic_id)
 SELECT q.id,t.id
 FROM public.quests q CROSS JOIN public.learning_topics t
-WHERE q.slug='ci-format-quest'
+WHERE q.slug IN ('ci-question-quest','ci-format-quest')
   AND t.slug='ci-foundations-topic';
 
 WITH q AS (SELECT id FROM public.quests WHERE slug='ci-format-quest'),
