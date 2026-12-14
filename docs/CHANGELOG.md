@@ -1,3 +1,11 @@
+## 2026-12-15 — Database fixture isolation and PWA test syntax correction
+- Main commit `526436eb7d09fd14a4ad399a933af91ef14c3320` passed exact-head CI run #951 (`verify` and `database-migrations`).
+- PR #96 head `d28b1bf8004f30dc8e29add34d6ee1a8bda5c287` passed CI run #952; isolated browser recovery run #245 remained in progress at checkpoint.
+- PR #97 CI run #953 passed on preceding head `cb7dd0461f9310e326ff4a1bc326dc4699654c8c`. The latest PR #97 head `d10dcf7315344fa480d920b595b5fdc40d9c33a4` removes TypeScript-only `Promise<void>` syntax from a JavaScript `.mjs` PWA test; exact-head CI/browser verification remains outstanding.
+- Repaired SQL fixture delimiter, isolated boss-battle and question-format fixtures from canonical Level 1, preserved combined mastery evidence coverage, made shared governance user inserts idempotent and explicitly unlocked the disposable image-identification test level.
+- These changes affect automated test fixtures/test code only. No production clinical content, reviewer decisions, learner records or publication state was changed.
+- Production deployment remains last verified READY at `85702c60d882a9dc9a39d21afd880f697eedc337`; current main is not verified deployed. NurseQuest remains not launch-ready.
+
 > **Current governance policy (2026-12-14):** One qualified independent clinical reviewer is required for every content type. Historical two-reviewer statements in older entries below reflect prior policy and are superseded. Medication and high-risk content still require relevant specialist competence, stronger evidence scrutiny and a separate authorized publisher action.
 
 ## 2026-12-14 — Live production audit and current release gates
