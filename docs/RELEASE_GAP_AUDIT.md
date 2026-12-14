@@ -147,3 +147,11 @@ The $0 / ₦0 budget remains binding. If a free-tier quota blocks deployment, wa
 - `foundation_import_receipts`, `question_answer_keys` and `user_roles` have RLS enabled and no direct anon/authenticated SELECT/INSERT/UPDATE/DELETE table privileges. The no-policy advisor notices therefore do not indicate direct table access, but their RPC-only access paths still require ongoing verification.
 - Leaked-password protection remains disabled and requires owner-controlled Auth configuration.
 - No production data or clinical review state changed.
+
+
+## Clinical reviewer threshold consistency finding — 2026-12-14
+
+- The current approved decision in `docs/DECISIONS.md` is **one qualified clinical reviewer for every content type**, including medication safety and high-risk calculations. This supersedes earlier two-reviewer draft assumptions.
+- The stacked Foundations import branch PR #90 contained stale metadata requesting two reviewers for the three medication levels and two medication cases. Its import map/validator and those five package metadata records have now been corrected on the branch to the approved one-reviewer threshold.
+- PR #90 remains dirty/diverged from current main, and the stacked PR #91/#92/#95/#96/#97 branches do not yet inherit this correction. Do not merge the stack until all manifests, package metadata, reviewer handovers, validator expectations and PR descriptions agree with the approved one-reviewer policy.
+- This metadata correction does not mean medication content is clinically approved. Every package still requires a qualified independent reviewer and separate authorized publication.
