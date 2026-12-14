@@ -23,6 +23,7 @@ export default function OfflineAttemptSync() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [online, setOnline] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const running = useRef(false);
   const retryRequested = useRef(false);
 
@@ -107,6 +108,8 @@ export default function OfflineAttemptSync() {
     }
   }, []);
 
+  useEffect(() => { setDismissed(false); }, [message]);
+
   useEffect(() => {
     void syncPending();
     setOnline(navigator.onLine);
@@ -131,7 +134,7 @@ export default function OfflineAttemptSync() {
     };
   }, [syncPending]);
 
-  if (!message && pendingCount === 0) return null;
+  if ((!message && pendingCount === 0) || (dismissed && pendingCount === 0)) return null;
   return (
     <aside className="offline-sync-status" role="status" aria-live="polite">
       <span>{message || pendingCount + " offline answer" + (pendingCount === 1 ? "" : "s") + " waiting to synchronize."}</span>
@@ -140,6 +143,7 @@ export default function OfflineAttemptSync() {
           {busy ? "Syncing…" : "Retry sync"}
         </button>
       )}
+      {pendingCount === 0 && message && <button type="button" className="offline-sync-dismiss" aria-label="Dismiss synchronization message" onClick={() => setDismissed(true)}>Dismiss</button>}
     </aside>
   );
 }
