@@ -657,3 +657,25 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 **Budget:** $0 / ₦0. No paid services or dependencies introduced.
 
 **Next single action:** authenticated owner review and learner-only E2E on the READY preview; do not merge/promote until this gate and the clinical case/boss content gates are resolved.
+
+
+# Latest verified checkpoint — 2026-12-14 (dashboard layout polish)
+
+## Implemented
+- Kept the collapsible left navigation and corrected dashboard header alignment so the menu toggle and brand sit at the left edge.
+- Reduced excess vertical spacing in the welcome area, hero, reward cards and progress summary.
+- Made daily mission cards use responsive auto-fit columns, eliminating an unused third-column gap when only two missions exist.
+- Reworked Foundations region cards into clearer progression cards with region number, state, database-sourced description, completed/total levels, progress bar and direct region link.
+- Fixed the dashboard resume fallback: if a stored active session no longer resolves to a published quest, the dashboard finds the next eligible published quest instead of leaving a dead-end CTA.
+- Corrected the CTA label to use the resolved active-session state, not merely the presence of a session row.
+- Changed mission card React keys to stable mission IDs after deduplication.
+
+## Verification
+- Commit: `f272e3a58cad413aa27736e60ec9c154e91a404a`.
+- GitHub Actions run #759 passed both `verify` and `database-migrations` jobs, including TypeScript, lint, clinical/PWA/case/image validators, production build, dependency audit and migration/evaluator regression tests.
+- Vercel preview deployment `dpl_2uHuqdsYdXBLtmJKg4c7Z6v2etzA` completed build generation; final deployment state is being checked before sharing the preview.
+- Authenticated visual review across devices and learner quest-flow E2E remain outstanding. This is a preview branch, not production.
+
+**Budget:** $0 / ₦0. No paid service or dependency introduced.
+
+**Next single action:** inspect the READY preview with the authenticated learner session at mobile and desktop widths, then continue the outstanding learner E2E/release gates. Do not promote this branch until owner acceptance and all required clinical-content gates are satisfied.

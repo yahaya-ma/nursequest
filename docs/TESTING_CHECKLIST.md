@@ -154,3 +154,15 @@
 - [ ] Authenticated owner visual review and learner/staff E2E on latest preview.
 - [ ] Owner enablement of leaked-password protection; function-by-function SECURITY DEFINER audit and real separate-identity API isolation.
 - [ ] Android install/offline tests, live clinical error-report submission/review, backup/restore and pilot gates.
+
+
+## 2026-12-14 — dashboard layout polish checkpoint
+- [x] Collapsible navigation drawer implemented and exact-head CI passed previously on commit `f878d3e02a45ef4ee380353b417323ceddcc0302`.
+- [x] Dashboard header aligned to the left; spacing and stat/progress card proportions tightened.
+- [x] Mission cards use responsive auto-fit columns; stable mission IDs used as React keys.
+- [x] Foundations region cards display database-sourced descriptions, completion states, level counts and progress bars.
+- [x] Stale active-session fallback now resolves the next eligible published quest; CTA label reflects the resolved active quest.
+- [x] Exact-head GitHub Actions run #759 passed verify and database-migrations for `f272e3a58cad413aa27736e60ec9c154e91a404a`.
+- [ ] Confirm final Vercel preview state and inspect authenticated dashboard at mobile/tablet/desktop widths.
+- [ ] Complete authenticated learner quest start/resume, correct/incorrect submission, feedback, persistence, reward idempotency and revision scheduling tests.
+- [ ] Complete remaining clinical cases/boss battle review/publication, security, Android/offline, backup/restore and pilot gates.

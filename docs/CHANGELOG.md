@@ -781,3 +781,14 @@
 - Exact-head CI run #754 passed; Vercel preview deployment `dpl_GZbehXi6h87tRnfkr9FmopX6j3nZ` is READY for `92ea4f69e268c9b4ca38085b25baf878d35c4f21`.
 - Read-only production inventory confirms 12 published lessons and 105 published questions across 12 levels/12 quests; no clinical-case content items or boss-battle quest are currently published. Eight case packages remain repository drafts.
 - Security Advisor findings and authenticated/Android/pilot gates are recorded in PROJECT_STATUS.md. No production clinical content or database state changed.
+
+
+## 2026-12-14 — Dashboard layout and Foundations progression polish
+- Corrected dashboard header alignment while retaining the collapsible navigation drawer.
+- Reduced excess dashboard vertical spacing and tightened reward/progress card proportions.
+- Mission cards now use responsive auto-fit columns, so two missions occupy the available row without a dead third-column gap.
+- Foundations region cards now show region numbers, actual descriptions, completion state, level counts, progress bars and clearer region actions.
+- Hardened resume logic so an invalid/stale active session falls back to the next eligible published quest; CTA wording follows the resolved active quest state.
+- Replaced index-based mission keys with stable mission IDs.
+- Exact-head CI run #759 passed both verification and database-migrations jobs for `f272e3a58cad413aa27736e60ec9c154e91a404a`. Vercel preview build generated all static pages; final READY state and authenticated visual/E2E checks tracked separately.
+- No clinical content, answer keys, publication states, database schema, reward ledger or production learner records changed. No paid services/dependencies added.
