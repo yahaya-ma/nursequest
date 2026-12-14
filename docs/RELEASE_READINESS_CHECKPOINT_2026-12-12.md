@@ -10,7 +10,7 @@
 
 - Preliminary AI/editorial review completed for both source packages; it is explicitly not independent clinical sign-off. See `docs/CLINICAL_PRE_REVIEW_2026-12-12.md`.
 - Added current NMCN official source URL and the Nigerian 2025 laboratory QMS guideline to the relevant Foundations source records.
-- Candidate private overlays prepared outside Git; the one-RN and two-reviewer human gates remain open.
+- Candidate private overlays prepared outside Git; the one-qualified-reviewer human gate remains open. The approved 2026-12-14 policy supersedes the earlier two-reviewer threshold; medication calculations still require specialist competence and enhanced scrutiny.
 - Read-only production inspection found the NurseQuest project healthy on the Free plan, 23 recorded migrations, no active branches, no critical Security Advisor findings, all 31 public tables with RLS enabled and no anon execution of inspected SECURITY DEFINER functions. Advisor warnings and live two-account isolation testing remain open.
 - Free plan has no automatic daily backup/PITR. The prior dump predates migrations 016/017 and the earlier restore was partial; a fresh complete backup/restore is still mandatory.
 - No production migrations, imports, reviews, approvals, publication or deployment were performed. Budget remains $0 / ₦0.
@@ -54,7 +54,7 @@ The browser lost-response/retry gate listed below as outstanding has now passed 
 1. **Browser lost-response/retry test:** not run. CI tests the database RPC and simulated lost-response/replay logic, not a real browser request/response interruption.
 2. **Isolated test backend/account:** not provisioned. The existing Vercel preview environment shares Supabase URL/key configuration with production, so it must not be used for test imports. The Supabase organisation is at its two-active-free-project limit. No project was paused and no paid upgrade or billable branch was created.
 3. **Exact-head preview:** not available. Vercel rejected a new preview deployment because the free-plan daily deployment quota had been exceeded. The previously found READY preview is for an older commit and is not evidence for this head.
-4. **Clinical review:** Foundations Guardian requires one independent qualified, currently registered Nigerian RN. Dosage Calculation Foundations requires two distinct independent medication-calculation reviewers. Reviewer credentials and independence must be checked by the owner.
+4. **Clinical review:** Foundations Guardian requires one independent qualified, currently registered Nigerian RN. Dosage Calculation Foundations requires one qualified independent medication-calculation reviewer. Reviewer credentials and independence must be checked by the owner.
 5. **Private answer keys:** local-only overlays must be completed and independently verified by the required reviewers. Empty templates are not usable answer keys.
 6. **Local-policy evidence:** reviewers must resolve or remove unsupported claims involving escalation, specimen workflow, documentation, medication checks, infusion/drop-rate context and rounding.
 7. **Production backup/restore:** a fresh recoverable backup and restore verification remain outstanding.
