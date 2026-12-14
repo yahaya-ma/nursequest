@@ -1,3 +1,8 @@
+
+# Superseding clinical review policy — 2026-12-14
+
+The approved policy is one qualified independent clinical reviewer for every content type, including medication and dosage-calculation content. Older two-reviewer statements later in this status history are superseded. Review remains human-led, credential verification is required, and publication remains a separate publisher-controlled action. The level-review browser workflow now uses one synthetic reviewer identity and verifies one approval per item.
+
 ## 2026-12-14 — Level-based reviewer workflow and browser verification passed
 
 - PR #97 exact application head `647c4f0e57949d4659c9b4d084acd1f6835aa2ea` passed exact-head CI run #106 (`49181745789`): verification and database-migrations jobs both succeeded.
