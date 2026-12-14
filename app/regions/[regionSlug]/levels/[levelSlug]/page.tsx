@@ -57,7 +57,7 @@ export default async function LevelPage({
       <section className="map-intro">
         <p className="eyebrow">LEVEL · DIFFICULTY {level.difficulty}/5</p>
         <h1>{level.title}</h1>
-        <p className="muted">{level.description || "Work through the published lessons and knowledge checks in this level."}</p>
+        <p className="muted">{level.description && !/build a structured learning outline/i.test(level.description) ? level.description : "Work through the published lessons and knowledge checks in this level."}</p>
       </section>
       {locked ? <section className="map-preparing level-locked-panel">
         <span className="level-state state-locked">LOCKED</span>
