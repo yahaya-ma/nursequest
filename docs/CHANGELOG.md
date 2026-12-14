@@ -1,3 +1,13 @@
+> **Current governance policy (2026-12-14):** One qualified independent clinical reviewer is required for every content type. Historical two-reviewer statements in older entries below reflect prior policy and are superseded. Medication and high-risk content still require relevant specialist competence, stronger evidence scrutiny and a separate authorized publisher action.
+
+## 2026-12-14 — Live production audit and current release gates
+- Read-only production audit confirms 8 worlds, 4 pathways, 4 regions, 12 published Foundations levels, 12 published regular quests and 117 published content items (12 lessons and 105 questions).
+- Production contains 118 content versions, 105 private question answer keys and 118 review decisions; one version remains in reviewed status. One active clinical-reviewer role row exists, but the account holder's credentials, competence, independence and consent remain unverified.
+- No boss-battle quest or Foundations import receipt exists in production. Existing published bundles were preserved; no production import, migration, review submission or publication was performed in this continuation.
+- PR #103 mapping/import branch is reconciled with current main and exact-head CI is running. The remaining stacked importer/reviewer/learner work must be ported without duplicating migrations already applied in production.
+- Automated browser tests are disposable verification only. Real reviewer submissions, learner submissions, physical Android/offline testing and the 20–30-person pilot remain outstanding.
+- Production Vercel remains READY on commit `85702c60d882a9dc9a39d21afd880f697eedc337`, behind current main `d9bbfe4874d92138434c625beba2b8378db034fa`. NurseQuest is not launch-ready.
+
 ## 2026-12-14 — PR #100 merged; security CI and production deployment verified
 - Merged the least-privilege learner attempt table migration and documentation as `a95c914c6293dd07816c306970dde95d8d0b1b07`.
 - Exact-head post-merge CI run #744 passed `verify` and `database-migrations`.
