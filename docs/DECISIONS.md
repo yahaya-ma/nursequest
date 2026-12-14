@@ -1,3 +1,12 @@
+## 2026-12-14 — One qualified reviewer for all clinical content
+**Decision:** Apply one qualified independent clinical reviewer to every content type, including Medication Safety Fundamentals, dosage calculations, high-risk items and clinical cases. This supersedes the earlier 2026-12-08 two-reviewer threshold retained in the historical log below.
+
+**Preservation:** Existing review decisions and reviewer identities are immutable historical evidence. Preserve all historical decisions; do not rewrite or delete reviewer identity records.
+
+**Publication boundary:** Review approval is not publication. Reviewed content and level bundles must still pass readiness checks and explicit publisher/administrator authorization. Never set publication statuses directly or use SQL identity impersonation as a substitute for authenticated staff actions.
+
+**Verification:** CI must assert that one qualified reviewer is sufficient for high-risk calculations while retaining author self-review prevention, private answer-key protection and publisher-only publication.
+
 ## 2026-12-14 — Level-scoped atomic clinical review
 **Decision:** Present all submitted content in a learning level as one reviewer workspace. Require one assessment/decision per item, but allow the reviewer to submit the complete level with one action. Store item-specific comments and evidence with each decision, and an optional overall level comment with the same decisions. The server validates and records the entire bundle atomically through `record_level_content_review`.
 
