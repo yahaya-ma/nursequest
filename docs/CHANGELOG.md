@@ -1,3 +1,14 @@
+> **Current governance policy (2026-12-14):** One qualified independent clinical reviewer is required for every content type. Historical two-reviewer statements in older entries below reflect prior policy and are superseded. Medication and high-risk content still require relevant specialist competence, stronger evidence scrutiny and a separate authorized publisher action.
+
+## 2026-12-14 — Live production audit and current release gates
+- Read-only production audit confirms 8 worlds, 4 pathways, 4 regions, 12 published Foundations levels, 12 published regular quests and 117 published content items (12 lessons and 105 questions).
+- Production contains 118 content versions, 105 private question answer keys and 118 review decisions; one version remains in reviewed status. One active clinical-reviewer role row exists, but the account holder's credentials, competence, independence and consent remain unverified.
+- No boss-battle quest or Foundations import receipt exists in production. Existing published bundles were preserved; no production import, migration, review submission or publication was performed in this continuation.
+- Read-only privilege/RLS review confirmed learner sessions, attempts and responses are owner-scoped by `auth.uid()`; direct learner-attempt writes are denied; private answer keys, import receipts and user roles have no direct anon/authenticated table privileges. All 34 authenticated-callable SECURITY DEFINER functions have empty `search_path` and are not executable by anon; 33 reference `auth.uid()` or `has_role`, while `is_published_learning_item(uuid)` is a boolean publication helper. Live two-user JWT/REST isolation and full function-by-function authorization review remain outstanding. Performance Advisor reports 24 unindexed foreign keys, 12 multiple permissive policy pairs and 3 unused indexes; Health Advisor has no findings.
+- PR #103 mapping/import branch is reconciled with current main. Its code head immediately before the latest documentation update was `0b9aa923b958c4d59b049323106b64a96cf0e8de` (CI run #894); the documentation update advances the branch, so a fresh exact-head CI run must pass before merge. The remaining stacked importer/reviewer/learner work must be ported without duplicating migrations already applied in production.
+- Automated browser tests are disposable verification only. Real reviewer submissions, learner submissions, physical Android/offline testing and the 20–30-person pilot remain outstanding.
+- Production Vercel remains READY on commit `85702c60d882a9dc9a39d21afd880f697eedc337`, behind current main `d9bbfe4874d92138434c625beba2b8378db034fa`. NurseQuest is not launch-ready.
+
 ## 2026-12-14 — PR #100 merged; security CI and production deployment verified
 - Merged the least-privilege learner attempt table migration and documentation as `a95c914c6293dd07816c306970dde95d8d0b1b07`.
 - Exact-head post-merge CI run #744 passed `verify` and `database-migrations`.
@@ -821,3 +832,10 @@
 - Main now has 33 migration files matching all 33 live Supabase version/name ledger entries; no production SQL was executed.
 - Recorded targeted Security Advisor checks and the remaining leaked-password-protection owner action.
 - Post-merge CI and production deployment remain separate verification gates.
+
+
+## 2026-12-14 — Foundations mapping ported to current main
+- Ported the idempotent 12-level quest map, clinical-reference upsert, staff workbench actions, draft-only import manifest and CI validator onto a fresh current-main branch.
+- Aligned medication and case reviewer metadata with the approved one-qualified-reviewer decision.
+- Updated the clinical governance fixture to verify one reviewer for high-risk calculations.
+- All imports remain draft-only; no production content or review state changed.

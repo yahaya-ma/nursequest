@@ -192,3 +192,78 @@ export async function bulkImportLessonsAction(formData:FormData) {
   const result=data as {created_count?:number};
   back("Imported "+(result?.created_count??"the")+" lesson records. All remain drafts and require independent clinical review.","success");
 }
+
+
+export async function ensureFoundationsQuestMapAction() {
+  await runRpc("ensure_foundations_quest_map",{},"All 12 Foundations levels are now mapped to exactly one draft quest. Existing Level 1 quest was preserved.");
+}
+
+export async function bulkImportClinicalReferencesAction(formData:FormData) {
+  let references:unknown;
+  try {
+    references=JSON.parse(field(formData,"referencesJson"));
+    if(!Array.isArray(references)||references.length<1||references.length>100) {
+      throw new Error("Reference bundle must be a JSON array containing 1–100 references.");
+    }
+  } catch(error) {
+    back(error instanceof Error?error.message:"Reference bundle must be valid JSON.");
+  }
+  const supabase=await createClient();
+  const {data:{user},error:authError}=await supabase.auth.getUser();
+  if(authError||!user) back("Sign in to continue.");
+  const rpcClient=supabase as unknown as {
+    rpc:(rpcName:string,rpcArgs:Record<string,unknown>)=>Promise<{data:unknown;error:{message:string}|null}>
+  };
+  const {data,error}=await rpcClient.rpc("upsert_foundations_clinical_references",{p_references:references});
+  if(error) back(error.message);
+  const result=data as {mapped_count?:number};
+  back("Mapped "+(result?.mapped_count??"")+" clinical reference keys to existing or newly registered reference records. No existing reference metadata was overwritten.","success");
+}
+
+
+export async function importFoundationsLessonPackageAction(formData:FormData) {
+  let pkg:Record<string,unknown>;
+  try {
+    pkg=JSON.parse(field(formData,"packageJson")) as Record<string,unknown>;
+    if(!pkg||pkg.status!=="draft"||pkg.publish_status!=="not_published"||
+       pkg.world_slug!=="foundations-realm"||!pkg.lesson||!Array.isArray(pkg.references)||
+       typeof pkg.region_slug!=="string"||typeof pkg.level_slug!=="string") {
+      throw new Error("Paste one complete, unpublished Foundations level package JSON file.");
+    }
+  } catch(error) {
+    back(error instanceof Error?error.message:"Package JSON is invalid.");
+  }
+  const lesson=pkg.lesson as Record<string,unknown>;
+  if(lesson.item_type!=="lesson"||!Array.isArray(lesson.reference_keys)||
+     !lesson.content_json||typeof lesson.content_json!=="object") {
+    back("The package lesson is missing its content or reference keys.");
+  }
+  const supabase=await createClient();
+  const {data:{user},error:authError}=await supabase.auth.getUser();
+  if(authError||!user) back("Sign in to continue.");
+  const rpcClient=supabase as unknown as {
+    rpc:(name:string,args?:Record<string,unknown>)=>Promise<{data:unknown;error:{message:string}|null}>
+  };
+  // One database function owns mapping, reference registration and lesson
+  // creation in a single transaction. A failure leaves no partial import.
+  const imported=await rpcClient.rpc("import_foundations_lesson_package",{
+    p_region_slug:pkg.region_slug,
+    p_level_slug:pkg.level_slug,
+    p_references:pkg.references,
+    p_lesson:{
+      slug:lesson.slug,
+      sort_order:1,
+      item_type:"lesson",
+      is_required:true,
+      content_json:lesson.content_json,
+      rationale:lesson.rationale,
+      reference_keys:lesson.reference_keys,
+    },
+  });
+  if(imported.error) back(imported.error.message);
+  const result=imported.data as {references_resolved?:number;replayed?:boolean};
+  back((result?.replayed?"Recovered the original successful lesson import receipt. ":"Imported the lesson atomically into its mapped draft quest. ")+
+    "Resolved "+(result?.references_resolved??0)+" clinical references. "+
+    (Array.isArray(pkg.questions)?pkg.questions.length:0)+
+    " scored questions remain outside the database until their private answer keys and scoring rules are supplied. Nothing was submitted or published.","success");
+}

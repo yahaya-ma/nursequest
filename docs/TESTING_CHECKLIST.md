@@ -97,7 +97,7 @@
 - [x] PR #61 CI run #195 passed: TypeScript, lint, clinical draft validation (including structured case packages and approved level slugs), PWA shell, clinical-case contract, image-identification contract, production build, npm audit, and disposable PostgreSQL migration/RLS/evaluator assertions.
 - [x] All 12 Foundations levels have draft lesson packages; 95 standalone questions plus 8 case decision questions; 8 fictional/composite case briefs.
 - [ ] Independent qualified clinical review and publisher release for every level and case.
-- [ ] Two distinct qualified reviewers for Medication Safety Fundamentals and medication-related cases.
+- [ ] One qualified independent reviewer with medication-safety competence for Medication Safety Fundamentals and medication-related cases.
 - [ ] Enter each case brief as a non-scored clinical_case item and its decision point(s) as separate required question items through the authenticated workbench; verify live player retrieval and server-side evaluation.
 
 ## Live database and security — still blocked on owner-controlled access
@@ -167,3 +167,11 @@
 - [ ] Confirm final Vercel preview state and inspect authenticated dashboard at mobile/tablet/desktop widths.
 - [ ] Complete authenticated learner quest start/resume, correct/incorrect submission, feedback, persistence, reward idempotency and revision scheduling tests.
 - [ ] Complete remaining clinical cases/boss battle review/publication, security, Android/offline, backup/restore and pilot gates.
+
+
+## Foundations import map
+- [ ] Exact-head CI validates the 12-level/eight-case manifest and all draft packages.
+- [ ] Verify the content-editor-only quest-map and reference-upsert actions in isolated Auth/browser tests.
+- [ ] Verify package imports are idempotent and leave every item in draft.
+- [ ] Confirm private answer keys are absent from public package files and are imported only through the protected overlay path.
+- [ ] Complete qualified clinical review and separate publisher authorization before any import is submitted or published.

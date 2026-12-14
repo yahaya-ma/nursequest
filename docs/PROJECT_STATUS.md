@@ -1,41 +1,44 @@
-# Current execution checkpoint — 2026-12-14 (comprehensive release gap audit)
+# Current execution checkpoint — 2026-12-14 (live production audit and exact-head CI)
 
-> This section supersedes older conflicting status statements below. Use `docs/RELEASE_GAP_AUDIT.md` as the current detailed, prioritized work ledger.
+> This section is the current source of truth. Older dated checkpoints below are historical; later entries supersede their deployment, reviewer-count and production-inventory statements.
 
 ## Current repository and deployment truth
-- Current main commit after merging PR #86: `009db6eb3b28196f23138d5d6a2a79dc7b427df3`.
-- Learner experience PR #99 (dashboard refresh and Nori) is merged to main as parent commit `03ba477da11e6196257c2442a45944e538e70c79`.
-- PR #86 (two-identity PostgreSQL RLS regression test) is merged as `009db6eb3b28196f23138d5d6a2a79dc7b427df3`. Its exact PR-head CI run #48811124942 passed both verify and database-migrations. This is disposable PostgreSQL/JWT-claim simulation, not live Supabase REST/API isolation.
-- Main CI run #49355997486 passed on parent commit `03ba477da11e6196257c2442a45944e538e70c79`. A post-merge push run for merge commit `009db6eb3b28196f23138d5d6a2a79dc7b427df3` was not returned by the current workflow-run lookup; verify exact merge-commit CI before claiming it passed.
-- Permanent production alias: `https://nursequest-rho.vercel.app`.
-- Latest verified production deployment still runs old commit `34cf2cc550478e2f50f88125eb0bd41c2c5837bb`. The new main commit has not yet been verified deployed. Vercel's free daily deployment API limit previously returned HTTP 402 with a 24-hour retry; do not upgrade or spend without explicit approval.
-- New audit ledger created: `docs/RELEASE_GAP_AUDIT.md` at commit `488d9d7cb95a5251c6571b8a0dfeccedb559e6d1`.
+- Current `main` commit: `d9bbfe4874d92138434c625beba2b8378db034fa`.
+- Latest verified production Vercel deployment is READY at `85702c60d882a9dc9a39d21afd880f697eedc337`. Production is behind current `main`; no claim is made that the current branch is deployed.
+- Foundations mapping PR #103 is based on `main`, currently mergeable and still draft. The code head immediately before this status update was `0b9aa923b958c4d59b049323106b64a96cf0e8de`; CI run #894 was in progress. The branch includes current mapping/reference registration, one-reviewer policy alignment, clinical package validation and an atomic, receipt-aware lesson import action. This documentation update advances the branch, so a fresh exact-head CI run is required before merge. It is not merged or deployed.
+- Stacked importer/reviewer/learner PRs #92/#96/#97 remain on an older branch chain. Do not force-merge them or reintroduce duplicate historical migration filenames. Port their unique scripts, content packages, reviewer workflow and learner journey changes onto the current main baseline after the mapping milestone is verified.
+- The latest preview deployment is not verified against the current PR #103 head. Do not claim current-head browser preview verification until its SHA matches.
 
-## Verified completed baseline
-- Production Foundations inventory documented as 12/12 levels, 12/12 quests and 117/117 latest content versions published (12 lessons and 105 questions).
-- Seven scored question formats have server-evaluator implementation: MCQ, true/false, multiple-select, matching, ordering, calculation and image-identification. Full live learner E2E across all formats remains unverified.
-- Dashboard refresh and Nori implementation are merged into main. Nori is a predefined/event-driven MVP companion, not an AI tutor or rigged 3D avatar. Optional browser speech and sound are implemented; device-level voice/audio and accessibility verification remain.
-- Server-side reward/progression and spaced-review components exist; complete authenticated learner reconciliation and retention/mastery validation remain.
+## Read-only production verification
+- Production hierarchy: 8 worlds, 4 pathways, 4 regions, 12 published Foundations levels and 12 published regular quests.
+- Production content: 117 published content items (12 lessons and 105 questions), 118 content versions, 105 private question answer keys and 118 review decisions. One version remains in reviewed status. No boss-battle quest or Foundations import receipt exists in production.
+- Production has one active `clinical_reviewer` role row, one `content_editor` role row and one `admin` role row. The reviewer account's identity, current registration, competence, independence and consent are unverified; role assignment is not credential verification.
+- Read-only privilege checks confirm anon/authenticated cannot directly SELECT private answer keys or Foundations import receipts; direct INSERT/UPDATE/DELETE on learner-attempt tables is denied. RLS policies scope learning sessions, question attempts and attempt responses to `auth.uid()`; content review decisions are visible to the author or authorized reviewer/publisher/admin roles; content versions are visible only when published or to authorized staff. The boss-battle package RPC is not executable by anon and applies a separate content-editor authorization check. Live two-user JWT/REST isolation testing is still outstanding.
+- Supabase Security Advisor reports 34 authenticated-callable SECURITY DEFINER functions and leaked-password protection disabled. Catalog screening confirms all 34 have an empty `search_path`, none is executable by `anon`, and 33 reference `auth.uid()` or `has_role`; the sole exception, `is_published_learning_item(uuid)`, returns only a publication-state boolean. This is an inventory/source screen, not a complete function-by-function authorization audit. The three RLS-enabled/no-policy tables (`question_answer_keys`, `foundation_import_receipts`, `user_roles`) have no direct anon/authenticated table privileges. Performance Advisor reports 24 unindexed foreign keys, 12 multiple permissive policy pairs and 3 unused indexes; Health Advisor has no findings. Leaked-password protection remains disabled.
+- A local database archive restore was previously completed with Vault excluded. Full Supabase platform recovery, Realtime restoration and an independent off-device backup remain unverified.
+- No production migration, import, reviewer decision, clinical approval or publication was performed during this continuation.
 
-## Priority release blockers
-1. Production deployment of exact main commit and stable-alias verification.
-2. Authenticated non-staff learner end-to-end flow and private answer-key API denial.
-3. Resolve and integrate Foundations package mapping/importer PR chain #90 → #91 → #92; PR #90 and PR #94 are dirty/diverged and must not be force-merged.
-4. Import eight case briefs/decision questions and boss package as drafts; implement/verify case decision evaluation; obtain qualified human review and explicit publisher release before publication.
-5. Resolve reviewer workflow PR chain #95/#96/#97 and rerun exact-head CI/browser recovery after branch reconciliation.
-6. Real Supabase REST/API identity isolation; owner enablement of leaked-password protection; function-by-function SECURITY DEFINER audit; backup/restore rehearsal.
-7. Real Android install/offline testing; offline question/answer synchronization is not implemented.
-8. Clinical issue-report live submission/review; accessibility and responsive review.
-9. 20–30-person pilot, defect closure and launch decision.
+## Current content and safety position
+- The existing 12 published Foundations bundles must be preserved; do not re-import or duplicate them.
+- New case, medication and boss-battle package material remains draft. The new boss-battle package's private answer-key overlay is not available for import. Do not invent answer keys or publish draft material.
+- Automated reviewer and learner browser tests use disposable accounts and data. They do not constitute real clinical reviewer submissions, learner submissions, credential verification or clinical approval.
+- One qualified independent clinical reviewer is required for every content type. Medication and high-risk material additionally require relevant specialist competence and heightened evidence scrutiny; publication remains a separate authorized human action.
 
-## Budget and safety
-- Approved budget remains $0 / ₦0. No paid deployment upgrade, API, service or domain purchase is authorized.
-- No production clinical content, private answer keys, reviewer decisions or learner records were changed by the audit documentation or PR #86 merge.
-- Clinical approval and publication remain human-controlled. Automated tests are not clinical review.
-- Do not fabricate learner submissions, reviewer decisions, answer keys or competency claims.
+## Priority release gates
+1. Pass exact-head CI run #889 and the current disposable browser recovery tests.
+2. Port the unique importer, boss-battle, reviewer-workflow and learner-journey changes from PRs #92/#96/#97 onto current `main`, excluding migrations already applied and preserving the current migration history.
+3. Obtain a preview deployment for an exact verified commit, test it, then deploy and verify the same commit on the stable production alias.
+4. Complete live Supabase REST/JWT cross-user and role-isolation tests, function-by-function SECURITY DEFINER review, and enable leaked-password protection.
+5. Prepare the new private answer-key overlay through qualified human authorship/review; keep all new clinical content in draft until review and separate publication authorization.
+6. Complete physical Android installation, PWA/offline behavior and progress-sync testing. Offline content synchronization is not yet verified.
+7. Run a real 20–30-person pilot, close critical defects and make a documented launch decision.
+
+## Budget and release decision
+- Approved budget remains $0 / ₦0. No paid service, deployment upgrade, API or domain purchase is authorized.
+- **NurseQuest is not launch-ready.** Automated tests and a healthy production database do not replace live learner testing, qualified human review, security verification or device testing.
 
 **Current phase:** MVP completion and release-gate closure.  
-**Next engineering action:** verify exact main merge-commit CI, then reconcile the Foundations mapping/importer branch chain without force-merging stale branches.
+**Next single action:** finish exact-head CI run #889 and disposable browser verification for PR #103, then port the remaining stacked work onto the current main baseline without duplicating migrations.
 
 ---
 
@@ -847,3 +850,12 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - PRs #90/#91/#92 remain open, stacked and dirty; case/boss/importer packages are not yet integrated or published.
 - Supabase Security Advisor still shows leaked-password protection disabled and 34 authenticated-callable SECURITY DEFINER functions; targeted live API authorization tests remain outstanding.
 - No production clinical content, answer keys, learner attempts or reviewer decisions were changed.
+
+
+# Foundations mapping implementation branch — 2026-12-14
+
+- Ported the Foundations quest-map/reference-registration work to a fresh branch based on current main so it no longer inherits the stale PR #90 base.
+- Adds an idempotent content-editor-only quest map for all 12 levels, exact HTTPS reference upsert, staff workbench actions, a canonical 12-level/eight-case import manifest, and a validator that rejects private answer keys and enforces one qualified reviewer.
+- Medication level/case package metadata and review-check wording now follow the approved one-reviewer policy. The clinical governance test now verifies one qualified reviewer can approve high-risk calculation content, with publication still publisher-controlled.
+- All imports remain draft-only; no answer keys, review decisions or publication states are generated by the import map.
+- Exact-head CI and branch integration tests are pending. No production data was changed.

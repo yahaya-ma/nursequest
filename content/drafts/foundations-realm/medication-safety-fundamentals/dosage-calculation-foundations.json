@@ -293,12 +293,10 @@
     }
   ],
   "review_requirements": {
-    "required_reviewers": 2,
-    "additional_review_required_if": [
-      "Any medication dose, calculation, route-specific direction, high-alert medication example or high/critical-risk statement is introduced or changed."
-    ],
+    "required_reviewers": 1,
+    "additional_review_required_if": [],
     "review_checks": [
-      "Two distinct qualified clinical reviewers with medication-calculation competence must review the entire level and all keys.",
+      "One qualified independent reviewer with medication-calculation competence must review the entire level and all keys.",
       "No real drug, patient, dose, dose range, infusion rate or clinical administration calculation may be added without separately approved source material and verification.",
       "Verify terminology, unit conventions and institutional calculation policy for the intended Nigerian setting.",
       "Test every numeric item independently using a second method before adding any numerical examples.",

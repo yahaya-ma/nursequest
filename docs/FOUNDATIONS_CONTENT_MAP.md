@@ -14,7 +14,7 @@
 - Standalone question formats: MCQ, multiple-select, true/false, matching and ordering. Clinical case decision points currently use MCQ.
 - No dosage calculation questions or image-identification questions have been added. The Dosage Calculation Foundations lesson deliberately covers safety principles only; real medication calculations remain gated for specialist review.
 - All 12 level packages and all 8 case packages remain draft, not submitted for clinical review and not published. None of these repository counts represent clinically reviewed or approved content.
-- Medication Safety Fundamentals packages and medication-related cases require two distinct qualified reviewers under the current governance policy.
+- All Foundations packages require one qualified independent reviewer; medication calculations and high-risk items require specialist competence and enhanced scrutiny, not a second reviewer.
 
 ## Newly authored level packages — 10 December 2026
 
@@ -40,7 +40,7 @@ Eight fictional/composite case packages were added under `content/drafts/foundat
 7. A Medication List Discrepancy
 8. The Incomplete Medication Order
 
-Each package contains a non-scored case brief and one separate required MCQ decision point. These packages are authoring drafts, not yet converted into quests/items through the authenticated staff workbench. Medication cases require two independent qualified reviewers. No patient-identifying information, real medicine doses or patient records are included.
+Each package contains a non-scored case brief and one separate required MCQ decision point. These packages are authoring drafts, not yet converted into quests/items through the authenticated staff workbench. Medication cases require one qualified independent reviewer with medication-safety competence. No patient-identifying information, real medicine doses or patient records are included.
 
 ### New content review gates
 
@@ -48,7 +48,7 @@ Each package contains a non-scored case brief and one separate required MCQ deci
 - Independently verify every lesson statement, question, distractor, rationale and private answer key.
 - Verify the NMCN Code page and National Patient Safety policy source document during review.
 - Confirm the current local laboratory specimen requirements and waste segregation policy; do not assume universal tube colours, order-of-draw rules or waste colour codes.
-- Medication content requires two distinct qualified reviewers. Dosage calculation questions remain excluded until specialist-reviewed source material, verified worked examples and evaluator test cases are prepared.
+- Medication content requires one qualified independent reviewer with relevant medication-safety/calculation competence. Dosage calculation questions remain excluded until specialist-reviewed source material, verified worked examples and evaluator test cases are prepared.
 - Clinical case briefs require review of the brief and each linked decision question separately.
 - No automated validation or AI output is a substitute for clinical approval or publisher authorization.
 
