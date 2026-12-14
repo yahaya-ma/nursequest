@@ -105,7 +105,7 @@
 
 **Decision:** Clinical content must move through draft creation, submission for review, independent clinical review, and explicit publisher release. Authors cannot approve their own content. Review decisions are append-only.
 
-**Review threshold:** Routine content requires one independent clinical reviewer. Medication Safety Fundamentals content, calculation questions, and content explicitly classified high/critical risk require two distinct clinical reviewers. Risk classification may increase review requirements but cannot lower the medication/calculation safeguards.
+**Historical review threshold (superseded 2026-12-14):** Routine content required one independent clinical reviewer. Medication Safety Fundamentals content, calculation questions, and content explicitly classified high/critical risk previously required two distinct clinical reviewers. The current policy is one qualified independent reviewer for every content type; risk classification increases scrutiny and competence requirements, not reviewer count.
 
 **Publication gates:** Every version needs at least one recorded clinical reference. Question versions require a private answer key and a supported evaluator format. Only the latest reviewed version can be published. A publisher/admin must explicitly publish each version, then publish the level bundle; AI cannot approve or publish.
 
