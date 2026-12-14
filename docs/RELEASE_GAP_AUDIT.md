@@ -136,3 +136,14 @@ The $0 / ₦0 budget remains binding. If a free-tier quota blocks deployment, wa
 - Advisor reported three RLS-enabled tables with no direct RLS policies: `foundation_import_receipts`, `question_answer_keys` and `user_roles`. Their intended service/RPC-only access must be verified through effective grants, function checks and actual API tests. Do not add broad policies simply to silence the advisor.
 - These advisor findings were observed at 2026-12-14 21:19 UTC. Re-run after any targeted fixes.
 
+
+
+## Post-merge migration and security verification — 2026-12-14
+
+- PR #102 merged to main as `4fa9cab5498727aef297985d4d3db66fe8b39c9f`.
+- Main now contains 33 migration files. Read-only comparison with the live Supabase ledger returned **33/33 exact version/name filename matches, zero missing and zero extra**.
+- No production migration was executed during this source reconciliation. Post-merge CI for `4fa9cab5498727aef297985d4d3db66fe8b39c9f` is still running; do not mark the merge CI-verified until it completes successfully.
+- Security Advisor read-only follow-up: all 34 inventoried SECURITY DEFINER functions have a blank/empty search_path setting. None is executable by `anon`. Among authenticated-executable SECURITY DEFINER functions, only `is_published_learning_item(uuid)` does not reference `auth.uid()` or `has_role`; it returns only a boolean for whether the item's complete world→region→level→quest→content hierarchy is published. This is a targeted source screen, not a full formal audit of all functions.
+- `foundation_import_receipts`, `question_answer_keys` and `user_roles` have RLS enabled and no direct anon/authenticated SELECT/INSERT/UPDATE/DELETE table privileges. The no-policy advisor notices therefore do not indicate direct table access, but their RPC-only access paths still require ongoing verification.
+- Leaked-password protection remains disabled and requires owner-controlled Auth configuration.
+- No production data or clinical review state changed.
