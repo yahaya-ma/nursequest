@@ -18,21 +18,6 @@
   "clinical_safety_note": "This is a knowledge lesson, not a universal patient-identification policy. Use the identifiers and consent process required by the institution and applicable law.",
   "references": [
     {
-      "key": "NIGERIA_PATIENT_SAFETY_POLICY_2024",
-      "title": "National Patient Safety and Care Quality Policy and Implementation Strategy",
-      "issuing_organization": "Federal Ministry of Health and Social Welfare, Nigeria",
-      "jurisdiction": "Nigeria",
-      "source_url": "https://health.gov.ng/hospital-services-policy/",
-      "publication_date": "2024",
-      "accessed_on": "2026-12-10",
-      "supports": [
-        "patient safety systems",
-        "patient identification",
-        "communication and safe care"
-      ],
-      "localisation_caution": "Verify the linked final policy document and applicable institutional implementation requirements during clinical review."
-    },
-    {
       "key": "NMCN_CODE",
       "title": "Code of Professional Conduct for Nurses and Midwives in Nigeria",
       "issuing_organization": "Nursing and Midwifery Council of Nigeria",
@@ -47,26 +32,25 @@
         "confidentiality of patient information and records",
         "patient rights and evidence-based nursing practice"
       ],
-      "localisation_caution": "Reviewer must verify that this remains the current official Code and the exact wording used."
+      "localisation_caution": "Professional conduct, consent, patient rights and accountability context only. This Code has not been verified as an operational two-identifier or bedside identity-verification procedure. Use the current facility-approved identity policy; the specific national bedside identifier rule remains unverified."
     }
   ],
   "lesson": {
     "slug": "patient-identification-and-preparation-lesson",
     "item_type": "lesson",
     "title": "Patient Identification and Preparation",
-    "rationale": "Safe foundational preparation principles: identity verification using approved identifiers, communication, consent, privacy, explanation, environment and equipment readiness. No invasive procedure steps are taught.",
+    "rationale": "Draft teaching on patient-centred preparation. The exact bedside identifier set and discrepancy workflow are facility-policy dependent and remain evidence-blocked pending an authoritative Nigerian clause. No identifier count is asserted as a universal national rule.",
     "reference_keys": [
-      "NIGERIA_PATIENT_SAFETY_POLICY_2024",
       "NMCN_CODE"
     ],
     "content_json": {
       "schema_version": 1,
       "title": "Patient Identification and Preparation",
-      "body": "Safe foundational preparation principles: identity verification using approved identifiers, communication, consent, privacy, explanation, environment and equipment readiness. No invasive procedure steps are taught.",
+      "body": "Draft teaching on patient-centred preparation. The exact bedside identifier set and discrepancy workflow are facility-policy dependent and remain evidence-blocked pending an authoritative Nigerian clause. No identifier count is asserted as a universal national rule.",
       "sections": [
         {
           "heading": "Correct patient identification",
-          "body": "Use the identifiers required by the facility and compare them with the order, request or care record. Do not use bed or room number as an identifier. If details conflict or the patient cannot confirm identity, stop and follow the escalation policy."
+          "body": "Use the identifiers required by the current facility-approved policy and compare them with the relevant order or care record. Do not use bed or room number as a substitute for an approved identifier. If details conflict, pause and seek clarification under the facility's current policy. The exact national bedside identifier set has not been verified for this package."
         },
         {
           "heading": "Communication and consent",
@@ -86,7 +70,7 @@
         },
         {
           "heading": "Limits and escalation",
-          "body": "Pause when identity, consent, order, equipment or patient condition is uncertain. Seek clarification from the responsible clinician or supervisor."
+          "body": "Pause when identity, consent, order, equipment or patient condition is uncertain. Seek clarification from the responsible clinician or supervisor and follow the current facility policy. This draft does not establish a universal national identifier count."
         }
       ]
     }
@@ -97,7 +81,6 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
         "NMCN_CODE"
       ],
       "rationale": "Identity verification requires approved identifiers matched to the relevant order or record; bed and room numbers are not identifiers.",
@@ -131,7 +114,6 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
         "NMCN_CODE"
       ],
       "rationale": "Preparation includes identity, communication, the relevant order, equipment and infection-prevention checks. Conflicting information requires a pause.",
@@ -169,7 +151,6 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
         "NMCN_CODE"
       ],
       "rationale": "The nurse should explain in an understandable way, invite questions and respect consent or refusal; uncertainty should be escalated.",
@@ -185,7 +166,6 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
         "NMCN_CODE"
       ],
       "rationale": "Preparation protects the right patient, informed participation, dignity and equipment safety.",
@@ -237,7 +217,6 @@
       "item_type": "question",
       "is_required": true,
       "reference_keys": [
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024",
         "NMCN_CODE"
       ],
       "rationale": "Do not proceed while identity is uncertain. Resolve discrepancies using the approved process and document/escalate as required.",

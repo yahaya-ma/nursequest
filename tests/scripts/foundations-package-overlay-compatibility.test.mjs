@@ -5,13 +5,13 @@ import { resolve } from "node:path";
 import { validateOverlay } from "../../scripts/validate-private-answer-key-overlays.mjs";
 
 const manifest=JSON.parse(await readFile(resolve("content/import-maps/foundations-realm.json"),"utf8"));
-const packages=[...manifest.level_packages,...manifest.case_packages];
+const packages=[...manifest.level_packages,...manifest.case_packages,...(manifest.boss_battle_packages??[])];
 
 test("every mapped Foundations level and case package is recognized by the private-overlay validator",async()=>{
-  assert.equal(packages.length,20,"Expected 12 level packages and 8 case packages");
+  assert.equal(packages.length,21,"Expected 12 level packages, 8 case packages and 1 boss battle package");
   for(const entry of packages){
     const pkg=JSON.parse(await readFile(resolve(entry.package_path),"utf8"));
-    const slug=pkg.level_slug??pkg.case_slug;
+    const slug=pkg.boss_slug??pkg.level_slug??pkg.case_slug;
     const records=pkg.questions??pkg.decision_points;
     assert.ok(slug,entry.package_path+": package slug is required");
     assert.ok(Array.isArray(records)&&records.length>0,entry.package_path+": scored records are required");

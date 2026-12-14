@@ -389,3 +389,23 @@ button:disabled { cursor:not-allowed; opacity:.65; }
 .staff-workflow-nav a:hover { border-color:#a9c9c6; background:#edf5f4; color:var(--teal-deep); }
 .staff-shell [id] { scroll-margin-top:82px; }
 @media(max-width:520px) { .staff-workflow-nav { flex-wrap:nowrap; overflow-x:auto; margin-right:-4px; padding:8px; } .staff-workflow-nav a { flex:0 0 auto; white-space:nowrap; } .staff-card { padding:17px; } }
+
+
+/* Clinical reviewer workspace: show the evidence and decision form together. */
+.review-queue-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:18px 0 22px; }
+.review-queue-summary>div { display:grid; gap:4px; padding:15px 17px; border:1px solid #dfe8ed; border-radius:12px; background:#fff; }
+.review-queue-summary strong { color:var(--navy); font-size:24px; line-height:1.1; }
+.review-queue-summary span { color:#667085; font-size:11px; font-weight:700; }
+.clinical-review-workspace .staff-review-card { align-items:start; }
+.clinical-review-workspace .review-packet { display:block; }
+.clinical-review-workspace .review-packet summary { padding:8px 0; }
+.clinical-review-workspace .staff-review-card>.staff-form { position:sticky; top:86px; max-height:calc(100vh - 104px); overflow:auto; padding:16px; border:1px solid #dfe8ed; border-radius:12px; background:#fbfcfd; }
+.clinical-review-workspace .staff-review-card>.staff-form h4 { margin:0; color:var(--navy); font-size:15px; }
+.clinical-review-workspace .staff-review-card>.staff-form label { display:grid; gap:6px; }
+.clinical-review-workspace .staff-review-card>.staff-form textarea,
+.clinical-review-workspace .staff-review-card>.staff-form select { width:100%; min-width:0; }
+@media(max-width:760px) {
+ .review-queue-summary { grid-template-columns:1fr 1fr; }
+ .review-queue-summary>div:first-child { grid-column:1/-1; }
+ .clinical-review-workspace .staff-review-card>.staff-form { position:static; max-height:none; overflow:visible; }
+}

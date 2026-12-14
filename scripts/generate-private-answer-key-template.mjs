@@ -13,7 +13,7 @@ async function createTemplate(packagePath) {
   }
   return JSON.stringify({
     schema_version:1,
-    package_slug:pkg.level_slug??pkg.case_slug,
+    package_slug:pkg.boss_slug??pkg.level_slug??pkg.case_slug,
     warning:"TEMPLATE ONLY. Every answer_key must be authored and clinically verified by qualified humans. Empty keys are intentionally rejected by the importer.",
     answer_keys
   },null,2)+"\n";
@@ -21,7 +21,7 @@ async function createTemplate(packagePath) {
 
 if(process.argv[2]==="--all") {
   const manifest=JSON.parse(await readFile(resolve("content/import-maps/foundations-realm.json"),"utf8"));
-  const entries=[...manifest.level_packages,...manifest.case_packages];
+  const entries=[...manifest.level_packages,...manifest.case_packages,...(manifest.boss_battle_packages??[])];
   const outputDir=resolve("content/private/foundations-realm");
   await mkdir(outputDir,{recursive:true});
   for(const entry of entries) {

@@ -29,6 +29,20 @@ jobs:
         run: npm run lint
       - name: Validate clinical content drafts
         run: npm run validate:content-drafts
+      - name: Validate Foundations boss battle
+        run: npm run validate:foundations-boss-battle
+      - name: Validate dosage calculation package
+        run: npm run validate:dosage-calculations
+      - name: Test dosage calculation package contract
+        run: npm run test:dosage-calculations
+      - name: Test Foundations boss battle contract
+        run: npm run test:foundations-boss-battle
+      - name: Test clinical reviewer workspace contract
+        run: npm run test:clinical-review-workspace
+      - name: Test Foundations controlled import contracts
+        run: npm run test:foundations-controlled-import
+      - name: Test Foundations reference preflight
+        run: npm run test:foundations-import-preflight
       - name: Validate PWA shell
         run: npm run validate:pwa-shell
       - name: Validate Foundations import map
@@ -36,7 +50,7 @@ jobs:
       - name: Verify private overlay template generation
         run: |
           npm run generate:foundations-private-overlays
-          test "$(find content/private/foundations-realm -type f -name '*.private-overlay.json' | wc -l)" -eq 20
+          test "$(find content/private/foundations-realm -type f -name '*.private-overlay.json' | wc -l)" -eq 21
       - name: Test private answer-key overlay validator
         run: npm run test:private-answer-overlays
       - name: Test all Foundations packages against private overlay validator
@@ -177,11 +191,18 @@ jobs:
           $$;
           SQL
 
+      - name: Verify atomic Foundations import rollback before other fixtures
+        env:
+          PGPASSWORD: postgres
+        run: psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_atomic_package_import.sql
+
       - name: Verify server-evaluated question submissions and idempotent rewards
         env:
           PGPASSWORD: postgres
         run: |
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/validated_question_submissions.sql
+          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_import_receipt_replay.sql
+          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_import_receipt_concurrency.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_package_mapping.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/question_format_evaluators.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/clinical_content_governance.sql
@@ -189,6 +210,7 @@ jobs:
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/clinical_case_authoring.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/image_identification.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/boss_battle_completion.sql
+          psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/foundations_boss_battle_import.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/per_question_bulk_import.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/staff_role_management.sql
           psql -h localhost -U postgres -d nursequest -v ON_ERROR_STOP=1 -f tests/database/clinical_error_report_review.sql

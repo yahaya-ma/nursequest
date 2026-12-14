@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 export function validateOverlay(pkg,overlay) {
   const errors=[];
-  const packageSlug=pkg?.level_slug??pkg?.case_slug;
+  const packageSlug=pkg?.boss_slug??pkg?.level_slug??pkg?.case_slug;
   const records=Array.isArray(pkg?.questions)?pkg.questions:pkg?.decision_points;
   if(typeof packageSlug!=="string"||!Array.isArray(records)||records.length===0) {
     return ["Package must contain a level_slug/case_slug and scored questions or decision_points."];
