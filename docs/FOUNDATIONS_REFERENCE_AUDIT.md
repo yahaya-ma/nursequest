@@ -242,7 +242,7 @@ The package's `WHO_INJECTION_TOOLKIT_2010` reference previously pointed to the W
 6. Specimen collection: WHO 2010 phlebotomy guidance is older; current 2026 FMoH laboratory biosafety guideline and receiving-lab SOP must govern containers, labels, transport and rejection/recollection.
 7. Medication order and administration workflow: WHO 2019/2024 sources are risk/system frameworks, not Nigerian bedside SOPs. Require current facility medication policy, high-alert list, approved abbreviations, independent-check and rounding rules, and clear RN/prescriber/pharmacist scope.
 8. NAFDAC reporting: update reviewer assessment to include the 2025 Med Safety App directive and 2026 app availability; keep medication-error incident reporting distinct from suspected ADR pharmacovigilance reporting.
-9. Calculation: the current PR branch has 15 dosage-level items (five conceptual items plus ten simulation-only calculation items). No real drug or patient doses are used. Two independent medication-calculation reviewers must verify every numeric item, units, scoring tolerance and UI warnings before review completion.
+9. Calculation: the current PR branch has 15 dosage-level items (five conceptual items plus ten simulation-only calculation items). No real drug or patient doses are used. One qualified independent medication-calculation reviewer must verify every numeric item, units, scoring tolerance and UI warnings before review completion.
 
 ### Calculation exercise quality gate
 
