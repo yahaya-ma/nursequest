@@ -1,9 +1,19 @@
 -- Runs after migrations and validated_question_submissions.sql.
 \set ON_ERROR_STOP on
 
+-- Keep the format-evaluator fixture separate from the canonical Level 1
+-- mapping, which must retain exactly one published quest.
+INSERT INTO public.levels(
+  region_id,slug,title,description,sort_order,difficulty,unlock_requirements,publication_status
+)
+SELECT r.id,'ci-format-level','CI Format Level',
+       'Disposable published level for question-format evaluator regression.',101,1,'{}'::jsonb,'published'
+FROM public.regions r
+WHERE r.slug='vital-signs-patient-assessment';
+
 INSERT INTO public.quests(level_id,slug,title,sort_order,publication_status)
-SELECT level_id,'ci-format-quest','CI format quest',2,'published'
-FROM public.quests WHERE slug='ci-question-quest';
+SELECT l.id,'ci-format-quest','CI format quest',1,'published'
+FROM public.levels l WHERE l.slug='ci-format-level';
 
 INSERT INTO public.learning_topics(slug,title)
 VALUES ('ci-foundations-topic','CI Foundations Topic');
@@ -11,7 +21,7 @@ VALUES ('ci-foundations-topic','CI Foundations Topic');
 INSERT INTO public.quest_topics(quest_id,topic_id)
 SELECT q.id,t.id
 FROM public.quests q CROSS JOIN public.learning_topics t
-WHERE q.slug IN ('ci-question-quest','ci-format-quest')
+WHERE q.slug='ci-format-quest'
   AND t.slug='ci-foundations-topic';
 
 WITH q AS (SELECT id FROM public.quests WHERE slug='ci-format-quest'),
