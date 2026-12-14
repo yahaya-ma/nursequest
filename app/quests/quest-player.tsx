@@ -5,6 +5,7 @@ import Image from "next/image";
 import { completeQuestSession, completeSpacedRepetitionReview, startQuestSession, startSpacedRepetitionSession, submitQuestion } from "./actions";
 import ReportContentForm from "./report-content-form";
 import OfflineSaveButton from "./offline-save-button";
+import NoriCompanion, { type NoriMood } from "@/components/nori-companion";
 
 type LessonSection = { heading?: string; body?: string };
 type QuestionOption = { id: string; text: string };
@@ -80,6 +81,9 @@ export default function QuestPlayer({
   const [sessionError, setSessionError] = useState("");
   const [completionMessage, setCompletionMessage] = useState("");
   const [sessionLoading, setSessionLoading] = useState(true);
+  const [noriMessage, setNoriMessage] = useState("Welcome! Take your time, read each clinical clue carefully, and focus on the reasoning behind your answer.");
+  const [noriMood, setNoriMood] = useState<NoriMood>("welcoming");
+  const [noriEvent, setNoriEvent] = useState("quest-opened");
 
   useEffect(() => {
     let active = true;
@@ -98,6 +102,11 @@ export default function QuestPlayer({
           if (saved && (!bossBattle || saved.isCorrect)) restored[item.id] = saved;
         }
         setResults(restored);
+        if (Object.keys(restored).length) {
+          setNoriMessage("Welcome back. Your progress has been restored. Continue carefully and use each explanation to strengthen your clinical reasoning.");
+          setNoriMood("encouraging");
+          setNoriEvent("session-restored");
+        }
         const requiredQuestions = items.filter((item) => item.itemType === "question" && item.isRequired);
         if (requiredQuestions.length > 0 && requiredQuestions.every((item) => Boolean(result.results[item.versionId]))) {
           if (mode === "review") {
@@ -156,6 +165,9 @@ export default function QuestPlayer({
       }
       if (bossBattle && !result.isCorrect) {
         setAttemptFeedback((current) => ({ ...current, [item.id]: "Not quite. Review the question and try again. Incorrect boss battle attempts do not award XP." }));
+        setNoriMessage("Not quite—and that is part of learning. Revisit the patient information, identify the key clinical clue, and try again.");
+        setNoriMood("concerned");
+        setNoriEvent(crypto.randomUUID());
         return;
       }
       setAttemptFeedback((current) => ({ ...current, [item.id]: "" }));
@@ -164,6 +176,11 @@ export default function QuestPlayer({
         [item.id]: { isCorrect: result.isCorrect, xpAwarded: result.xpAwarded },
       };
       setResults(nextResults);
+      setNoriMessage(result.isCorrect
+        ? "Well done! Your answer is correct. Read the rationale to understand why this is the safest choice."
+        : "Not quite. That is an opportunity to learn. Read the explanation, identify the missed clue, and carry that lesson forward.");
+      setNoriMood(result.isCorrect ? "celebrating" : "concerned");
+      setNoriEvent(crypto.randomUUID());
       const requiredQuestions = items.filter((candidate) => candidate.itemType === "question" && candidate.isRequired);
       if (requiredQuestions.length > 0 && requiredQuestions.every((candidate) => Boolean(nextResults[candidate.id]))) {
         if (mode === "review") {
@@ -171,6 +188,7 @@ export default function QuestPlayer({
           setCompletionMessage(completion.ok
             ? "Review completed. Your next review is scheduled in " + completion.intervalDays + " days."
             : completion.error);
+          if (completion.ok) { setNoriMood("celebrating"); setNoriEvent(crypto.randomUUID()); }
         } else {
           const completion = await completeQuestSession(sessionId);
           setCompletionMessage(completion.ok
@@ -180,6 +198,7 @@ export default function QuestPlayer({
                 ? "Quest completed. The next level is now unlocked."
                 : "Quest completed. Your progress has been saved."
             : completion.error);
+          if (completion.ok) { setNoriMood("celebrating"); setNoriEvent(crypto.randomUUID()); }
         }
       }
     });
@@ -203,6 +222,7 @@ export default function QuestPlayer({
 
   return (
     <div className="quest-player">
+      <NoriCompanion message={completionMessage ? "Quest complete! You have finished this challenge. Take a moment to reflect on what you learned." : noriMessage} mood={completionMessage ? "celebrating" : noriMood} eventKey={noriEvent} showControls />
       {bossBattle && mode === "quest" && (
         <section className="boss-battle-banner" aria-label="Boss battle progress">
           <p className="eyebrow">FINAL CHALLENGE · BOSS BATTLE</p>
