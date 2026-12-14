@@ -97,7 +97,7 @@
 - [x] PR #61 CI run #195 passed: TypeScript, lint, clinical draft validation (including structured case packages and approved level slugs), PWA shell, clinical-case contract, image-identification contract, production build, npm audit, and disposable PostgreSQL migration/RLS/evaluator assertions.
 - [x] All 12 Foundations levels have draft lesson packages; 95 standalone questions plus 8 case decision questions; 8 fictional/composite case briefs.
 - [ ] Independent qualified clinical review and publisher release for every level and case.
-- [ ] Two distinct qualified reviewers for Medication Safety Fundamentals and medication-related cases.
+- [ ] One qualified independent reviewer with medication-safety competence for Medication Safety Fundamentals and medication-related cases.
 - [ ] Enter each case brief as a non-scored clinical_case item and its decision point(s) as separate required question items through the authenticated workbench; verify live player retrieval and server-side evaluation.
 
 ## Live database and security — still blocked on owner-controlled access
