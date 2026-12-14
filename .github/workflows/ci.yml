@@ -31,6 +31,8 @@ jobs:
         run: npm run validate:content-drafts
       - name: Validate PWA shell
         run: npm run validate:pwa-shell
+      - name: Validate Foundations import map
+        run: npm run validate:foundations-import-map
       - name: Validate clinical case contract
         run: npm run validate:clinical-case
       - name: Validate image identification contract
