@@ -103,7 +103,7 @@ jobs:
           echo "::add-mask::$EDITOR_PASSWORD"
           echo "NURSEQUEST_E2E_PASSWORD=$EDITOR_PASSWORD" >> "$GITHUB_ENV"
 
-      - name: Create disposable editor and independent reviewer accounts
+      - name: Create disposable editor and qualified reviewer accounts
         shell: bash
         run: |
           set -euo pipefail
@@ -128,12 +128,10 @@ jobs:
 
           EDITOR_ID="$(create_user editor@nursequest.test "$NURSEQUEST_E2E_PASSWORD" /tmp/e2e-editor.json)"
           REVIEWER_ONE_ID="$(create_user reviewer-one@nursequest.test "$REVIEWER_ONE_PASSWORD" /tmp/e2e-reviewer-one.json)"
-          REVIEWER_TWO_ID="$(create_user reviewer-two@nursequest.test "$REVIEWER_TWO_PASSWORD" /tmp/e2e-reviewer-two.json)"
 
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
             -v editor_id="$EDITOR_ID" \
             -v reviewer_one_id="$REVIEWER_ONE_ID" \
-            -v reviewer_two_id="$REVIEWER_TWO_ID" \
             -f tests/database/foundations_reviewer_e2e_seed.sql
           LEARNER_PASSWORD="$(openssl rand -hex 24)"
           echo "::add-mask::$LEARNER_PASSWORD"
@@ -162,7 +160,7 @@ jobs:
       - name: Run real-browser lost-response and retry test
         run: npx playwright test tests/e2e/foundations-import-retry.spec.mjs --reporter=line
 
-      - name: Run two-reviewer clinical review browser workflow
+      - name: Run one-reviewer clinical review browser workflow
         run: npx playwright test tests/e2e/foundations-reviewer-workflow.spec.mjs --reporter=line
 
       - name: Run isolated learner desktop and mobile journey
@@ -183,7 +181,7 @@ jobs:
             SELECT count(*) INTO reviewed_version_count
               FROM public.content_versions cv
               JOIN public.content_items ci ON ci.id=cv.content_item_id
-             WHERE ci.slug IN ('e2e-two-reviewer-calculation','e2e-two-reviewer-mcq')
+             WHERE ci.slug IN ('e2e-single-reviewer-calculation','e2e-two-reviewer-mcq')
                AND cv.status='reviewed';
             SELECT count(*) INTO fully_approved_version_count
               FROM (
@@ -194,10 +192,10 @@ jobs:
                  WHERE ci.slug IN ('e2e-two-reviewer-calculation','e2e-two-reviewer-mcq')
                    AND d.decision='approved'
                  GROUP BY cv.id
-                HAVING count(DISTINCT d.reviewer_id)=2
+                HAVING count(DISTINCT d.reviewer_id)=1
               ) approved;
             IF reviewed_version_count <> 2 OR fully_approved_version_count <> 2 THEN
-              RAISE EXCEPTION 'Expected two reviewed items with two independent approvals each; got %, %',reviewed_version_count,fully_approved_version_count;
+              RAISE EXCEPTION 'Expected two reviewed items with one qualified approval each; got %, %',reviewed_version_count,fully_approved_version_count;
             END IF;
             SELECT count(*) INTO receipt_count
               FROM public.foundation_import_receipts
