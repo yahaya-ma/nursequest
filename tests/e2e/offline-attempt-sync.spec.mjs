@@ -31,7 +31,7 @@ test("queues a response offline and awards XP only after server validation on re
   await expect(page.getByText("Correct!")).toBeVisible({ timeout: 30000 });
   await expect(page.getByText("+10 XP awarded")).toBeVisible();
   await expect(page.getByText(/offline answer was checked by the server/i)).toBeVisible();
-  await expect(page.getByText(/Your progress and rewards are synchronized/i)).toBeVisible();
+  await expect(page.getByText(/Your answers and rewards are synchronized/i)).toBeVisible();
   await expect(page.getByText(/Quest completed/i)).toBeVisible({ timeout: 30000 });
 
   const pendingAttempts = await page.evaluate(async () => {
