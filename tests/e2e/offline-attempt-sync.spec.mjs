@@ -1,5 +1,53 @@
 import { test, expect } from "@playwright/test";
 
+test.describe.configure({ mode: "serial" });
+
+test("saves a published lesson and opens the offline library on a mobile viewport", async ({ page, context }) => {
+  expect(email, "Disposable learner email must be configured").toBeTruthy();
+  expect(password, "Disposable learner password must be configured").toBeTruthy();
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  await page.goto(baseURL + "/login");
+  await page.getByLabel("Email address").fill(email);
+  await page.getByLabel("Password").fill(password);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page).toHaveURL(/\/dashboard(?:\/|$)/);
+
+  await page.goto(
+    baseURL + "/regions/vital-signs-patient-assessment/levels/e2e-learner-level/quests/e2e-learner-quest"
+  );
+  await expect(page.getByText("Synthetic learner lesson")).toBeVisible();
+  await page.getByRole("button", { name: "Save lesson for offline" }).click();
+  await expect(page.getByRole("button", { name: "Saved on this device" })).toBeVisible();
+
+  await page.goto(baseURL + "/offline-library");
+  await expect(page.getByRole("heading", { name: "Offline lesson library" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Synthetic learner lesson" })).toBeVisible();
+  await expect(page.getByText(/Questions and answer keys are never stored/i)).toBeVisible();
+
+  const serviceWorkerReady = await page.evaluate(async () => {
+    if (!("serviceWorker" in navigator)) return false;
+    const registration = await navigator.serviceWorker.ready;
+    if (!registration.active) return false;
+    if (!navigator.serviceWorker.controller) {
+      await new Promise((resolve) => {
+        navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true });
+      });
+    }
+    return Boolean(navigator.serviceWorker.controller);
+  });
+  expect(serviceWorkerReady, "NurseQuest service worker should control the offline library").toBe(true);
+
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Offline lesson library" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Synthetic learner lesson" })).toBeVisible();
+  await expect(page.getByText(/Synthetic offline synchronization question/)).toHaveCount(0);
+
+  await page.goto(baseURL + "/offline");
+  await expect(page.getByRole("heading", { name: "You are offline." })).toBeVisible();
+});
+
 const baseURL = "http://127.0.0.1:3000";
 const email = process.env.NURSEQUEST_LEARNER_EMAIL;
 const password = process.env.NURSEQUEST_LEARNER_PASSWORD;
