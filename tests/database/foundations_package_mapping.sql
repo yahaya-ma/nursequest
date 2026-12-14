@@ -7,6 +7,20 @@ ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.user_roles(user_id,role)
 VALUES ('00000000-0000-4000-8000-000000000002','content_editor')
 ON CONFLICT DO NOTHING;
+
+-- The clean CI schema contains the published curriculum shell but not the
+-- manually authored production quests. Seed one published quest for each
+-- already-published level so the mapper can exercise its production invariant.
+INSERT INTO public.quests(level_id,slug,title,description,quest_type,sort_order,publication_status)
+SELECT l.id,'ci-published-quest-'||l.slug,'CI published quest: '||l.title,
+       'Disposable fixture representing the existing published quest invariant.',
+       'lesson',1,'published'
+FROM public.levels l
+JOIN public.regions r ON r.id=l.region_id
+WHERE r.slug IN ('vital-signs-patient-assessment','infection-prevention-control','basic-nursing-procedures','medication-safety-fundamentals')
+  AND l.publication_status='published'
+  AND NOT EXISTS (SELECT 1 FROM public.quests q WHERE q.level_id=l.id);
+
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
 CREATE TEMP TABLE ci_foundations_map_first AS SELECT public.ensure_foundations_quest_map() result;
