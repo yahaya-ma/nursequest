@@ -72,6 +72,9 @@ export default function QuestPlayer({
   const bossBattle = questType === "boss_battle";
   const requiredQuestionCount = items.filter((item) => item.itemType === "question" && item.isRequired).length;
   const bossCompletedCount = items.filter((item) => item.itemType === "question" && item.isRequired && results[item.id]?.isCorrect).length;
+  const questionItems = items.filter((item) => item.itemType === "question");
+  const answeredQuestionCount = questionItems.filter((item) => Boolean(results[item.id])).length;
+  const questionProgressPercent = questionItems.length ? Math.round((answeredQuestionCount / questionItems.length) * 100) : 0;
   const [pending, startTransition] = useTransition();
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [sessionError, setSessionError] = useState("");
@@ -211,6 +214,14 @@ export default function QuestPlayer({
           <strong>{bossCompletedCount} / {requiredQuestionCount} questions cleared</strong>
         </section>
       )}
+      {questionItems.length > 0 && (
+        <section className="quest-progress-overview" aria-label="Question progress">
+          <div><span>{mode === "review" ? "RECALL CHECK" : "QUEST PROGRESS"}</span><strong>{answeredQuestionCount} of {questionItems.length} questions answered</strong></div>
+          <div className="quest-progress-track" role="progressbar" aria-label="Questions answered" aria-valuemin={0} aria-valuemax={questionItems.length} aria-valuenow={answeredQuestionCount}>
+            <span style={{ width: questionProgressPercent + "%" }} />
+          </div>
+        </section>
+      )}
       {completionMessage && <div className="answer-feedback correct" role="status"><strong>{mode === "review" ? "Review complete" : bossBattle ? "Boss defeated" : "Quest progress"}</strong><p>{completionMessage}</p></div>}
       {sessionError && <p className="form-error" role="alert">{sessionError}</p>}
       {items.map((item, index) => {
@@ -227,7 +238,7 @@ export default function QuestPlayer({
         const supported = ["mcq", "true_false", "multiple_select", "matching", "ordering", "calculation", "image_identification"].includes(format ?? "") && (format !== "image_identification" || Boolean(content.image));
         return (
           <article className="player-item" key={item.id}>
-            <span className="map-index">{mode === "review" ? "SPACED REVIEW" : item.itemType === "lesson" ? "LEARN" : `CHECK YOUR KNOWLEDGE · ${index + 1}`}</span>
+            <span className="map-index">{mode === "review" ? "SPACED REVIEW" : item.itemType === "lesson" ? "LEARN" : `QUESTION ${questionItems.findIndex((question) => question.id === item.id) + 1} OF ${questionItems.length}`}</span>
             {item.itemType === "clinical_case" ? (
               <section className="clinical-case-brief" aria-labelledby={"case-title-" + item.id}>
                 <h2 id={"case-title-" + item.id}>{content.title ?? "Clinical case"}</h2>
