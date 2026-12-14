@@ -1,3 +1,11 @@
+## 2026-12-15 — Current-main integration branch prepared
+
+- Created draft PR #105 from `integration/nursequest-mainline-2026-12-15` to current main, assembling the stacked importer, boss-battle, reviewer and PWA implementation.
+- Removed six obsolete migration-version files from the integration branch and restored the six production-renumbered versions from current main. Each SQL body was verified byte-for-byte identical to its old counterpart; no applied migration body was changed.
+- PR #105 currently has 118 changed files/785 inherited commits and GitHub reports it not mergeable against main. Thirty-nine files overlap main changes and need careful reconciliation. No merge, production import or publication was performed.
+- Confirmed dependency chain: PR #91 → PR #92 → PR #96 → PR #97. PR #97 exact-head CI #966 passed; isolated browser run #251 remains pending. PR #105 has no exact-head CI or Vercel deployment yet.
+- Keep PR #105 draft until the overlapping files are reconciled and exact-head CI, browser and deployment gates pass.
+
 ## 2026-12-15 — PWA offline fallback repair and migration reconciliation
 
 - PR #97 run #249 exposed a real offline fallback defect: the cached Next.js page raised a client-side exception when its JS chunks were unavailable offline. A test-only cache-busting change did not resolve it.
