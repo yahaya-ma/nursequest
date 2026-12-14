@@ -24,9 +24,13 @@ export default function OfflineAttemptSync() {
   const [busy, setBusy] = useState(false);
   const [online, setOnline] = useState(false);
   const running = useRef(false);
+  const retryRequested = useRef(false);
 
   const syncPending = useCallback(async () => {
-    if (running.current) return;
+    if (running.current) {
+      retryRequested.current = true;
+      return;
+    }
     running.current = true;
     setBusy(true);
     try {
@@ -87,7 +91,7 @@ export default function OfflineAttemptSync() {
       if (remaining.length) {
         setMessage(failed + " answer" + (failed === 1 ? "" : "s") + " could not be synchronized. Keep this device and sign in to the same account; retry when online.");
       } else if (synced) {
-        setMessage(synced + " offline answer" + (synced === 1 ? " was" : "s were") + " checked by the server. Your progress and rewards are synchronized.");
+        setMessage(synced + " offline answer" + (synced === 1 ? " was" : "s were") + " checked by the server. Your answers and rewards are synchronized.");
       } else {
         setMessage("");
       }
@@ -96,6 +100,10 @@ export default function OfflineAttemptSync() {
     } finally {
       running.current = false;
       setBusy(false);
+      if (retryRequested.current) {
+        retryRequested.current = false;
+        if (navigator.onLine) void syncPending();
+      }
     }
   }, []);
 
