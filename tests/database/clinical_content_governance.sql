@@ -22,15 +22,11 @@ GRANT ALL ON ci_content_workflow_ids TO authenticated;
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
 
+-- Reuse the canonical mapped draft quest. Creating a second quest for
+-- this level would break the one-quest-per-level publication invariant.
 INSERT INTO ci_content_workflow_ids VALUES(
   'quest',
-  public.create_content_quest(
-    (SELECT id FROM public.levels WHERE slug='temperature-and-pulse'),
-    'ci-clinical-governance-quest','Clinical governance fixture',
-    'CI-only draft quest used to verify the clinical content lifecycle.',
-    'practice',1,
-    ARRAY[(SELECT id FROM public.learning_topics WHERE slug='ci-foundations-topic')]
-  )
+  (SELECT id FROM public.quests WHERE slug='foundations-temperature-and-pulse-quest')
 );
 
 INSERT INTO ci_content_workflow_ids VALUES(
