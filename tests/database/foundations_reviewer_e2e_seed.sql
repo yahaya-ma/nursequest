@@ -25,7 +25,7 @@ GRANT ALL ON reviewer_e2e_ids TO authenticated;
 INSERT INTO reviewer_e2e_ids VALUES (
   'quest',
   public.create_content_quest(
-    (SELECT id FROM public.levels WHERE slug='vital-signs-patient-assessment'),
+    (SELECT id FROM public.levels WHERE slug='e2e-reviewer-workflow-level'),
     'e2e-reviewer-workflow','Reviewer workflow CI fixture',
     'Synthetic disposable quest for isolated reviewer browser tests.',
     'practice',91
