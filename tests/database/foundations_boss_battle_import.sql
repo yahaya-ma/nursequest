@@ -1,5 +1,7 @@
 \set ON_ERROR_STOP on
 
+BEGIN;
+
 -- CI regression coverage for the atomic boss quest + content import RPC.
 INSERT INTO auth.users(id,email,email_confirmed_at,raw_user_meta_data)
 VALUES
@@ -240,3 +242,6 @@ BEGIN
  END IF;
 END;
 $priv$;
+
+-- Keep the import and mapping fixtures isolated from the next database test.
+ROLLBACK;
