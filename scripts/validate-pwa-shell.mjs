@@ -68,7 +68,7 @@ if(!libraryPage.includes("OfflineLessonLibrary")) errors.push("Offline library r
 if(!storage.includes("published-lessons")||!storage.includes("indexedDB.open")) errors.push("Offline storage must use a dedicated local IndexedDB lesson store");
 if(storage.includes("answer_key")||storage.includes("question_attempt")||storage.includes("progress")) errors.push("Offline lesson storage must not persist answers, attempts or progress");
 if(!attempts.includes("pending-attempts")||!attempts.includes("clientSubmissionId")||!attempts.includes("userId")||!attempts.includes("sessionId")||!attempts.includes("contentVersionId")||!attempts.includes("indexedDB.open")) errors.push("Offline answer queue must persist idempotent, user/session-bound attempts in IndexedDB");
-if(attempts.includes("answer_key")||attempts.includes("scoring_rules")) errors.push("Offline answer queue must never store private answer keys or scoring rules");
+if(!attempts.includes("containsSensitiveField")||!attempts.includes('"answer_key"')||!attempts.includes('"scoring_rules"')) errors.push("Offline answer queue must reject private answer keys and scoring rules before persistence");
 if(!sync.includes("listPendingOfflineAttempts")||!sync.includes("submitQuestion")||!sync.includes("window.addEventListener(\"online\"")||!sync.includes("removePendingOfflineAttempt")) errors.push("Offline answer synchronization must retry through the authenticated server action on reconnect");
 if(!player.includes("queueOfflineAttempt")||!player.includes("navigator.onLine")||!player.includes("nursequest:offline-attempt-synced")||!player.includes("Saved on this device")) errors.push("Quest player must queue offline responses and accept server-validated sync events");
 
