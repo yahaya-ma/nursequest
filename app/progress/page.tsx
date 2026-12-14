@@ -1,7 +1,7 @@
 import Link from "next/link";
+import LearnerNav from "@/components/learner-nav";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { signOut } from "@/app/auth/actions";
 
 export default async function ProgressPage() {
   const supabase = await createClient();
@@ -33,13 +33,7 @@ export default async function ProgressPage() {
 
   return (
     <main className="dashboard-shell">
-      <header className="dashboard-header">
-        <Link href="/" className="brand-mark">NQ <span>NurseQuest</span></Link>
-        <nav className="dashboard-nav" aria-label="Account navigation">
-          <Link href="/dashboard">Dashboard</Link><Link href="/worlds">Learning map</Link>
-          <Link href="/review">Review queue</Link><Link href="/profile">Profile</Link><form action={signOut}><button className="text-button" type="submit">Sign out</button></form>
-        </nav>
-      </header>
+      <LearnerNav active="progress" />
       <section className="map-intro">
         <p className="eyebrow">YOUR LEARNING RECORD</p><h1>Progress</h1>
         <p className="muted">Your progress is built from learning activity over time. It is not a clinical competence assessment.</p>
