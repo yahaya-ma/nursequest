@@ -43,7 +43,7 @@ for(const entry of manifest.case_packages) {
   if(!pkg.case_brief||pkg.case_brief.item_type!=="clinical_case") errors.push(file+": missing non-scored case brief.");
   if(!Array.isArray(pkg.decision_points)||pkg.decision_points.length<1) errors.push(file+": missing separate scored decision points.");
   if((pkg.review_requirements?.required_reviewers??0)!==entry.required_reviewers) errors.push(file+": reviewer minimum differs from import map.");
-  if(entry.required_reviewers===2 && !/medication/i.test(pkg.title)) errors.push(file+": two-reviewer package must be medication-related.");
+  if((pkg.review_requirements?.required_reviewers??1)!==1) errors.push(file+": all packages must follow the approved one-qualified-reviewer policy.");
   caseBriefs++;
   caseQuestions+=pkg.decision_points?.length??0;
   inspect(pkg,"$",file);
