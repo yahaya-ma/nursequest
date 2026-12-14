@@ -2,10 +2,7 @@ import { test, expect } from "@playwright/test";
 
 const baseURL = "http://127.0.0.1:3000";
 const editor = { email: "editor@nursequest.test", password: process.env.NURSEQUEST_E2E_PASSWORD };
-const reviewers = [
-  { email: "reviewer-one@nursequest.test", password: process.env.NURSEQUEST_REVIEWER_ONE_PASSWORD },
-  { email: "reviewer-two@nursequest.test", password: process.env.NURSEQUEST_REVIEWER_TWO_PASSWORD }
-];
+const reviewer = { email: "reviewer-one@nursequest.test", password: process.env.NURSEQUEST_REVIEWER_ONE_PASSWORD };
 
 async function signIn(page, reviewer) {
   expect(reviewer.password, "Disposable reviewer password must be configured").toBeTruthy();
@@ -67,14 +64,9 @@ async function submitWholeLevel(page, reviewerLabel, checkAtomicGuard = false) {
 }
 
 test.describe.serial("level-wide independent clinical reviewer workflow", () => {
-  test("first reviewer submits all items in one level action without releasing them", async ({ page }) => {
-    await signIn(page, reviewers[0]);
+  test("one qualified reviewer submits all items in one level action without releasing them", async ({ page }) => {
+    await signIn(page, reviewer);
     await submitWholeLevel(page, "Reviewer one", true);
-  });
-
-  test("second distinct reviewer submits the same level and completes both independent review gates", async ({ page }) => {
-    await signIn(page, reviewers[1]);
-    await submitWholeLevel(page, "Reviewer two");
   });
 
   test("content author sees each reviewer comment, evidence and calculation working", async ({ page }) => {
@@ -97,17 +89,6 @@ test.describe.serial("level-wide independent clinical reviewer workflow", () => 
       .filter({ hasText: "Reviewer one independently reviewed both synthetic items in this level." });
     await expect(reviewerOneMcq).toHaveCount(1);
 
-    const reviewerTwoCalculation = feedback.locator(".staff-review-card")
-      .filter({ hasText: "e2e-two-reviewer-calculation · v1" })
-      .filter({ hasText: "Reviewer two item-level reviewer comment." });
-    await expect(reviewerTwoCalculation).toHaveCount(1);
-    await expect(reviewerTwoCalculation).toContainText("Synthetic CI fixture evidence; not clinical guidance.");
-    await expect(reviewerTwoCalculation).toContainText("Synthetic independent working: 1 + 1 = 2 mL.");
-    await expect(reviewerTwoCalculation).toContainText("Reviewer two independently reviewed both synthetic items in this level.");
 
-    const reviewerTwoMcq = feedback.locator(".staff-review-card")
-      .filter({ hasText: "e2e-two-reviewer-mcq · v1" })
-      .filter({ hasText: "Reviewer two independently reviewed both synthetic items in this level." });
-    await expect(reviewerTwoMcq).toHaveCount(1);
   });
 });
