@@ -138,7 +138,7 @@ function validatePackage(data,file) {
         break;
     }
   }
-  if(data.review_requirements?.required_reviewers<1) errors.push(file+": at least one independent reviewer is required");
+  if(data.review_requirements?.required_reviewers!==1) errors.push(file+": all content must use the approved one-qualified-reviewer policy");
   inspectForbidden(data,"$",file);
   packages.push({file,questions:data.questions?.length??0,formats:[...new Set((data.questions??[]).map((q)=>q.content_json?.question_format))]});
 }
@@ -197,10 +197,7 @@ function validateCasePackage(data,file) {
     }
   }
   const required=data.review_requirements?.required_reviewers;
-  if(typeof required!=="number"||required<1) errors.push(file+": at least one independent reviewer is required");
-  if((data.region_slug==="medication-safety-fundamentals"||data.decision_points?.some(q=>/medication|dose/i.test(q.slug)))&&required<2) {
-    errors.push(file+": medication-related cases require two independent qualified reviewers");
-  }
+  if(typeof required!=="number"||required!==1) errors.push(file+": all content must use the approved one-qualified-reviewer policy");
   inspectForbidden(data,"$",file);
   packages.push({file,questions:data.decision_points?.length??0,formats:[...new Set((data.decision_points??[]).map((q)=>q.content_json?.question_format))]});
 }
