@@ -679,3 +679,23 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 **Budget:** $0 / ₦0. No paid service or dependency introduced.
 
 **Next single action:** inspect the READY preview with the authenticated learner session at mobile and desktop widths, then continue the outstanding learner E2E/release gates. Do not promote this branch until owner acceptance and all required clinical-content gates are satisfied.
+
+
+# 2026-12-14 — Nori companion interaction milestone
+
+## Implemented on preview branch
+- Added a shared, original vector-illustrated Nori companion with five expression states: welcoming, thinking, encouraging, celebrating and concerned.
+- Replaced the dashboard's CSS-built placeholder mascot with the shared companion component.
+- Added event-led Nori feedback in the quest player for restored sessions, correct answers, incorrect answers, boss-battle retries and quest/review completion.
+- Added an explicit “Hear Nori” control using the browser's built-in speech synthesis where available. Speech is user-initiated; no paid voice API or network service is used.
+- Added optional sound effects using the browser Web Audio API. Sound is off by default and only plays after the learner opts in; no background music or autoplay.
+- Kept all companion messages visible as text and added reduced-motion handling.
+
+## Verification status
+- Source changes are committed to `feature/nori-companion-interactions-2026-12-14`.
+- Automated CI, production build, preview deployment, screen-reader checks, real browser voice availability and real-device audio behaviour are not yet verified at this checkpoint.
+- Nori uses browser-provided speech synthesis rather than a recorded character voice; pronunciation, voice quality and availability depend on the learner's device/browser language packs.
+- The companion does not provide AI-generated clinical advice or change clinical answer evaluation.
+- No clinical content, answer keys, database schema, learner rewards or production data were changed.
+
+**Budget:** $0 / ₦0. No paid APIs or dependencies added.
