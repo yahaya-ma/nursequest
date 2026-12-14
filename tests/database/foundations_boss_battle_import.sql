@@ -52,6 +52,13 @@ SELECT 'reference',public.create_clinical_reference(
 );
 
 INSERT INTO ci_boss_payloads VALUES
+('references',jsonb_build_array(jsonb_build_object(
+ 'key','CI_BOSS_REF','title','CI Boss Battle Reference',
+ 'issuing_organization','CI Test Organization','jurisdiction','CI-only test jurisdiction',
+ 'source_url','https://example.org/ci-boss-reference',
+ 'publication_date','2025-01-01','updated_date','2026-01-01',
+ 'notes','Test fixture only; not clinical guidance.'
+))),
 ('boss',jsonb_build_object(
  'slug','ci-foundations-guardian','title','CI Foundations Guardian',
  'description','Disposable boss battle fixture.',
@@ -64,7 +71,7 @@ INSERT INTO ci_boss_payloads VALUES
  'slug','ci-boss-briefing','sort_order',1,'item_type','lesson','is_required',true,
  'content_json','{"schema_version":1,"title":"CI Boss Briefing","body":"A disposable briefing lesson for atomic boss import regression."}'::jsonb,
  'rationale','CI test rationale for the boss battle briefing lesson.',
- 'reference_ids',jsonb_build_array((SELECT id FROM ci_boss_import_ids WHERE kind='reference'))
+ 'reference_keys',jsonb_build_array('CI_BOSS_REF')
 )),
 ('questions',(
  SELECT jsonb_agg(jsonb_build_object(
@@ -79,14 +86,15 @@ INSERT INTO ci_boss_payloads VALUES
   'rationale','CI-only rationale for boss question '||n||'.',
   'answer_key',jsonb_build_object('answer',case when n%2=0 then 'a' else 'b' end),
   'scoring_rules','{}'::jsonb,
-  'reference_ids',jsonb_build_array((SELECT id FROM ci_boss_import_ids WHERE kind='reference'))
+  'reference_keys',jsonb_build_array('CI_BOSS_REF')
  ) order by n)
  FROM generate_series(1,8) n
 ));
 
 CREATE TEMP TABLE ci_boss_first AS
-SELECT public.create_foundations_boss_battle_bundle(
- (SELECT id FROM ci_boss_import_ids WHERE kind='level'),
+SELECT public.import_foundations_boss_battle_package(
+ 'basic-nursing-procedures','documentation-and-patient-comfort',
+ (SELECT payload FROM ci_boss_payloads WHERE kind='references'),
  (SELECT payload FROM ci_boss_payloads WHERE kind='boss'),
  (SELECT payload FROM ci_boss_payloads WHERE kind='lesson'),
  (SELECT payload FROM ci_boss_payloads WHERE kind='questions')
@@ -117,8 +125,9 @@ $body$;
 
 -- Identical second import must reuse the same quest, items, versions and keys.
 CREATE TEMP TABLE ci_boss_second AS
-SELECT public.create_foundations_boss_battle_bundle(
- (SELECT id FROM ci_boss_import_ids WHERE kind='level'),
+SELECT public.import_foundations_boss_battle_package(
+ 'basic-nursing-procedures','documentation-and-patient-comfort',
+ (SELECT payload FROM ci_boss_payloads WHERE kind='references'),
  (SELECT payload FROM ci_boss_payloads WHERE kind='boss'),
  (SELECT payload FROM ci_boss_payloads WHERE kind='lesson'),
  (SELECT payload FROM ci_boss_payloads WHERE kind='questions')
@@ -152,8 +161,9 @@ BEGIN
   '{0,answer_key}','{}'::jsonb
  );
  BEGIN
-  PERFORM public.create_foundations_boss_battle_bundle(
-   (SELECT id FROM ci_boss_import_ids WHERE kind='level'),
+  PERFORM public.import_foundations_boss_battle_package(
+ 'basic-nursing-procedures','documentation-and-patient-comfort',
+ (SELECT payload FROM ci_boss_payloads WHERE kind='references'),
    jsonb_set(jsonb_set((SELECT payload FROM ci_boss_payloads WHERE kind='boss'),'{slug}','"ci-boss-rollback"'::jsonb),'{sort_order}','3'::jsonb),
    jsonb_set((SELECT payload FROM ci_boss_payloads WHERE kind='lesson'),'{slug}','"ci-rollback-briefing"'::jsonb),
    bad_questions
@@ -199,8 +209,9 @@ SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000022'
 DO $body$
 BEGIN
  BEGIN
-  PERFORM public.create_foundations_boss_battle_bundle(
-   (SELECT id FROM ci_boss_import_ids WHERE kind='level'),
+  PERFORM public.import_foundations_boss_battle_package(
+ 'basic-nursing-procedures','documentation-and-patient-comfort',
+ (SELECT payload FROM ci_boss_payloads WHERE kind='references'),
    (SELECT payload FROM ci_boss_payloads WHERE kind='boss'),
    (SELECT payload FROM ci_boss_payloads WHERE kind='lesson'),
    (SELECT payload FROM ci_boss_payloads WHERE kind='questions')
@@ -219,7 +230,13 @@ BEGIN
   RAISE EXCEPTION 'Anonymous role must not execute boss battle importer';
  END IF;
  IF NOT has_function_privilege('authenticated','public.create_foundations_boss_battle_bundle(uuid,jsonb,jsonb,jsonb)','EXECUTE') THEN
-  RAISE EXCEPTION 'Authenticated role must call the role-checked boss importer';
+  RAISE EXCEPTION 'Authenticated role must call the role-checked bundle function';
+ END IF;
+ IF has_function_privilege('anon','public.import_foundations_boss_battle_package(text,text,jsonb,jsonb,jsonb,jsonb)','EXECUTE') THEN
+  RAISE EXCEPTION 'Anonymous role must not execute the package importer';
+ END IF;
+ IF NOT has_function_privilege('authenticated','public.import_foundations_boss_battle_package(text,text,jsonb,jsonb,jsonb,jsonb)','EXECUTE') THEN
+  RAISE EXCEPTION 'Authenticated role must call the role-checked package importer';
  END IF;
 END;
 $priv$;
