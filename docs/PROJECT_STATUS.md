@@ -1,3 +1,38 @@
+# Latest verified checkpoint — 2026-12-14 (learner experience refinement PR #99)
+
+> Learner-experience milestone implemented on a draft PR. It is preview-only and has not been merged or promoted to production.
+
+## Implemented
+- Replaced the basic dashboard with a game-inspired learner home featuring a prominent continue/start-learning action, Nori companion illustration, XP, coins, streak, revision-due count, level completion, daily missions and Foundations region shortcuts.
+- Dashboard metrics and progression are sourced from the authenticated learner's persisted Supabase records. The next action resumes a real in-progress quest or selects an incomplete quest in the next eligible published level.
+- Added shared role-aware learner navigation across dashboard, learning map, region, level, quest, revision, progress and profile routes. The learner link is named **Revision practice**; the separate staff content workbench link is displayed only for users with staff roles.
+- Region and level screens now distinguish persisted completed, in-progress, available and locked states. Quest cards show actual learner progress and completion.
+- Learning-world cards display completed-level counts and progress bars from persisted learner records.
+- Quest player shows answered-question progress; existing server-evaluated submission, feedback, explanations, rewards, clinical-case limitation and completion rules remain intact.
+- Added responsive dashboard/map styling, mobile layout treatment, focus states and reduced-motion handling. No paid services or dependencies added.
+- Generic placeholder-style descriptions are replaced with neutral, accurate learner guidance in the relevant region/level/quest fallback UI; authored clinical content is not rewritten.
+
+## Verified
+- Exact-head GitHub Actions CI run **#736** passed both `verify` and `database-migrations` on commit `42ab1e667f46afb3086536e2b38a11b543fb69a7`.
+- CI covered TypeScript, lint, clinical-content/PWA/case/image validators, production build, dependency audit, ordered database migrations, RLS/grant assertions and question-submission/reward regression tests.
+- Vercel preview deployment `dpl_BZnevLaC7mCJ7PXezDizoXSvRwSV` reached **READY** for the exact same commit.
+- Repository review confirms the existing learner question player and protected server-side evaluators were preserved; no schema, answer key, clinical approval, publication state or production learner record was changed.
+
+## Outstanding release gates
+- Automated browser visual review is blocked by Vercel Deployment Protection. It redirects to Vercel sign-in before rendering the preview. Owner review of authenticated desktop/mobile screens is still required.
+- PR #99 remains draft/open. Do not merge or promote to production until the owner has inspected the preview and approved the design.
+- Live authenticated learner E2E is still outstanding: confirm dashboard data rendering, start/resume quest, question submission/feedback, revision scheduling and role-specific navigation.
+- Staff workbench visual regression check is also outstanding.
+- This is not a claim that the full learner experience is finished: additional content polish, actual Nori art asset, deeper progress recommendations and end-to-end browser validation remain follow-up work.
+
+**Budget:** $0 / ₦0. No paid services, APIs or dependencies introduced.
+
+**Next single action:** owner signs into Vercel in the normal browser, opens the PR #99 preview and reviews the dashboard, region/level map, quest player, revision practice and progress screens on desktop and mobile.
+
+**Last verified commit:** `42ab1e667f46afb3086536e2b38a11b543fb69a7`.
+
+---
+
 # Latest verified checkpoint — 2026-12-14 (learner experience visual refresh PR #99)
 
 > This checkpoint records a visual-only refinement branch. It is not merged or promoted to production.
