@@ -45,7 +45,7 @@ The reviewer must only approve claims within their verified competence. Refer sp
 ### Medication-calculation review
 Levels 10–12, Cases 07–08 and Dosage Calculation Foundations require one qualified independent reviewer with relevant medication-safety/calculation competence. The reviewer must independently solve all ten calculation questions and document units, method and reasonableness. One person's review cannot satisfy both independent reviews.
 
-A qualified clinical pharmacist may be considered for one medication-review seat where the project's reviewer-governance rules permit; the second reviewer must still be a different person with relevant competence.
+A qualified clinical pharmacist may serve as the one medication reviewer where the project's reviewer-governance rules permit; the reviewer must be independent of the author and demonstrate relevant competence.
 
 ## 4. Required review method — every item, not just the lesson
 
