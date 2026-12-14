@@ -1,52 +1,35 @@
 # Learner Experience Audit — 2026-12-14
 
-## Purpose
-Refine NurseQuest into a cohesive, mobile-first, gamified nursing learning academy. The learning journey should make the next action obvious, show progress meaningfully, and make lessons and question interactions feel engaging without trivialising clinical education.
+## Product direction
+NurseQuest should feel like a gamified nursing learning academy, not a conventional website with lessons and quizzes. The curriculum remains the learning substance; the interface should make the next action obvious and reward consistent learning without implying clinical competence.
 
-## Current learner surfaces inspected on main
-- Public landing and authentication: `app/page.tsx`, `app/login/page.tsx`, `app/signup/page.tsx`.
-- Dashboard: `app/dashboard/page.tsx`.
-- Curriculum navigation: `app/worlds/page.tsx`, `app/regions/[regionSlug]/page.tsx`, `app/regions/[regionSlug]/levels/[levelSlug]/page.tsx`.
-- Quest and lesson experience: `app/regions/[regionSlug]/levels/[levelSlug]/quests/[questSlug]/page.tsx`, `app/quests/quest-player.tsx`.
-- Progress and account: `app/progress/page.tsx`, `app/profile/page.tsx`, onboarding and offline-library routes.
-- Staff workbench and review surfaces are separate operational interfaces and must remain legible and functional.
+## Implemented in PR #99
+- Shared role-aware learner navigation across dashboard, learning worlds, region, level, quest, revision practice, progress and profile. Staff content workbench appears only for authorized staff roles.
+- Learner-facing spaced repetition is named **Revision practice**. It is separate from the professional content-review and publication workflow.
+- Dashboard includes a next-learning action, Nori companion illustration, persisted XP/coins/streak, due revision count, level completion, daily missions and Foundations region shortcuts.
+- Continue action resumes the most recent in-progress quest; otherwise it selects an incomplete quest in the next eligible published level, using persisted learner progression.
+- Learning map and region/level pages display actual completed, in-progress, available and locked states from user progress records and curriculum unlock rules.
+- World cards show persisted level-completion counts; quest cards show status; quest player shows answered-question progress.
+- Visual styling supports mobile and desktop, focus visibility and reduced-motion preferences.
 
-## Audit findings
-1. Learner navigation is repeated across routes and is not yet a unified app shell.
-2. Dashboard's featured world and region links do not make the next learning action sufficiently prominent.
-3. The worlds/regions/levels journey relies heavily on plain lists and cards; progression and completion context are limited.
-4. XP, coins, streaks, missions, mastery and achievements exist, but the progress page reads more like a report than a motivational learning surface.
-5. The question engine already supports multiple formats, session restore, server-evaluated submissions, explanations, feedback and quest completion. Presentation improvements must preserve these behaviours.
-6. The current visual language has accumulated many route-specific CSS rules. A cohesive responsive layer is needed before deeper structural refactoring.
+## Guardrails preserved
+- XP, coins, streaks and quiz results remain learning rewards/records, never evidence of clinical competence.
+- Level unlocking and quest completion continue to be server-governed; UI states reflect persisted records and the existing session RPC checks.
+- Answer keys remain server-side; no answer keys are passed to learner pages.
+- No clinical content, evaluator, reviewer decision, publication status, database schema or production learner record was changed.
+- Revision practice retains the existing spaced-repetition session and interval scheduling actions.
+- No paid dependency, API or service added.
 
-## First visual milestone
-PR #99 adds a CSS-only visual layer across existing learner and staff surfaces:
-- refined typography, spacing, surfaces, card hierarchy and color tokens;
-- stronger dashboard/world hero panels and learning-map cards;
-- clearer question options, selection, feedback and boss-battle treatment;
-- consistent button, focus and responsive navigation states;
-- mobile-specific spacing and reduced-motion support.
+## Verification
+- Exact-head CI run #736 passed TypeScript, lint, clinical content/PWA/case/image validators, production build, dependency audit, database migration tests, RLS/grant checks and question-submission/reward regression checks.
+- Vercel preview deployment `dpl_BZnevLaC7mCJ7PXezDizoXSvRwSV` is READY for commit `42ab1e667f46afb3086536e2b38a11b543fb69a7`.
+- Automated browser visual inspection was redirected to Vercel sign-in by Deployment Protection. Authenticated desktop/mobile visual inspection is therefore not verified.
+- PR #99 remains draft/open; no production merge or promotion occurred.
 
-No page logic, Supabase queries, content, answer keys, review decisions, rewards, publication state or schema is changed.
+## Remaining work
+1. Owner visually reviews preview on desktop and mobile, including dashboard, region/level progression, quest player, revision practice, progress and staff workbench.
+2. Run authenticated learner E2E: resume/start quest, submit supported question formats, inspect feedback/explanation, verify rewards and revision scheduling.
+3. Check staff-role visibility and ensure standard learner cannot see the content workbench link.
+4. Improve progress recommendations/history after verifying available persisted data; keep mastery evidence distinct from clinical competence.
+5. Replace the CSS Nori illustration with a separately approved original mascot asset when artwork is ready.
 
-## Verification and limitations
-- Exact-head CI run #726 passed both `verify` and `database-migrations` on `0c82995a2fcc99bee69239bd97b3ab6d4e3b4fd0`.
-- TypeScript, lint, clinical content/PWA/case/image validators, production build, dependency audit, ordered database migrations, RLS/grant assertions and database governance/submission tests passed.
-- Vercel preview deployment `dpl_5bqqb6PZnaZ5wZeaWSuxQAqPxbQe` is READY for the same commit.
-- Automated visual inspection was redirected to Vercel sign-in by Deployment Protection; authenticated desktop/mobile visual review remains pending.
-- The screenshot of the remote browser viewer is not suitable evidence of the actual preview layout. The owner must inspect the preview in a browser authenticated to Vercel.
-
-## Next UX milestones after preview review
-1. Consolidate repeated learner navigation into a shared learner app shell without changing staff navigation or route authorization.
-2. Make the dashboard a clear "continue learning" home with current world, next available quest, progress snapshot and restrained Nori guidance.
-3. Make the world → region → level → quest path communicate locked, available, in-progress and completed states only when backed by real persisted data.
-4. Improve lesson reading rhythm and question interaction states, including clear answer submission, feedback, explanation and retry behaviour.
-5. Rework the progress page around learning history, mastery evidence and recommended revision while preserving the non-competence disclaimer.
-6. Complete desktop/mobile route-by-route browser tests, including learner and staff-role visibility.
-
-## Guardrails
-- Do not invent completion states or progress values.
-- Do not turn XP or quiz scores into claims of clinical competence.
-- Do not alter clinical wording, answer keys, evaluators, publication gates or reviewer history during visual work.
-- Do not merge or reuse draft PR #97 as a shortcut; review its learner changes independently because its reviewer workflow and migration are separate.
-- Keep the budget at $0 / ₦0 and do not add paid dependencies.
