@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import LearnerNav from "@/components/learner-nav";
+import NoriCompanion from "@/components/nori-companion";
 
 type MissionRow = {
   assigned_date: string;
@@ -177,18 +178,7 @@ export default async function DashboardPage() {
             {hasActiveQuest ? "Continue learning" : "Start learning"} <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <div className="nori-card" aria-label="Nori, your NurseQuest learning companion">
-          <div className="nori-orbit nori-orbit-one" />
-          <div className="nori-orbit nori-orbit-two" />
-          <div className="nori-character" aria-hidden="true">
-            <span className="nori-cap"><i /></span>
-            <span className="nori-hair" />
-            <span className="nori-face"><i /><b /></span>
-            <span className="nori-body"><i /></span>
-          </div>
-          <span className="nori-name">NORI</span>
-          <p>{noriMessage}</p>
-        </div>
+        <NoriCompanion message={noriMessage} mood={dueCount > 0 ? "thinking" : hasActiveQuest ? "encouraging" : "welcoming"} compact showControls />
       </section>
 
       <section className="dashboard-stat-grid" aria-label="Your learning rewards">
