@@ -1,8 +1,8 @@
 import Link from "next/link";
+import LearnerNav from "@/components/learner-nav";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { updateProfile } from "./actions";
-import { signOut } from "@/app/auth/actions";
 
 const pathways = [
   ["nursing_student", "Nursing Student"],
@@ -36,14 +36,7 @@ export default async function ProfilePage({
 
   return (
     <main className="dashboard-shell">
-      <header className="dashboard-header">
-        <Link href="/" className="brand-mark">NQ <span>NurseQuest</span></Link>
-        <nav className="dashboard-nav" aria-label="Account navigation">
-          <Link href="/dashboard">Dashboard</Link>
-          <Link href="/profile" aria-current="page">Profile</Link>
-          <form action={signOut}><button className="text-button" type="submit">Sign out</button></form>
-        </nav>
-      </header>
+      <LearnerNav active="profile" />
       <section className="profile-panel">
         <p className="eyebrow">YOUR ACCOUNT</p>
         <h1>Profile</h1>
