@@ -1,97 +1,45 @@
-# Latest verified checkpoint — 2026-12-14 (learner experience refinement PR #99)
+# Latest verified checkpoint — 2026-12-14 (post-merge security CI and production deployment verified)
 
-> This milestone is implemented on a draft PR and available as a Vercel preview. It has not been merged or promoted to production.
-
-## Implemented
-- Rebuilt the learner dashboard with a prominent continue/start-learning action, Nori companion illustration, persisted XP, coins, streak, due-revision count, level-completion progress, daily missions and Foundations shortcuts.
-- Dashboard metrics are sourced from the authenticated learner's Supabase records. It resumes the most recent in-progress quest or selects an incomplete quest in the next eligible published level.
-- Added shared role-aware navigation across dashboard, learning worlds, region, level, quest, revision practice, progress and profile. Learner spaced repetition is labelled **Revision practice**; the separate staff content workbench link appears only for staff roles.
-- Region and level screens distinguish completed, in-progress, available and locked states from persisted progression records and the existing unlock rule. Quest cards display actual completion state; learning-world cards show completed-level counts.
-- Quest player displays answered-question progress while preserving server-evaluated answers, explanations, rewards, session restoration and completion rules.
-- Progress page now presents XP/coins/streaks, due revisions, daily missions, topic-mastery evidence bars, achievements and recent validated reward-ledger activity.
-- Replaced generic placeholder-style fallback copy in relevant region/level/quest descriptions with neutral learning guidance. Authored clinical content was not rewritten.
-- Added responsive dashboard/progression styling, focus states and reduced-motion handling. No paid services or dependencies added.
-
-## Verified
-- Exact-head GitHub Actions CI run **#740** passed both `verify` and `database-migrations` on commit `7a3f05e443bd581173dc0bcd4ed7414964e2115a`.
-- CI passed TypeScript, lint, clinical-content/PWA/case/image validators, production build, dependency audit, ordered migrations, RLS/grant assertions and question-submission/reward regression tests.
-- Vercel preview deployment `dpl_89mQTczJLyuov8MFmBWdHxNAmw8J` reached **READY** for the exact same code commit.
-- No clinical content, answer keys, reviewer decisions, publication states, schema, Supabase policies or production learner records were changed.
-
-## Outstanding release gates
-- Automated browser inspection is blocked by Vercel Deployment Protection; the preview redirects to Vercel sign-in before the application renders. Owner desktop/mobile visual review is still required.
-- PR #99 remains draft/open. Do not merge or promote to production before owner visual approval.
-- Authenticated learner E2E remains outstanding: start/resume quest, submit supported question formats, inspect feedback/explanations, verify rewards and revision scheduling.
-- Staff workbench visual regression and role-specific navigation check remain outstanding.
-- This is a substantial learner-experience milestone, not the end of all UX work. An original approved Nori artwork asset and deeper learning-history recommendations remain follow-up work.
-
-**Budget:** $0 / ₦0. No paid services, APIs or dependencies introduced.
-
-**Next single action:** owner signs into Vercel in the normal browser and reviews the PR #99 preview on desktop and mobile, including dashboard, learning map, quest player, revision practice, progress and staff workbench.
-
-**Last verified code commit:** `7a3f05e443bd581173dc0bcd4ed7414964e2115a`.
+- PR #100 merged to `main` as `a95c914c6293dd07816c306970dde95d8d0b1b07`.
+- Exact-head GitHub Actions run #744 passed both `verify` and `database-migrations` on that commit.
+- Production Vercel deployment `dpl_mNHKgjuHFmff5bRPfreWE4WMmTKk` reached READY for the exact same commit and is aliased to `nursequest-rho.vercel.app`.
+- Production migration `20261214154303_restrict_learner_attempt_table_grants` is applied and verified; learner answer-key and attempt-table grants are least-privilege.
+- Authenticated learner browser E2E is still pending owner login; no synthetic learner submissions were created.
 
 ---
 
-# Latest verified checkpoint — 2026-12-14 (learner experience refinement PR #99)
+# Latest verified checkpoint — 2026-12-14 (medication publication complete; learner table privileges hardened)
 
-> Learner-experience milestone implemented on a draft PR. It is preview-only and has not been merged or promoted to production.
+> Production publication and a least-privilege database migration are verified. Authenticated learner browser submission is the remaining immediate test gate.
 
-## Implemented
-- Replaced the basic dashboard with a game-inspired learner home featuring a prominent continue/start-learning action, Nori companion illustration, XP, coins, streak, revision-due count, level completion, daily missions and Foundations region shortcuts.
-- Dashboard metrics and progression are sourced from the authenticated learner's persisted Supabase records. The next action resumes a real in-progress quest or selects an incomplete quest in the next eligible published level.
-- Added shared role-aware learner navigation across dashboard, learning map, region, level, quest, revision, progress and profile routes. The learner link is named **Revision practice**; the separate staff content workbench link is displayed only for users with staff roles.
-- Region and level screens now distinguish persisted completed, in-progress, available and locked states. Quest cards show actual learner progress and completion.
-- Learning-world cards display completed-level counts and progress bars from persisted learner records.
-- Quest player shows answered-question progress; existing server-evaluated submission, feedback, explanations, rewards, clinical-case limitation and completion rules remain intact.
-- Added responsive dashboard/map styling, mobile layout treatment, focus states and reduced-motion handling. No paid services or dependencies added.
-- Generic placeholder-style descriptions are replaced with neutral, accurate learner guidance in the relevant region/level/quest fallback UI; authored clinical content is not rewritten.
+## Production publication — verified
+- All **12 of 12 Foundations Realm levels** are `published`.
+- All **12 of 12 Foundations quests** are `published`.
+- All **117 of 117 latest content versions** across Foundations are `published`.
+- The three medication-safety bundles are published: Principles of Medication Safety (6 versions), Medication Orders and Safety Checks (6), and Dosage Calculation Foundations (16).
+- All 28 medication versions have an approval recorded; the same single qualified reviewer identity approved them. The overall historical review ledger remains 118 decisions by one reviewer identity. No historical review decision or reviewer identity was rewritten or deleted.
+- Medication content inventory is 3 lesson versions and 25 question versions. All 25 question items have private answer keys; the 3 lesson items correctly do not require answer keys.
 
-## Verified
-- Exact-head GitHub Actions CI run **#736** passed both `verify` and `database-migrations` on commit `42ab1e667f46afb3086536e2b38a11b543fb69a7`.
-- CI covered TypeScript, lint, clinical-content/PWA/case/image validators, production build, dependency audit, ordered database migrations, RLS/grant assertions and question-submission/reward regression tests.
-- Vercel preview deployment `dpl_BZnevLaC7mCJ7PXezDizoXSvRwSV` reached **READY** for the exact same commit.
-- Repository review confirms the existing learner question player and protected server-side evaluators were preserved; no schema, answer key, clinical approval, publication state or production learner record was changed.
+## Production security correction — verified
+- Applied migration `20261214154303_restrict_learner_attempt_table_grants`.
+- Revoked all direct `anon` and `authenticated` table privileges on `question_answer_keys`, `question_attempts` and `attempt_responses`; granted only SELECT to `authenticated` for the two learner attempt tables.
+- Verified `anon` and `authenticated` have no SELECT/INSERT/UPDATE/DELETE/TRUNCATE/TRIGGER/REFERENCES privileges on `question_answer_keys`.
+- Verified `anon` has no privileges on attempt tables. `authenticated` can SELECT attempts only, constrained by existing read-own RLS policies; no write, truncate, trigger or reference privileges remain.
+- Submission still uses the SECURITY DEFINER `submit_question_attempt` evaluator. The publisher RPCs retain an explicit `auth.uid()` and publisher/administrator role check; no direct publication-status writes were used.
+- Repository migration is merged through PR #100 as `a95c914c6293dd07816c306970dde95d8d0b1b07`; exact-head post-merge CI run #744 passed both `verify` and `database-migrations`, and production Vercel deployment `dpl_mNHKgjuHFmff5bRPfreWE4WMmTKk` reached READY for the same commit.
 
-## Outstanding release gates
-- Automated browser visual review is blocked by Vercel Deployment Protection. It redirects to Vercel sign-in before rendering the preview. Owner review of authenticated desktop/mobile screens is still required.
-- PR #99 remains draft/open. Do not merge or promote to production until the owner has inspected the preview and approved the design.
-- Live authenticated learner E2E is still outstanding: confirm dashboard data rendering, start/resume quest, question submission/feedback, revision scheduling and role-specific navigation.
-- Staff workbench visual regression check is also outstanding.
-- This is not a claim that the full learner experience is finished: additional content polish, actual Nori art asset, deeper progress recommendations and end-to-end browser validation remain follow-up work.
-
-**Budget:** $0 / ₦0. No paid services, APIs or dependencies introduced.
-
-**Next single action:** owner signs into Vercel in the normal browser, opens the PR #99 preview and reviews the dashboard, region/level map, quest player, revision practice and progress screens on desktop and mobile.
-
-**Last verified commit:** `42ab1e667f46afb3086536e2b38a11b543fb69a7`.
-
----
-
-# Latest verified checkpoint — 2026-12-14 (learner experience visual refresh PR #99)
-
-> This checkpoint records a visual-only refinement branch. It is not merged or promoted to production.
-
-## Completed and verified
-- Audited the current learner routes, question player, progress page, shared CSS and project roadmap.
-- Identified inconsistent route navigation, basic curriculum cards, low-emphasis next-step guidance and report-like progress presentation.
-- Created PR #99, `Polish the NurseQuest learner experience across screens`, from the current `main` commit.
-- Added a responsive visual layer in `app/globals.css` for landing/auth, dashboard, worlds/regions/levels, lesson player, progress, profile, onboarding, offline library and staff surfaces.
-- Preserved route logic, database calls, clinical content, answer evaluation, reward logic, review workflow and publication controls.
-- Exact-head CI run #726 passed both `verify` and `database-migrations` on `0c82995a2fcc99bee69239bd97b3ab6d4e3b4fd0`.
-- Vercel preview deployment `dpl_5bqqb6PZnaZ5wZeaWSuxQAqPxbQe` is READY for the same commit.
-
-## Still outstanding
-- Owner visual review of the preview is pending: Vercel Deployment Protection redirected automated inspection to Vercel sign-in.
-- PR #99 remains draft and must not be merged or promoted before owner visual review.
-- The CSS-only pass does not complete route-specific UX work: shared learner navigation, data-backed next-step dashboard, persisted progression states, lesson/player interaction refinement and progress recommendations remain follow-up milestones.
-- Desktop and mobile browser inspection of authenticated learner routes and staff routes remains outstanding.
+## Remaining immediate verification
+- Actual authenticated learner browser test remains outstanding: sign in as a non-staff learner, start a published quest, submit questions, inspect correctness and explanation feedback, and reconcile the resulting attempt and reward records.
+- No test submissions have been fabricated or written directly into production tables.
+- Answer-key access is verified by effective role privileges and RLS metadata; an authenticated learner REST/API read attempt is still a useful end-to-end confirmation.
+- Clinical-case evaluator remains explicitly unsupported by the question submission RPC; do not treat it as an enabled question format.
+- PR #99 learner UX refresh remains a separate draft preview PR and has not been merged or promoted.
 
 **Budget:** $0 / ₦0. No paid services or dependencies introduced.
 
-**Next single action:** owner opens the PR #99 Vercel preview in a Vercel-authenticated browser and reviews the dashboard, learning map, quest player and progress page before approving the next UX refinement.
+**Next single action:** owner signs in to the production browser session with a non-staff learner account so the real question submission and feedback path can be tested end to end. The current isolated browser session remains at the login form.
 
-**Last verified commit:** `0c82995a2fcc99bee69239bd97b3ab6d4e3b4fd0`.
+**Production project:** `siuwpuftfvvsiwsyqzaf`.
 
 ---
 

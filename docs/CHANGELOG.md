@@ -1,30 +1,17 @@
-## 2026-12-14 — Learner experience refinement (PR #99, preview only)
-- Rebuilt the learner dashboard around a data-backed next action, Nori companion, persisted XP/coins/streak, due revisions, level completion, daily missions and Foundations shortcuts.
-- Added shared role-aware learner navigation; renamed learner spaced repetition to **Revision practice**, distinct from the staff content-review workflow.
-- Added persisted completed/in-progress/available/locked states to region and level views, completed-level indicators to world cards, and question progress to the quest player.
-- Reworked the progress page with revision reminders, mission progress, mastery evidence bars, achievements and recent validated reward-ledger activity.
-- Replaced generic placeholder fallback descriptions in region/level/quest screens with neutral learner guidance; authored clinical content was not rewritten.
-- Exact-head CI run #740 passed both verify and database-migrations on `7a3f05e443bd581173dc0bcd4ed7414964e2115a`.
-- Vercel preview `dpl_89mQTczJLyuov8MFmBWdHxNAmw8J` reached READY for the same commit.
-- Vercel Deployment Protection blocks automated visual inspection. PR #99 remains draft; no production merge or deployment occurred.
+## 2026-12-14 — PR #100 merged; security CI and production deployment verified
+- Merged the least-privilege learner attempt table migration and documentation as `a95c914c6293dd07816c306970dde95d8d0b1b07`.
+- Exact-head post-merge CI run #744 passed `verify` and `database-migrations`.
+- Production Vercel deployment `dpl_mNHKgjuHFmff5bRPfreWE4WMmTKk` reached READY for the same commit.
+- Authenticated learner submission/feedback E2E remains pending a non-staff learner login; no test submissions were fabricated.
 
-## 2026-12-14 — Learner experience refinement (PR #99, preview only)
-- Rebuilt the learner dashboard around a clear next action, Nori companion, persisted XP/coins/streak, revision due count, level completion, daily missions and Foundations shortcuts.
-- Added a shared role-aware learner navigation across dashboard, learning map, region, level, quest, revision practice, progress and profile.
-- Renamed learner-facing "Review queue" to "Revision practice" while preserving spaced-repetition behaviour.
-- Added persisted completion/locked/available/in-progress states to region and level views, progress indicators on learning-world cards, and question progress in the quest player.
-- Replaced generic placeholder fallback descriptions with neutral learner guidance; did not rewrite authored clinical content.
-- Exact-head CI run #736 passed both verify and database-migrations on `42ab1e667f46afb3086536e2b38a11b543fb69a7`.
-- Vercel preview `dpl_BZnevLaC7mCJ7PXezDizoXSvRwSV` reached READY for the same commit.
-- Automated visual inspection is blocked by Vercel Deployment Protection. PR #99 remains draft; no production merge or deployment occurred.
-
-## 2026-12-14 — NurseQuest learner experience visual refresh (PR #99)
-- Audited the learner-facing routes, question player, progress page and shared CSS.
-- Added a responsive visual layer for typography, surfaces, cards, navigation, buttons, question selection/feedback, boss-battle panel, focus states and reduced-motion preferences.
-- Kept all application behaviour, clinical content, database calls, answer evaluation, rewards, review and publication controls unchanged.
-- Exact-head CI run #726 passed both verify and database-migrations on `0c82995a2fcc99bee69239bd97b3ab6d4e3b4fd0`.
-- Vercel preview deployment `dpl_5bqqb6PZnaZ5wZeaWSuxQAqPxbQe` reached READY.
-- PR #99 remains draft pending owner visual review; no production deployment or merge occurred.
+## 2026-12-14 — Foundations medication publication and learner-table privilege hardening
+- Verified all 12 Foundations levels, 12 quests and 117 latest content versions are published in production.
+- Verified all 28 medication bundle versions are published (3 lesson versions and 25 question versions); all 28 have the required approval from the same qualified reviewer identity. Historical reviewer decision ledger remains 118 decisions by one identity.
+- Applied migration `20261214154303_restrict_learner_attempt_table_grants`: revoked all direct grants from anon/authenticated on answer keys and attempt tables; granted authenticated SELECT only on attempt tables under existing read-own RLS policies.
+- Verified anon and authenticated have no direct privileges on answer keys, and no attempt-table write/TRUNCATE/TRIGGER/REFERENCES privileges remain.
+- Submission remains via the server-side SECURITY DEFINER evaluator. No answer keys, clinical content, historical review decisions or learner attempts were modified by the migration.
+- Added repository migration in PR #100; exact-head CI is pending.
+- Authenticated learner question submission/feedback E2E remains outstanding pending owner login to the production browser session.
 
 ## 2026-12-14 — PR #98 merged; production CI and deployment verified
 - PR #98 merged to main as `6410d5ce50a885f796d4f0c7b78aa091f9157f7a`.
