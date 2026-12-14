@@ -1,3 +1,30 @@
+# Latest verified checkpoint — 2026-12-14 (learner experience visual refresh PR #99)
+
+> This checkpoint records a visual-only refinement branch. It is not merged or promoted to production.
+
+## Completed and verified
+- Audited the current learner routes, question player, progress page, shared CSS and project roadmap.
+- Identified inconsistent route navigation, basic curriculum cards, low-emphasis next-step guidance and report-like progress presentation.
+- Created PR #99, `Polish the NurseQuest learner experience across screens`, from the current `main` commit.
+- Added a responsive visual layer in `app/globals.css` for landing/auth, dashboard, worlds/regions/levels, lesson player, progress, profile, onboarding, offline library and staff surfaces.
+- Preserved route logic, database calls, clinical content, answer evaluation, reward logic, review workflow and publication controls.
+- Exact-head CI run #726 passed both `verify` and `database-migrations` on `0c82995a2fcc99bee69239bd97b3ab6d4e3b4fd0`.
+- Vercel preview deployment `dpl_5bqqb6PZnaZ5wZeaWSuxQAqPxbQe` is READY for the same commit.
+
+## Still outstanding
+- Owner visual review of the preview is pending: Vercel Deployment Protection redirected automated inspection to Vercel sign-in.
+- PR #99 remains draft and must not be merged or promoted before owner visual review.
+- The CSS-only pass does not complete route-specific UX work: shared learner navigation, data-backed next-step dashboard, persisted progression states, lesson/player interaction refinement and progress recommendations remain follow-up milestones.
+- Desktop and mobile browser inspection of authenticated learner routes and staff routes remains outstanding.
+
+**Budget:** $0 / ₦0. No paid services or dependencies introduced.
+
+**Next single action:** owner opens the PR #99 Vercel preview in a Vercel-authenticated browser and reviews the dashboard, learning map, quest player and progress page before approving the next UX refinement.
+
+**Last verified commit:** `0c82995a2fcc99bee69239bd97b3ab6d4e3b4fd0`.
+
+---
+
 # Latest verified checkpoint — 2026-12-14 (PR #98 merged; production deployment verified)
 
 > This checkpoint supersedes earlier entries below where they conflict.
