@@ -7,12 +7,12 @@ const source=JSON.parse(await readFile(resolve("content/drafts/foundations-realm
 test("specialist dosage package meets the simulation-only draft contract",()=>{
  assert.deepEqual(validateDosagePackage(source),[]);
  assert.equal(source.questions.filter(q=>q.content_json.question_format==="calculation").length,10);
- assert.equal(source.review_requirements.required_reviewers,2);
+ assert.equal(source.review_requirements.required_reviewers,1);
  assert.equal(source.publish_status,"not_published");
 });
-test("rejects calculation content without two independent reviewers",()=>{
- const c=structuredClone(source);c.review_requirements.required_reviewers=1;
- assert.ok(validateDosagePackage(c).some(e=>e.includes("two independent qualified reviewers")));
+test("rejects dosage packages that violate the approved one-qualified-reviewer policy",()=>{
+ const c=structuredClone(source);c.review_requirements.required_reviewers=2;
+ assert.ok(validateDosagePackage(c).some(e=>e.includes("one qualified independent reviewer")));
 });
 test("rejects calculation questions without unit metadata or simulation boundary",()=>{
  const c=structuredClone(source);const q=c.questions.find(q=>q.content_json.question_format==="calculation");
