@@ -26,14 +26,14 @@ The database workflow implements the lifecycle as:
 - Question answer keys are stored separately from learner-visible content and remain private.
 - Supported scored formats: MCQ, true/false, multiple-select, matching, ordering, calculation and image-identification. Structured clinical case briefs are non-scored context items; adaptive clinical-case scoring remains disabled. Image-identification requires HTTPS image provenance, alt text, source and licence metadata, a dedicated learner interaction and server-side option validation.
 - Content editors submit their own drafts for review. Clinical reviewers cannot approve content they authored.
-- Routine content requires one independent approval. Medication Safety Fundamentals content, calculations and high/critical-risk content require two distinct clinical reviewers.
+- Every content type requires one qualified independent clinical reviewer. Medication Safety Fundamentals content, calculations and high/critical-risk content require specialist competence and heightened scrutiny, not a second reviewer.
 - Reviewer decisions are append-only. Changes requested or rejected content must be revised as a new version; prior decisions are preserved.
 - Only a publisher or administrator can publish a reviewed latest version. A separate level-bundle release verifies that every quest has content, a required question, published current versions and private answer keys.
 - AI can assist drafting and validation but cannot create reviewer decisions or invoke publisher permissions on its own.
 
 ## Reviewer responsibilities
 
-Reviewers must independently verify clinical correctness, scope, rationale, answer key, distractors, terminology, reference currency, jurisdictional fit and patient-safety implications. Medication doses, calculations, emergency care, resuscitation and invasive procedures require additional scrutiny and two independent reviewers under the implemented rules.
+Reviewers must independently verify clinical correctness, scope, rationale, answer key, distractors, terminology, reference currency, jurisdictional fit and patient-safety implications. Medication doses, calculations, emergency care, resuscitation and invasive procedures require additional scrutiny and relevant specialist competence under the implemented one-reviewer policy.
 
 A passing automated schema or database test is not a clinical review. No content should be published until qualified human reviewers have approved it.
 
