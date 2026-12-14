@@ -1,7 +1,7 @@
 import Link from "next/link";
+import LearnerNav from "@/components/learner-nav";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { signOut } from "@/app/auth/actions";
 
 export default async function RegionPage({ params }: { params: Promise<{ regionSlug: string }> }) {
   const { regionSlug } = await params;
@@ -23,13 +23,7 @@ export default async function RegionPage({ params }: { params: Promise<{ regionS
 
   return (
     <main className="dashboard-shell">
-      <header className="dashboard-header">
-        <Link href="/" className="brand-mark">NQ <span>NurseQuest</span></Link>
-        <nav className="dashboard-nav" aria-label="Main navigation">
-          <Link href="/dashboard">Dashboard</Link><Link href="/worlds">Learning worlds</Link>
-          <Link href="/profile">Profile</Link><form action={signOut}><button className="text-button" type="submit">Sign out</button></form>
-        </nav>
-      </header>
+      <LearnerNav active="worlds" />
       <p className="map-breadcrumb"><Link href="/worlds">Learning map</Link> / {region.title}</p>
       <section className="map-intro">
         <p className="eyebrow">FOUNDATIONS REALM · REGION</p>
