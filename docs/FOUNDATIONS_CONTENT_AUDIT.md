@@ -78,8 +78,8 @@ All eight packages contain a structured case brief, assessment findings, referen
 - All 12 level packages include a lesson and at least five questions.
 - All 95 standalone questions and all 8 case decision questions have non-empty reference mappings, rationales and learner explanations in the inspected package data.
 - All 12 level packages have at least five lesson sections.
-- Medication Safety Fundamentals packages specify two independent reviewers.
-- Medication-related cases specify two independent reviewers.
+- Medication Safety Fundamentals packages specify one qualified independent reviewer with medication-safety/calculation competence where applicable.
+- Medication-related cases specify one qualified independent reviewer with medication-safety competence.
 - The existing CI run for PR #72 passed the repository's clinical draft validator, TypeScript, lint, PWA/case/image contract checks, production build, dependency audit and database migration tests.
 
 These checks establish structure and configured contract compliance only. They do not prove clinical correctness, that a source supports every specific claim, that a URL remains current, that a question has one unambiguous correct answer, or that an answer key is clinically defensible.
