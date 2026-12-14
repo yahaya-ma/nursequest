@@ -88,7 +88,7 @@
       "Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.",
       "Confirm the action is within nursing scope and follows facility escalation policy.",
       "Check that the case brief remains context only and each decision point is stored as a separate required question item.",
-      "Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included."
+      "One qualified independent clinical reviewer with relevant subject competence must review this case before publication; it remains a draft educational scenario."
     ]
   }
 }
