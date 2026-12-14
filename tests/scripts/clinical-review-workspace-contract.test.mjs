@@ -6,7 +6,7 @@ import { validateReviewDecision } from "../../lib/review-decision-validation.mjs
 const page = await readFile(new URL("../../app/staff/page.tsx", import.meta.url), "utf8");
 const form = await readFile(new URL("../../app/staff/LevelReviewForm.tsx", import.meta.url), "utf8");
 const actions = await readFile(new URL("../../app/staff/actions.ts", import.meta.url), "utf8");
-const migration = await readFile(new URL("../../supabase/migrations/20261214000100_level_review_batch.sql", import.meta.url), "utf8");
+const migration = await readFile(new URL("../../supabase/migrations/20261214010028_level_review_batch.sql", import.meta.url), "utf8");
 
 test("review queue groups all eligible content into its curriculum level", () => {
   assert.match(page, /Review content by level/);
