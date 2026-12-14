@@ -33,7 +33,7 @@ export default function OfflineLessonLibrary() {
         {lesson.sections?.map((section,index)=><section className="lesson-section" key={index}>{section.heading&&<h3>{section.heading}</h3>}{section.body&&<p>{section.body}</p>}</section>)}
         <button type="button" className="text-button" onClick={()=>remove(lesson.id)}>Remove from this device</button>
       </article>)}
-      <p className="muted">Offline lessons are revision material only. Complete questions and sync progress when you are back online.</p>
+      <p className="muted">Offline lessons are revision material only. Answers from an already-open quest can be queued separately and are checked by the server after reconnection. New quests still require a connection.</p>
     </section>
   );
 }
