@@ -164,11 +164,19 @@ jobs:
       - name: Run isolated learner desktop and mobile journey
         run: npx playwright test tests/e2e/learner-foundations-journey.spec.mjs --reporter=line
 
+      - name: Run offline answer synchronization browser test
+        run: npx playwright test tests/e2e/offline-attempt-sync.spec.mjs --reporter=line
+
       - name: Verify receipt, review decisions and content records in disposable database
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
           DO $$
           DECLARE editor_id uuid;
+          DECLARE learner_id uuid;
+          DECLARE offline_attempt_count integer;
+          DECLARE offline_response_count integer;
+          DECLARE offline_xp_count integer;
+          DECLARE completed_quest_count integer;
           DECLARE reviewed_version_count integer;
           DECLARE fully_approved_version_count integer;
           DECLARE receipt_count integer;
@@ -212,6 +220,39 @@ jobs:
                OR (SELECT count(*) FROM public.quests WHERE slug='e2e-learner-quest' AND publication_status='published') <> 1
                OR (SELECT count(*) FROM public.content_versions cv JOIN public.content_items ci ON ci.id=cv.content_item_id WHERE ci.slug='e2e-learner-lesson' AND cv.status='published') <> 1 THEN
               RAISE EXCEPTION 'Synthetic learner fixture missing or duplicated';
+            END IF;
+            SELECT id INTO learner_id FROM auth.users WHERE email='learner@nursequest.test';
+            SELECT count(*) INTO offline_attempt_count
+              FROM public.question_attempts qa
+              JOIN public.content_versions cv ON cv.id=qa.content_version_id
+              JOIN public.content_items ci ON ci.id=cv.content_item_id
+             WHERE qa.user_id=learner_id AND ci.slug='e2e-learner-question'
+               AND qa.is_correct=true AND qa.client_submission_id IS NOT NULL;
+            SELECT count(*) INTO offline_response_count
+              FROM public.attempt_responses ar
+              JOIN public.question_attempts qa ON qa.id=ar.attempt_id
+              JOIN public.content_versions cv ON cv.id=qa.content_version_id
+              JOIN public.content_items ci ON ci.id=cv.content_item_id
+             WHERE qa.user_id=learner_id AND ci.slug='e2e-learner-question';
+            SELECT count(*) INTO offline_xp_count
+              FROM public.reward_ledger rl
+              JOIN public.question_attempts qa ON qa.id::text=rl.source_id
+             WHERE rl.user_id=learner_id AND rl.currency='xp'
+               AND rl.event_type='question_submitted' AND rl.source_type='question_attempt'
+               AND rl.amount=10 AND qa.user_id=learner_id
+               AND qa.content_version_id IN (
+                 SELECT cv.id FROM public.content_versions cv
+                 JOIN public.content_items ci ON ci.id=cv.content_item_id
+                 WHERE ci.slug='e2e-learner-question'
+               );
+            SELECT count(*) INTO completed_quest_count
+              FROM public.user_quest_progress p
+              JOIN public.quests q ON q.id=p.quest_id
+             WHERE p.user_id=learner_id AND q.slug='e2e-learner-quest' AND p.status='completed';
+            IF offline_attempt_count <> 1 OR offline_response_count <> 1
+               OR offline_xp_count <> 1 OR completed_quest_count <> 1 THEN
+              RAISE EXCEPTION 'Offline answer synchronization did not produce exactly one validated attempt, response, XP award and completed quest; got %, %, %, %',
+                offline_attempt_count,offline_response_count,offline_xp_count,completed_quest_count;
             END IF;
             IF has_table_privilege('authenticated','public.foundation_import_receipts','SELECT')
                OR has_table_privilege('anon','public.foundation_import_receipts','SELECT') THEN
