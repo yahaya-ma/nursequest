@@ -1,3 +1,9 @@
+## 2026-12-14 — PR #100 merged; security CI and production deployment verified
+- Merged the least-privilege learner attempt table migration and documentation as `a95c914c6293dd07816c306970dde95d8d0b1b07`.
+- Exact-head post-merge CI run #744 passed `verify` and `database-migrations`.
+- Production Vercel deployment `dpl_mNHKgjuHFmff5bRPfreWE4WMmTKk` reached READY for the same commit.
+- Authenticated learner submission/feedback E2E remains pending a non-staff learner login; no test submissions were fabricated.
+
 ## 2026-12-14 — Foundations medication publication and learner-table privilege hardening
 - Verified all 12 Foundations levels, 12 quests and 117 latest content versions are published in production.
 - Verified all 28 medication bundle versions are published (3 lesson versions and 25 question versions); all 28 have the required approval from the same qualified reviewer identity. Historical reviewer decision ledger remains 118 decisions by one identity.
