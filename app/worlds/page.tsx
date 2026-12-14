@@ -1,7 +1,7 @@
 import Link from "next/link";
+import LearnerNav from "@/components/learner-nav";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { signOut } from "@/app/auth/actions";
 
 export default async function WorldsPage() {
   const supabase = await createClient();
@@ -20,17 +20,18 @@ export default async function WorldsPage() {
     .select("id,world_id,slug,title,description,sort_order")
     .eq("publication_status", "published").order("sort_order");
 
+  const regionIds = (regions ?? []).map((region) => region.id);
+  const { data: publishedLevels } = regionIds.length
+    ? await supabase.from("levels").select("id,region_id")
+        .in("region_id", regionIds).eq("publication_status", "published")
+    : { data: [] as { id: string; region_id: string }[] };
+  const { data: completedLevels } = await supabase.from("user_level_progress")
+    .select("level_id").eq("user_id", user.id).eq("status", "completed");
+  const completedLevelIds = new Set((completedLevels ?? []).map((entry) => entry.level_id));
+
   return (
     <main className="dashboard-shell">
-      <header className="dashboard-header">
-        <Link href="/" className="brand-mark">NQ <span>NurseQuest</span></Link>
-        <nav className="dashboard-nav" aria-label="Main navigation">
-          <Link href="/dashboard">Dashboard</Link>
-          <Link href="/worlds" aria-current="page">Learning worlds</Link>
-          <Link href="/profile">Profile</Link>
-          <form action={signOut}><button className="text-button" type="submit">Sign out</button></form>
-        </nav>
-      </header>
+      <LearnerNav active="worlds" />
       <section className="map-intro">
         <p className="eyebrow">WORLDS → REGIONS → LEVELS → QUESTS</p>
         <h1>Your learning map</h1>
@@ -48,14 +49,22 @@ export default async function WorldsPage() {
             </div>
             {worldRegions.length ? (
               <div className="map-region-grid">
-                {worldRegions.map((region, regionIndex) => (
+                {worldRegions.map((region, regionIndex) => {
+                  const regionLevels = (publishedLevels ?? []).filter((level) => level.region_id === region.id);
+                  const completedCount = regionLevels.filter((level) => completedLevelIds.has(level.id)).length;
+                  const progressPercent = regionLevels.length ? Math.round(completedCount / regionLevels.length * 100) : 0;
+                  return (
                   <Link className="map-region-card" href={`/regions/${region.slug}`} key={region.id}>
                     <span className="map-index">REGION {String(regionIndex + 1).padStart(2, "0")}</span>
                     <h3>{region.title}</h3>
-                    <p>{region.description || "Explore the learning pathway for this topic."}</p>
+                    <p>{region.description || "Explore the lessons and challenges in this learning region."}</p>
+                    <div className="map-region-progress">
+                      <div><span>LEVELS COMPLETED</span><strong>{completedCount} / {regionLevels.length}</strong></div>
+                      <div className="map-region-progress-track"><span style={{ width: progressPercent + "%" }} /></div>
+                    </div>
                     <span className="map-card-link">Explore region <span aria-hidden="true">→</span></span>
                   </Link>
-                ))}
+                ); })}
               </div>
             ) : <p className="map-empty">Regions are being prepared for this world.</p>}
           </section>

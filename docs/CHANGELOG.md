@@ -753,3 +753,52 @@
 ## 2026-12-11
 
 - Added secure atomic bulk lesson import to the staff workbench, backed by a content-editor-only Supabase RPC. Imported lesson versions remain drafts and retain per-lesson clinical references.
+
+
+## 2026-12-14 — learner dashboard finishing corrections
+- Mobile learner navigation changed from a single horizontal row to a responsive two-column navigation layout at tablet/mobile widths; the brand remains separate and the staff workspace link is visually distinguished.
+- Staff workbench remains visible only when the authenticated user has one of the authorized staff roles. It is not a general learner destination.
+- Dashboard daily missions are now filtered to the learner's current local date using the profile timezone (Africa/Lagos fallback), and duplicate mission definitions are collapsed so old assignments cannot fill today's cards.
+- Foundations dashboard region cards now show published-level completion counts and progress bars derived from the learner's persisted level-progress records.
+- No schema, clinical content, answer keys, reviewer decisions, publication state, reward rules, or production learner records were changed. No paid services or dependencies added.
+- Verification pending: exact-head CI, Vercel preview build, narrow-viewport browser inspection, and authenticated learner/staff E2E. This commit is not a production release.
+
+
+
+## 2026-12-14 — learner dashboard finishing corrections
+- Fixed mobile learner navigation overflow by switching to a responsive two-column layout; retained staff workbench behind server-checked staff roles.
+- Filtered daily mission cards to the learner's local calendar date and deduplicated mission definitions so historical assignments do not appear as today's tasks.
+- Added persisted completed-level counts and progress bars to Foundations region cards.
+- Exact-head CI run #749 passed both verification and database-migrations jobs; Vercel preview `dpl_JBgJybr8QeCNuB7fmgi7nySocV3b` is READY for commit `391b5e2c431b2ce3b37cefd782d8f0e951039b8f`.
+- Static preview checks returned HTTP 200 for the landing page, PWA manifest, service worker, offline fallback routes and app icons. Authenticated visual/E2E and real Android offline checks remain outstanding.
+- No clinical content, answer keys, review history, publication state, database schema, reward rules or production learner records changed. No paid services/dependencies added.
+
+
+
+## 2026-12-14 — final learner dashboard and inventory checkpoint
+- Mobile navigation overflow corrected; daily missions now show only today's unique mission definitions; Foundations region cards show persisted completion progress; Nori gives progress/revision-aware encouragement and a separate learning tip.
+- Removed the unused quest-player map index reported by the production build lint step.
+- Exact-head CI run #754 passed; Vercel preview deployment `dpl_GZbehXi6h87tRnfkr9FmopX6j3nZ` is READY for `92ea4f69e268c9b4ca38085b25baf878d35c4f21`.
+- Read-only production inventory confirms 12 published lessons and 105 published questions across 12 levels/12 quests; no clinical-case content items or boss-battle quest are currently published. Eight case packages remain repository drafts.
+- Security Advisor findings and authenticated/Android/pilot gates are recorded in PROJECT_STATUS.md. No production clinical content or database state changed.
+
+
+## 2026-12-14 — Dashboard layout and Foundations progression polish
+- Corrected dashboard header alignment while retaining the collapsible navigation drawer.
+- Reduced excess dashboard vertical spacing and tightened reward/progress card proportions.
+- Mission cards now use responsive auto-fit columns, so two missions occupy the available row without a dead third-column gap.
+- Foundations region cards now show region numbers, actual descriptions, completion state, level counts, progress bars and clearer region actions.
+- Hardened resume logic so an invalid/stale active session falls back to the next eligible published quest; CTA wording follows the resolved active quest state.
+- Replaced index-based mission keys with stable mission IDs.
+- Exact-head CI run #759 passed both verification and database-migrations jobs for `f272e3a58cad413aa27736e60ec9c154e91a404a`. Vercel preview build generated all static pages; final READY state and authenticated visual/E2E checks tracked separately.
+- No clinical content, answer keys, publication states, database schema, reward ledger or production learner records changed. No paid services/dependencies added.
+
+
+## 2026-12-14 — Nori companion
+- Introduced the shared Nori companion illustration and event-driven quest feedback.
+- Added optional, user-initiated browser speech and opt-in sound effects; no paid services or dependencies.
+- Replaced the dashboard's CSS placeholder character with the shared companion.
+
+- Added a context-sensitive hint request to Nori that guides reasoning without revealing answers.
+
+- Built a fresh READY Vercel preview for Nori companion integration; removed an unused voice-state variable in the follow-up source commit.

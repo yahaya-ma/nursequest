@@ -5,6 +5,7 @@ import Image from "next/image";
 import { completeQuestSession, completeSpacedRepetitionReview, startQuestSession, startSpacedRepetitionSession, submitQuestion } from "./actions";
 import ReportContentForm from "./report-content-form";
 import OfflineSaveButton from "./offline-save-button";
+import NoriCompanion, { type NoriMood } from "@/components/nori-companion";
 
 type LessonSection = { heading?: string; body?: string };
 type QuestionOption = { id: string; text: string };
@@ -72,11 +73,17 @@ export default function QuestPlayer({
   const bossBattle = questType === "boss_battle";
   const requiredQuestionCount = items.filter((item) => item.itemType === "question" && item.isRequired).length;
   const bossCompletedCount = items.filter((item) => item.itemType === "question" && item.isRequired && results[item.id]?.isCorrect).length;
+  const questionItems = items.filter((item) => item.itemType === "question");
+  const answeredQuestionCount = questionItems.filter((item) => Boolean(results[item.id])).length;
+  const questionProgressPercent = questionItems.length ? Math.round((answeredQuestionCount / questionItems.length) * 100) : 0;
   const [pending, startTransition] = useTransition();
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [sessionError, setSessionError] = useState("");
   const [completionMessage, setCompletionMessage] = useState("");
   const [sessionLoading, setSessionLoading] = useState(true);
+  const [noriMessage, setNoriMessage] = useState("Welcome! Take your time, read each clinical clue carefully, and focus on the reasoning behind your answer.");
+  const [noriMood, setNoriMood] = useState<NoriMood>("welcoming");
+  const [noriEvent, setNoriEvent] = useState("quest-opened");
 
   useEffect(() => {
     let active = true;
@@ -95,6 +102,11 @@ export default function QuestPlayer({
           if (saved && (!bossBattle || saved.isCorrect)) restored[item.id] = saved;
         }
         setResults(restored);
+        if (Object.keys(restored).length) {
+          setNoriMessage("Welcome back. Your progress has been restored. Continue carefully and use each explanation to strengthen your clinical reasoning.");
+          setNoriMood("encouraging");
+          setNoriEvent("session-restored");
+        }
         const requiredQuestions = items.filter((item) => item.itemType === "question" && item.isRequired);
         if (requiredQuestions.length > 0 && requiredQuestions.every((item) => Boolean(result.results[item.versionId]))) {
           if (mode === "review") {
@@ -153,6 +165,9 @@ export default function QuestPlayer({
       }
       if (bossBattle && !result.isCorrect) {
         setAttemptFeedback((current) => ({ ...current, [item.id]: "Not quite. Review the question and try again. Incorrect boss battle attempts do not award XP." }));
+        setNoriMessage("Not quite—and that is part of learning. Revisit the patient information, identify the key clinical clue, and try again.");
+        setNoriMood("concerned");
+        setNoriEvent(crypto.randomUUID());
         return;
       }
       setAttemptFeedback((current) => ({ ...current, [item.id]: "" }));
@@ -161,6 +176,11 @@ export default function QuestPlayer({
         [item.id]: { isCorrect: result.isCorrect, xpAwarded: result.xpAwarded },
       };
       setResults(nextResults);
+      setNoriMessage(result.isCorrect
+        ? "Well done! Your answer is correct. Read the rationale to understand why this is the safest choice."
+        : "Not quite. That is an opportunity to learn. Read the explanation, identify the missed clue, and carry that lesson forward.");
+      setNoriMood(result.isCorrect ? "celebrating" : "concerned");
+      setNoriEvent(crypto.randomUUID());
       const requiredQuestions = items.filter((candidate) => candidate.itemType === "question" && candidate.isRequired);
       if (requiredQuestions.length > 0 && requiredQuestions.every((candidate) => Boolean(nextResults[candidate.id]))) {
         if (mode === "review") {
@@ -168,6 +188,7 @@ export default function QuestPlayer({
           setCompletionMessage(completion.ok
             ? "Review completed. Your next review is scheduled in " + completion.intervalDays + " days."
             : completion.error);
+          if (completion.ok) { setNoriMood("celebrating"); setNoriEvent(crypto.randomUUID()); }
         } else {
           const completion = await completeQuestSession(sessionId);
           setCompletionMessage(completion.ok
@@ -177,9 +198,29 @@ export default function QuestPlayer({
                 ? "Quest completed. The next level is now unlocked."
                 : "Quest completed. Your progress has been saved."
             : completion.error);
+          if (completion.ok) { setNoriMood("celebrating"); setNoriEvent(crypto.randomUUID()); }
         }
       }
     });
+  }
+
+  function requestNoriHint() {
+    const target = items.find((item) => item.itemType === "question" && !results[item.id]);
+    const format = target?.content.question_format;
+    const hint = format === "calculation"
+      ? "Check the unit requested and write down the known values before choosing the operation."
+      : format === "matching"
+        ? "Work through one pair at a time. Match each term to the description that uniquely defines it."
+        : format === "ordering"
+          ? "Think about what must happen first to keep the patient safe, then follow the sequence asked for."
+          : format === "image_identification"
+            ? "Inspect the visible features carefully and compare them with exactly what the prompt asks you to identify."
+            : format === "multiple_select"
+              ? "Evaluate every option independently. More than one option may be appropriate, so do not stop at the first plausible choice."
+              : "Return to the patient details. Identify the most important clue, then eliminate options that do not address it.";
+    setNoriMessage(hint);
+    setNoriMood("thinking");
+    setNoriEvent(crypto.randomUUID());
   }
 
   function moveOrder(item: PlayerItem, index: number, direction: -1 | 1) {
@@ -200,6 +241,7 @@ export default function QuestPlayer({
 
   return (
     <div className="quest-player">
+      <NoriCompanion message={completionMessage ? "Quest complete! You have finished this challenge. Take a moment to reflect on what you learned." : noriMessage} mood={completionMessage ? "celebrating" : noriMood} eventKey={noriEvent} showControls onHintRequest={requestNoriHint} />
       {bossBattle && mode === "quest" && (
         <section className="boss-battle-banner" aria-label="Boss battle progress">
           <p className="eyebrow">FINAL CHALLENGE · BOSS BATTLE</p>
@@ -211,9 +253,17 @@ export default function QuestPlayer({
           <strong>{bossCompletedCount} / {requiredQuestionCount} questions cleared</strong>
         </section>
       )}
+      {questionItems.length > 0 && (
+        <section className="quest-progress-overview" aria-label="Question progress">
+          <div><span>{mode === "review" ? "RECALL CHECK" : "QUEST PROGRESS"}</span><strong>{answeredQuestionCount} of {questionItems.length} questions answered</strong></div>
+          <div className="quest-progress-track" role="progressbar" aria-label="Questions answered" aria-valuemin={0} aria-valuemax={questionItems.length} aria-valuenow={answeredQuestionCount}>
+            <span style={{ width: questionProgressPercent + "%" }} />
+          </div>
+        </section>
+      )}
       {completionMessage && <div className="answer-feedback correct" role="status"><strong>{mode === "review" ? "Review complete" : bossBattle ? "Boss defeated" : "Quest progress"}</strong><p>{completionMessage}</p></div>}
       {sessionError && <p className="form-error" role="alert">{sessionError}</p>}
-      {items.map((item, index) => {
+      {items.map((item) => {
         const content = item.content;
         const result = results[item.id];
         const format = content.question_format;
@@ -227,7 +277,7 @@ export default function QuestPlayer({
         const supported = ["mcq", "true_false", "multiple_select", "matching", "ordering", "calculation", "image_identification"].includes(format ?? "") && (format !== "image_identification" || Boolean(content.image));
         return (
           <article className="player-item" key={item.id}>
-            <span className="map-index">{mode === "review" ? "SPACED REVIEW" : item.itemType === "lesson" ? "LEARN" : `CHECK YOUR KNOWLEDGE · ${index + 1}`}</span>
+            <span className="map-index">{mode === "review" ? "SPACED REVIEW" : item.itemType === "lesson" ? "LEARN" : `QUESTION ${questionItems.findIndex((question) => question.id === item.id) + 1} OF ${questionItems.length}`}</span>
             {item.itemType === "clinical_case" ? (
               <section className="clinical-case-brief" aria-labelledby={"case-title-" + item.id}>
                 <h2 id={"case-title-" + item.id}>{content.title ?? "Clinical case"}</h2>

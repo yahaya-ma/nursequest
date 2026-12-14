@@ -585,3 +585,180 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Existing question and clinical-case RPCs remain the authoring path for scored questions and case briefs/decision points. Question answer keys remain private and must be supplied separately.
 - Not yet verified: migration execution on a disposable database, TypeScript/lint/build CI, production migration, full Foundations package import, review-queue population, and reviewer UI/API test.
 - No production database writes or deployments were performed in this milestone.
+
+
+## 2026-12-14 — learner dashboard finishing corrections
+- Mobile learner navigation changed from a single horizontal row to a responsive two-column navigation layout at tablet/mobile widths; the brand remains separate and the staff workspace link is visually distinguished.
+- Staff workbench remains visible only when the authenticated user has one of the authorized staff roles. It is not a general learner destination.
+- Dashboard daily missions are now filtered to the learner's current local date using the profile timezone (Africa/Lagos fallback), and duplicate mission definitions are collapsed so old assignments cannot fill today's cards.
+- Foundations dashboard region cards now show published-level completion counts and progress bars derived from the learner's persisted level-progress records.
+- No schema, clinical content, answer keys, reviewer decisions, publication state, reward rules, or production learner records were changed. No paid services or dependencies added.
+- Verification pending: exact-head CI, Vercel preview build, narrow-viewport browser inspection, and authenticated learner/staff E2E. This commit is not a production release.
+
+
+
+# Latest verified checkpoint — 2026-12-14 (learner dashboard correction build)
+
+## Implemented
+- Mobile navigation uses a responsive two-column layout at narrow widths; no horizontal nav strip is required. Staff workbench remains restricted to authorized staff roles and is visually separated from learner destinations.
+- Daily mission cards are limited to the learner's current local date and deduplicated by mission definition.
+- Foundations dashboard region cards show persisted published-level completion counts and progress bars.
+- No schema, migration, clinical content, answer key, review decision, publication state, reward rule or production learner record was changed.
+
+## Verified
+- Commit: `391b5e2c431b2ce3b37cefd782d8f0e951039b8f`.
+- GitHub Actions run #749 passed both `verify` and `database-migrations` jobs (TypeScript, lint, clinical/PWA/case/image validators, production build, dependency audit and database migration/evaluator regressions).
+- Vercel preview deployment `dpl_JBgJybr8QeCNuB7fmgi7nySocV3b` reached READY for the exact commit.
+- Public landing page, manifest, service worker, offline fallback routes and 192/512 SVG app icons returned HTTP 200 from the preview.
+- Protected learner dashboard correctly redirects an unauthenticated request to /login. This confirms the route guard, but does not replace authenticated learner UI testing.
+
+## Still outstanding — do not mark release-ready until resolved
+- Authenticated visual inspection of the updated dashboard and learning map at narrow mobile, tablet and desktop widths.
+- Authenticated learner end-to-end: start/resume a published quest, submit correct and incorrect answers, verify feedback/explanations, attempt persistence, idempotent rewards and revision scheduling.
+- Verify learner account does not see staff workbench and authorized staff account does.
+- Real-device Android PWA installation and airplane-mode save/read/remove tests for selected offline lesson content.
+- Separate-identity Supabase API isolation tests, clinical error-report live submission/review, backup/restore evidence and pilot gates remain outstanding unless separately evidenced.
+- PR #99 remains open/draft; production remains on the previous main deployment. No production promotion occurred.
+
+**Budget:** $0 / ₦0. No paid services or dependencies introduced.
+
+**Next single action:** complete authenticated owner-side visual and learner-flow verification on the READY preview; do not merge/promote until those user-session-dependent checks pass.
+
+
+
+# Latest verified checkpoint — 2026-12-14 (learner dashboard corrections and MVP inventory audit)
+
+## Code and deployment
+- Latest learner-experience branch commit: `92ea4f69e268c9b4ca38085b25baf878d35c4f21`.
+- Exact-head GitHub Actions run #754 passed `verify` and `database-migrations`, including TypeScript, lint, clinical/PWA/case/image validators, production build, dependency audit and disposable migration/evaluator regression tests.
+- Vercel preview `dpl_GZbehXi6h87tRnfkr9FmopX6j3nZ` reached READY for the exact head commit.
+- Learner dashboard corrections include responsive mobile navigation, current-local-date mission filtering/deduplication, persisted Foundations region progress, contextual Nori encouragement and a separate learning tip. An unused quest-player map index was removed.
+- PR #99 remains open/draft and mergeable. No production promotion occurred.
+
+## Production Foundations inventory — read-only verified
+- Supabase project `siuwpuftfvvsiwsyqzaf` is ACTIVE_HEALTHY.
+- 1 world published (7 planned worlds remain draft), 4 regions published, 12/12 levels published, 12/12 quests published, and 117 content versions published (plus 1 reviewed version).
+- The 117 published content items comprise 12 lessons and 105 questions.
+- Production has **zero published clinical-case content items** and the published quest inventory contains only `lesson` quest types; no boss-battle quest is currently published. Eight clinical-case JSON packages exist in the repository as drafts and are not live learner content. Boss-battle completion code/tests exist, but this is not evidence of a published boss-battle content package.
+- Therefore the MVP's 8–10 clinical cases and one boss battle are not complete. Do not call the full Foundations MVP content-complete.
+
+## PWA and security audit
+- Preview manifest, service worker, offline routes and 192/512 SVG app icons returned HTTP 200. This is endpoint verification only; Android installation and airplane-mode save/read/remove remain untested.
+- Supabase Security Advisor reports 34 authenticated SECURITY DEFINER RPC warnings, 3 RLS-enabled tables with no policies, and leaked-password protection disabled. The no-policy tables include private/deny-by-default surfaces; do not add broad policies or revoke functions blindly. Review each SECURITY DEFINER function's caller/role/ownership checks individually. Leaked-password protection requires owner-side Auth configuration.
+- No database schema, clinical content, answer keys, review decisions, publication states, reward rules or production learner records were changed by this UI work.
+
+## Remaining release gates
+- Owner-side authenticated visual review of the latest preview at mobile/tablet/desktop widths.
+- Real learner-only and staff identity checks, including learner quest start/resume, correct/incorrect submissions, feedback, attempt persistence, reward idempotency, revision scheduling and answer-key denial.
+- Import the eight case packages as drafts through the authorized workflow, complete qualified clinical review, then publish only after reviewer approval; implement/verify the intended case decision flow. Prepare and clinically review a boss-battle package, then publish through the approved workflow.
+- Owner-side enablement of leaked-password protection; complete the targeted SECURITY DEFINER audit and real separate-identity Supabase API isolation tests.
+- Live clinical error-report submission/review, backup/restore evidence, real Android PWA/offline tests and the 20–30-person pilot.
+
+**Budget:** $0 / ₦0. No paid services or dependencies introduced.
+
+**Next single action:** authenticated owner review and learner-only E2E on the READY preview; do not merge/promote until this gate and the clinical case/boss content gates are resolved.
+
+
+# Latest verified checkpoint — 2026-12-14 (dashboard layout polish)
+
+## Implemented
+- Kept the collapsible left navigation and corrected dashboard header alignment so the menu toggle and brand sit at the left edge.
+- Reduced excess vertical spacing in the welcome area, hero, reward cards and progress summary.
+- Made daily mission cards use responsive auto-fit columns, eliminating an unused third-column gap when only two missions exist.
+- Reworked Foundations region cards into clearer progression cards with region number, state, database-sourced description, completed/total levels, progress bar and direct region link.
+- Fixed the dashboard resume fallback: if a stored active session no longer resolves to a published quest, the dashboard finds the next eligible published quest instead of leaving a dead-end CTA.
+- Corrected the CTA label to use the resolved active-session state, not merely the presence of a session row.
+- Changed mission card React keys to stable mission IDs after deduplication.
+
+## Verification
+- Commit: `f272e3a58cad413aa27736e60ec9c154e91a404a`.
+- GitHub Actions run #759 passed both `verify` and `database-migrations` jobs, including TypeScript, lint, clinical/PWA/case/image validators, production build, dependency audit and migration/evaluator regression tests.
+- Vercel preview deployment `dpl_2uHuqdsYdXBLtmJKg4c7Z6v2etzA` completed build generation; final deployment state is being checked before sharing the preview.
+- Authenticated visual review across devices and learner quest-flow E2E remain outstanding. This is a preview branch, not production.
+
+**Budget:** $0 / ₦0. No paid service or dependency introduced.
+
+**Next single action:** inspect the READY preview with the authenticated learner session at mobile and desktop widths, then continue the outstanding learner E2E/release gates. Do not promote this branch until owner acceptance and all required clinical-content gates are satisfied.
+
+
+# 2026-12-14 — Nori companion interaction milestone
+
+## Implemented on preview branch
+- Added a shared, original vector-illustrated Nori companion with five expression states: welcoming, thinking, encouraging, celebrating and concerned.
+- Replaced the dashboard's CSS-built placeholder mascot with the shared companion component.
+- Added event-led Nori feedback in the quest player for restored sessions, correct answers, incorrect answers, boss-battle retries and quest/review completion.
+- Added an explicit “Hear Nori” control using the browser's built-in speech synthesis where available. Speech is user-initiated; no paid voice API or network service is used.
+- Added optional sound effects using the browser Web Audio API. Sound is off by default and only plays after the learner opts in; no background music or autoplay.
+- Kept all companion messages visible as text and added reduced-motion handling.
+
+## Verification status
+- Source changes are committed to `feature/nori-companion-interactions-2026-12-14`.
+- Automated CI, production build, preview deployment, screen-reader checks, real browser voice availability and real-device audio behaviour are not yet verified at this checkpoint.
+- Nori uses browser-provided speech synthesis rather than a recorded character voice; pronunciation, voice quality and availability depend on the learner's device/browser language packs.
+- The companion does not provide AI-generated clinical advice or change clinical answer evaluation.
+- No clinical content, answer keys, database schema, learner rewards or production data were changed.
+
+**Budget:** $0 / ₦0. No paid APIs or dependencies added.
+
+
+# Nori companion update — 2026-12-14
+
+- Added a contextual **Need a hint?** action in the quest player. Hints are question-format-aware and guide reasoning without disclosing answer keys.
+- Added Nori feedback for learner answer outcomes and quest/review completion. The companion is present in the dashboard and quest player.
+- Shared audio controls are opt-in: speech is started only by the learner, and sound effects are disabled by default.
+- Latest implementation branch: `feature/nori-companion-interactions-2026-12-14`.
+- Latest implementation commit before this status update: `64c88619fe05a16c763a9eda1e0ccc6a0bdd5e16`.
+- Pending: exact-head CI, Vercel preview readiness, browser testing of voice/audio, responsive and accessibility review, authenticated learner E2E. Do not merge or promote to production until these gates are verified.
+- The browser's installed speech engine supplies the voice; voice availability and accent vary by device. This is not a recorded proprietary Nori voice.
+- Budget remains $0 / ₦0; no paid API, service or dependency added.
+
+
+# Nori companion — verified code checkpoint (2026-12-14)
+
+## Implemented
+- Shared Nori companion component with five expressive states and an original human-like nurse illustration.
+- Dashboard now uses the shared component instead of the CSS placeholder.
+- Quest player displays Nori and reacts to restored progress, correct/incorrect answers, boss-battle retry outcomes and quest/revision completion.
+- Contextual hint button provides format-aware reasoning prompts without exposing answer keys.
+- Learner-initiated browser speech synthesis and opt-in Web Audio effects are implemented. Sound defaults off; voice is never autoplayed. Text remains visible.
+- Reduced-motion support included. No paid service, API or dependency introduced.
+
+## Verification
+- Nori feature PR #101 merged into the learner-experience preview branch (not main/production): merge commit `014c9b3ec498da359b8016dc9a5e97dce125ffc6`.
+- PR #101 exact-head CI run `49350460619` passed `verify` and `database-migrations` on `30b9bd1622b617491b3195877ce5e6a6e6391710`.
+- Updated PR #99 exact-head CI run `49350762051` passed `verify` and `database-migrations` on `014c9b3ec498da359b8016dc9a5e97dce125ffc6`. TypeScript, lint, production build, dependency audit and migration/evaluator tests passed.
+- No preview deployment exists for the new commit yet. Manual Vercel preview creation was blocked by Vercel's `api-deployments-free-per-day` limit (more than 100 deployments; retry after 24 hours). Existing READY preview is for older commit `32e260258e26989c5bfb69352e87e3344828b61e` and does not contain Nori changes.
+- Browser voice/sound playback, screen-reader behaviour, mobile/desktop visual review and authenticated learner E2E remain unverified. Browser speech uses device-provided voices; accent and availability vary.
+- Production remains unchanged. Do not merge/promote this draft PR until preview and owner-side checks pass.
+
+**Budget:** $0 / ₦0. No paid service or dependency added.
+**Next action:** create the preview after Vercel's daily deployment quota resets, then verify the Nori interactions on real mobile and desktop browsers.
+
+
+# Nori preview deployment checkpoint — 2026-12-14
+
+- Triggered a fresh Vercel preview deployment for commit `8049c6a282e88aa719505c8006df7599c3f47e12` after the previous free daily deployment limit cleared.
+- Preview deployment `dpl_JApxaZfAyuaa5wYo8ceuU37Kbj7i` reached `READY`; production was not changed.
+- Vercel build completed successfully: Next.js compilation succeeded, lint/type checking completed with two unused voice-state warnings (subsequently removed in commit `34f0f8c365e2b6b91e20367bf56042151908499c`), and all 17 static pages generated.
+- Protected preview route fetch redirects unauthenticated users to `/login`, as expected. The preview share link works for fetching the login route. An authenticated learner session is still required to verify the rendered dashboard and exercise quest interactions.
+- Newest source commit `34f0f8c365e2b6b91e20367bf56042151908499c` removes the unused voice state. It needs its own CI and deployment verification; do not treat the prior READY deployment as containing this tiny follow-up commit.
+- Voice and sound are optional; no autoplay, paid APIs or added dependencies. Sound defaults off.
+- Production remains on the prior production commit; no release promotion has occurred.
+
+**Next:** verify CI and create a READY preview for the latest source commit, then perform authenticated learner testing and visual review.
+
+
+# Latest Nori verification update — 2026-12-14 17:57 UTC
+
+- Fresh Nori preview deployment is now available: `https://nursequest-78bt9kyu6-yahaya-ma.vercel.app`.
+- Deployment ID `dpl_JApxaZfAyuaa5wYo8ceuU37Kbj7i`, state `READY`, built from `8049c6a282e88aa719505c8006df7599c3f47e12`.
+- The preview build completed successfully. The only lint warnings were two unused voice-state variables; those variables were removed in `34f0f8c365e2b6b91e20367bf56042151908499c`.
+- GitHub Actions run `49353833526` passed both `verify` and `database-migrations` for `34f0f8c365e2b6b91e20367bf56042151908499c`.
+- Subsequent commits `68463428a2cbfa980d5d9c4cc6f3121105fe1729` and `5ff39a3468cf6e2a75f0cc52f5bb2a7c3be209aa` update documentation only. A new preview build for the docs-only head was blocked by the Vercel free daily deployment quota.
+- Protected preview fetch returned HTTP 200 for the login page; unauthenticated dashboard access redirects to login as expected. No authenticated learner session is available to this verification process, so actual dashboard rendering and in-quest interactions remain to be checked by the account owner in the preview.
+- Production is confirmed READY at `https://nursequest-rho.vercel.app`, commit `34cf2cc550478e2f50f88125eb0bd41c2c5837bb`. Production was not changed.
+- PR #99 remains open and draft. Do not merge/promote until owner review and authenticated learner/device checks are complete.
+
+**Current phase:** learner-experience preview verification.
+**Next single action:** owner signs into the preview using their existing account and completes one quest walkthrough, then reports any interaction failures for repair.
+**Budget:** $0 / ₦0; no paid services added.

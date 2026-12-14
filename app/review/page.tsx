@@ -1,7 +1,7 @@
 import Link from "next/link";
+import LearnerNav from "@/components/learner-nav";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { signOut } from "@/app/auth/actions";
 
 type DueReview = {
   id: string;
@@ -52,17 +52,10 @@ export default async function ReviewPage() {
 
   return (
     <main className="dashboard-shell">
-      <header className="dashboard-header">
-        <Link href="/" className="brand-mark">NQ <span>NurseQuest</span></Link>
-        <nav className="dashboard-nav" aria-label="Main navigation">
-          <Link href="/dashboard">Dashboard</Link><Link href="/worlds">Learning map</Link>
-          <Link href="/progress">Progress</Link><Link href="/profile">Profile</Link>
-          <form action={signOut}><button className="text-button" type="submit">Sign out</button></form>
-        </nav>
-      </header>
+      <LearnerNav active="revision" />
       <section className="map-intro">
-        <p className="eyebrow">SPACED REPETITION</p>
-        <h1>Review due questions</h1>
+        <p className="eyebrow">REVISION PRACTICE</p>
+        <h1>Revision practice</h1>
         <p className="muted">Revisit questions at scheduled intervals to strengthen long-term retention.</p>
       </section>
       <section className="progress-section">

@@ -128,3 +128,41 @@
 - [x] Read-only audit confirmed production hierarchy has 8 worlds (1 published), 4 published regions, 12 draft levels, 1 draft quest and 2 content versions (1 published, 1 reviewed). The single published version is not sufficient to make the Foundations Realm learner-ready.
 - [x] Read-only audit confirmed learner clinical-reference policy currently compares reference FK to content-version ID; this is a release-blocking policy defect tracked by migration 022.
 - [ ] Do not mark content delivery or clinical references ready until the policy fix is applied and the full parent publication hierarchy plus live learner API access are verified.
+
+
+
+## Learner dashboard correction checkpoint — 2026-12-14
+- [x] Exact-head CI run #749 passed TypeScript, lint, clinical/PWA/case/image validators, production build, dependency audit and database migration/evaluator regression tests for `391b5e2c431b2ce3b37cefd782d8f0e951039b8f`.
+- [x] Exact-head Vercel preview deployment reached READY.
+- [x] Preview landing page, manifest, service worker, offline fallback routes and 192/512 SVG icons return HTTP 200.
+- [x] Unauthenticated dashboard access redirects to /login.
+- [ ] Inspect authenticated dashboard/navigation at 320px, 360px, 390px, tablet and desktop widths.
+- [ ] Verify staff-only workbench visibility with separate learner and authorized staff identities.
+- [ ] Run authenticated learner quest start/resume, correct/incorrect submission, explanation, attempt persistence, reward idempotency and revision scheduling tests.
+- [ ] Install on real Android device(s) and test saved lesson read/remove in airplane mode.
+- [ ] Complete separate-identity API isolation, live clinical issue-report submission/review, backup/restore and pilot acceptance.
+
+
+
+## Latest learner dashboard and MVP inventory checkpoint — 2026-12-14
+- [x] Exact-head CI run #754 passed both verification and database-migrations jobs for `92ea4f69e268c9b4ca38085b25baf878d35c4f21`.
+- [x] Exact-head Vercel preview deployment reached READY.
+- [x] Production read-only inventory: 12 published levels, 12 published quests, 117 published content versions (12 lessons, 105 questions).
+- [x] Confirmed eight clinical-case packages are repository drafts, not published production case content; no boss-battle quest is published.
+- [ ] Import cases through authorized draft workflow, obtain qualified clinical review and publish only after approval; implement/verify case decision flow.
+- [ ] Prepare, clinically review and publish the boss-battle package through the approved workflow.
+- [ ] Authenticated owner visual review and learner/staff E2E on latest preview.
+- [ ] Owner enablement of leaked-password protection; function-by-function SECURITY DEFINER audit and real separate-identity API isolation.
+- [ ] Android install/offline tests, live clinical error-report submission/review, backup/restore and pilot gates.
+
+
+## 2026-12-14 — dashboard layout polish checkpoint
+- [x] Collapsible navigation drawer implemented and exact-head CI passed previously on commit `f878d3e02a45ef4ee380353b417323ceddcc0302`.
+- [x] Dashboard header aligned to the left; spacing and stat/progress card proportions tightened.
+- [x] Mission cards use responsive auto-fit columns; stable mission IDs used as React keys.
+- [x] Foundations region cards display database-sourced descriptions, completion states, level counts and progress bars.
+- [x] Stale active-session fallback now resolves the next eligible published quest; CTA label reflects the resolved active quest.
+- [x] Exact-head GitHub Actions run #759 passed verify and database-migrations for `f272e3a58cad413aa27736e60ec9c154e91a404a`.
+- [ ] Confirm final Vercel preview state and inspect authenticated dashboard at mobile/tablet/desktop widths.
+- [ ] Complete authenticated learner quest start/resume, correct/incorrect submission, feedback, persistence, reward idempotency and revision scheduling tests.
+- [ ] Complete remaining clinical cases/boss battle review/publication, security, Android/offline, backup/restore and pilot gates.
