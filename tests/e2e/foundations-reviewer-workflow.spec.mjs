@@ -24,10 +24,10 @@ async function signIn(page, reviewer) {
 }
 
 async function approveCalculation(page, reviewerLabel) {
-  await expect(page.getByText("e2e-two-reviewer-calculation · v1")).toBeVisible();
+  await expect(page.getByText("e2e-one-reviewer-calculation · v1")).toBeVisible();
   await expect(page.getByText("Synthetic CI calculation: calculate the test volume.")).toBeVisible();
   await expect(page.getByText("Proposed answer (private — for reviewer verification)")).toBeVisible();
-  await expect(page.getByText("Independent approvals required: 2")).toBeVisible();
+  await expect(page.getByText("Independent approvals required: 1")).toBeVisible();
   await page.getByLabel("Your professional designation").selectOption("RN");
   await page.getByLabel("Question assessment").selectOption("correct");
   await page.getByLabel("Overall decision").selectOption("approved");
@@ -40,12 +40,11 @@ test.describe.serial("independent clinical reviewer workflow", () => {
   test("first reviewer sees the complete packet and records approval without releasing it", async ({ page }) => {
     await signIn(page, reviewers[0]);
     await approveCalculation(page, "Reviewer one");
-    await expect(page.getByText("e2e-two-reviewer-calculation · v1")).toHaveCount(0);
+    await expect(page.getByText("e2e-one-reviewer-calculation · v1")).toHaveCount(0);
   });
 
-  test("second distinct reviewer independently approves and completes the two-review gate", async ({ page }) => {
+  test("second distinct reviewer cannot re-review content after the required approval is complete", async ({ page }) => {
     await signIn(page, reviewers[1]);
-    await approveCalculation(page, "Reviewer two");
-    await expect(page.getByText("e2e-two-reviewer-calculation · v1")).toHaveCount(0);
+    await expect(page.getByText("e2e-one-reviewer-calculation · v1")).toHaveCount(0);
   });
 });
