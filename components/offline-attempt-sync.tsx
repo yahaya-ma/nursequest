@@ -107,15 +107,18 @@ export default function OfflineAttemptSync() {
     setOnline(navigator.onLine);
     const handleOnline = () => { setOnline(true); void syncPending(); };
     const handleOffline = () => setOnline(false);
+    const handleQueued = () => { void syncPending(); };
     const handleVisible = () => {
       if (document.visibilityState === "visible") void syncPending();
     };
     window.addEventListener("online", handleOnline);
     window.addEventListener("offline", handleOffline);
+    window.addEventListener("nursequest:offline-attempt-queued", handleQueued);
     document.addEventListener("visibilitychange", handleVisible);
     return () => {
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
+      window.removeEventListener("nursequest:offline-attempt-queued", handleQueued);
       document.removeEventListener("visibilitychange", handleVisible);
     };
   }, [syncPending]);
