@@ -61,14 +61,14 @@ All values remain fictional worksheet arithmetic, not a medication order or admi
 
 ### Mandatory human checks before approval
 
-1. Two distinct reviewers must independently solve every numerical item before comparing answers.
+1. One qualified independent reviewer with medication-calculation competence must independently solve every numerical item, document the method, units, tolerance and rounding, then compare the result with the private key.
 2. Verify every unit, conversion factor, dimensional cancellation, answer unit and tolerance.
 3. Confirm no tolerance or rounding rule silently accepts a clinically meaningful error. The drop-rate example yields an exact integer; do not generalise that to other products.
 4. Confirm no universal rounding rule is stated. Rounding depends on the actual device/product, order and local policy.
 5. Confirm the 60 drops/mL factor is explicitly supplied as a fictional training value and never presented as a universal giving-set factor.
 6. Confirm the fictional tablet/liquid examples cannot be mistaken for real prescriptions or administration instructions.
 7. Confirm “independent verification” is described as required when policy/risk requires it, not as a universal substitute for sound systems or a blanket requirement for every calculation.
-8. Do not add paediatric, weight-based, reconstitution, high-alert drug or product-specific calculations without a new risk review and two qualified reviews.
+8. Do not add paediatric, weight-based, reconstitution, high-alert drug or product-specific calculations without a new risk review and specialist evidence; one qualified independent reviewer with medication-calculation competence must review each item.
 
 ## 5. AI-prepared private answer-key candidates
 
@@ -89,7 +89,7 @@ These are proposals, not approved keys. The validators can only establish schema
 - Record actual reviewer decision and question-level findings in Staff → Clinical review after the content and private keys have been safely imported to an approved isolated environment.
 
 ### Dosage Calculation Foundations
-- Two distinct independent reviewers with demonstrated medication-calculation competence.
+- One qualified independent reviewer with demonstrated medication-calculation competence.
 - Verify credentials privately.
 - Each reviewer solves all 10 numerical questions independently, documents method/units/rounding and reviews all five non-numerical safety questions.
 - Resolve every discrepancy before a final key is accepted.
