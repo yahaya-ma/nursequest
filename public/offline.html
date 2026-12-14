@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17324d">
+  <title>NurseQuest — Offline</title>
+  <style>
+    :root{color-scheme:light;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f3f6fa;color:#172b3a}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+    main{width:min(100%,620px);background:#fff;border:1px solid #dbe4ec;border-radius:22px;padding:clamp(24px,5vw,42px);box-shadow:0 18px 50px rgba(23,50,77,.08)}
+    .eyebrow{font-size:.76rem;letter-spacing:.13em;font-weight:800;color:#49657d}
+    h1{font-size:clamp(2rem,6vw,2.7rem);line-height:1.1;margin:14px 0}
+    p{line-height:1.7;color:#526678}
+    nav{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 12px}
+    a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;background:#17324d;color:#fff;text-decoration:none;font-weight:700}
+    a.secondary{background:#e8eef4;color:#17324d}
+    .notice{font-size:.88rem;border-top:1px solid #e3eaf0;padding-top:18px;margin-top:22px}
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">NQ · NURSEQUEST OFFLINE</p>
+    <h1>You are offline.</h1>
+    <p>NurseQuest could not reach the network. The installation shell is available. Lessons you explicitly saved on this device can be opened in the offline library.</p>
+    <p>If a quest was already open when your connection dropped, submitted answers may be queued on this device and checked by the server after you reconnect. New quests and account data still require a connection. XP and progress are confirmed only after server validation.</p>
+    <nav>
+      <a href="/offline-library">Open saved lessons</a>
+      <a class="secondary" href="/">Try again</a>
+    </nav>
+    <p class="notice">NurseQuest is an educational tool. Offline access does not establish clinical competence or replace supervision and local protocols.</p>
+  </main>
+</body>
+</html>
