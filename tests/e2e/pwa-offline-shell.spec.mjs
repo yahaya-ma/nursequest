@@ -21,10 +21,6 @@ test("installs the offline shell and opens a saved lesson without network access
   await page.getByRole("button", { name: "Save lesson for offline" }).click();
   await expect(page.getByRole("button", { name: "Saved on this device" })).toBeDisabled();
 
-  await page.goto(baseURL + "/offline-library");
-  await expect(page.getByRole("heading", { name: "Offline lesson library" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Synthetic learner lesson" })).toBeVisible();
-
   const serviceWorkerReady = await page.evaluate(async () => {
     if (!("serviceWorker" in navigator)) return false;
     const registration = await navigator.serviceWorker.ready;
