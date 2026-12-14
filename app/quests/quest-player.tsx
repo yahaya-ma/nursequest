@@ -203,6 +203,7 @@ export default function QuestPlayer({
         try {
           await queueOfflineAttempt({ userId, sessionId, contentVersionId: item.versionId, clientSubmissionId: submissionId, answer });
           setQueuedOffline((current) => ({ ...current, [item.id]: true }));
+          window.dispatchEvent(new Event("nursequest:offline-attempt-queued"));
           setErrors((current) => ({ ...current, [item.id]: "" }));
         } catch (reason) {
           setErrors((current) => ({ ...current, [item.id]: reason instanceof Error ? reason.message : "Could not save this answer offline." }));
@@ -216,6 +217,7 @@ export default function QuestPlayer({
         try {
           await queueOfflineAttempt({ userId, sessionId, contentVersionId: item.versionId, clientSubmissionId: submissionId, answer });
           setQueuedOffline((current) => ({ ...current, [item.id]: true }));
+          window.dispatchEvent(new Event("nursequest:offline-attempt-queued"));
           setAttemptFeedback((current) => ({ ...current, [item.id]: "" }));
           setErrors((current) => ({ ...current, [item.id]: "" }));
         } catch (reason) {
