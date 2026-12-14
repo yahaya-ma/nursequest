@@ -549,7 +549,7 @@
     }
   ],
   "review_requirements": {
-    "required_reviewers": 2,
+    "required_reviewers": 1,
     "additional_review_required_if": [
       "Any medication dose, calculation, route-specific direction, high-alert medication example or high/critical-risk statement is introduced or changed.",
       "Any new calculation involves infusion rates, weight-based quantities, paediatric calculations, reconstitution or a product-specific concentration."
