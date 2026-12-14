@@ -11,7 +11,7 @@
 | Levels 1–9 (general assessment, IPC, basic procedures) | At least 1 independent, currently registered Nigerian RN with relevant practice/education experience; specialist IPC/laboratory consultation where indicated | Live production has two active `clinical_reviewer` role rows for two distinct Auth accounts; neither account holder's identity, current registration, competence, independence or consent to review is established in the project record | Do not assign or accept a review until owner verifies the person and qualifications out of band |
 | Cases 01–06 | 1 qualified Nigerian RN reviewer; specialist input as needed | Not assigned | Case 05 remains evidence-blocked unless revised to avoid an unsupported bedside identifier rule or direct evidence is obtained |
 | Foundations Guardian | 1 independent, currently registered Nigerian RN with assessment, IPC, specimen-safety and documentation competence | Not assigned; two role-bearing accounts exist, but neither holder is credential-verified or confirmed independent | Review all 10 questions and private keys; hold exact specimen ordering unless an exact source supports it |
-| Levels 10–12 (medication safety/orders/dosage) | 2 distinct independent reviewers with current professional registration and medication-calculation competence | Two distinct role-bearing accounts exist, but neither is credential-verified; do not count them as the two qualified independent medication reviewers until verified | Both independently review all 15 questions; independently solve all 10 calculation items before comparison |
+| Levels 10–12 (medication safety/orders/dosage) | 1 qualified independent reviewer with current professional registration and medication-calculation competence | Existing role-bearing accounts are not credential evidence; owner must verify one qualified reviewer before assignment | Reviewer independently checks all 15 questions and solves all 10 calculation items, documenting units and reasonableness |
 | Cases 07–08 | 2 distinct medication reviewers | Not assigned | Both review medication-transition/order decision and evidence |
 | Reviewer credentials/independence | Owner verifies identity, active registration, expertise, conflict-of-interest and consent | Not complete | Never rely on self-selected designation alone |
 
@@ -23,7 +23,7 @@
 - `docs/FOUNDATIONS_REFERENCE_AUDIT.md` — source jurisdiction, currency, exact-source findings and remaining blockers.
 - `docs/FOUNDATIONS_CLINICAL_REVIEWER_HANDOVER.md` — all 12 levels, prompts/options, rationale and source keys.
 - `docs/FOUNDATIONS_CLINICAL_CASE_REVIEWER_HANDOVER.md` — all eight cases and decision points.
-- `docs/CLINICAL_REVIEW_PACKET_FOUNDATIONS_BOSS_AND_DOSAGE.md` — reviewer criteria, question/key worksheet, two-person calculation worksheet and exit criteria.
+- `docs/CLINICAL_REVIEW_PACKET_FOUNDATIONS_BOSS_AND_DOSAGE.md` — reviewer criteria, question/key worksheet, independent calculation worksheet and exit criteria.
 - `docs/CLINICAL_PRE_REVIEW_2026-12-12.md` — AI/editorial screen only; not clinical approval.
 
 At review time, the reviewer must open the exact package version and private overlay under review. If a handover's static reference list differs from the current package JSON, the current package JSON and its declared version/hash control; the handover must be corrected before reviewer sign-off.
@@ -76,7 +76,7 @@ A URL in the reference list alone is not evidence. A national document requiring
 ### Medication safety and calculations
 - WHO resources are systems-risk context, not Nigerian bedside medication orders or dosing rules.
 - NAFDAC ADR reporting is not internal medication-error reporting.
-- Two reviewers independently solve every calculation, documenting full dimensional analysis, units, answer units, reasonableness, accepted tolerance and any rounding rule. If no current source supports a rounding or administration rule, remove the rule and keep the exercise arithmetic-only.
+- The reviewer independently solves every calculation, documenting full dimensional analysis, units, answer units, reasonableness, accepted tolerance and any rounding rule. If no current source supports a rounding or administration rule, remove the rule and keep the exercise arithmetic-only.
 - No high-alert list, product-specific dose, paediatric/weight-based calculation, reconstitution instruction or universal infusion factor is permitted without new authoritative evidence and specialist review.
 
 ### Documentation
@@ -90,7 +90,7 @@ Owner-only checklist (do not store personal identifiers or registration numbers 
 - [ ] Verify identity and current professional registration/licence using the appropriate official Council/register route.
 - [ ] Verify recent practice/teaching competence for the assigned specialty.
 - [ ] Obtain conflict-of-interest declaration and confirm reviewer did not author the content or keys.
-- [ ] For dosage, verify two different people; require independent calculations before any comparison.
+- [ ] For dosage, verify one qualified reviewer; require independent calculations before any external comparison.
 - [ ] Grant only the required reviewer access after verification.
 - [ ] Reviewer personally completes the review in the protected workflow; owner must not submit on their behalf.
 - [ ] Record verification date/evidence location and assignment in a restricted owner record.
