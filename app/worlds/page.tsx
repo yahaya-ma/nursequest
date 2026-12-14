@@ -1,7 +1,7 @@
 import Link from "next/link";
+import LearnerNav from "@/components/learner-nav";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { signOut } from "@/app/auth/actions";
 
 export default async function WorldsPage() {
   const supabase = await createClient();
@@ -22,15 +22,7 @@ export default async function WorldsPage() {
 
   return (
     <main className="dashboard-shell">
-      <header className="dashboard-header">
-        <Link href="/" className="brand-mark">NQ <span>NurseQuest</span></Link>
-        <nav className="dashboard-nav" aria-label="Main navigation">
-          <Link href="/dashboard">Dashboard</Link>
-          <Link href="/worlds" aria-current="page">Learning worlds</Link>
-          <Link href="/profile">Profile</Link>
-          <form action={signOut}><button className="text-button" type="submit">Sign out</button></form>
-        </nav>
-      </header>
+      <LearnerNav active="worlds" />
       <section className="map-intro">
         <p className="eyebrow">WORLDS → REGIONS → LEVELS → QUESTS</p>
         <h1>Your learning map</h1>
