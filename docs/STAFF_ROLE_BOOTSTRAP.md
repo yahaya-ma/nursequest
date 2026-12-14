@@ -47,7 +47,7 @@ After the first administrator is active, open **Content workbench → Staff acce
 | Assessor | Reserved for separately assessed practical/procedural competencies |
 | Administrator | Manage staff roles and publish content |
 
-A person must not review content they authored. Medication Safety Fundamentals content, calculations and explicitly high/critical-risk content require two distinct clinical reviewers.
+A person must not review content they authored. Every content type requires one qualified independent clinical reviewer; medication, calculation and explicitly high/critical-risk content require relevant specialist competence and heightened scrutiny.
 
 ## Operational controls
 
