@@ -15,7 +15,7 @@
   ],
   "jurisdiction": "Nigeria",
   "content_scope": "A specialist, safety-first introduction to dimensional analysis, unit conversion, tablet and liquid quantity calculations, concentration, infusion flow-rate mathematics, rounding governance, independent verification and escalation. All numerical practice scenarios use fictional simulation-only values, not a real medication, patient, prescription or administration instruction.",
-  "clinical_safety_note": "High-risk draft. All numeric values are fictional simulation exercises and must never be used for patient care. No real drug, patient, dose range, prescribing recommendation or clinical administration instruction is included. Clinical medication calculations require supervised teaching, local policy and required independent verification. Two distinct qualified medication-calculation reviewers are mandatory before submission or publication.",
+  "clinical_safety_note": "High-risk draft. All numeric values are fictional simulation exercises and must never be used for patient care. No real drug, patient, dose range, prescribing recommendation or clinical administration instruction is included. Clinical medication calculations require supervised teaching, local policy and required independent verification. One qualified independent reviewer with medication-calculation competence is required before submission; explicit publisher release remains separate.",
   "references": [
     {
       "key": "WHO_MEDICATION_WITHOUT_HARM_2024",
@@ -555,7 +555,7 @@
       "Any new calculation involves infusion rates, weight-based quantities, paediatric calculations, reconstitution or a product-specific concentration."
     ],
     "review_checks": [
-      "Two distinct qualified clinical reviewers with medication-calculation competence must independently review the entire level, every worked example, every question and every private answer key.",
+      "One qualified independent clinical reviewer with medication-calculation competence must independently review the entire level, every worked example, every question and every private answer key.",
       "Verify terminology, unit conventions, conversion factors and rounding requirements against current Nigerian institutional policy and appropriate authoritative sources.",
       "All numerical questions must be independently solved by two methods and checked for dimensional consistency before keys are authored.",
       "Confirm all numerical values remain fictional training-only examples and cannot be mistaken for patient-specific doses, prescriptions or administration instructions.",
