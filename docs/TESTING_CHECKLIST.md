@@ -113,7 +113,7 @@
 - [x] PR #61 CI run #195 passed: TypeScript, lint, clinical draft validation (including structured case packages and approved level slugs), PWA shell, clinical-case contract, image-identification contract, production build, npm audit, and disposable PostgreSQL migration/RLS/evaluator assertions.
 - [x] All 12 Foundations levels have draft lesson packages; 95 standalone questions plus 8 case decision questions; 8 fictional/composite case briefs.
 - [ ] Independent qualified clinical review and publisher release for every level and case.
-- [ ] Two distinct qualified reviewers for Medication Safety Fundamentals and medication-related cases.
+- [ ] One qualified independent reviewer with medication-safety competence for Medication Safety Fundamentals and medication-related cases.
 - [ ] Enter each case brief as a non-scored clinical_case item and its decision point(s) as separate required question items through the authenticated workbench; verify live player retrieval and server-side evaluation.
 
 ## Live database and security — latest read-only checkpoint
@@ -161,7 +161,7 @@
 - [ ] Author and validate private answer-key/scoring-rule overlays for scored questions and case decisions.
 - [ ] Import the 95 standalone questions and eight case decision questions; import eight case briefs as separate non-scored items.
 - [ ] Submit selected versions for independent clinical review and verify real reviewer account sees review packets.
-- [ ] Complete qualified review (two independent reviewers for medication content) before any publication.
+- [ ] Complete qualified independent review for every content type; medication content requires relevant specialist competence before any publication.
 
 
 ## Explicit case destination mapping — CI run #48873010832
@@ -206,7 +206,7 @@
 ## Dosage-calculation content gap — not complete
 - [x] Confirmed the platform has a server-side calculation evaluator.
 - [x] Confirmed the current dosage-calculation level package contains five questions.
-- [ ] Add actual calculation-format questions only after specialist content design, jurisdiction-specific source review, explicit unit/tolerance rules and two independent qualified reviewers.
+- [ ] Add actual calculation-format questions only after specialist content design, jurisdiction-specific source review, explicit unit/tolerance rules and one qualified independent medication-calculation reviewer.
 - [ ] Test numeric answer handling, units, tolerance boundaries, invalid tolerance rejection and learner feedback with synthetic fixtures before clinical content review.
 - [ ] Do not represent the dosage-calculation level as complete until the above gates pass.
 
@@ -360,14 +360,14 @@
 ## Medication safety source/wording review
 - [x] WHO Medication Without Harm 2024 and WHO high-risk situations 2019 checked for scope.
 - [x] Medication-error incident reporting distinguished from suspected ADR pharmacovigilance reporting.
-- [x] Content-review two-reviewer requirement separated from bedside calculation verification.
-- [ ] Two distinct qualified reviewers to validate all medication content and private answer keys.
+- [x] Reviewer-count policy separated from bedside calculation verification; current approved threshold is one qualified independent reviewer for every content type.
+- [ ] One qualified independent reviewer with medication-safety competence to validate all medication content and private answer keys.
 
 
 ## Foundations reference audit status matrix
 - [x] 12-level source audit status consolidated in `docs/FOUNDATIONS_REFERENCE_AUDIT.md`.
 - [ ] Complete remaining preliminary source checks for hand hygiene/PPE, aseptic practice/waste, patient identification/preparation and medication-order checks.
-- [ ] Complete specialist dosage-calculation content with two independent reviewers.
+- [ ] Complete specialist dosage-calculation content with one qualified independent medication-calculation reviewer.
 - [ ] Complete independent clinical review for all levels and cases before any publication.
 
 
