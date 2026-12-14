@@ -1,9 +1,9 @@
 # Database Schema and Security Design
 
-**Status:** Schema design reference for the implemented NurseQuest database. The migration runbook records migrations 001–015 as applied to the live project; migrations 016–017 remain pending. Live RLS/Auth verification is incomplete.  
+**Status:** Current schema/security reference for the implemented NurseQuest database. Production migration history and live content inventory are recorded in `PROJECT_STATUS.md`. Live RLS/Auth verification remains incomplete.  
 **Reviewed against:** `MASTER_BLUEPRINT.md`, `PRODUCT_REQUIREMENTS.md`, and the current `ARCHITECTURE.md`.  
-**Database inspection:** On 2026-12-08, the Supabase `public` schema contained no application tables.  
-**Implementation gate:** Do not apply migrations 016–017 until the exact live project, remote history, recoverable backup/export, dry run and owner approval are confirmed. CI PostgreSQL tests are not live Supabase verification.
+**Database inspection:** The initial 2026-12-08 empty-schema observation is historical, not the current production state.  
+**Implementation gate:** Migration `20261214000100_level_review_batch.sql` is present on PR #97 and has passed disposable CI migration/browser verification only. Do not apply it to production until explicit owner approval. CI PostgreSQL tests are not live Supabase verification.
 
 ## 1. Design principles
 
@@ -284,6 +284,10 @@ Migration 013 and review lifecycle tests are pending CI verification. No live Su
 - Every version requires at least one registered HTTPS clinical reference. Question versions require a private answer key and one of the implemented evaluator formats; unsupported clinical-case/image-identification formats are rejected.
 - `submit_content_for_review` is author-only and moves a draft version into `in_review`.
 - `record_content_review_decision` is clinical-reviewer-only, append-only, and rejects author self-review. A reviewer may submit only one decision per version.
+- `record_level_content_review(p_level_id uuid, p_reviews jsonb)` is a clinical-reviewer-only SECURITY DEFINER RPC with an empty search path. It verifies the complete eligible item set for one level, rejects duplicate/cross-level/stale/incomplete bundles, and calls `record_content_review_decision` for every item inside one transaction. It is executable by `authenticated`, not `anon` or `PUBLIC`.
+- Review notes remain stored on each `content_review_decisions` row as structured JSON text: reviewer designation, question assessment, item comment, suggested correction, evidence, calculation working and optional overall level comment. Authors can read decisions for their own versions under the existing author-read RLS policy.
+- Migration `20261214000100_level_review_batch.sql` is validated in disposable CI Supabase only. It has not been applied to production.
+
 - Routine content requires one independent approval. Calculation questions, Medication Safety Fundamentals content and explicitly high/critical-risk content require two distinct clinical reviewers.
 - Requested changes or rejection return the version to draft; the author must create a new version before resubmission.
 - `publish_content_version` requires publisher/administrator role, reviewed status, the latest version, required independent approvals, references and a private answer key for questions.

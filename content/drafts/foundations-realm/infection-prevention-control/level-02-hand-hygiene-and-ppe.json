@@ -247,7 +247,8 @@
       "sort_order": 4,
       "is_required": true,
       "reference_keys": [
-        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+        "NCDC_NIGERIAN_IPC_MANUAL_2021",
+        "WHO_STANDARD_PRECAUTIONS_2022"
       ],
       "rationale": "Reinforces a basic safety principle explicitly stated in the Nigerian IPC manual.",
       "content_json": {
@@ -263,7 +264,8 @@
       "sort_order": 5,
       "is_required": true,
       "reference_keys": [
-        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+        "NCDC_NIGERIAN_IPC_MANUAL_2021",
+        "WHO_STANDARD_PRECAUTIONS_2022"
       ],
       "rationale": "Tests the manual's distinction between routine alcohol-based hand rub on visibly clean hands and washing visibly soiled hands.",
       "content_json": {
@@ -297,7 +299,8 @@
       "sort_order": 6,
       "is_required": true,
       "reference_keys": [
-        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+        "NCDC_NIGERIAN_IPC_MANUAL_2021",
+        "WHO_STANDARD_PRECAUTIONS_2022"
       ],
       "rationale": "Checks recall of the durations stated in the Nigerian Manual for routine hand rub and handwashing.",
       "content_json": {
@@ -385,7 +388,8 @@
       "sort_order": 9,
       "is_required": true,
       "reference_keys": [
-        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+        "NCDC_NIGERIAN_IPC_MANUAL_2021",
+        "WHO_STANDARD_PRECAUTIONS_2022"
       ],
       "rationale": "Reinforces the manual's instruction to change gloves between patients.",
       "content_json": {
@@ -401,7 +405,8 @@
       "sort_order": 10,
       "is_required": true,
       "reference_keys": [
-        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+        "NCDC_NIGERIAN_IPC_MANUAL_2021",
+        "WHO_STANDARD_PRECAUTIONS_2022"
       ],
       "rationale": "Tests the required hand hygiene timing around glove use.",
       "content_json": {
@@ -554,7 +559,8 @@
       "slug": "hand-hygiene-visible-soiling-mcq",
       "sort_order": 14,
       "reference_keys": [
-        "NCDC_NIGERIAN_IPC_MANUAL_2021"
+        "NCDC_NIGERIAN_IPC_MANUAL_2021",
+        "WHO_STANDARD_PRECAUTIONS_2022"
       ],
       "rationale": "The Nigerian manual differentiates routine alcohol-based hand rub from handwashing when hands are visibly soiled.",
       "content_json": {
