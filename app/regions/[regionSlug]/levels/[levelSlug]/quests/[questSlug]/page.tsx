@@ -161,7 +161,7 @@ export default async function QuestPage({
         <h1>{quest.title}</h1>
         <p className="muted">{questDescription}</p>
       </section>
-      <QuestPlayer questId={quest.id} questType={quest.quest_type} items={items} />
+      <QuestPlayer userId={user.id} questId={quest.id} questType={quest.quest_type} items={items} />
     </main>
   );
 }
