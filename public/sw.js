@@ -1,6 +1,6 @@
 const CACHE_NAME = "nursequest-shell-v2";
-const OFFLINE_URL = "/offline";
-const OFFLINE_LIBRARY_URL = "/offline-library";
+const OFFLINE_URL = "/offline.html";
+const OFFLINE_LIBRARY_URL = "/offline-library.html";
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
