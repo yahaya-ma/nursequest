@@ -23,7 +23,7 @@ ORDER BY q.sort_order
 LIMIT 1;
 GRANT SELECT ON ci_question_quest TO authenticated;
 
-DO $
+DO $$
 BEGIN
   IF (SELECT count(*) FROM public.quests q JOIN public.levels l ON l.id=q.level_id
       WHERE l.slug='vital-signs-patient-assessment')<>1
@@ -31,8 +31,7 @@ BEGIN
     RAISE EXCEPTION 'Learner lifecycle fixture requires exactly one published quest for the published Level 1';
   END IF;
 END;
-$;
-
+$$;
 INSERT INTO public.content_items(quest_id,item_type,slug,sort_order,is_required)
 SELECT id,'question','ci-mcq',1,true
 FROM public.quests WHERE slug='ci-question-quest';
