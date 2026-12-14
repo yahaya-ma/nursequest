@@ -14,8 +14,6 @@ type SyncedAttemptDetail = {
   contentVersionId: string;
   isCorrect: boolean;
   xpAwarded: number;
-  questCompleted: boolean;
-  completionMessage?: string;
 };
 
 const SYNC_EVENT = "nursequest:offline-attempt-synced";
@@ -75,7 +73,6 @@ export default function OfflineAttemptSync() {
             contentVersionId: attempt.contentVersionId,
             isCorrect: result.isCorrect,
             xpAwarded: result.xpAwarded,
-            questCompleted: false,
           };
           window.dispatchEvent(new CustomEvent<SyncedAttemptDetail>(SYNC_EVENT, { detail }));
           synced += 1;
@@ -108,6 +105,8 @@ export default function OfflineAttemptSync() {
     const handleOnline = () => { setOnline(true); void syncPending(); };
     const handleOffline = () => setOnline(false);
     const handleQueued = () => { void syncPending(); };
+    const supabase = createClient();
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => { void syncPending(); });
     const handleVisible = () => {
       if (document.visibilityState === "visible") void syncPending();
     };
@@ -120,6 +119,7 @@ export default function OfflineAttemptSync() {
       window.removeEventListener("offline", handleOffline);
       window.removeEventListener("nursequest:offline-attempt-queued", handleQueued);
       document.removeEventListener("visibilitychange", handleVisible);
+      subscription.unsubscribe();
     };
   }, [syncPending]);
 
