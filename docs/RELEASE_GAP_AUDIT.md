@@ -119,3 +119,20 @@ Do not force-merge dirty PRs. Do not blindly merge the migration-ledger rename P
 NurseQuest MVP is not complete until the learner can sign up/sign in, follow the Foundations learning map, complete all published quests using supported formats, receive explanations and server-validated progression rewards, revise due topics, view meaningful progress, report clinical errors, use the installable PWA, and do so under verified authorization controls. The Foundations cases and boss battle must be clinically reviewed and published through the approved workflow. Real-device, backup/restore, pilot and launch gates must have evidence.
 
 The $0 / ₦0 budget remains binding. If a free-tier quota blocks deployment, wait or use an already-authorized free path; do not silently upgrade or buy services.
+
+
+## New production audit findings — 2026-12-14 (read-only)
+
+### Migration ledger/source drift
+- Live Supabase `list_migrations` currently returns **33 applied versions**.
+- The prior `main` migration directory contained 26 files. It had stale 021–023 prefixes, a lesson-bundle file prefix that did not match the applied ledger version, and eight applied migration source files absent from main.
+- Reconciliation branch `fix/reconcile-production-migration-ledger-current` now contains 33 migration filenames matching the live version/name ledger exactly: **33 matches, 0 missing, 0 extras**.
+- PR #102 is open for this recovery. It restores seven 2026-12-13 migration sources and the level-review batch source from their corresponding implementation branches, and renames the three 2026-12-11 sources plus the lesson-bundle source to exact ledger version/name filenames.
+- Important limitation: the Supabase ledger records version/name, not a SQL body hash. Exact filename match does not prove the recovered SQL body is byte-identical to the production backup. Exact-head CI and careful body review are required before merge. No live migration was applied.
+
+### Current Supabase Security Advisor
+- Read-only Security Advisor returned a leaked-password-protection warning: **disabled**. This is an owner-controlled Auth setting and remains outstanding.
+- Advisor reported **34 authenticated-callable SECURITY DEFINER functions**. This is an inventory warning, not proof that all 34 are exploitable. Each function requires a targeted review of `auth.uid()`, role/ownership checks, search_path, accepted inputs and state transitions. Do not blanket-revoke or disable required server-side operations.
+- Advisor reported three RLS-enabled tables with no direct RLS policies: `foundation_import_receipts`, `question_answer_keys` and `user_roles`. Their intended service/RPC-only access must be verified through effective grants, function checks and actual API tests. Do not add broad policies simply to silence the advisor.
+- These advisor findings were observed at 2026-12-14 21:19 UTC. Re-run after any targeted fixes.
+
