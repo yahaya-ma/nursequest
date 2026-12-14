@@ -224,7 +224,7 @@ export default function QuestPlayer({
       )}
       {completionMessage && <div className="answer-feedback correct" role="status"><strong>{mode === "review" ? "Review complete" : bossBattle ? "Boss defeated" : "Quest progress"}</strong><p>{completionMessage}</p></div>}
       {sessionError && <p className="form-error" role="alert">{sessionError}</p>}
-      {items.map((item, index) => {
+      {items.map((item) => {
         const content = item.content;
         const result = results[item.id];
         const format = content.question_format;
