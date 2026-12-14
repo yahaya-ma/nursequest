@@ -85,7 +85,24 @@ test("queues a response offline and awards XP only after server validation on re
   await expect(page.getByText(/XP awarded/)).toHaveCount(0);
   await expect(page.getByText(/waiting for a connection/i)).toBeVisible();
 
+  let droppedCommittedResponse = false;
+  await page.route("**/regions/**", async (route) => {
+    const request = route.request();
+    if (!droppedCommittedResponse && request.method() === "POST" && request.headers()["next-action"]) {
+      const committedResponse = await route.fetch();
+      expect(committedResponse.status()).toBe(200);
+      expect(await committedResponse.text()).toBeTruthy();
+      droppedCommittedResponse = true;
+      await route.abort("failed");
+      return;
+    }
+    await route.continue();
+  });
+
   await context.setOffline(false);
+  await expect.poll(() => droppedCommittedResponse).toBe(true);
+  await expect(page.getByText(/could not be synchronized/i)).toBeVisible({ timeout: 30000 });
+  await page.getByRole("button", { name: "Retry sync" }).click();
   await expect(page.getByText("Correct!")).toBeVisible({ timeout: 30000 });
   await expect(page.getByText("+10 XP awarded")).toBeVisible();
   await expect(page.getByText(/offline answer was checked by the server/i)).toBeVisible();
