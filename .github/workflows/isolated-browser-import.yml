@@ -7,6 +7,7 @@ on:
       - "lib/**"
       - "supabase/migrations/**"
       - "tests/e2e/**"
+      - "tests/database/**"
       - ".github/workflows/isolated-browser-import.yml"
   workflow_dispatch:
 
