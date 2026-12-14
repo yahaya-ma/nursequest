@@ -59,7 +59,7 @@ if(!layout.includes('manifest: "/manifest.webmanifest"')) errors.push("Next meta
 if(!layout.includes("<PwaRegister />")) errors.push("Root layout does not register the service worker component");
 if(!layout.includes("<OfflineAttemptSync />")) errors.push("Root layout does not mount authenticated offline answer synchronization");
 if(!worker.includes('url.pathname.startsWith("/api/")')||!worker.includes('url.pathname.startsWith("/auth/")')) errors.push("Service worker must explicitly exclude API and auth routes");
-if(!worker.includes('caches.match(OFFLINE_URL)')) errors.push("Navigation fallback does not use the offline route");
+if(!worker.includes('cache.match(OFFLINE_URL)')) errors.push("Navigation fallback does not use the offline route");
 if(!worker.includes('url.pathname.startsWith("/_next/static/")')) errors.push("Service worker static asset allowlist is missing");
 if(worker.includes('url.pathname.startsWith("/dashboard")')||worker.includes('url.pathname.startsWith("/profile")')) errors.push("Authenticated account routes must not be explicitly cached");
 if(!offline.includes("explicitly saved on this device")||!offline.includes("checked by the server after you reconnect")||!offline.includes("server validation")) errors.push("Offline page must explain local answer queuing and server-only validation/rewards");
