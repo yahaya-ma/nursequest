@@ -1,3 +1,38 @@
+# Latest verified checkpoint — 2026-12-14 (medication publication complete; learner table privileges hardened)
+
+> Production publication and a least-privilege database migration are verified. Authenticated learner browser submission is the remaining immediate test gate.
+
+## Production publication — verified
+- All **12 of 12 Foundations Realm levels** are `published`.
+- All **12 of 12 Foundations quests** are `published`.
+- All **117 of 117 latest content versions** across Foundations are `published`.
+- The three medication-safety bundles are published: Principles of Medication Safety (6 versions), Medication Orders and Safety Checks (6), and Dosage Calculation Foundations (16).
+- All 28 medication versions have an approval recorded; the same single qualified reviewer identity approved them. The overall historical review ledger remains 118 decisions by one reviewer identity. No historical review decision or reviewer identity was rewritten or deleted.
+- Medication content inventory is 3 lesson versions and 25 question versions. All 25 question items have private answer keys; the 3 lesson items correctly do not require answer keys.
+
+## Production security correction — verified
+- Applied migration `20261214154303_restrict_learner_attempt_table_grants`.
+- Revoked all direct `anon` and `authenticated` table privileges on `question_answer_keys`, `question_attempts` and `attempt_responses`; granted only SELECT to `authenticated` for the two learner attempt tables.
+- Verified `anon` and `authenticated` have no SELECT/INSERT/UPDATE/DELETE/TRUNCATE/TRIGGER/REFERENCES privileges on `question_answer_keys`.
+- Verified `anon` has no privileges on attempt tables. `authenticated` can SELECT attempts only, constrained by existing read-own RLS policies; no write, truncate, trigger or reference privileges remain.
+- Submission still uses the SECURITY DEFINER `submit_question_attempt` evaluator. The publisher RPCs retain an explicit `auth.uid()` and publisher/administrator role check; no direct publication-status writes were used.
+- Repository migration and production migration are recorded in PR #100 pending CI/merge.
+
+## Remaining immediate verification
+- Actual authenticated learner browser test remains outstanding: sign in as a non-staff learner, start a published quest, submit questions, inspect correctness and explanation feedback, and reconcile the resulting attempt and reward records.
+- No test submissions have been fabricated or written directly into production tables.
+- Answer-key access is verified by effective role privileges and RLS metadata; an authenticated learner REST/API read attempt is still a useful end-to-end confirmation.
+- Clinical-case evaluator remains explicitly unsupported by the question submission RPC; do not treat it as an enabled question format.
+- PR #99 learner UX refresh remains a separate draft preview PR and has not been merged or promoted.
+
+**Budget:** $0 / ₦0. No paid services or dependencies introduced.
+
+**Next single action:** owner signs in to the production browser session with a non-staff learner account so the real question submission and feedback path can be tested end to end.
+
+**Production project:** `siuwpuftfvvsiwsyqzaf`.
+
+---
+
 # Latest verified checkpoint — 2026-12-14 (PR #98 merged; production deployment verified)
 
 > This checkpoint supersedes earlier entries below where they conflict.

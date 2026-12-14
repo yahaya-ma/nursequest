@@ -1,3 +1,12 @@
+## 2026-12-14 — Foundations medication publication and learner-table privilege hardening
+- Verified all 12 Foundations levels, 12 quests and 117 latest content versions are published in production.
+- Verified all 28 medication bundle versions are published (3 lesson versions and 25 question versions); all 28 have the required approval from the same qualified reviewer identity. Historical reviewer decision ledger remains 118 decisions by one identity.
+- Applied migration `20261214154303_restrict_learner_attempt_table_grants`: revoked all direct grants from anon/authenticated on answer keys and attempt tables; granted authenticated SELECT only on attempt tables under existing read-own RLS policies.
+- Verified anon and authenticated have no direct privileges on answer keys, and no attempt-table write/TRUNCATE/TRIGGER/REFERENCES privileges remain.
+- Submission remains via the server-side SECURITY DEFINER evaluator. No answer keys, clinical content, historical review decisions or learner attempts were modified by the migration.
+- Added repository migration in PR #100; exact-head CI is pending.
+- Authenticated learner question submission/feedback E2E remains outstanding pending owner login to the production browser session.
+
 ## 2026-12-14 — PR #98 merged; production CI and deployment verified
 - PR #98 merged to main as `6410d5ce50a885f796d4f0c7b78aa091f9157f7a`.
 - Post-merge CI run #724 passed both verify and database-migrations jobs, including TypeScript, lint, all clinical/PWA/case/image validators, production build, dependency audit, ordered migrations, RLS/grant assertions and database governance tests.
