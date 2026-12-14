@@ -243,9 +243,9 @@ export default async function DashboardPage() {
                   <h3>{region.title}</h3>
                   {region.description ? <p>{region.description}</p> : null}
                 </div>
-                <div className="dashboard-region-progress" aria-label={\`${completedCount} of ${regionLevels.length} levels completed\`}>
+                <div className="dashboard-region-progress" aria-label={`${completedCount} of ${regionLevels.length} levels completed`}>
                   <div className="dashboard-region-progress-meta"><span>{completedCount} of {regionLevels.length} levels</span><strong>{percent}%</strong></div>
-                  <div className="dashboard-region-progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={regionLevels.length} aria-valuenow={completedCount}><span style={{ width: \`${percent}%\` }} /></div>
+                  <div className="dashboard-region-progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={regionLevels.length} aria-valuenow={completedCount}><span style={{ width: `${percent}%` }} /></div>
                 </div>
                 <span className="dashboard-region-action">{isComplete ? "Review region" : completedCount ? "Continue learning" : "Explore region"} <b aria-hidden="true">→</b></span>
               </Link>
