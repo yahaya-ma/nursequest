@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { completeQuestSession, submitQuestion } from "@/app/quests/actions";
+import { submitQuestion } from "@/app/quests/actions";
 import {
   listPendingOfflineAttempts,
   recordOfflineAttemptError,
@@ -24,6 +24,7 @@ export default function OfflineAttemptSync() {
   const [pendingCount, setPendingCount] = useState(0);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [online, setOnline] = useState(false);
   const running = useRef(false);
 
   const syncPending = useCallback(async () => {
@@ -69,20 +70,12 @@ export default function OfflineAttemptSync() {
           }
 
           await removePendingOfflineAttempt(attempt.clientSubmissionId);
-          const completion = await completeQuestSession(attempt.sessionId);
           const detail: SyncedAttemptDetail = {
             userId,
             contentVersionId: attempt.contentVersionId,
             isCorrect: result.isCorrect,
             xpAwarded: result.xpAwarded,
-            questCompleted: completion.ok,
-            completionMessage: completion.ok
-              ? completion.levelCompleted
-                ? "Quest completed. You have also completed this level."
-                : completion.nextLevelUnlocked
-                  ? "Quest completed. The next level is now unlocked."
-                  : "Quest completed. Your progress has been saved."
-              : undefined,
+            questCompleted: false,
           };
           window.dispatchEvent(new CustomEvent<SyncedAttemptDetail>(SYNC_EVENT, { detail }));
           synced += 1;
@@ -111,14 +104,18 @@ export default function OfflineAttemptSync() {
 
   useEffect(() => {
     void syncPending();
-    const handleOnline = () => { void syncPending(); };
+    setOnline(navigator.onLine);
+    const handleOnline = () => { setOnline(true); void syncPending(); };
+    const handleOffline = () => setOnline(false);
     const handleVisible = () => {
       if (document.visibilityState === "visible") void syncPending();
     };
     window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
     document.addEventListener("visibilitychange", handleVisible);
     return () => {
       window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
       document.removeEventListener("visibilitychange", handleVisible);
     };
   }, [syncPending]);
@@ -127,7 +124,7 @@ export default function OfflineAttemptSync() {
   return (
     <aside className="offline-sync-status" role="status" aria-live="polite">
       <span>{message || pendingCount + " offline answer" + (pendingCount === 1 ? "" : "s") + " waiting to synchronize."}</span>
-      {pendingCount > 0 && navigator.onLine && (
+      {pendingCount > 0 && online && (
         <button type="button" className="text-button" disabled={busy} onClick={() => void syncPending()}>
           {busy ? "Syncing…" : "Retry sync"}
         </button>
