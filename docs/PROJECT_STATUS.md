@@ -838,3 +838,12 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Found stale two-reviewer metadata in PR #90's import manifest and five medication package records. Corrected those seven records plus the validator on the PR #90 branch; its stacked descendants still need the same correction and branch reconciliation before merge.
 - This is a workflow metadata correction only. It does not approve clinical content or remove the requirement for a qualified independent human review and separate publisher action.
 - PR #90 remains dirty/diverged; no stacked import/reviewer PR was merged as part of this checkpoint.
+
+
+# Latest verification — 2026-12-14 21:36 UTC
+
+- Main is `416be28240f9741c089f963d4bdb277e4ae5b18e`; exact-head CI run #49397461426 passed.
+- Latest READY production deployment is commit `85702c60d882a9dc9a39d21afd880f697eedc337`, which includes merged learner dashboard/Nori PR #99. The stable production alias returned HTTP 200. Current main changes after this production commit are documentation/migration source reconciliation only; do not trigger a paid deployment to publish docs.
+- PRs #90/#91/#92 remain open, stacked and dirty; case/boss/importer packages are not yet integrated or published.
+- Supabase Security Advisor still shows leaked-password protection disabled and 34 authenticated-callable SECURITY DEFINER functions; targeted live API authorization tests remain outstanding.
+- No production clinical content, answer keys, learner attempts or reviewer decisions were changed.
