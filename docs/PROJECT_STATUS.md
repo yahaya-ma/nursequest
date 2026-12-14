@@ -1,3 +1,19 @@
+## 2026-12-14 — PR #97 reviewer and learner browser verification complete
+
+- Exact PR #97 head `647c4f0e57949d4659c9b4d084acd1f6835aa2ea` passed CI run #49181745789 (both `verify` and `database-migrations`) and isolated browser run #49181745793.
+- The isolated workflow created disposable editor, two independent reviewer and learner accounts against a fresh local Supabase stack; applied all migrations; built and started NurseQuest; and always stopped the stack after the tests.
+- Playwright results: import lost-response/retry **1 passed**; consolidated two-reviewer workflow **3 passed**; learner Foundations journey **2 passed** (desktop 1440×1000 and mobile 390×844). The reviewer tests exercised the incomplete-level atomic guard, first reviewer submission, second distinct reviewer submission, and author visibility of each reviewer's item-level comment, evidence, calculation working and overall level comment.
+- Learner browser tests verified sign-in, dashboard next step, region → level → quest navigation, no staff-only workbench/review links for the learner, and zero browser console errors, uncaught page errors or failed network requests.
+- Disposable-database reconciliation passed: exactly two synthetic content versions reached `reviewed`, each with two distinct approvals; exactly one import receipt/item/version was retained after lost-response retry; learner fixtures existed once; and protected import receipts remained inaccessible to client roles.
+- A reviewer-feedback assertion initially failed because Playwright searched for an exact text node while the UI renders the label and value in separate elements. The test now asserts each reviewer value within its exact content-item feedback card. The application already displayed the persisted feedback correctly; no clinical data or reviewer decisions were altered to satisfy the test.
+- Vercel preview deployment `dpl_2tAhhEiwhjkjGmPSiXuEmPxV46ih` is **READY** for this exact SHA: https://nursequest-4ns5mky66-yahaya-ma.vercel.app. Preview authentication remains enabled; no protection bypass was created.
+- PR #97 remains draft and unmerged. This is technical verification using synthetic test identities and content, not verification of real reviewers' professional registration/competence, clinical correctness, or human clinical approval. Production content was not imported or published. Production inventory remains 0 published Foundations levels and 0 published Foundations quests.
+- Budget remains $0 / ₦0. No paid service, upgrade or production mutation was made.
+
+**Next single actionable task:** prepare and reconcile the exact Level 1 assessment package and its private answer-key overlay for the already-existing draft quest; preserve the existing published lesson and do not submit or publish until the independent human clinical-review requirements are met.
+
+---
+
 ## 2026-12-13 — Production Foundations import migrations installed
 
 - Applied the seven additive Foundations import/review migrations to the production Supabase project in dependency order: lesson bundle import, Foundations package mapping/reference registration, assessment bundle import, boss-battle bundle import, clinical error-report review, atomic package import wrappers, and protected import receipts.
