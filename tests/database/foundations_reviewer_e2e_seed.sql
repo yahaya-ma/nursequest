@@ -4,6 +4,18 @@ INSERT INTO public.user_roles(user_id,role) VALUES
   (:'reviewer_one_id'::uuid,'clinical_reviewer')
 ON CONFLICT DO NOTHING;
 
+-- These disposable staff identities are created for the staff workflow, not as
+-- first-time learners. Complete onboarding in the fixture so browser tests
+-- exercise review permissions rather than the unrelated onboarding wizard.
+INSERT INTO public.profiles(id,display_name,pathway,onboarding_completed_at)
+VALUES
+  (:'editor_id'::uuid,'NurseQuest CI Editor','nursing_student',now()),
+  (:'reviewer_one_id'::uuid,'NurseQuest CI Reviewer','nursing_student',now())
+ON CONFLICT (id) DO UPDATE SET
+  display_name=coalesce(public.profiles.display_name,excluded.display_name),
+  pathway=coalesce(public.profiles.pathway,excluded.pathway),
+  onboarding_completed_at=coalesce(public.profiles.onboarding_completed_at,excluded.onboarding_completed_at);
+
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub', :'editor_id', false);
 
