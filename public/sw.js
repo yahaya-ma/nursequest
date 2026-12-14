@@ -1,6 +1,7 @@
-const CACHE_NAME = "nursequest-shell-v2";
+const CACHE_NAME = "nursequest-shell-v3";
 const OFFLINE_URL = "/offline.html";
 const OFFLINE_LIBRARY_URL = "/offline-library.html";
+const OFFLINE_LIBRARY_PATH = "/offline-library";
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -37,7 +38,7 @@ self.addEventListener("fetch", (event) => {
         const cache = await caches.open(CACHE_NAME);
         const cached = await cache.match(request);
         if (cached) return cached;
-        if (url.pathname === OFFLINE_LIBRARY_URL) return await cache.match(OFFLINE_LIBRARY_URL) || await cache.match(OFFLINE_URL);
+        if (url.pathname === OFFLINE_LIBRARY_PATH) return await cache.match(OFFLINE_LIBRARY_URL) || await cache.match(OFFLINE_URL);
         return await cache.match(OFFLINE_URL);
       }
     })());
