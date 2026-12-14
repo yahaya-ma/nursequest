@@ -69,13 +69,6 @@ export default async function DashboardPage() {
   const totalLevels = publishedLevelResult.count ?? 0;
   const completionPercent = totalLevels > 0 ? Math.min(100, Math.round((completedLevels / totalLevels) * 100)) : 0;
 
-  const noriMessage = dueCount > 0
-    ? `You have ${dueCount} questions ready for revision. A quick review can strengthen what you remember.`
-    : completedLevels > 0
-      ? `You have completed ${completedLevels} level${completedLevels === 1 ? "" : "s"}. Keep building on that progress, one challenge at a time.`
-      : streak?.current_streak
-        ? `You're on a ${streak.current_streak}-day learning streak. Keep the habit steady with your next challenge.`
-        : "Your first quest is waiting. Start with one challenge today; steady practice beats rushing.";
   const noriTip = dueCount > 0
     ? "Try revisiting one due question before moving on to a new topic. Read the rationale, not just the correct option."
     : "After each challenge, read the explanation. Understanding why an answer is safe matters as much as choosing it.";
@@ -105,6 +98,7 @@ export default async function DashboardPage() {
   let continueHref = "/worlds";
   let continueTitle = "Explore the learning map";
   let continueDescription = "Choose a learning world and begin your next challenge.";
+  let hasActiveQuest = false;
   const activeQuestId = activeSessionResult.data?.quest_id;
   if (activeQuestId) {
     const { data: activeQuest } = await supabase.from("quests")
@@ -118,6 +112,7 @@ export default async function DashboardPage() {
         continueHref = `/regions/${activeRegion.slug}/levels/${activeLevel.slug}/quests/${activeQuest.slug}`;
         continueTitle = activeQuest.title;
         continueDescription = "Pick up where you left off. Your active quest is ready to continue.";
+        hasActiveQuest = true;
       }
     }
   } else if (featuredRegions?.length) {
@@ -151,6 +146,16 @@ export default async function DashboardPage() {
       }
     }
   }
+
+  const noriMessage = dueCount > 0
+    ? `You have ${dueCount} questions ready for revision. A quick review can strengthen what you remember.`
+    : hasActiveQuest
+      ? `Your quest, ${continueTitle}, is ready. Pick up where you left off and take the next step.`
+      : completedLevels > 0
+        ? `You have completed ${completedLevels} level${completedLevels === 1 ? "" : "s"}. Keep building on that progress, one challenge at a time.`
+        : streak?.current_streak
+          ? `You're on a ${streak.current_streak}-day learning streak. Keep the habit steady with your next challenge.`
+          : "Your first quest is waiting. Start with one challenge today; steady practice beats rushing.";
 
   return (
     <main className="dashboard-shell dashboard-home">
