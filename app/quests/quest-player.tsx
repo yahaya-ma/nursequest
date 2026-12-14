@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import Image from "next/image";
 import { completeQuestSession, completeSpacedRepetitionReview, startQuestSession, startSpacedRepetitionSession, submitQuestion } from "./actions";
 import ReportContentForm from "./report-content-form";
@@ -85,7 +85,7 @@ export default function QuestPlayer({
   const completionInFlight = useRef(false);
   const completedSessionIdRef = useRef<string | null>(null);
 
-  async function finalizeSession(targetSessionId: string) {
+  const finalizeSession = useCallback(async (targetSessionId: string) => {
     if (completionInFlight.current || completedSessionIdRef.current === targetSessionId) return;
     completionInFlight.current = true;
     try {
@@ -111,7 +111,7 @@ export default function QuestPlayer({
     } finally {
       completionInFlight.current = false;
     }
-  }
+  }, [mode]);
 
   useEffect(() => {
     let active = true;
@@ -143,7 +143,7 @@ export default function QuestPlayer({
       setSessionLoading(false);
     });
     return () => { active = false; };
-  }, [questId, items, mode, reviewItemId, bossBattle]);
+  }, [questId, items, mode, reviewItemId, bossBattle, finalizeSession]);
 
   useEffect(() => { resultsRef.current = results; }, [results]);
 
@@ -173,7 +173,7 @@ export default function QuestPlayer({
     }
     window.addEventListener("nursequest:offline-attempt-synced", handleOfflineAttemptSynced);
     return () => window.removeEventListener("nursequest:offline-attempt-synced", handleOfflineAttemptSynced);
-  }, [userId, items, bossBattle, mode, sessionId]);
+  }, [userId, items, bossBattle, mode, sessionId, finalizeSession]);
 
   function choose(itemId: string, value: AnswerValue) {
     if (results[itemId]) return;
