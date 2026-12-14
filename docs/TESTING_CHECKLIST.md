@@ -167,3 +167,11 @@
 - [ ] Confirm final Vercel preview state and inspect authenticated dashboard at mobile/tablet/desktop widths.
 - [ ] Complete authenticated learner quest start/resume, correct/incorrect submission, feedback, persistence, reward idempotency and revision scheduling tests.
 - [ ] Complete remaining clinical cases/boss battle review/publication, security, Android/offline, backup/restore and pilot gates.
+
+
+## Foundations import map
+- [ ] Exact-head CI validates the 12-level/eight-case manifest and all draft packages.
+- [ ] Verify the content-editor-only quest-map and reference-upsert actions in isolated Auth/browser tests.
+- [ ] Verify package imports are idempotent and leave every item in draft.
+- [ ] Confirm private answer keys are absent from public package files and are imported only through the protected overlay path.
+- [ ] Complete qualified clinical review and separate publisher authorization before any import is submitted or published.
