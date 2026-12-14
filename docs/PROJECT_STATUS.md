@@ -830,3 +830,11 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Budget remains $0 / ₦0. No paid services or upgrades introduced.
 
 **Next:** complete post-merge CI, then verify the Vercel free deployment quota and deploy exact main to the existing production alias when permitted.
+
+
+# Reviewer threshold consistency checkpoint — 2026-12-14
+
+- The approved current policy is one qualified reviewer for all content types, including medication safety and high-risk calculations (`docs/DECISIONS.md`).
+- Found stale two-reviewer metadata in PR #90's import manifest and five medication package records. Corrected those seven records plus the validator on the PR #90 branch; its stacked descendants still need the same correction and branch reconciliation before merge.
+- This is a workflow metadata correction only. It does not approve clinical content or remove the requirement for a qualified independent human review and separate publisher action.
+- PR #90 remains dirty/diverged; no stacked import/reviewer PR was merged as part of this checkpoint.
