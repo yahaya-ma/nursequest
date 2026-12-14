@@ -43,7 +43,7 @@ test("installs the offline shell and opens a saved lesson without network access
   await expect(page.getByRole("heading", { name: "Offline lesson library" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Synthetic learner lesson" })).toBeVisible();
 
-  await page.goto(baseURL + "/dashboard");
+  await page.goto(baseURL + "/dashboard?offline-test=uncached");
   await expect(page.getByText(/NurseQuest could not reach the network/i)).toBeVisible();
   await expect(page.getByText(/installation shell is available/i)).toBeVisible();
 
