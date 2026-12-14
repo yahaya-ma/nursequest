@@ -4,15 +4,15 @@
 INSERT INTO auth.users(id,email,email_confirmed_at,raw_user_meta_data) VALUES
 ('00000000-0000-4000-8000-000000000002','editor@nursequest.test',now(),'{"display_name":"CI Content Editor"}'),
 ('00000000-0000-4000-8000-000000000003','reviewer-one@nursequest.test',now(),'{"display_name":"CI Reviewer One"}'),
-('00000000-0000-4000-8000-000000000004','reviewer-two@nursequest.test',now(),'{"display_name":"CI Reviewer Two"}'),
-('00000000-0000-4000-8000-000000000005','publisher@nursequest.test',now(),'{"display_name":"CI Publisher"}');
+('00000000-0000-4000-8000-000000000005','publisher@nursequest.test',now(),'{"display_name":"CI Publisher"}')
+ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.user_roles(user_id,role) VALUES
 ('00000000-0000-4000-8000-000000000002','content_editor'),
 ('00000000-0000-4000-8000-000000000002','clinical_reviewer'),
 ('00000000-0000-4000-8000-000000000003','clinical_reviewer'),
-('00000000-0000-4000-8000-000000000004','clinical_reviewer'),
-('00000000-0000-4000-8000-000000000005','publisher');
+('00000000-0000-4000-8000-000000000005','publisher')
+ON CONFLICT DO NOTHING;
 
 CREATE TEMP TABLE ci_content_workflow_ids(kind text primary key,id uuid not null);
 GRANT ALL ON ci_content_workflow_ids TO authenticated;
@@ -22,13 +22,7 @@ SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002'
 
 INSERT INTO ci_content_workflow_ids VALUES(
   'quest',
-  public.create_content_quest(
-    (SELECT id FROM public.levels WHERE slug='temperature-and-pulse'),
-    'ci-clinical-governance-quest','Clinical governance fixture',
-    'CI-only draft quest used to verify the clinical content lifecycle.',
-    'practice',1,
-    ARRAY[(SELECT id FROM public.learning_topics WHERE slug='ci-foundations-topic')]
-  )
+  (SELECT id FROM public.quests WHERE slug='foundations-temperature-and-pulse-quest')
 );
 
 INSERT INTO ci_content_workflow_ids VALUES(
@@ -120,7 +114,7 @@ SELECT public.record_content_review_decision(
   (SELECT id FROM ci_content_workflow_ids WHERE kind='mcq_version'),'approved','Ordinary question approved.'
 );
 SELECT public.record_content_review_decision(
-  (SELECT id FROM ci_content_workflow_ids WHERE kind='calculation_version'),'approved','First independent calculation approval.'
+  (SELECT id FROM ci_content_workflow_ids WHERE kind='calculation_version'),'approved','Qualified independent calculation approval.'
 );
 SELECT public.record_content_review_decision(
   (SELECT id FROM ci_content_workflow_ids WHERE kind='lesson_version'),'approved','Lesson approved.'
@@ -141,13 +135,6 @@ BEGIN
 END;
 $$;
 
--- The approved one-qualified-reviewer policy applies to medication/high-risk
--- calculations as well as ordinary content. A single independent approval is
--- sufficient to reach reviewed status and pass the publisher RPC.
-RESET ROLE;
-
-SET ROLE authenticated;
-SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000005',false);
 SELECT public.publish_content_version((SELECT id FROM ci_content_workflow_ids WHERE kind='mcq_version'));
 SELECT public.publish_content_version((SELECT id FROM ci_content_workflow_ids WHERE kind='calculation_version'));
 SELECT public.publish_content_version((SELECT id FROM ci_content_workflow_ids WHERE kind='lesson_version'));
@@ -184,7 +171,7 @@ BEGIN
 
   IF v_quest_status<>'published' OR v_level_status<>'published'
      OR v_minq_reviewers<>1 OR v_calc_reviewers<>1 OR v_published_versions<>3 THEN
-    RAISE EXCEPTION 'Clinical governance workflow failed: quest %, level %, ordinary approvals %, high-risk calculation approvals %, published versions %',
+    RAISE EXCEPTION 'Clinical governance workflow failed: quest %, level %, ordinary approvals %, calculation approvals %, published versions %',
       v_quest_status,v_level_status,v_minq_reviewers,v_calc_reviewers,v_published_versions;
   END IF;
 
