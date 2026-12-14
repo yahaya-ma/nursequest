@@ -30,7 +30,7 @@ test("installs the offline shell and opens a saved lesson without network access
     const registration = await navigator.serviceWorker.ready;
     if (!registration.active) return false;
     if (!navigator.serviceWorker.controller) {
-      await new Promise<void>((resolve) => {
+      await new Promise((resolve) => {
         navigator.serviceWorker.addEventListener("controllerchange", () => resolve(), { once: true });
       });
     }
