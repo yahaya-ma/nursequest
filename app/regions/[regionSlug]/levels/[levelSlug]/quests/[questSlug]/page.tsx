@@ -59,6 +59,10 @@ export default async function QuestPage({
     .eq("content_versions.status", "published")
     .order("sort_order", { ascending: true });
 
+  const questDescription = quest.description && !/build a structured learning outline/i.test(quest.description)
+    ? quest.description
+    : "Study the lesson, complete the knowledge checks and read the explanations to strengthen your understanding.";
+
   const items = ((rawItems ?? []) as unknown as ContentItem[])
     .map((item) => {
       const versions = Array.isArray(item.content_versions)
@@ -155,7 +159,7 @@ export default async function QuestPage({
       <section className="map-intro">
         <p className="eyebrow">QUEST · {quest.quest_type.replace("_", " ").toUpperCase()}</p>
         <h1>{quest.title}</h1>
-        <p className="muted">{quest.description}</p>
+        <p className="muted">{questDescription}</p>
       </section>
       <QuestPlayer questId={quest.id} questType={quest.quest_type} items={items} />
     </main>
