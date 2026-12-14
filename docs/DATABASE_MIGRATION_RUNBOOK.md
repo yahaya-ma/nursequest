@@ -90,7 +90,7 @@ Verify all of the following against the live project before enabling staff work:
 - A learner can read only their own private progress and cannot read another learner's records.
 - Learners cannot access unpublished content or answer keys.
 - Separate learner, content-editor, clinical-reviewer, publisher, assessor and administrator identities receive only their intended permissions.
-- An author cannot review their own content; routine content requires one independent approval; Medication Safety Fundamentals, calculations and high/critical-risk content require two distinct qualified reviewers.
+- An author cannot review their own content; every content type requires one qualified independent clinical reviewer; Medication Safety Fundamentals, calculations and high/critical-risk content require relevant specialist competence and heightened scrutiny.
 - Review decisions are append-only and publication is restricted to the latest reviewed version and eligible publisher/administrator.
 - Duplicate question submissions, quest completion, review completion and reward events do not duplicate rewards.
 - The final active administrator cannot be revoked.
