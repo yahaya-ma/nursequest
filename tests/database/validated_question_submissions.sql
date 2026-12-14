@@ -4,9 +4,34 @@
 UPDATE public.levels SET publication_status='published'
 WHERE slug='vital-signs-patient-assessment';
 
+-- Reuse the single published quest for this published level. Creating a
+-- second quest here would violate the production mapping invariant.
 INSERT INTO public.quests(level_id,slug,title,sort_order,publication_status)
-SELECT id,'ci-question-quest','CI question quest',1,'published'
-FROM public.levels WHERE slug='vital-signs-patient-assessment';
+SELECT l.id,'ci-question-quest','CI question quest',1,'published'
+FROM public.levels l
+WHERE l.slug='vital-signs-patient-assessment'
+  AND NOT EXISTS (SELECT 1 FROM public.quests q WHERE q.level_id=l.id);
+
+CREATE TEMP TABLE ci_question_quest(id uuid PRIMARY KEY);
+INSERT INTO ci_question_quest
+SELECT q.id
+FROM public.quests q
+JOIN public.levels l ON l.id=q.level_id
+WHERE l.slug='vital-signs-patient-assessment'
+  AND q.publication_status='published'
+ORDER BY q.sort_order
+LIMIT 1;
+GRANT SELECT ON ci_question_quest TO authenticated;
+
+DO $
+BEGIN
+  IF (SELECT count(*) FROM public.quests q JOIN public.levels l ON l.id=q.level_id
+      WHERE l.slug='vital-signs-patient-assessment')<>1
+     OR NOT EXISTS (SELECT 1 FROM ci_question_quest) THEN
+    RAISE EXCEPTION 'Learner lifecycle fixture requires exactly one published quest for the published Level 1';
+  END IF;
+END;
+$;
 
 INSERT INTO public.content_items(quest_id,item_type,slug,sort_order,is_required)
 SELECT id,'question','ci-mcq',1,true
@@ -28,14 +53,14 @@ GRANT ALL ON ci_session TO authenticated;
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
 INSERT INTO ci_session
-SELECT (public.start_quest_session((SELECT id FROM public.quests WHERE slug='ci-question-quest'))->>'session_id')::uuid;
+SELECT (public.start_quest_session((SELECT id FROM ci_question_quest))->>'session_id')::uuid;
 
 DO $$
 DECLARE first_id uuid; second_id uuid;
 BEGIN
   SELECT id INTO first_id FROM ci_session;
   second_id := (public.start_quest_session(
-    (SELECT id FROM public.quests WHERE slug='ci-question-quest')
+    (SELECT id FROM ci_question_quest)
   )->>'session_id')::uuid;
   IF first_id <> second_id THEN RAISE EXCEPTION 'Active quest session was not resumed'; END IF;
 END;
@@ -95,7 +120,7 @@ BEGIN
     WHERE udm.user_id='00000000-0000-4000-8000-000000000001' AND dm.slug='daily-review-one') INTO review_mission_assigned;
   SELECT status INTO quest_status FROM public.user_quest_progress
   WHERE user_id='00000000-0000-4000-8000-000000000001'
-    AND quest_id=(SELECT id FROM public.quests WHERE slug='ci-question-quest');
+    AND quest_id=(SELECT id FROM ci_question_quest);
 
   IF attempt_count <> 1 OR reward_count <> 1 OR xp_total <> 20 OR streak_count <> 1
      OR completion_reward_count <> 1 OR session_status <> 'completed' OR quest_status <> 'completed'
