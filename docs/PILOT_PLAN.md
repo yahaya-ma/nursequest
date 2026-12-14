@@ -8,7 +8,7 @@
 ## 1. Preconditions — do not start before these are met
 
 - The Foundations Realm content used in the pilot has been independently reviewed by appropriately qualified clinicians and published through the authenticated governance workflow.
-- Medication content has two distinct qualified reviewers; no draft dosage calculation item is included unless specialist review and verification are complete.
+- Medication content has one qualified independent reviewer with medication-calculation competence; no draft dosage calculation item is eligible for publication until specialist review and verification are complete.
 - Live Supabase migrations, RLS, Auth and cross-user isolation tests are complete and documented.
 - The production deployment is READY and normal signed-out browser access, signup, email confirmation, login, logout and session refresh work.
 - Desktop responsive QA and real Android installation/offline tests pass.
