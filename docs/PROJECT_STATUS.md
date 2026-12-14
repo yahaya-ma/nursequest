@@ -1,3 +1,15 @@
+## Integration branch checkpoint — 2026-12-15
+
+- Created draft PR #105: `integration/nursequest-mainline-2026-12-15` → `main`, head `d78941183045e1764a5b79c305247d2e0045783b`. It assembles the importer, boss-battle, reviewer and PWA code from the stacked branch.
+- Before opening PR #105, removed the six obsolete migration filenames `202612120002`–`202612120007` and restored the current-main production-renumbered files `20261213064617`–`20261213064627`. Verified all six retained files match current main byte-for-byte and all six old duplicate paths are absent. This prevents Supabase from treating already-applied schema changes as new migrations.
+- PR #105 has 118 changed files and 785 commits in its inherited stack. GitHub currently reports it not mergeable against main; 39 files overlap current-main changes and need deliberate conflict reconciliation. No merge was attempted. No exact-head CI or Vercel deployment is confirmed for PR #105.
+- Verified stack dependency chain: PR #91 is based on `feat/foundations-package-mapping`; PR #92 is based on PR #91's importer branch; PR #96 is based on PR #92's boss-battle branch; PR #97 is based on PR #96's reviewer-decision branch. These are stacked drafts, not independent main-ready PRs.
+- PR #97 application head `c86ab773c89ef361622cb561bb225dd362f158ac` has exact-head CI #966 passed. Isolated browser run #251 is pending behind earlier run #250. The previous #249 failure was a real offline Next.js hydration defect; static fallback/library pages and service-worker cache v3 are now in the integration branch.
+- PR #104 remains a separate draft for mapping/reference registration only. It is not the full importer and does not include boss-battle code.
+- No production migrations, imports, reviewer decisions, private answer keys or publication state were changed.
+
+**Next action:** reconcile the 39 overlapping files in PR #105 against current main without losing current dashboard/Nori changes, then run exact-head CI, browser recovery and deployment verification. Keep PR #105 draft and do not merge while GitHub reports it not mergeable.
+
 ## Additional checkpoint — 2026-12-15 (PWA offline repair and migration reconciliation)
 
 - PR #97 current branch head: `c86ab773c89ef361622cb561bb225dd362f158ac`.
