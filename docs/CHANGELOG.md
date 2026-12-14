@@ -1,3 +1,11 @@
+## 2026-12-14 — NurseQuest learner experience visual refresh (PR #99)
+- Audited the learner-facing routes, question player, progress page and shared CSS.
+- Added a responsive visual layer for typography, surfaces, cards, navigation, buttons, question selection/feedback, boss-battle panel, focus states and reduced-motion preferences.
+- Kept all application behaviour, clinical content, database calls, answer evaluation, rewards, review and publication controls unchanged.
+- Exact-head CI run #726 passed both verify and database-migrations on `0c82995a2fcc99bee69239bd97b3ab6d4e3b4fd0`.
+- Vercel preview deployment `dpl_5bqqb6PZnaZ5wZeaWSuxQAqPxbQe` reached READY.
+- PR #99 remains draft pending owner visual review; no production deployment or merge occurred.
+
 ## 2026-12-14 — PR #98 merged; production CI and deployment verified
 - PR #98 merged to main as `6410d5ce50a885f796d4f0c7b78aa091f9157f7a`.
 - Post-merge CI run #724 passed both verify and database-migrations jobs, including TypeScript, lint, all clinical/PWA/case/image validators, production build, dependency audit, ordered migrations, RLS/grant assertions and database governance tests.
