@@ -1,8 +1,7 @@
 -- Disposable CI-only reviewer workflow fixture. Never run against production.
 INSERT INTO public.user_roles(user_id,role) VALUES
   (:'editor_id'::uuid,'content_editor'),
-  (:'reviewer_one_id'::uuid,'clinical_reviewer'),
-  (:'reviewer_two_id'::uuid,'clinical_reviewer')
+  (:'reviewer_one_id'::uuid,'clinical_reviewer')
 ON CONFLICT DO NOTHING;
 
 SET ROLE authenticated;
