@@ -1,9 +1,20 @@
 -- Boss battle completion is gated by correct answers, not merely submitted attempts.
 \set ON_ERROR_STOP on
 
+-- Keep this completion test isolated from the canonical Level 1 mapping.
+-- The learner lifecycle fixture publishes Level 1 with exactly one quest;
+-- attaching a second quest there would invalidate the Foundations map.
+INSERT INTO public.levels(
+  region_id,slug,title,description,sort_order,difficulty,unlock_requirements,publication_status
+)
+SELECT r.id,'ci-boss-battle-level','CI Boss Battle Level',
+       'Disposable published level for boss completion regression.',100,1,'{}'::jsonb,'published'
+FROM public.regions r
+WHERE r.slug='vital-signs-patient-assessment';
+
 INSERT INTO public.quests(level_id,slug,title,description,quest_type,sort_order,publication_status)
-SELECT level_id,'ci-boss-battle','CI Boss Battle','Server-validated boss challenge','boss_battle',3,'published'
-FROM public.quests WHERE slug='ci-question-quest';
+SELECT l.id,'ci-boss-battle','CI Boss Battle','Server-validated boss challenge','boss_battle',1,'published'
+FROM public.levels l WHERE l.slug='ci-boss-battle-level';
 
 WITH q AS (SELECT id FROM public.quests WHERE slug='ci-boss-battle')
 INSERT INTO public.content_items(quest_id,item_type,slug,sort_order,is_required)
