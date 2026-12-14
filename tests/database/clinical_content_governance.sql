@@ -22,11 +22,20 @@ GRANT ALL ON ci_content_workflow_ids TO authenticated;
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
 
--- Reuse the canonical mapped draft quest. Creating a second quest for
--- this level would break the one-quest-per-level publication invariant.
+-- Reuse the canonical mapped draft quest when mapping has already run;
+-- otherwise create that same canonical quest for the mapping test to reuse.
 INSERT INTO ci_content_workflow_ids VALUES(
   'quest',
-  (SELECT id FROM public.quests WHERE slug='foundations-temperature-and-pulse-quest')
+  COALESCE(
+    (SELECT id FROM public.quests WHERE slug='foundations-temperature-and-pulse-quest'),
+    public.create_content_quest(
+      (SELECT id FROM public.levels WHERE slug='temperature-and-pulse'),
+      'foundations-temperature-and-pulse-quest','Learn: Temperature and Pulse',
+      'Foundations Realm learning quest for temperature and pulse assessment.',
+      'lesson',1,
+      ARRAY[(SELECT id FROM public.learning_topics WHERE slug='ci-foundations-topic')]
+    )
+  )
 );
 
 INSERT INTO ci_content_workflow_ids VALUES(
