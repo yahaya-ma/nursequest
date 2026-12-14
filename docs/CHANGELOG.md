@@ -800,3 +800,5 @@
 - Replaced the dashboard's CSS placeholder character with the shared companion.
 
 - Added a context-sensitive hint request to Nori that guides reasoning without revealing answers.
+
+- Built a fresh READY Vercel preview for Nori companion integration; removed an unused voice-state variable in the follow-up source commit.
