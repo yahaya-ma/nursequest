@@ -1,3 +1,18 @@
+## Additional checkpoint — 2026-12-15 (PWA offline repair and migration reconciliation)
+
+- PR #97 current branch head: `c86ab773c89ef361622cb561bb225dd362f158ac`.
+- Exact-head CI run #966 passed `verify` and `database-migrations`, including production build, dependency audit, content/import/reviewer/PWA validators and disposable PostgreSQL checks.
+- Browser recovery run #251 is queued/pending. It must complete before the PWA offline gate is considered passed.
+- Run #249's error artifact showed an actual Next.js client-side exception on the offline fallback document. The previous test-only cache-busting change did not fix it. Replaced the offline fallback and offline-library response with standalone static HTML documents, precached them in service worker cache v3, and changed the browser test to access the saved-lesson library for the first time while offline. This is an application-level repair, not a weakened assertion.
+- No exact-head Vercel preview is confirmed for `c86ab77`; the last confirmed READY preview is the earlier `e93bf287` commit. The production code baseline remains the READY deployment `526436eb`.
+- PR #97 is stacked on the importer/boss-battle branch rather than a self-contained current-main change. Its diff omits the importer/boss package files because those are inherited from its base. Do not treat PR #97 alone as a complete main-branch integration.
+- The older PR #91/#92 migration files use versions `202612120002`, `202612120003`, `202612120004`, `202612120005`, `202612120006` and `202612120007`. Each SQL body was compared with its production-renumbered counterpart in current main and is byte-for-byte identical. Keep the current production-renumbered files only; exclude the older duplicate-version filenames from any integration branch so Supabase does not treat them as new migrations.
+- PR #97's `20261214010028_level_review_batch.sql`, PR #91's `20261211155704_clinical_case_authoring_rpc.sql`, and the one-reviewer/grant migrations are byte-for-byte identical to current main versions where shared. Preserve those files unchanged.
+- PR #104 remains a draft mapping/reference-registration foundation only; it is not the full importer or boss package and is not mergeable against current main.
+- Production remains unchanged by these checks: no content import, review decision, answer-key creation or publication was performed.
+
+**Next action:** complete browser run #251, then create a current-main integration branch that ports the importer, boss package and reviewer/PWA changes while retaining only the production-renumbered migration files. Re-run exact-head CI, browser tests and deployment verification before merging.
+
 # Latest implementation and release checkpoint — 2026-12-15
 
 ## Verified repository and deployment state
