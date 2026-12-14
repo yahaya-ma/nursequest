@@ -1,3 +1,14 @@
+## 2026-12-15 — Release verification and integration recovery
+
+- Verified current main code baseline `526436eb7d09fd14a4ad399a933af91ef14c3320` is deployed to the Vercel production aliases and is READY. Current main documentation updates do not change the deployed application code.
+- PR #97 exact-head CI run #961 passed both jobs. Browser run #249 is testing the corrected offline fallback navigation after run #248 exposed a cache-sensitive test assumption; do not mark the PWA browser gate passed until #249 completes.
+- Corrected the PR #97 offline-sync locator and made the PWA fallback test use an uncached dashboard URL. No application behavior was weakened.
+- Read-only production checks confirm 33 applied migrations, 118 preserved approved review decisions by one reviewer, 117 published content versions and one reviewed version. Production still has 12 regular lesson quests, no boss-battle quest and zero import receipts.
+- Verified private answer keys, import receipts and user_roles are not directly readable by anon/authenticated roles. Security review remains open for authenticated SECURITY DEFINER RPC authorization, cross-user RLS isolation and disabled leaked-password protection.
+- Opened draft PR #104 for current Foundations quest mapping/reference registration and corrected its description: it is not the full importer or boss-battle implementation. It is 7 commits behind main and not mergeable.
+- PR #91, #92 and #97 remain stacked/diverged and overlap current-main changes. Do not merge them wholesale or overwrite production migration bodies.
+- No new production content import, clinical approval, publication or paid service was performed.
+
 ## 2026-12-15 — Database fixture isolation and PWA test syntax correction
 - Main code baseline `526436eb7d09fd14a4ad399a933af91ef14c3320` passed exact-head CI run #951 (`verify` and `database-migrations`). Documentation checkpoint commits also passed CI runs #955 and #956 before the final wording-only status adjustment.
 - PR #96 head `d28b1bf8004f30dc8e29add34d6ee1a8bda5c287` passed CI run #952 and isolated browser recovery run #245.
