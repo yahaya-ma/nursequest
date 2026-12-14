@@ -155,3 +155,14 @@ The $0 / ₦0 budget remains binding. If a free-tier quota blocks deployment, wa
 - The stacked Foundations import branch PR #90 contained stale metadata requesting two reviewers for the three medication levels and two medication cases. Its import map/validator and those five package metadata records have now been corrected on the branch to the approved one-reviewer threshold.
 - PR #90 remains dirty/diverged from current main, and the stacked PR #91/#92/#95/#96/#97 branches do not yet inherit this correction. Do not merge the stack until all manifests, package metadata, reviewer handovers, validator expectations and PR descriptions agree with the approved one-reviewer policy.
 - This metadata correction does not mean medication content is clinically approved. Every package still requires a qualified independent reviewer and separate authorized publication.
+
+
+## Latest main and production checkpoint — 2026-12-14 21:36 UTC
+
+- Current main: `416be28240f9741c089f963d4bdb277e4ae5b18e`.
+- Exact-head main CI run #49397461426 completed successfully on this SHA.
+- Production deployment history now shows latest READY production deployment `dpl_2VpwJCgZaVVfegzmNBBRRNFFtbhM`, commit `85702c60d882a9dc9a39d21afd880f697eedc337`. This commit is the base of PR #102 and already includes the merged PR #99 learner dashboard/Nori work. The subsequent commits after it are documentation/migration-source reconciliation; the production learner-facing code is not behind the PR #99 merge. The stable alias returned HTTP 200 and rendered the NurseQuest landing page.
+- The production deployment is not at the very latest documentation-only main SHA `416be282...`; no application code change is pending between production commit `85702c60...` and current main. Do not spend a production deployment solely to publish documentation changes.
+- PRs #90/#91/#92 remain open and stacked/dirty. Their Foundations package mapping, clinical case importer, private answer-key overlays, boss-battle importer and supporting draft packages are not yet merged into main or imported to production. They require branch-chain reconciliation, exact-head CI and human review; do not force-merge.
+- Security Advisor still reports 34 authenticated-callable SECURITY DEFINER functions and leaked-password protection disabled. Read-only catalog review found empty search_path settings and no anon execution; the exposed functions still require targeted API authorization tests. Three no-policy tables have no direct anon/authenticated table privileges.
+- No live learner attempt, clinical review decision or production content import was performed in this checkpoint.
