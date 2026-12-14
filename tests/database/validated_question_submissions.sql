@@ -12,20 +12,6 @@ FROM public.levels l
 WHERE l.slug='vital-signs-patient-assessment'
   AND NOT EXISTS (SELECT 1 FROM public.quests q WHERE q.level_id=l.id);
 
--- If the fixture reuses an existing draft quest, publish that single fixture
--- quest so the learner lifecycle runs against a valid published hierarchy.
-UPDATE public.quests q
-SET publication_status='published'
-FROM public.levels l
-WHERE l.id=q.level_id
-  AND l.slug='vital-signs-patient-assessment'
-  AND q.publication_status='draft'
-  AND NOT EXISTS (
-    SELECT 1 FROM public.quests existing
-    WHERE existing.level_id=q.level_id
-      AND existing.publication_status='published'
-  );
-
 CREATE TEMP TABLE ci_question_quest(id uuid PRIMARY KEY);
 INSERT INTO ci_question_quest
 SELECT q.id
