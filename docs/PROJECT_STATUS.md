@@ -817,3 +817,16 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Budget remains $0 / ₦0.
 
 **Next:** open a PR and run exact-head CI against all 33 recovered migration files; do not merge until both jobs pass and the migration bodies are reviewed.
+
+
+# Latest post-merge reconciliation — 2026-12-14
+
+- PR #102 merged to main as `4fa9cab5498727aef297985d4d3db66fe8b39c9f`.
+- Main migration directory now contains 33 files matching the live Supabase migration ledger exactly: 33 matches, 0 missing, 0 extra. This is filename/version reconciliation only; migration SQL bodies were recovered from their implementation branches and the ledger does not store body hashes.
+- No production migrations were applied during this work.
+- Exact post-merge GitHub Actions run #49396432880 for commit `4fa9cab5498727aef297985d4d3db66fe8b39c9f` is in progress. Do not mark it passed until complete.
+- Current production deployment still points to older commit `34cf2cc550478e2f50f88125eb0bd41c2c5837bb`; the merged learner UX/Nori is not confirmed live yet.
+- Security Advisor read-only check: 34 SECURITY DEFINER functions, all with empty search_path and none executable by anon; authenticated function checks are in `RELEASE_GAP_AUDIT.md`. Three RLS/no-policy tables have no direct anon/authenticated table grants. Leaked-password protection remains disabled and needs owner action.
+- Budget remains $0 / ₦0. No paid services or upgrades introduced.
+
+**Next:** complete post-merge CI, then verify the Vercel free deployment quota and deploy exact main to the existing production alias when permitted.
