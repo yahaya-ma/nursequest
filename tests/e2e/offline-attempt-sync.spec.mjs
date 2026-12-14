@@ -25,6 +25,16 @@ test("saves a published lesson and opens the offline library on a mobile viewpor
   await expect(page.getByRole("heading", { name: "Synthetic learner lesson" })).toBeVisible();
   await expect(page.getByText(/Questions and answer keys are never stored/i)).toBeVisible();
 
+  const manifest = await page.evaluate(async () => {
+    const response = await fetch("/manifest.webmanifest");
+    if (!response.ok) throw new Error("PWA manifest could not be loaded");
+    return response.json();
+  });
+  expect(manifest.display).toBe("standalone");
+  expect(manifest.icons.some((icon) => icon.sizes === "192x192")).toBe(true);
+  expect(manifest.icons.some((icon) => icon.sizes === "512x512")).toBe(true);
+  expect(manifest.icons.some((icon) => icon.purpose === "maskable")).toBe(true);
+
   const serviceWorkerReady = await page.evaluate(async () => {
     if (!("serviceWorker" in navigator)) return false;
     const registration = await navigator.serviceWorker.ready;
