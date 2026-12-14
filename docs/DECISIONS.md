@@ -1,3 +1,10 @@
+## 2026-12-14 — Level-scoped atomic clinical review
+**Decision:** Present all submitted content in a learning level as one reviewer workspace. Require one assessment/decision per item, but allow the reviewer to submit the complete level with one action. Store item-specific comments and evidence with each decision, and an optional overall level comment with the same decisions. The server validates and records the entire bundle atomically through `record_level_content_review`.
+
+**Reason:** Reduce repetitive administrative work for volunteer/non-profit reviewers while preserving item-level accountability, no-self-review, required independent reviewer counts, and all-or-nothing database integrity. Calculation questions require independent working.
+
+**Qualification:** This workflow does not establish reviewer identity, professional registration, competence or independence. Those remain separate human governance requirements. The migration is tested only in disposable CI Supabase; production application requires explicit owner approval.
+
 # Decisions Log
 
 ## 2026-12-08 — Separate codebase
