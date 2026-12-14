@@ -12,6 +12,14 @@ FROM public.levels l
 WHERE l.slug='vital-signs-patient-assessment'
   AND NOT EXISTS (SELECT 1 FROM public.quests q WHERE q.level_id=l.id);
 
+-- This is a disposable learner fixture: publish the single quest already
+-- associated with the test level so the learner API sees a valid hierarchy.
+UPDATE public.quests q
+SET publication_status='published'
+FROM public.levels l
+WHERE l.id=q.level_id
+  AND l.slug='vital-signs-patient-assessment';
+
 CREATE TEMP TABLE ci_question_quest(id uuid PRIMARY KEY);
 INSERT INTO ci_question_quest
 SELECT q.id
