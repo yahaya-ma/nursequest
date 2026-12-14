@@ -16,6 +16,15 @@ ON CONFLICT (id) DO UPDATE SET
   pathway=coalesce(public.profiles.pathway,excluded.pathway),
   onboarding_completed_at=coalesce(public.profiles.onboarding_completed_at,excluded.onboarding_completed_at);
 
+-- Use a disposable draft level outside the canonical 12-level map. The same
+-- browser job also exercises package import, which validates the full map.
+INSERT INTO public.levels(
+  region_id,slug,title,description,sort_order,difficulty,unlock_requirements,publication_status
+)
+SELECT r.id,'e2e-reviewer-workflow-level','E2E Reviewer Workflow Level',
+       'Disposable draft level for level-wide clinical review browser tests.',102,1,'{}'::jsonb,'draft'
+FROM public.regions r WHERE r.slug='vital-signs-patient-assessment';
+
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub', :'editor_id', false);
 
