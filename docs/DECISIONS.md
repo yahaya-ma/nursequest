@@ -2,11 +2,23 @@
 **Decision:** Apply the approved threshold of one qualified clinical reviewer to every content type, including high-risk calculations and Medication Safety content.
 
 **Preservation:** Existing review decisions and reviewer identities are immutable historical evidence. The production migration must preserve all 118 existing decision rows and the single distinct reviewer identity; reconciliation may only move already-approved `in_review` versions to `reviewed`.
-
 **Publication boundary:** Review approval is not publication. Reviewed content and level bundles must still pass the existing publisher/administrator authorization checks, content readiness checks and publication RPCs. Never set publication statuses directly or use SQL identity impersonation as a substitute for authenticated staff actions.
-
 **Verification:** CI must assert that one qualified reviewer is sufficient for high-risk calculations, while retaining author self-review prevention, private answer-key protection and publisher-only publication.
-
+## 2026-12-14 — Boss battles remain separate from canonical level mapping
+**Decision:** Each mapped Foundations level has one canonical ordinary learning quest. A `boss_battle` quest is a separate additional quest and must not make the ordinary quest map ambiguous.
+**Implementation:** `ensure_foundations_quest_map` counts/selects only quests whose `quest_type <> 'boss_battle'`. The boss importer creates and retries its own boss quest atomically without renaming or reusing the ordinary quest.
+**Verification:** Disposable database regression tests cover first import, exact retry, private-answer-key failure rollback, role authorization and preservation of the regular quest. Production content is not imported or published by these tests.
+## 2026-12-14 — Synthetic reviewer verification follows one-reviewer policy
+**Decision:** Automated reviewer tests must reflect the approved one-qualified-independent-reviewer threshold. A second synthetic reviewer may be used to verify queue exclusion after the first approval, but must not be required to submit a second approval.
+**Qualification:** Synthetic reviewer identities prove software behavior only. Human identity, registration, competence, independence and consent remain separate clinical-governance requirements.
+**Decision:** Apply one qualified independent clinical reviewer to every content type, including Medication Safety Fundamentals, dosage calculations, high-risk items and clinical cases. This supersedes the earlier 2026-12-08 two-reviewer threshold retained in the historical log below.
+**Preservation:** Existing review decisions and reviewer identities are immutable historical evidence. Preserve all historical decisions; do not rewrite or delete reviewer identity records.
+**Publication boundary:** Review approval is not publication. Reviewed content and level bundles must still pass readiness checks and explicit publisher/administrator authorization. Never set publication statuses directly or use SQL identity impersonation as a substitute for authenticated staff actions.
+**Verification:** CI must assert that one qualified reviewer is sufficient for high-risk calculations while retaining author self-review prevention, private answer-key protection and publisher-only publication.
+## 2026-12-14 — Level-scoped atomic clinical review
+**Decision:** Present all submitted content in a learning level as one reviewer workspace. Require one assessment/decision per item, but allow the reviewer to submit the complete level with one action. Store item-specific comments and evidence with each decision, and an optional overall level comment with the same decisions. The server validates and records the entire bundle atomically through `record_level_content_review`.
+**Reason:** Reduce repetitive administrative work for volunteer/non-profit reviewers while preserving item-level accountability, no-self-review, required independent reviewer counts, and all-or-nothing database integrity. Calculation questions require independent working.
+**Qualification:** This workflow does not establish reviewer identity, professional registration, competence or independence. Those remain separate human governance requirements. The migration is tested only in disposable CI Supabase; production application requires explicit owner approval.
 # Decisions Log
 
 ## 2026-12-08 — Separate codebase
@@ -241,3 +253,12 @@
 **Reason:** The workbench contains multiple lifecycle stages on one page. Section navigation improves discoverability and mobile usability with a small, low-risk change while preserving the existing reviewed security model.
 
 **Verification:** PR #72 passed database-migrations and verify CI jobs and was merged to main. Production deployment and authenticated live workflow remain separate verification gates.
+
+
+## 2026-12-11 — Foundations import mapping and reference reuse
+
+**Decision:** Map packages to the existing 12 production level records by the approved region/level slug pairs. Reuse the existing Level 1 quest rather than creating a duplicate. Resolve clinical references by exact HTTPS source URL and preserve legacy duplicate rows pending a separate dependency audit.
+
+**Reason:** The package's Level 1 slug differs from the production curriculum slug. Explicit mapping avoids duplicate levels and unsafe identifier mutation. Reference reuse avoids creating duplicate clinical reference records.
+
+**Verification plan:** CI applies the migration and tests repeated quest-map/reference-upsert calls, exactly 12 levels and quests, no duplicate quests per level, and preservation of the existing Level 1 quest.
