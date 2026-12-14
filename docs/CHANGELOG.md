@@ -1,3 +1,13 @@
+## 2026-12-14 — Learner experience refinement (PR #99, preview only)
+- Rebuilt the learner dashboard around a clear next action, Nori companion, persisted XP/coins/streak, revision due count, level completion, daily missions and Foundations shortcuts.
+- Added a shared role-aware learner navigation across dashboard, learning map, region, level, quest, revision practice, progress and profile.
+- Renamed learner-facing "Review queue" to "Revision practice" while preserving spaced-repetition behaviour.
+- Added persisted completion/locked/available/in-progress states to region and level views, progress indicators on learning-world cards, and question progress in the quest player.
+- Replaced generic placeholder fallback descriptions with neutral learner guidance; did not rewrite authored clinical content.
+- Exact-head CI run #736 passed both verify and database-migrations on `42ab1e667f46afb3086536e2b38a11b543fb69a7`.
+- Vercel preview `dpl_BZnevLaC7mCJ7PXezDizoXSvRwSV` reached READY for the same commit.
+- Automated visual inspection is blocked by Vercel Deployment Protection. PR #99 remains draft; no production merge or deployment occurred.
+
 ## 2026-12-14 — NurseQuest learner experience visual refresh (PR #99)
 - Audited the learner-facing routes, question player, progress page and shared CSS.
 - Added a responsive visual layer for typography, surfaces, cards, navigation, buttons, question selection/feedback, boss-battle panel, focus states and reduced-motion preferences.
