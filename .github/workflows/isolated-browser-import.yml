@@ -164,6 +164,9 @@ jobs:
       - name: Run isolated learner desktop and mobile journey
         run: npx playwright test tests/e2e/learner-foundations-journey.spec.mjs --reporter=line
 
+      - name: Run PWA offline shell and saved lesson browser test
+        run: npx playwright test tests/e2e/pwa-offline-shell.spec.mjs --reporter=line
+
       - name: Run offline answer synchronization browser test
         run: npx playwright test tests/e2e/offline-attempt-sync.spec.mjs --reporter=line
 
