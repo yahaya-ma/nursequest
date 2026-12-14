@@ -133,6 +133,8 @@ export default function QuestPlayer({
     return () => { active = false; };
   }, [questId, items, mode, reviewItemId, bossBattle]);
 
+  useEffect(() => { resultsRef.current = results; }, [results]);
+
   useEffect(() => {
     function handleOfflineAttemptSynced(event: Event) {
       const detail = (event as CustomEvent<{ userId: string; contentVersionId: string; isCorrect: boolean; xpAwarded: number }>).detail;
@@ -207,7 +209,7 @@ export default function QuestPlayer({
         }
         return;
       }
-      let result;
+      let result: Awaited<ReturnType<typeof submitQuestion>>;
       try {
         result = await submitQuestion(item.versionId, answer, submissionId, sessionId);
       } catch {
