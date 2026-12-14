@@ -1,3 +1,8 @@
+
+# Superseding clinical review policy — 2026-12-14
+
+The approved policy is one qualified independent clinical reviewer for every content type, including medication and dosage-calculation content. Older two-reviewer statements later in this status history are superseded. Review remains human-led, credential verification is required, and publication remains a separate publisher-controlled action.
+
 ## 2026-12-12 — Clinical evidence, reviewer handover and production-backup checkpoint
 
 - Created fresh production database archive `nursequest-production-full.dump` (670,886 bytes; SHA-256 `BA430E6DA0D3F189595D2ACFE913AA2C958A5D82C5CF8624C52645C472908389`; 960 TOC entries). Inspected the archive and restored it into isolated local PostgreSQL 17.11 with Vault entries excluded. Restore exit code was 0.
