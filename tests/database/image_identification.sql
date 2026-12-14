@@ -29,6 +29,17 @@ FROM public.content_versions cv
 JOIN public.content_items ci ON ci.id=cv.content_item_id
 WHERE ci.slug='ci-image-identification';
 
+-- This isolated test level may already have a locked progress row from
+-- earlier lifecycle fixtures. Explicitly unlock it for the CI learner before
+-- exercising the image-identification evaluator.
+INSERT INTO public.user_level_progress(user_id,level_id,status,unlocked_at)
+SELECT '00000000-0000-4000-8000-000000000001',l.id,'available',now()
+FROM public.quests q
+JOIN public.levels l ON l.id=q.level_id
+WHERE q.slug='ci-format-quest'
+ON CONFLICT (user_id,level_id) DO UPDATE
+SET status='available',unlocked_at=coalesce(public.user_level_progress.unlocked_at,now());
+
 CREATE TEMP TABLE ci_image_session(id uuid);
 GRANT ALL ON ci_image_session TO authenticated;
 SET ROLE authenticated;
