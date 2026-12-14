@@ -14,7 +14,7 @@ ON CONFLICT DO NOTHING;
 UPDATE public.quests q
 SET publication_status='published'
 FROM public.levels l
-WHERE l.id=q.level_id AND l.publication_status='published' AND q.publication_status='draft';
+WHERE l.id=q.level_id AND l.publication_status='published' AND q.publication_status IS DISTINCT FROM 'published';
 
 INSERT INTO public.quests(level_id,slug,title,description,quest_type,sort_order,publication_status)
 SELECT l.id,'ci-published-quest-'||l.slug,'CI published quest: '||l.title,
