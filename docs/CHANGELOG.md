@@ -1,3 +1,12 @@
+## 2026-12-14 — PR #98 merged; production CI and deployment verified
+- PR #98 merged to main as `6410d5ce50a885f796d4f0c7b78aa091f9157f7a`.
+- Post-merge CI run #724 passed both verify and database-migrations jobs, including TypeScript, lint, all clinical/PWA/case/image validators, production build, dependency audit, ordered migrations, RLS/grant assertions and database governance tests.
+- Vercel production deployment `dpl_EkYMb1xLqh1QBDtcsLY9Bx2ufLdJ` reached READY for the exact main commit.
+- Production reviewer history remains 118 decisions by one reviewer identity. Content inventory remains 89 published, 29 reviewed and 0 in_review.
+- Nine of twelve levels are published; the remaining three medication-safety bundles contain 28 reviewed latest versions and passed read-only publication preflight. No additional content or level bundle was published in this checkpoint.
+- Staff publication and learner end-to-end testing remain blocked pending owner authentication through Vercel Deployment Protection and the NurseQuest administrator session.
+- Budget remains $0 / ₦0.
+
 ## 2026-12-14 — One-qualified-reviewer policy and publication readiness
 - Applied production migration `20261214134537_one_qualified_reviewer_policy_and_reconcile_approved_content`; the helper now requires one qualified reviewer for every content version.
 - Verified production review history remains 118 decisions by one distinct reviewer identity; no historical decision rows or reviewer identities were changed.

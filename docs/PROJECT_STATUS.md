@@ -1,3 +1,29 @@
+# Latest verified checkpoint — 2026-12-14 (PR #98 merged; production deployment verified)
+
+> This checkpoint supersedes earlier entries below where they conflict.
+
+## Completed and verified
+- PR #98 merged to `main` as `6410d5ce50a885f796d4f0c7b78aa091f9157f7a`.
+- Post-merge GitHub Actions CI run #724 passed both `verify` and `database-migrations`: TypeScript, lint, clinical content/PWA/case/image validators, production build, dependency audit, ordered migrations, RLS/grant assertions and database governance tests all passed.
+- Vercel production deployment `dpl_EkYMb1xLqh1QBDtcsLY9Bx2ufLdJ` reached READY for the exact main commit. Aliases include `nursequest-rho.vercel.app` and `nursequest-yahaya-ma.vercel.app`.
+- Production migration `20261214134537_one_qualified_reviewer_policy_and_reconcile_approved_content` is recorded.
+- Production review history remains 118 decisions by one distinct reviewer identity (`3fcc17fb-4798-4383-938b-972ac81a6148)); no historical decisions or reviewer identities were rewritten or deleted.
+- Production content-version inventory remains 89 published, 29 reviewed, 0 in_review.
+
+## Remaining publication and learner gates
+- Nine of twelve Foundations levels are published. Three medication-safety levels remain draft and contain 28 latest reviewed versions: Medication Safety Principles (6), Medication Orders and Safety Checks (6), Dosage Calculation Foundations (16).
+- Read-only preflight confirms all 28 have a latest version, clinical reference, private answer key where required, and the required questions. This does not itself authorize publication.
+- The three bundles still require an authenticated publisher/administrator session and the existing content-version and level-bundle publication RPCs.
+- Learner end-to-end testing remains blocked at Vercel Deployment Protection. The Vercel project has SSO protection enabled for non-custom domains. Owner must complete Vercel sign-in and, if prompted, NurseQuest administrator sign-in in the live browser session.
+- Do not bypass deployment protection, impersonate a publisher/admin through SQL Editor, or update publication statuses directly. After authenticated publication, verify all 12 levels, lesson/question/explanation loading, answer submissions and answer-key privacy.
+- Real separate-identity Supabase API isolation, Android PWA/offline, backup/restore, clinical error-reporting and pilot gates remain outstanding unless separately evidenced.
+
+**Budget:** $0 / ₦0. No paid services or upgrades introduced.
+
+**Next single action:** complete the authenticated production browser sign-in so the three reviewed bundles can be published through the authorized workflow and the learner journey can be tested.
+
+---
+
 # Latest verified checkpoint — 2026-12-14 (one-reviewer policy and publication readiness)
 
 > This checkpoint supersedes earlier entries below where they conflict. Production checks were read-only unless explicitly stated.
