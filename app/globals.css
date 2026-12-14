@@ -1230,3 +1230,7 @@ button, a { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) {
   .dashboard-region-card, .dashboard-region-progress-track > span { transition: none; }
 }
+
+/* Shared Nori companion presentation and accessible audio controls */
+ .quest-player > .nori-companion { margin: 0 0 18px; } 
+ .dashboard-hero > .nori-companion { align-self:stretch; } 
