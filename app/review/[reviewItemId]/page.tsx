@@ -1,7 +1,7 @@
 import Link from "next/link";
+import LearnerNav from "@/components/learner-nav";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { signOut } from "@/app/auth/actions";
 import QuestPlayer from "@/app/quests/quest-player";
 
 type Version = { id:string; content_json:Record<string,unknown>; version_number:number };
@@ -61,17 +61,10 @@ export default async function ReviewItemPage({params}:{params:Promise<{reviewIte
 
   return (
     <main className="dashboard-shell">
-      <header className="dashboard-header">
-        <Link href="/" className="brand-mark">NQ <span>NurseQuest</span></Link>
-        <nav className="dashboard-nav" aria-label="Main navigation">
-          <Link href="/dashboard">Dashboard</Link><Link href="/review">Review queue</Link>
-          <Link href="/progress">Progress</Link><Link href="/profile">Profile</Link>
-          <form action={signOut}><button className="text-button" type="submit">Sign out</button></form>
-        </nav>
-      </header>
-      <p className="map-breadcrumb"><Link href="/review">Review queue</Link> / Scheduled question</p>
+      <LearnerNav active="revision" />
+      <p className="map-breadcrumb"><Link href="/review">Revision practice</Link> / Scheduled question</p>
       <section className="map-intro">
-        <p className="eyebrow">SPACED REPETITION · REVIEW</p>
+        <p className="eyebrow">REVISION PRACTICE · RECALL</p>
         <h1>Strengthen your recall</h1>
         <p className="muted">Answer this question to complete the review and calculate your next interval.</p>
       </section>
