@@ -24,11 +24,11 @@ begin
   ) order by r.sort_order,l.sort_order
  loop
   expected_count:=expected_count+1;
-  select count(*) into existing_count from public.quests q where q.level_id=level_row.id;
+  select count(*) into existing_count from public.quests q where q.level_id=level_row.id and q.quest_type<>'boss_battle';
   if level_row.publication_status='draft' then
    if existing_count>1 then raise exception 'Level % already has multiple quests; manual reconciliation required',level_row.slug;
    elsif existing_count=1 then
-    select q.id,q.slug,q.title,q.publication_status into quest_row from public.quests q where q.level_id=level_row.id;
+    select q.id,q.slug,q.title,q.publication_status into quest_row from public.quests q where q.level_id=level_row.id and q.quest_type<>'boss_battle';
     if quest_row.publication_status is distinct from 'draft' then raise exception 'Draft level % has a non-draft quest',level_row.slug; end if;
    else
     insert into public.quests(level_id,slug,title,description,quest_type,sort_order,publication_status)
@@ -39,7 +39,7 @@ begin
    end if;
   elsif level_row.publication_status='published' then
    if existing_count<>1 then raise exception 'Published level % must have exactly one published quest for read-only mapping',level_row.slug; end if;
-   select q.id,q.slug,q.title,q.publication_status into quest_row from public.quests q where q.level_id=level_row.id;
+   select q.id,q.slug,q.title,q.publication_status into quest_row from public.quests q where q.level_id=level_row.id and q.quest_type<>'boss_battle';
    if quest_row.publication_status is distinct from 'published' then raise exception 'Published level % has a non-published quest',level_row.slug; end if;
   else
    raise exception 'Foundations level % has unsupported publication status %',level_row.slug,level_row.publication_status;
