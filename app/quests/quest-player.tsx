@@ -127,7 +127,10 @@ export default function QuestPlayer({
         const restored: Record<string, { isCorrect: boolean; xpAwarded: number }> = { ...resultsRef.current };
         for (const item of items) {
           const saved = result.results[item.versionId];
-          if (saved && (!bossBattle || saved.isCorrect)) restored[item.id] = saved;
+          if (saved && (!bossBattle || saved.isCorrect)) {
+            const existing = restored[item.id];
+            if (!existing || existing.xpAwarded === 0) restored[item.id] = saved;
+          }
         }
         resultsRef.current = restored;
         setResults(restored);
