@@ -244,7 +244,7 @@ export default async function DashboardPage() {
 
       <aside className="nori-tip">
         <span className="nori-tip-mark" aria-hidden="true">N</span>
-        <div><p className="eyebrow">A NOTE FROM NORI</p><p>{noriMessage}</p></div>
+        <div><p className="eyebrow">A NOTE FROM NORI</p><p>{noriTip}</p></div>
       </aside>
       <p className="dashboard-note">XP, coins, streaks and learning scores are motivational records. They do not certify clinical competence or replace clinical supervision, professional judgement or local protocols.</p>
     </main>
