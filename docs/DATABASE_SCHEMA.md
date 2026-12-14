@@ -1,9 +1,9 @@
 # Database Schema and Security Design
 
-**Status:** Schema design reference for the implemented NurseQuest database. The migration runbook records migrations 001–015 as applied to the live project; migrations 016–017 remain pending. Live RLS/Auth verification is incomplete.  
+**Status:** Current schema/security reference for the implemented NurseQuest database. Production migration history and live content inventory are recorded in `PROJECT_STATUS.md`. Live RLS/Auth verification remains incomplete.  
 **Reviewed against:** `MASTER_BLUEPRINT.md`, `PRODUCT_REQUIREMENTS.md`, and the current `ARCHITECTURE.md`.  
-**Database inspection:** On 2026-12-08, the Supabase `public` schema contained no application tables.  
-**Implementation gate:** Do not apply migrations 016–017 until the exact live project, remote history, recoverable backup/export, dry run and owner approval are confirmed. CI PostgreSQL tests are not live Supabase verification.
+**Database inspection:** The initial 2026-12-08 empty-schema observation is historical, not the current production state.  
+**Implementation gate:** Migration `20261214000100_level_review_batch.sql` is present on PR #97 and has passed disposable CI migration/browser verification only. Do not apply it to production until explicit owner approval. CI PostgreSQL tests are not live Supabase verification.
 
 ## 1. Design principles
 
