@@ -1,7 +1,7 @@
 import Link from "next/link";
+import LearnerNav from "@/components/learner-nav";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { signOut } from "@/app/auth/actions";
 import QuestPlayer from "@/app/quests/quest-player";
 
 type ContentVersion = { id: string; content_json: Record<string, unknown>; version_number: number };
@@ -150,13 +150,7 @@ export default async function QuestPage({
 
   return (
     <main className="dashboard-shell">
-      <header className="dashboard-header">
-        <Link href="/" className="brand-mark">NQ <span>NurseQuest</span></Link>
-        <nav className="dashboard-nav" aria-label="Main navigation">
-          <Link href="/dashboard">Dashboard</Link><Link href="/worlds">Learning map</Link>
-          <Link href="/profile">Profile</Link><form action={signOut}><button className="text-button" type="submit">Sign out</button></form>
-        </nav>
-      </header>
+      <LearnerNav active="worlds" />
       <p className="map-breadcrumb"><Link href="/worlds">Learning map</Link> / <Link href={`/regions/${regionSlug}`}>{region.title}</Link> / <Link href={`/regions/${regionSlug}/levels/${levelSlug}`}>{level.title}</Link> / {quest.title}</p>
       <section className="map-intro">
         <p className="eyebrow">QUEST · {quest.quest_type.replace("_", " ").toUpperCase()}</p>
