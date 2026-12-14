@@ -1,3 +1,21 @@
+## Level-based clinical reviewer workflow — CI run #106 / isolated browser run #106
+
+- [x] Exact-head TypeScript, lint, production build and database-migrations CI passed.
+- [x] Disposable Supabase starts with per-run ports; all migrations apply cleanly.
+- [x] Disposable editor, two independent clinical reviewers and learner accounts are created with masked ephemeral passwords.
+- [x] Incomplete level submission is rejected; no partial decisions are written.
+- [x] One level submission records every item decision in one action.
+- [x] First reviewer does not prematurely release content; second distinct reviewer satisfies both independent approval gates.
+- [x] Content author can see item-specific comments, evidence, calculation working and overall level comments from both reviewers.
+- [x] Calculation questions require independent working before approval submission.
+- [x] Existing lost-response/retry browser test passes.
+- [x] Learner sign-in and region → level → quest journey passes at desktop (1440×1000) and mobile (390×844); no staff-only navigation is exposed to learner.
+- [x] Browser console, uncaught page errors and failed network requests are clear.
+- [x] Disposable database reconciliation confirms both synthetic items are reviewed with two distinct approvals each and existing import/learner records match expected counts.
+- [x] Disposable Supabase stack is stopped successfully.
+- [ ] Apply `20261214000100_level_review_batch.sql` to production only after explicit owner approval.
+- [ ] Review the protected exact-head preview and obtain owner approval before merging PR #97.
+
 ## Protected Foundations import pipeline — latest passing CI run #48873797252 (head e6ea08e7)
 - [x] Clean locked dependency installation (`npm ci`) on `feat/foundations-private-content-import`.
 - [x] TypeScript and lint on the importer branch.
