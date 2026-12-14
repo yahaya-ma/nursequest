@@ -594,3 +594,32 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Foundations dashboard region cards now show published-level completion counts and progress bars derived from the learner's persisted level-progress records.
 - No schema, clinical content, answer keys, reviewer decisions, publication state, reward rules, or production learner records were changed. No paid services or dependencies added.
 - Verification pending: exact-head CI, Vercel preview build, narrow-viewport browser inspection, and authenticated learner/staff E2E. This commit is not a production release.
+
+
+
+# Latest verified checkpoint — 2026-12-14 (learner dashboard correction build)
+
+## Implemented
+- Mobile navigation uses a responsive two-column layout at narrow widths; no horizontal nav strip is required. Staff workbench remains restricted to authorized staff roles and is visually separated from learner destinations.
+- Daily mission cards are limited to the learner's current local date and deduplicated by mission definition.
+- Foundations dashboard region cards show persisted published-level completion counts and progress bars.
+- No schema, migration, clinical content, answer key, review decision, publication state, reward rule or production learner record was changed.
+
+## Verified
+- Commit: `391b5e2c431b2ce3b37cefd782d8f0e951039b8f`.
+- GitHub Actions run #749 passed both `verify` and `database-migrations` jobs (TypeScript, lint, clinical/PWA/case/image validators, production build, dependency audit and database migration/evaluator regressions).
+- Vercel preview deployment `dpl_JBgJybr8QeCNuB7fmgi7nySocV3b` reached READY for the exact commit.
+- Public landing page, manifest, service worker, offline fallback routes and 192/512 SVG app icons returned HTTP 200 from the preview.
+- Protected learner dashboard correctly redirects an unauthenticated request to /login. This confirms the route guard, but does not replace authenticated learner UI testing.
+
+## Still outstanding — do not mark release-ready until resolved
+- Authenticated visual inspection of the updated dashboard and learning map at narrow mobile, tablet and desktop widths.
+- Authenticated learner end-to-end: start/resume a published quest, submit correct and incorrect answers, verify feedback/explanations, attempt persistence, idempotent rewards and revision scheduling.
+- Verify learner account does not see staff workbench and authorized staff account does.
+- Real-device Android PWA installation and airplane-mode save/read/remove tests for selected offline lesson content.
+- Separate-identity Supabase API isolation tests, clinical error-report live submission/review, backup/restore evidence and pilot gates remain outstanding unless separately evidenced.
+- PR #99 remains open/draft; production remains on the previous main deployment. No production promotion occurred.
+
+**Budget:** $0 / ₦0. No paid services or dependencies introduced.
+
+**Next single action:** complete authenticated owner-side visual and learner-flow verification on the READY preview; do not merge/promote until those user-session-dependent checks pass.

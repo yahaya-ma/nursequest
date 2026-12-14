@@ -762,3 +762,13 @@
 - Foundations dashboard region cards now show published-level completion counts and progress bars derived from the learner's persisted level-progress records.
 - No schema, clinical content, answer keys, reviewer decisions, publication state, reward rules, or production learner records were changed. No paid services or dependencies added.
 - Verification pending: exact-head CI, Vercel preview build, narrow-viewport browser inspection, and authenticated learner/staff E2E. This commit is not a production release.
+
+
+
+## 2026-12-14 — learner dashboard finishing corrections
+- Fixed mobile learner navigation overflow by switching to a responsive two-column layout; retained staff workbench behind server-checked staff roles.
+- Filtered daily mission cards to the learner's local calendar date and deduplicated mission definitions so historical assignments do not appear as today's tasks.
+- Added persisted completed-level counts and progress bars to Foundations region cards.
+- Exact-head CI run #749 passed both verification and database-migrations jobs; Vercel preview `dpl_JBgJybr8QeCNuB7fmgi7nySocV3b` is READY for commit `391b5e2c431b2ce3b37cefd782d8f0e951039b8f`.
+- Static preview checks returned HTTP 200 for the landing page, PWA manifest, service worker, offline fallback routes and app icons. Authenticated visual/E2E and real Android offline checks remain outstanding.
+- No clinical content, answer keys, review history, publication state, database schema, reward rules or production learner records changed. No paid services/dependencies added.

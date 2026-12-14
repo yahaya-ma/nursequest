@@ -128,3 +128,16 @@
 - [x] Read-only audit confirmed production hierarchy has 8 worlds (1 published), 4 published regions, 12 draft levels, 1 draft quest and 2 content versions (1 published, 1 reviewed). The single published version is not sufficient to make the Foundations Realm learner-ready.
 - [x] Read-only audit confirmed learner clinical-reference policy currently compares reference FK to content-version ID; this is a release-blocking policy defect tracked by migration 022.
 - [ ] Do not mark content delivery or clinical references ready until the policy fix is applied and the full parent publication hierarchy plus live learner API access are verified.
+
+
+
+## Learner dashboard correction checkpoint — 2026-12-14
+- [x] Exact-head CI run #749 passed TypeScript, lint, clinical/PWA/case/image validators, production build, dependency audit and database migration/evaluator regression tests for `391b5e2c431b2ce3b37cefd782d8f0e951039b8f`.
+- [x] Exact-head Vercel preview deployment reached READY.
+- [x] Preview landing page, manifest, service worker, offline fallback routes and 192/512 SVG icons return HTTP 200.
+- [x] Unauthenticated dashboard access redirects to /login.
+- [ ] Inspect authenticated dashboard/navigation at 320px, 360px, 390px, tablet and desktop widths.
+- [ ] Verify staff-only workbench visibility with separate learner and authorized staff identities.
+- [ ] Run authenticated learner quest start/resume, correct/incorrect submission, explanation, attempt persistence, reward idempotency and revision scheduling tests.
+- [ ] Install on real Android device(s) and test saved lesson read/remove in airplane mode.
+- [ ] Complete separate-identity API isolation, live clinical issue-report submission/review, backup/restore and pilot acceptance.
