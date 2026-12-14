@@ -22,7 +22,7 @@ export default function OfflineSaveButton({lesson}:{lesson:{id:string;slug:strin
         {busy?"Saving…":saved?"Saved on this device":"Save lesson for offline"}
       </button>
       {error&&<p className="form-error" role="alert">{error}</p>}
-      {saved&&<p className="muted" role="status">This lesson is stored on this device only. Questions, answers and progress are not saved offline.</p>}
+      {saved&&<p className="muted" role="status">This lesson is stored on this device only. This save does not include questions, answer keys or progress. Answers from an already-open quest may be queued separately for server verification.</p>}
     </div>
   );
 }

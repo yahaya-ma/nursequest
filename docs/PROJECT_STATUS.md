@@ -1,3 +1,101 @@
+# Current execution checkpoint — 2026-12-14 (continued integration verification)
+
+> This section supersedes older conflicting status entries below. It records only the latest repository/CI evidence available in this continuation. Production was not modified in this work.
+
+## Verified engineering progress
+- Current `main` commit: `d9bbfe4874d92138434c625beba2b8378db034fa`; exact push CI run #872 passed.
+- PR #96 exact head `941579c090c60bd4afa8c1f559f52949e9bb143e` passed exact-head CI run #885 (`verify` and `database-migrations`) and isolated browser run #201. Every browser step passed: disposable Supabase setup, migrations, lost-response import retry, one-reviewer approval, second-reviewer queue exclusion, receipt/review/content reconciliation and cleanup.
+- PR #97 previously tested head: `f0875bdb0a42cc564b0c640a64b52f0f25c0f770`. CI run #880 passed; isolated browser run #197 passed. The browser workflow applied all migrations to disposable Supabase, exercised lost-response import retry, the one-reviewer level-wide workflow, author feedback, and the authenticated learner desktop/mobile journey; its final database reconciliation passed.
+- PR #97's last fully tested application head `f0875bdb0a42cc564b0c640a64b52f0f25c0f770` passed CI run #880 and isolated browser run #197. Browser steps passed for lost-response retry, one-reviewer level-wide review, author feedback, learner desktop/mobile journey, receipt/review reconciliation and cleanup. Later test-fixture/workflow-trigger and documentation heads (`48f601e573c234bf40982d16bfa77e2cd3bce8bd`, `bc320b752f9db1d73ab00d116be3fac7559de078`, `4eefb9f515cd9a27aae42d96d530086f67b13a41`, `b8dd0392e76008b1ed48ae73491ce60aef10f7c7`) have not yet received a new exact-head run; do not attribute #880/#197 to those later SHAs.
+- The Foundations boss-battle importer regression suite passed in PR #96 database CI: atomic bundle creation, exact-payload idempotent replay, rollback after invalid private answer key, private answer-key protection and editor-role authorization.
+- `ensure_foundations_quest_map` now counts only non-boss quests when validating the canonical one-ordinary-quest-per-level mapping. A separate `boss_battle` quest may coexist without making the regular mapping ambiguous.
+- Database fixtures were isolated from canonical Level 1: question-format and boss-completion tests use disposable levels; governance test identities are idempotent; malformed SQL dollar quoting was repaired. The PR #96 exact-head database CI passed after these corrections.
+- Reviewer policy remains one qualified independent clinical reviewer for every content type. PR #97's level-wide browser test uses one synthetic reviewer and two synthetic items, and verifies one approval per item. This is software verification only, not a real clinician's review.
+
+## Read-only production snapshot — 2026-12-14 22:24 UTC
+
+The live NurseQuest Supabase project `siuwpuftfvvsiwsyqzaf` was inspected read-only. No production data or configuration was changed.
+
+- Project status: `ACTIVE_HEALTHY`.
+- Production migration history includes `20261214010028_level_review_batch`, `20261214134537_one_qualified_reviewer_policy_and_reconcile_approved_content`, and `20261214154303_restrict_learner_attempt_table_grants`. The level-review batch and one-reviewer policy are already applied; do not reapply or create duplicate migrations.
+- Hierarchy: 8 worlds, 4 pathways, 4 regions, 12 levels (12 published), 12 quests (12 published).
+- Content: 117 items, 118 versions, 117 published versions and one older reviewed version. All 117 latest versions are published. The reviewed historical version is `why-nurses-assess-patients v1`; version 2 is published.
+- Published inventory: 12 lesson versions and 105 question versions. There are 105 private answer keys and 118 review decisions from one distinct reviewer identity.
+- No production boss-battle quest and no Foundations import receipt exist. The boss battle has not been imported to production.
+- RLS and effective grants were checked for `question_answer_keys`, `foundation_import_receipts`, `user_roles`, `question_attempts` and `attempt_responses`: answer keys, receipts and staff-role rows are not directly selectable by anon/authenticated; learner attempt tables are RLS-enabled, authenticated SELECT-only with one policy each, and have no authenticated write privileges.
+- Security Advisor reports 34 authenticated-callable SECURITY DEFINER functions, zero anon-callable functions, and three RLS-enabled/no-policy informational findings. The reviewed external RPCs use an empty search path and explicit user/role checks; `is_published_learning_item` is a boolean-only published-content predicate used by RLS. These warnings are not blanket proof of a vulnerability, but a full function-by-function audit remains a tracked task.
+- Leaked-password protection is still disabled and requires owner action in Supabase Auth settings. Performance Advisor also reports 24 unindexed foreign keys, 12 multiple-permissive-policy warnings and three unused indexes; health advisor reports no findings.
+
+Historical status entries below that claim the level-review batch was not applied to production are superseded by this migration ledger and read-only verification.
+
+## Integration and release blockers
+- PRs #91, #92, #96 and #97 remain open and draft in a stacked branch chain. Their base references are stale; PR #90, the original mapping PR, is closed and unmerged. Do not force-merge or assume the stack is integrated into `main`.
+- PR #103 is a separate mapping/reference-import branch against `main` and overlaps files with the older stacked chain. Its current head has no exact-head passing CI result in this checkpoint. Reconcile the duplicate migration/code paths before merging either route.
+- The private boss-battle answer-key overlay is intentionally gitignored and is not part of the repository. No real overlay was inspected or imported in this continuation. Do not invent clinical answers or scoring keys.
+- No production Supabase migration, content import, reviewer submission, approval, publication or learner submission was performed in this continuation.
+- Real reviewer identity, current registration, competence, independence and consent remain human-verification requirements. Synthetic CI accounts do not satisfy them.
+- Production deployment is not re-verified for the current repository head. The previously recorded Vercel free-tier daily deployment limit remains a constraint; do not upgrade or spend without explicit approval.
+- Real Android-device installation, offline content availability/synchronization, live Supabase REST/JWT cross-user isolation, backup/restore rehearsal, and a 20–30-person pilot remain open. Desktop/mobile browser widths are not Android-device verification.
+- Budget remains $0 / ₦0.
+
+**Current phase:** integration hardening and release-gate closure; not launch-ready.
+
+**Next single actionable task:** complete PR #96's isolated browser workflow #201, then reconcile the stacked importer/reviewer branches with PR #103 onto one current-main integration path without duplicate migrations or force-merging stale branches.
+
+---
+
+
+# Superseding clinical review policy — 2026-12-14
+
+The approved policy is one qualified independent clinical reviewer for every content type, including medication and dosage-calculation content. Older two-reviewer statements later in this status history are superseded. Review remains human-led, credential verification is required, and publication remains a separate publisher-controlled action. The level-review browser workflow now uses one synthetic reviewer identity and verifies one approval per item.
+
+## 2026-12-14 — Level-based reviewer workflow and browser verification passed
+
+- PR #97 exact application head `647c4f0e57949d4659c9b4d084acd1f6835aa2ea` passed exact-head CI run #106 (`49181745789`): verification and database-migrations jobs both succeeded.
+- Isolated browser recovery run #106 (`49181745793`) completed successfully against disposable Supabase. It applied all repository migrations, created disposable editor/reviewer/learner accounts, built and started the application, and shut the database stack down successfully.
+- Reviewer workspace now groups all submitted items by Foundations level and preserves curriculum order across quests and items. Each level has one consolidated form and one submit action; each item retains its own assessment/decision and optional comment, correction and evidence. Reviewer designation and an overall level comment are entered once.
+- The database RPC `record_level_content_review(uuid,jsonb)` validates the entire level bundle and calls the existing per-version decision function inside one transaction. Incomplete, duplicate, cross-level or no-longer-eligible bundles are rejected without partial decisions. Existing independent-review thresholds remain authoritative. Calculation questions require independent calculation working.
+- Content authors have a reviewer-feedback section showing each item's decision, reviewer designation, assessment, comment, suggested correction, evidence, calculation working and overall level comment.
+- Real-browser verification passed: incomplete level submission was rejected; the first reviewer submitted all items in one action without prematurely releasing them; a second independent reviewer completed both approval gates; the author could see both reviewers' item-specific and level comments; the existing lost-response/retry workflow passed; learner sign-in and region → level → quest navigation passed at desktop and mobile widths; staff-only links were absent for the learner; browser console, uncaught page errors and failed network requests were clear.
+- Disposable database reconciliation passed: both synthetic reviewer items reached `reviewed` with two distinct independent approvals each; learner fixture and import receipt/content records matched expected counts. Synthetic test content was removed with the disposable environment.
+- Migration `20261214000100_level_review_batch.sql` is in PR #97 and was applied only to disposable CI Supabase. It has **not** been applied to production. No production content, answer keys, review decisions or publication state were changed.
+- Production Foundations inventory remains as previously recorded: 0 published Foundations levels, 0 published Foundations quests and 0 private answer keys. The synthetic learner lesson is a test fixture, not live clinical content.
+- PR #97 remains open, draft and unmerged. Budget remains $0 / ₦0; no paid services or plan changes were made.
+
+**Next single actionable task:** obtain explicit owner approval to apply the new level-review migration to production and merge PR #97 after the protected preview is reviewed. Do not apply the migration or merge without that approval.
+
+---
+
+## 2026-12-14 — PR #97 reviewer and learner browser verification complete
+
+- Exact PR #97 head `647c4f0e57949d4659c9b4d084acd1f6835aa2ea` passed CI run #49181745789 (both `verify` and `database-migrations`) and isolated browser run #49181745793.
+- The isolated workflow created disposable editor, two independent reviewer and learner accounts against a fresh local Supabase stack; applied all migrations; built and started NurseQuest; and always stopped the stack after the tests.
+- Playwright results: import lost-response/retry **1 passed**; consolidated two-reviewer workflow **3 passed**; learner Foundations journey **2 passed** (desktop 1440×1000 and mobile 390×844). The reviewer tests exercised the incomplete-level atomic guard, first reviewer submission, second distinct reviewer submission, and author visibility of each reviewer's item-level comment, evidence, calculation working and overall level comment.
+- Learner browser tests verified sign-in, dashboard next step, region → level → quest navigation, no staff-only workbench/review links for the learner, and zero browser console errors, uncaught page errors or failed network requests.
+- Disposable-database reconciliation passed: exactly two synthetic content versions reached `reviewed`, each with two distinct approvals; exactly one import receipt/item/version was retained after lost-response retry; learner fixtures existed once; and protected import receipts remained inaccessible to client roles.
+- A reviewer-feedback assertion initially failed because Playwright searched for an exact text node while the UI renders the label and value in separate elements. The test now asserts each reviewer value within its exact content-item feedback card. The application already displayed the persisted feedback correctly; no clinical data or reviewer decisions were altered to satisfy the test.
+- Vercel preview deployment `dpl_2tAhhEiwhjkjGmPSiXuEmPxV46ih` is **READY** for this exact SHA: https://nursequest-4ns5mky66-yahaya-ma.vercel.app. Preview authentication remains enabled; no protection bypass was created.
+- PR #97 remains draft and unmerged. This is technical verification using synthetic test identities and content, not verification of real reviewers' professional registration/competence, clinical correctness, or human clinical approval. Production content was not imported or published. Production inventory remains 0 published Foundations levels and 0 published Foundations quests.
+- Budget remains $0 / ₦0. No paid service, upgrade or production mutation was made.
+
+**Next single actionable task:** prepare and reconcile the exact Level 1 assessment package and its private answer-key overlay for the already-existing draft quest; preserve the existing published lesson and do not submit or publish until the independent human clinical-review requirements are met.
+
+---
+
+## 2026-12-13 — Production Foundations import migrations installed
+
+- Applied the seven additive Foundations import/review migrations to the production Supabase project in dependency order: lesson bundle import, Foundations package mapping/reference registration, assessment bundle import, boss-battle bundle import, clinical error-report review, atomic package import wrappers, and protected import receipts.
+- Supabase recorded all seven migrations as versions 20261213064615 through 20261213064627. Read-only verification confirmed the expected lesson/assessment/case/boss import RPCs, `ensure_foundations_quest_map`, and `resolve_clinical_error_report` exist in production.
+- No content was imported, no answer keys were written, no reviewer decision was created, and no content was approved or published by these migrations. Existing published lesson version 2 and its two recorded approvals remain unchanged.
+- Production content inventory after migration: 2 content items, 2 content versions, 0 private answer keys, 0 published Foundations levels, 0 published Foundations quests, and 0 import receipts. Level 1's published lesson item is attached to a draft quest under a draft level; therefore it remains inaccessible through the learner route until the assessment package and its review/publication gates are completed.
+- Exact PR #97 head `bba6f7f879ff71490babc0851c9f004682b908b9` passed CI run #651 and isolated browser import-recovery run #64. Browser run passed the lost-response/retry test, two-reviewer clinical-review browser workflow, and disposable-database receipt/review/content reconciliation. This verifies the tested code path on disposable infrastructure, not a production learner session.
+- The reviewer-workbench empty-queue wording correction and clinical-error-report compatibility changes are deployed in Vercel READY deployment `dpl_J6RrV55MNdpE9eLL4bzu6GxRUEJW` for the exact PR head. Authenticated visual verification in the owner's browser remains unconfirmed because preview access is protected.
+- Budget remains $0 / ₦0. No paid service or plan change was made.
+
+**Next single actionable task:** import the exact Level 1 assessment package into its existing draft quest using the new production RPC, with a validated private answer-key overlay; then reconcile the imported question versions against the reviewer's already-completed question-level findings before any submission or publication. Do not duplicate the published lesson, and do not infer approval of question items from the two approvals recorded against the lesson alone.
+
+---
+
 ## 2026-12-12 — Clinical evidence, reviewer handover and production-backup checkpoint
 
 - Created fresh production database archive `nursequest-production-full.dump` (670,886 bytes; SHA-256 `BA430E6DA0D3F189595D2ACFE913AA2C958A5D82C5CF8624C52645C472908389`; 960 TOC entries). Inspected the archive and restored it into isolated local PostgreSQL 17.11 with Vault entries excluded. Restore exit code was 0.

@@ -1,10 +1,8 @@
 import { test, expect } from "@playwright/test";
 
 const baseURL = "http://127.0.0.1:3000";
-const reviewers = [
-  { email: "reviewer-one@nursequest.test", password: process.env.NURSEQUEST_REVIEWER_ONE_PASSWORD },
-  { email: "reviewer-two@nursequest.test", password: process.env.NURSEQUEST_REVIEWER_TWO_PASSWORD }
-];
+const editor = { email: "editor@nursequest.test", password: process.env.NURSEQUEST_E2E_PASSWORD };
+const reviewer = { email: "reviewer-one@nursequest.test", password: process.env.NURSEQUEST_REVIEWER_ONE_PASSWORD };
 
 async function signIn(page, reviewer) {
   expect(reviewer.password, "Disposable reviewer password must be configured").toBeTruthy();
@@ -23,28 +21,74 @@ async function signIn(page, reviewer) {
   await expect(page.getByRole("heading", { name: "Clinical content workbench" })).toBeVisible();
 }
 
-async function approveCalculation(page, reviewerLabel) {
-  await expect(page.getByText("e2e-one-reviewer-calculation · v1")).toBeVisible();
-  await expect(page.getByText("Synthetic CI calculation: calculate the test volume.")).toBeVisible();
-  await expect(page.getByText("Proposed answer (private — for reviewer verification)")).toBeVisible();
-  await expect(page.getByText("Independent approvals required: 1")).toBeVisible();
-  await page.getByLabel("Your professional designation").selectOption("RN");
-  await page.getByLabel("Question assessment").selectOption("correct");
-  await page.getByLabel("Overall decision").selectOption("approved");
-  await page.getByLabel("Overall review note").fill(reviewerLabel + " independently reviewed the synthetic calculation fixture.");
-  await page.getByRole("button", { name: "Submit my clinical review" }).click();
-  await expect(page.getByRole("status")).toContainText("Clinical review decision recorded", { timeout: 20000 });
+async function submitWholeLevel(page, reviewerLabel, checkAtomicGuard = false) {
+  const group = page.locator(".level-review-group");
+  await expect(group).toHaveCount(1);
+  await expect(group.getByText("e2e-single-reviewer-calculation · v1")).toBeVisible();
+  await expect(group.getByText("e2e-single-reviewer-mcq · v1")).toBeVisible();
+  await expect(group.locator('select[name^="assessment_"]')).toHaveCount(2);
+  await expect(group.getByRole("button", { name: "Submit review for this entire level (2 items)" })).toHaveCount(1);
+
+  await group.getByLabel("Your professional designation").selectOption("RN");
+  await group.locator('select[name^="assessment_"]').nth(0).selectOption("correct");
+  await group.locator('select[name^="assessment_"]').nth(1).selectOption("correct");
+  const firstItem = group.locator(".level-review-item").first();
+  await firstItem.getByText("Add a comment, correction or evidence (optional unless requesting changes)").click();
+  await firstItem.getByLabel("Comment / issue").fill(reviewerLabel + " item-level reviewer comment.");
+  await firstItem.getByLabel("Evidence / source / policy").fill("Synthetic CI fixture evidence; not clinical guidance.");
+  await group.locator('textarea[name^="calculation_"]').fill("Synthetic independent working: 1 + 1 = 2 mL.");
+  if (checkAtomicGuard) {
+    await group.locator('input[name="versionId"]').nth(1).evaluate((node) => node.remove());
+    await group.getByRole("button", { name: "Submit review for this entire level (2 items)" }).click();
+    await expect(page).toHaveURL(/\/staff\?error=/, { timeout: 20000 });
+    await expect(page.locator('p.form-error[role="alert"]')).toContainText("level review is incomplete or has changed");
+    await page.goto(baseURL + "/staff");
+    await expect(page.locator(".level-review-group").locator('input[name="versionId"]')).toHaveCount(2);
+    await group.getByLabel("Your professional designation").selectOption("RN");
+    await group.locator('select[name^="assessment_"]').nth(0).selectOption("correct");
+    await group.locator('select[name^="assessment_"]').nth(1).selectOption("correct");
+    await firstItem.getByText("Add a comment, correction or evidence (optional unless requesting changes)").click();
+    await firstItem.getByLabel("Comment / issue").fill(reviewerLabel + " item-level reviewer comment.");
+    await firstItem.getByLabel("Evidence / source / policy").fill("Synthetic CI fixture evidence; not clinical guidance.");
+    await group.locator('textarea[name^="calculation_"]').fill("Synthetic independent working: 1 + 1 = 2 mL.");
+  }
+  await group.getByLabel("Overall level comment (optional)").fill(
+    reviewerLabel + " independently reviewed both synthetic items in this level."
+  );
+  await group.getByRole("button", { name: "Submit review for this entire level (2 items)" }).click();
+
+  await expect(page).toHaveURL(/\/staff\?success=/, { timeout: 20000 });
+  await expect(page.getByRole("status")).toContainText("independent review for this level was recorded");
+  await expect(page.getByText("e2e-single-reviewer-calculation · v1")).toHaveCount(0);
+  await expect(page.getByText("e2e-single-reviewer-mcq · v1")).toHaveCount(0);
 }
 
-test.describe.serial("independent clinical reviewer workflow", () => {
-  test("first reviewer sees the complete packet and records approval without releasing it", async ({ page }) => {
-    await signIn(page, reviewers[0]);
-    await approveCalculation(page, "Reviewer one");
-    await expect(page.getByText("e2e-one-reviewer-calculation · v1")).toHaveCount(0);
+test.describe.serial("level-wide independent clinical reviewer workflow", () => {
+  test("one qualified reviewer submits all items in one level action without releasing them", async ({ page }) => {
+    await signIn(page, reviewer);
+    await submitWholeLevel(page, "Reviewer one", true);
   });
 
-  test("second distinct reviewer cannot re-review content after the required approval is complete", async ({ page }) => {
-    await signIn(page, reviewers[1]);
-    await expect(page.getByText("e2e-one-reviewer-calculation · v1")).toHaveCount(0);
+  test("content author sees each reviewer comment, evidence and calculation working", async ({ page }) => {
+    await signIn(page, editor);
+    const feedback = page.locator("#reviewer-feedback");
+    await expect(feedback.getByRole("heading", { name: "Comments from clinical reviewers" })).toBeVisible();
+
+    // The feedback card renders labels (e.g. "Comment:") in <strong> nodes,
+    // so assert against each complete item card rather than an exact text node.
+    const reviewerOneCalculation = feedback.locator(".staff-review-card")
+      .filter({ hasText: "e2e-single-reviewer-calculation · v1" })
+      .filter({ hasText: "Reviewer one item-level reviewer comment." });
+    await expect(reviewerOneCalculation).toHaveCount(1);
+    await expect(reviewerOneCalculation).toContainText("Synthetic CI fixture evidence; not clinical guidance.");
+    await expect(reviewerOneCalculation).toContainText("Synthetic independent working: 1 + 1 = 2 mL.");
+    await expect(reviewerOneCalculation).toContainText("Reviewer one independently reviewed both synthetic items in this level.");
+
+    const reviewerOneMcq = feedback.locator(".staff-review-card")
+      .filter({ hasText: "e2e-single-reviewer-mcq · v1" })
+      .filter({ hasText: "Reviewer one independently reviewed both synthetic items in this level." });
+    await expect(reviewerOneMcq).toHaveCount(1);
+
+
   });
 });

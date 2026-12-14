@@ -174,6 +174,98 @@ export async function recordReviewAction(formData:FormData) {
   },"Clinical review decision recorded.");
 }
 
+export async function recordLevelReviewAction(formData:FormData) {
+  const levelId=field(formData,"levelId");
+  const designation=field(formData,"reviewerDesignation");
+  const levelComment=field(formData,"levelComment");
+  const versionIds=formData.getAll("versionId").map((value)=>String(value).trim());
+  const allowedDesignations=["RN","RM","RN, RM","BNSc","MSc Nursing","PhD Nursing","Other qualified designation"];
+  if(!UUID.test(levelId)) back("The level identifier is invalid. Refresh the review queue.");
+  if(!allowedDesignations.includes(designation)) back("Select your professional designation.");
+  if(versionIds.length<1||versionIds.length>100||versionIds.some((id)=>!UUID.test(id))||new Set(versionIds).size!==versionIds.length) {
+    back("The level review list is invalid. Refresh the review queue.");
+  }
+  if(levelComment.length>4000) back("The overall level comment is too long.");
+
+  const supabase=await createClient();
+  const {data:{user},error:authError}=await supabase.auth.getUser();
+  if(authError||!user) back("Sign in to continue.");
+  const rpcClient=supabase as unknown as {
+    rpc:(rpcName:string,rpcArgs:Record<string,unknown>)=>Promise<{data:unknown;error:{message:string}|null}>
+  };
+  const reviews:Record<string,string>[]=[];
+  for(const versionId of versionIds) {
+    const itemType=field(formData,"itemType_"+versionId);
+    const assessment=field(formData,"assessment_"+versionId);
+    const selectedDecision=field(formData,"decision_"+versionId);
+    const comment=field(formData,"comment_"+versionId);
+    const correction=field(formData,"correction_"+versionId);
+    const evidence=field(formData,"evidence_"+versionId);
+    const calculation=field(formData,"calculation_"+versionId);
+    if(comment.length>4000||correction.length>8000||evidence.length>4000||calculation.length>4000) {
+      back("A review comment is longer than allowed. Shorten it and submit again.");
+    }
+    let decision=selectedDecision;
+    if(itemType==="question") {
+      if(!["correct","needs_correction","remove"].includes(assessment)) {
+        back("Choose an assessment for every question in this level.");
+      }
+      decision=assessment==="correct"?"approved":assessment==="needs_correction"?"changes_requested":"rejected";
+      const consistencyError=validateReviewDecision({itemType,assessment,decision});
+      if(consistencyError) back(consistencyError);
+    } else {
+      if(!["lesson","clinical_case","case","instruction","content"].includes(itemType)) {
+        back("The level contains an unsupported content type. Contact the content team.");
+      }
+      if(!["approved","changes_requested","rejected"].includes(decision)) {
+        back("Choose a decision for every lesson and case in this level.");
+      }
+    }
+    if(decision!=="approved"&&!comment.trim()&&!correction.trim()) {
+      back("For every requested change or rejection, add a short comment or suggested correction.");
+    }
+
+    const {data:packet,error:packetError}=await rpcClient.rpc("get_content_review_packet",{
+      p_content_version_id:versionId,
+    });
+    if(packetError||!packet||typeof packet!=="object") {
+      back("One review packet is unavailable. No decisions were submitted. Refresh the queue and try again.");
+    }
+    const reviewPacket=packet as {item_type?:unknown;content_json?:Record<string,unknown>;rationale?:unknown;answer_key?:unknown;scoring_rules?:unknown;references?:unknown};
+    if(reviewPacket.item_type!==itemType||typeof reviewPacket.rationale!=="string"||reviewPacket.rationale.trim().length<10||
+       !Array.isArray(reviewPacket.references)||reviewPacket.references.length===0) {
+      back("One item is missing its complete rationale or clinical references. No decisions were submitted.");
+    }
+    if(itemType==="question"&&(reviewPacket.answer_key===null||reviewPacket.answer_key===undefined||
+       reviewPacket.scoring_rules===null||reviewPacket.scoring_rules===undefined)) {
+      back("A question is missing its protected answer key or scoring rules. No decisions were submitted.");
+    }
+    if(itemType==="question"&&reviewPacket.content_json?.question_format==="calculation"&&!calculation.trim()) {
+      back("Show your independent calculation working for every calculation question before submitting this level.");
+    }
+    const notes={
+      reviewer_designation:designation,
+      question_assessment:itemType==="question"?assessment:"not_applicable",
+      question_comment:comment,
+      suggested_correction:correction,
+      supporting_evidence:evidence,
+      independent_calculation_working:calculation,
+      overall_comment:levelComment,
+    };
+    const reviewNotes=JSON.stringify(notes);
+    if(reviewNotes.length>16000) back("The combined comments for one item are too long. Shorten the notes and submit the level again.");
+    reviews.push({content_version_id:versionId,decision,review_notes:reviewNotes});
+  }
+
+  const {data,error}=await rpcClient.rpc("record_level_content_review",{
+    p_level_id:levelId,
+    p_reviews:reviews,
+  });
+  if(error) back(error.message);
+  const submitted=(data as {submitted_count?:number}|null)?.submitted_count??reviews.length;
+  back("Your independent review for this level was recorded for "+submitted+" items. Each item keeps its own decision and comments; publication still requires the independent approval threshold.","success");
+}
+
 export async function publishVersionAction(formData:FormData) {
   await runRpc("publish_content_version",{
     p_content_version_id:field(formData,"versionId"),

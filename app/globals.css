@@ -409,3 +409,52 @@ button:disabled { cursor:not-allowed; opacity:.65; }
  .review-queue-summary>div:first-child { grid-column:1/-1; }
  .clinical-review-workspace .staff-review-card>.staff-form { position:static; max-height:none; overflow:visible; }
 }
+
+
+.answer-feedback.queued {
+  background: #f4f6f8;
+  border: 1px solid #cbd5e1;
+  color: #344054;
+}
+
+.offline-sync-status {
+  position: fixed;
+  z-index: 80;
+  inset: auto 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: min(760px, calc(100vw - 24px));
+  margin-inline: auto;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: #172b3d;
+  color: #fff;
+  box-shadow: 0 12px 32px rgba(16, 24, 40, 0.22);
+  font-size: 0.875rem;
+}
+
+.offline-sync-status .text-button {
+  color: #fff;
+  flex: 0 0 auto;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .offline-sync-status {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.offline-sync-dismiss {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

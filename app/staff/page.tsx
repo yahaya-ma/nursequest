@@ -2,20 +2,25 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/auth/actions";
+import LevelReviewForm, { type LevelReviewItem } from "./LevelReviewForm";
 import {
   createQuestAction,createItemAction,createReferenceAction,createVersionAction,
-  submitForReviewAction,recordReviewAction,publishVersionAction,publishLevelAction,
+  submitForReviewAction,publishVersionAction,publishLevelAction,
   grantRoleAction,revokeRoleAction,resolveClinicalErrorReportAction,bulkImportQuestionsAction,bulkImportLessonsAction,ensureFoundationsQuestMapAction,bulkImportClinicalReferencesAction,importFoundationsLessonPackageAction,importFoundationsAssessmentPackageAction,importFoundationsClinicalCasePackageAction,
 } from "./actions";
 
 type LevelRow={id:string;slug:string;title:string;regions:{title:string}|{title:string}[]|null};
 type QuestRow={id:string;slug:string;title:string;levels:{title:string}|{title:string}[]|null};
 type ItemRow={id:string;slug:string;item_type:string;quests:{title:string}|{title:string}[]|null};
-type VersionRow={id:string;version_number:number;status:string;created_by:string|null;content_json:Record<string,unknown>;rationale:string;content_items:{slug:string;item_type:string;quests:{title:string}|{title:string}[]|null}|{slug:string;item_type:string;quests:{title:string}|{title:string}[]|null}[]|null};
+type ReviewLevelRelation={id:string;slug:string;title:string;regions:{title:string}|{title:string}[]|null};
+type ReviewQuestRelation={title:string;sort_order:number;levels:ReviewLevelRelation|ReviewLevelRelation[]|null};
+type ReviewContentRelation={slug:string;item_type:string;sort_order:number;quests:ReviewQuestRelation|ReviewQuestRelation[]|null};
+type VersionRow={id:string;version_number:number;status:string;created_by:string|null;content_json:Record<string,unknown>;rationale:string;content_items:ReviewContentRelation|ReviewContentRelation[]|null};
 type ReferenceRow={id:string;title:string;issuing_organization:string;jurisdiction:string;source_url:string};
 type TopicRow={id:string;slug:string;title:string};
 type StaffRow={user_id:string;email:string;display_name:string;role:string;granted_at:string};
-type ClinicalErrorReportRow={id:string;reporter_id:string;content_version_id:string|null;category:string;description:string;status:string;resolution_notes:string|null;reviewed_by:string|null;reviewed_at:string|null;resolved_by:string|null;resolved_at:string|null;created_at:string};
+type ClinicalErrorReportRow={id:string;reporter_id:string;content_version_id:string|null;category:string;description:string;status:string;resolution_notes:string|null;resolved_by:string|null;resolved_at:string|null;created_at:string};
+type ReviewFeedbackRow={content_version_id:string;decision:string;review_notes:string;reviewed_at:string};
 type ReviewPacket={
   content_json:Record<string,unknown>;
   rationale:string;
@@ -25,6 +30,15 @@ type ReviewPacket={
   references:{title:string;issuing_organization:string;jurisdiction:string;source_url:string;publication_date:string|null;updated_date:string|null;notes:string}[];
   required_independent_reviews:number;
 };
+
+function parseReviewNotes(value:string):Record<string,unknown> {
+  try {
+    const parsed=JSON.parse(value);
+    return parsed&&typeof parsed==="object"&&!Array.isArray(parsed)?parsed as Record<string,unknown>:{legacy_note:value};
+  } catch { return {legacy_note:value}; }
+}
+
+function firstRelation<T>(value:T|T[]|null|undefined):T|null { return Array.isArray(value)?value[0]??null:value??null; }
 
 function relationTitle(value:{title:string}|{title:string}[]|null|undefined):string {
   if(Array.isArray(value)) return value[0]?.title??"";
@@ -51,17 +65,30 @@ export default async function StaffContentPage({
     supabase.from("levels").select("id,slug,title,regions(title)").eq("publication_status","draft").order("sort_order"),
     supabase.from("quests").select("id,slug,title,levels(title)").eq("publication_status","draft").order("sort_order"),
     supabase.from("content_items").select("id,slug,item_type,quests(title)").order("created_at",{ascending:false}).limit(100),
-    supabase.from("content_versions").select("id,version_number,status,created_by,content_json,rationale,content_items(slug,item_type,quests(title))").in("status",["draft","in_review","reviewed"]).order("created_at",{ascending:false}).limit(100),
+    supabase.from("content_versions").select("id,version_number,status,created_by,content_json,rationale,content_items(slug,item_type,sort_order,quests(title,sort_order,levels(id,slug,title,regions(title))))").in("status",["draft","in_review","reviewed","published"]).order("created_at",{ascending:false}).limit(500),
     supabase.from("clinical_references").select("id,title,issuing_organization,jurisdiction,source_url").order("created_at",{ascending:false}).limit(100),
     supabase.from("learning_topics").select("id,slug,title").order("title"),
     roleMap.administrator?supabase.rpc("list_staff_roles"):Promise.resolve({data:[] as StaffRow[],error:null}),
-    supabase.from("clinical_error_reports").select("id,reporter_id,content_version_id,category,description,status,resolution_notes,reviewed_by,reviewed_at,resolved_by,resolved_at,created_at").order("created_at",{ascending:false}).limit(100),
+    supabase.from("clinical_error_reports").select("id,reporter_id,content_version_id,category,description,status,resolution_notes,resolved_by,resolved_at,created_at").order("created_at",{ascending:false}).limit(100),
   ]);
   const levels=(levelsResult.data??[]) as unknown as LevelRow[];
   const quests=(questsResult.data??[]) as unknown as QuestRow[];
   const items=(itemsResult.data??[]) as unknown as ItemRow[];
   const versions=(versionsResult.data??[]) as unknown as VersionRow[];
   const versionsLoadError=versionsResult.error?.message??null;
+  const authorVersionIds=versions.filter((version)=>version.created_by===user.id).map((version)=>version.id);
+  const reviewerFeedbackResult=roleMap.content_editor&&authorVersionIds.length
+    ? await supabase.from("content_review_decisions").select("content_version_id,decision,review_notes,reviewed_at").in("content_version_id",authorVersionIds).order("reviewed_at",{ascending:true})
+    : {data:[] as ReviewFeedbackRow[],error:null};
+  const reviewerFeedback=(reviewerFeedbackResult.data??[]) as ReviewFeedbackRow[];
+  const reviewerFeedbackLoadError=reviewerFeedbackResult.error?.message??null;
+  const feedbackItems=reviewerFeedback.map((decision)=>{
+    const version=versions.find((entry)=>entry.id===decision.content_version_id);
+    const content=firstRelation(version?.content_items);
+    const quest=firstRelation(content?.quests);
+    const level=firstRelation(quest?.levels);
+    return {decision,version,content,quest,level,notes:parseReviewNotes(decision.review_notes)};
+  });
   const references=(referencesResult.data??[]) as unknown as ReferenceRow[];
   const topics=(topicsResult.data??[]) as unknown as TopicRow[];
   const staff=(staffResult.data??[]) as unknown as StaffRow[];
@@ -74,17 +101,42 @@ export default async function StaffContentPage({
   const myReviewDecisions=reviewDecisionsResult.data;
   const reviewDecisionLoadError=reviewDecisionsResult.error?.message??null;
   const reviewedVersionIds=new Set((myReviewDecisions??[]).map((decision)=>decision.content_version_id));
-  const reviewableVersions=versions.filter((version)=>version.status==="in_review"&&
-    (!roleMap.clinical_reviewer||version.created_by!==user.id)&&
-    !reviewedVersionIds.has(version.id));
+  const reviewableVersions=reviewDecisionLoadError?[]:versions.filter((version)=>version.status==="in_review"&&version.created_by!==user.id&&!reviewedVersionIds.has(version.id));
   const reviewPacketResults=await Promise.all(reviewableVersions.map((version)=>
     supabase.rpc("get_content_review_packet",{p_content_version_id:version.id})
   ));
   const reviewPacketMap=new Map<string,ReviewPacket>();
+  const reviewPacketErrors=new Map<string,string>();
   reviewableVersions.forEach((version,index)=>{
-    const packet=reviewPacketResults[index].data;
-    if(packet&&typeof packet==="object") reviewPacketMap.set(version.id,packet as unknown as ReviewPacket);
+    const result=reviewPacketResults[index];
+    const packet=result.data;
+    if(result.error) reviewPacketErrors.set(version.id,result.error.message);
+    else if(packet&&typeof packet==="object") reviewPacketMap.set(version.id,packet as unknown as ReviewPacket);
+    else reviewPacketErrors.set(version.id,"The protected review packet returned no content.");
   });
+  type ReviewGroup={id:string;title:string;regionTitle:string;items:LevelReviewItem[];blockedReasons:string[];alreadyReviewedCount:number};
+  const groupMap=new Map<string,ReviewGroup>();
+  for(const version of reviewableVersions) {
+    const content=firstRelation(version.content_items);
+    const quest=firstRelation(content?.quests);
+    const level=firstRelation(quest?.levels);
+    if(!content||!quest||!level) continue;
+    const regionTitle=relationTitle(level.regions)||"Foundations";
+    if(!groupMap.has(level.id)) groupMap.set(level.id,{id:level.id,title:level.title,regionTitle,items:[],blockedReasons:[],alreadyReviewedCount:0});
+    const group=groupMap.get(level.id)!;
+    const packet=reviewPacketMap.get(version.id);
+    if(!packet) { group.blockedReasons.push(content.slug+": "+(reviewPacketErrors.get(version.id)??"Review packet unavailable.")); continue; }
+    group.items.push({versionId:version.id,versionNumber:version.version_number,itemSlug:content.slug,itemType:content.item_type,questTitle:quest.title,questSortOrder:quest.sort_order,itemSortOrder:content.sort_order,contentJson:packet.content_json,rationale:packet.rationale,answerKey:packet.answer_key,scoringRules:packet.scoring_rules,references:packet.references,requiredReviews:packet.required_independent_reviews});
+  }
+  for(const version of versions) {
+    if(version.status!=="in_review"||version.created_by===user.id||!reviewedVersionIds.has(version.id)) continue;
+    const level=firstRelation(firstRelation(version.content_items)?.quests)?.levels;
+    const resolved=firstRelation(level);
+    if(resolved&&groupMap.has(resolved.id)) groupMap.get(resolved.id)!.alreadyReviewedCount+=1;
+  }
+  for(const group of groupMap.values()) group.items.sort((a,b)=>a.questSortOrder-b.questSortOrder||a.itemSortOrder-b.itemSortOrder||a.itemSlug.localeCompare(b.itemSlug));
+  const levelReviewGroups=[...groupMap.values()].sort((a,b)=>a.regionTitle.localeCompare(b.regionTitle)||a.title.localeCompare(b.title));
+  const unmappedReviewCount=reviewableVersions.filter((version)=>!firstRelation(firstRelation(version.content_items)?.quests)?.levels).length;
 
   return (
     <main className="dashboard-shell staff-shell">
@@ -255,90 +307,57 @@ export default async function StaffContentPage({
             {!versions.some((version)=>version.status==="draft"&&version.created_by===user.id)?<p className="muted">No draft versions waiting for submission.</p>:null}
           </div>
         </section>
+        <section className="progress-section" id="reviewer-feedback">
+          <div className="section-heading"><div><p className="eyebrow">REVIEW FEEDBACK</p><h2>Comments from clinical reviewers</h2><p className="muted">Every reviewer comment is attached to its exact lesson, question or case item. Use the suggested correction and evidence when preparing a new version.</p></div></div>
+          {reviewerFeedbackLoadError?<p className="form-error" role="alert">Reviewer feedback could not be loaded: {reviewerFeedbackLoadError}</p>:null}
+          {feedbackItems.map((entry,index)=>{
+            const notes=entry.notes;
+            const value=(key:string)=>typeof notes[key]==="string"?String(notes[key]):"";
+            return <article className="staff-review-card" key={entry.decision.content_version_id+entry.decision.reviewed_at+index}>
+              <div>
+                <span className="mission-status">{entry.decision.decision.replaceAll("_"," ").toUpperCase()}</span>
+                <h3>{entry.content?.slug??"Content item"} · v{entry.version?.version_number??"?"}</h3>
+                <p className="muted">{entry.level?.title??"Unmapped level"} · {entry.quest?.title??"Unmapped quest"} · {new Date(entry.decision.reviewed_at).toLocaleString()}</p>
+                {value("reviewer_designation")?<p>Reviewer designation: {value("reviewer_designation")}</p>:null}
+                {value("question_assessment")&&value("question_assessment")!=="not_applicable"?<p>Assessment: {value("question_assessment").replaceAll("_"," ")}</p>:null}
+                {value("question_comment")?<p><strong>Comment:</strong> {value("question_comment")}</p>:null}
+                {value("suggested_correction")?<p><strong>Suggested correction:</strong> {value("suggested_correction")}</p>:null}
+                {value("supporting_evidence")?<p><strong>Evidence / source:</strong> {value("supporting_evidence")}</p>:null}
+                {value("independent_calculation_working")?<p><strong>Calculation working:</strong> {value("independent_calculation_working")}</p>:null}
+                {value("overall_comment")?<p><strong>Overall level comment:</strong> {value("overall_comment")}</p>:null}
+                {value("legacy_note")?<p><strong>Reviewer note:</strong> {value("legacy_note")}</p>:null}
+              </div>
+            </article>;
+          })}
+          {!reviewerFeedbackLoadError&&!feedbackItems.length?<p className="muted">No clinical reviewer comments have been submitted for your content yet.</p>:null}
+        </section>
       </>:null}
 
       {roleMap.clinical_reviewer?<section className="progress-section clinical-review-workspace" id="clinical-review">
-        <div className="section-heading"><div><p className="eyebrow">REVIEWER WORKSPACE</p><h2>Available for independent clinical review</h2><p className="muted">This queue lists all eligible versions awaiting review; it is not a named assignment list. Open the complete packet before recording your independent findings. Only qualified, authorised reviewers should submit decisions.</p></div></div>
+        <div className="section-heading"><div><p className="eyebrow">REVIEWER WORKSPACE</p><h2>Review content by level</h2><p className="muted">Everything awaiting your independent review is grouped into its learning level. Review each item in context, add comments only where useful, and submit the entire level once.</p></div></div>
         <div className="review-queue-summary" aria-label="Review queue summary">
-          <div><strong>{reviewableVersions.length}</strong><span>Awaiting your review</span></div>
-          <div><strong>{reviewPacketMap.size}</strong><span>Review packets available</span></div>
-          <div><strong>{reviewableVersions.length-reviewPacketMap.size}</strong><span>Packets need attention</span></div>
+          <div><strong>{levelReviewGroups.length}</strong><span>Levels awaiting review</span></div>
+          <div><strong>{reviewableVersions.length}</strong><span>Items awaiting your review</span></div>
+          <div><strong>{levelReviewGroups.filter((group)=>group.blockedReasons.length>0).length}</strong><span>Levels needing attention</span></div>
         </div>
-        <div className="staff-table">
-          {reviewableVersions.map((version)=>{
-            const item=Array.isArray(version.content_items)?version.content_items[0]:version.content_items;
-            return <article className="staff-review-card" key={version.id}>
-              <div><span className="mission-status">IN REVIEW</span><h3>{item?.slug??"Content item"} · v{version.version_number}</h3><p>{item?.item_type} · {relationTitle(item?.quests)}</p><code>{version.id}</code>
-                {reviewPacketMap.has(version.id)?<details className="review-packet" open>
-                  <summary>Review content, proposed answer and clinical evidence</summary>
-                  <h4>Question / learning content</h4>
-                  <div className="review-content">
-                    {typeof reviewPacketMap.get(version.id)?.content_json.prompt==="string"?<p><strong>{String(reviewPacketMap.get(version.id)?.content_json.prompt)}</strong></p>:null}
-                    {Array.isArray(reviewPacketMap.get(version.id)?.content_json.options)?<ol>{(reviewPacketMap.get(version.id)?.content_json.options as {id?:string;text?:string}[]).map((option)=><li key={option.id??option.text}>{option.text??option.id}</li>)}</ol>:null}
-                    {Array.isArray(reviewPacketMap.get(version.id)?.content_json.items)?<ol>{(reviewPacketMap.get(version.id)?.content_json.items as {id?:string;text?:string}[]).map((item)=><li key={item.id??item.text}>{item.text??item.id}</li>)}</ol>:null}
-                    {Array.isArray(reviewPacketMap.get(version.id)?.content_json.left_items)?<><p><strong>Match these items:</strong></p><ul>{(reviewPacketMap.get(version.id)?.content_json.left_items as {id?:string;text?:string}[]).map((item)=><li key={item.id??item.text}>{item.text??item.id}</li>)}</ul><p><strong>Available matches:</strong></p><ul>{((reviewPacketMap.get(version.id)?.content_json.right_options??[]) as {id?:string;text?:string}[]).map((item)=><li key={item.id??item.text}>{item.text??item.id}</li>)}</ul></>:null}
-                    {typeof reviewPacketMap.get(version.id)?.content_json.body==="string"?<p>{String(reviewPacketMap.get(version.id)?.content_json.body)}</p>:null}
-                    {typeof reviewPacketMap.get(version.id)?.content_json.explanation==="string"?<p><strong>Prepared explanation:</strong> {String(reviewPacketMap.get(version.id)?.content_json.explanation)}</p>:null}
-                    {typeof reviewPacketMap.get(version.id)?.content_json.unit==="string"?<p><strong>Required answer unit:</strong> {String(reviewPacketMap.get(version.id)?.content_json.unit)}</p>:null}
-                    {typeof reviewPacketMap.get(version.id)?.content_json.scenario_title==="string"?<p><strong>Scenario:</strong> {String(reviewPacketMap.get(version.id)?.content_json.scenario_title)}</p>:null}
-                  </div>
-                  <h4>Clinical rationale</h4><p>{reviewPacketMap.get(version.id)?.rationale}</p>
-                  {reviewPacketMap.get(version.id)?.answer_key!==null&&reviewPacketMap.get(version.id)?.answer_key!==undefined?<><h4>Proposed answer (private — for reviewer verification)</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.answer_key,null,2)}</pre><h4>Scoring rules</h4><pre>{JSON.stringify(reviewPacketMap.get(version.id)?.scoring_rules,null,2)}</pre></>:<p className="muted">No proposed answer key is attached to this content version.</p>}
-                  <p>Independent approvals required: {reviewPacketMap.get(version.id)?.required_independent_reviews}</p>
-                  <h4>Clinical references</h4>
-                  {reviewPacketMap.get(version.id)?.references.map((reference,index)=><p key={index}><strong>{reference.title}</strong> · {reference.issuing_organization} · {reference.jurisdiction}<br/><a href={reference.source_url} target="_blank" rel="noreferrer">{reference.source_url}</a></p>)}
-                </details>:<p className="form-error">Review packet unavailable. Authors cannot review their own work.</p>}
-              </div>
-              {reviewPacketMap.has(version.id)?<form action={recordReviewAction} className="staff-form">
-                <input type="hidden" name="versionId" value={version.id}/>
-                <h4>Your review and findings</h4>
-                <p className="muted">Assess this item independently. Record the exact issue, corrected wording and evidence where needed. For calculation items, show your own working rather than relying on the proposed answer.</p>
-                <label>Your professional designation
-                  <select name="reviewerDesignation" required defaultValue="">
-                    <option value="" disabled>Select your designation</option>
-                    <option value="RN">Registered Nurse (RN)</option>
-                    <option value="RM">Registered Midwife (RM)</option>
-                    <option value="RN, RM">Registered Nurse and Midwife (RN, RM)</option>
-                    <option value="BNSc">Bachelor of Nursing Science (BNSc)</option>
-                    <option value="MSc Nursing">MSc Nursing</option>
-                    <option value="PhD Nursing">PhD Nursing</option>
-                    <option value="Other qualified designation">Other qualified designation</option>
-                  </select>
-                </label>
-                <p className="muted">This designation is a reviewer declaration, not credential verification. Reviewer access must be granted only after the project owner independently verifies relevant professional registration and qualifications.</p>
-                <label>Question assessment
-                  <select name="questionAssessment" defaultValue="correct" required>
-                    <option value="correct">Question and proposed answer are correct</option>
-                    <option value="needs_correction">Needs correction</option>
-                    <option value="remove">Remove this question</option>
-                    <option value="not_applicable">Not applicable (lesson/content item)</option>
-                  </select>
-                </label>
-                <label>What needs attention? (question-specific comment)<textarea name="questionComment" rows={3} maxLength={4000} placeholder="Identify the exact clinical, factual, wording, option, explanation or safety issue."/></label>
-                <label>Suggested corrected version<textarea name="suggestedCorrection" rows={4} maxLength={8000} placeholder="Write the exact replacement wording, corrected option, explanation or instruction. Leave blank if no correction is needed."/></label>
-                <label>Evidence / policy / reference<textarea name="supportingEvidence" rows={3} maxLength={4000} placeholder="Give the guideline, source, page/section, or facility SOP that supports your finding."/></label>
-                <label>Independent calculation and working (calculation items only)<textarea name="calculationWorking" rows={4} maxLength={4000} placeholder="Show formula, conversions, working, units, final answer and rounding. Leave blank for non-calculation items."/></label>
-                <label>Overall decision
-                  <select name="decision" defaultValue="changes_requested" required>
-                    <option value="approved">Approve this content version</option>
-                    <option value="changes_requested">Request changes and resubmission</option>
-                    <option value="rejected">Reject this content version</option>
-                  </select>
-                </label>
-                <label>Overall review note<textarea name="reviewNotes" rows={3} required minLength={5} maxLength={4000} placeholder="Summarise the reason for your overall decision and any package-level concerns."/></label>
-                <p className="muted">Submitting records your independent review against this version. It does not edit or publish learner content. The content editor receives your findings and prepares a revised version where required.</p>
-                <button className="primary-button" type="submit">Submit my clinical review</button>
-              </form>:<p className="form-error">This review packet is unavailable. Submission is disabled until the complete packet can be loaded.</p>}
-            </article>;
-          })}
-          {versionsLoadError?<p className="form-error" role="alert">The review queue could not be loaded: {versionsLoadError}. No review decision can be submitted until this is resolved.</p>:null}
-          {reviewDecisionLoadError?<p className="form-error" role="alert">Your previous review decisions could not be checked: {reviewDecisionLoadError}. The queue is hidden to prevent duplicate or conflicting reviews.</p>:null}
-          {!versionsLoadError&&!reviewDecisionLoadError&&!reviewableVersions.length?<p className="muted">
-            {versions.some((version)=>version.status==="in_review")
-              ? "There are submitted versions, but none are eligible for your account. They may be your own submissions or versions you have already reviewed."
-              : "No content versions have been submitted for independent review yet. Draft content does not appear here. A content editor must import the approved draft package, attach its private answer key and references, then submit the version for review."}
-          </p>:null}
-        </div>
+        {reviewDecisionLoadError?<p className="form-error" role="alert">Your previous review decisions could not be checked: {reviewDecisionLoadError}. The review queue is hidden to prevent duplicate submissions.</p>:null}
+        {versionsLoadError?<p className="form-error" role="alert">The review queue could not be loaded: {versionsLoadError}.</p>:null}
+        {levelReviewGroups.map((group)=>group.blockedReasons.length>0?(
+          <article className="staff-card staff-card-wide" key={group.id}>
+            <p className="eyebrow">{group.regionTitle}</p><h3>{group.title}</h3>
+            <p className="form-error">This level is temporarily blocked because one or more complete review packets could not be loaded. No partial level submission is allowed.</p>
+            {group.blockedReasons.map((reason)=><p className="muted" key={reason}>{reason}</p>)}
+          </article>
+        ):(
+          <LevelReviewForm key={group.id} levelId={group.id} levelTitle={group.title} regionTitle={group.regionTitle}
+            items={group.items} alreadyReviewedCount={group.alreadyReviewedCount}/>
+        ))}
+        {unmappedReviewCount>0?<p className="form-error">There are {unmappedReviewCount} review item(s) without a level mapping. The content editor must correct their curriculum mapping before review.</p>:null}
+        {!versionsLoadError&&!reviewDecisionLoadError&&!reviewableVersions.length?<p className="muted">
+          {versions.some((version)=>version.status==="in_review")
+            ? "There are submitted versions, but none are eligible for your account. They may be your own submissions or versions you have already reviewed."
+            : "There are currently no content levels awaiting your review. No action is required from you right now."}
+        </p>:null}
       </section>:null}
 
       {roleMap.clinical_reviewer||roleMap.administrator?<section className="progress-section" id="clinical-error-reports">
@@ -353,7 +372,6 @@ export default async function StaffContentPage({
               <p>{report.description}</p>
               <p className="muted">Submitted {new Date(report.created_at).toLocaleString()} · Reporter {report.reporter_id.slice(0,8)}…</p>
               {report.content_version_id?<p>Content version: <code>{report.content_version_id}</code></p>:<p className="muted">No content version was attached.</p>}
-              {report.reviewed_at?<p className="muted">Last reviewed {new Date(report.reviewed_at).toLocaleString()} by {report.reviewed_by?.slice(0,8)}…</p>:null}
               {report.resolution_notes?<p><strong>Review/resolution notes:</strong> {report.resolution_notes}</p>:null}
               {report.resolved_at?<p className="muted">Closed {new Date(report.resolved_at).toLocaleString()} by {report.resolved_by?.slice(0,8)}…</p>:null}
             </div>

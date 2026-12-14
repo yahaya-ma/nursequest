@@ -1,3 +1,43 @@
+## 2026-12-14 — Read-only production reconciliation
+- Confirmed production migrations `20261214010028_level_review_batch`, `20261214134537_one_qualified_reviewer_policy_and_reconcile_approved_content` and `20261214154303_restrict_learner_attempt_table_grants` are already applied.
+- Reconciled live production inventory: 12/12 published levels, 12/12 published quests, 117 latest published versions, 105 private question answer keys, 118 review decisions from one distinct reviewer identity, zero boss-battle quests and zero import receipts.
+- Verified the historical reviewed version `why-nurses-assess-patients v1` is superseded by published version 2; all 117 latest versions are published.
+- Verified direct client access to private answer keys, import receipts and staff-role rows is denied; learner attempt tables are RLS-enabled and authenticated SELECT-only.
+- Security Advisor findings were triaged: authenticated-callable SECURITY DEFINER RPC warnings remain under function-by-function audit; leaked-password protection remains disabled and requires owner action. Performance findings were recorded without speculative index/policy changes.
+- Read-only inspection only. No production migration, content, answer key, review decision, publication or configuration was changed.
+
+## 2026-12-14 — Import, mapping and reviewer regression hardening
+- Updated Foundations quest mapping so boss-battle quests are treated as separate additional quests and do not count as the canonical ordinary quest for a level.
+- Isolated question-format and boss-completion database fixtures from the canonical Level 1 quest map; kept the test levels unlocked for their intended learner-session tests.
+- Made shared clinical-governance test identities idempotent and repaired malformed SQL dollar quoting in the validated-submission fixture.
+- Aligned reviewer test coverage with the approved one-qualified-reviewer policy. The newer level-wide browser workflow verifies one reviewer can submit all items atomically, author feedback is visible, and a synthetic learner can complete desktop/mobile navigation.
+- Exact PR #96 head `941579c090c60bd4afa8c1f559f52949e9bb143e` passed CI run #885 and isolated browser run #201, including lost-response retry, one-reviewer approval, second-reviewer queue exclusion and database reconciliation. PR #97 CI run #880 and isolated browser run #197 passed on SHA `f0875bdb0a42cc564b0c640a64b52f0f25c0f770`; PR #97's later fixture/path-trigger and documentation commits still require exact-head re-verification.
+- Boss-battle import database tests passed in PR #96 CI, including atomicity, idempotent replay, rollback and private-key authorization.
+- No production database, clinical content, answer keys, review decisions or publication state was changed.
+
+## 2026-12-14 — Level-based clinical reviewer workflow
+- Grouped all submitted content items by learning level and curriculum order; one consolidated review form and submit action per level.
+- Added per-item assessment, comment, suggested correction, evidence and calculation working, plus one reviewer designation and optional overall level comment.
+- Added atomic `record_level_content_review(uuid,jsonb)` RPC. It rejects incomplete/duplicate/cross-level/ineligible bundles and preserves existing per-item review and independent-approval rules.
+- Added a content-author feedback section showing each reviewer's item-specific and level-level feedback.
+- Required independent calculation working for calculation questions.
+- Exact-head CI run #106 and isolated browser recovery run #106 passed, including partial-submission rejection, two independent reviewers, author feedback visibility, learner desktop/mobile journey, retry recovery and database reconciliation.
+- The new migration was applied only to disposable CI Supabase. Production data, review decisions and publication state were unchanged.
+
+## 2026-12-14 — PR #97 reviewer workflow and learner browser journey verified
+
+- Fixed the reviewer-feedback Playwright assertion to inspect each feedback card, matching the UI's labelled paragraph structure and proving each comment/evidence/calculation/overall note is attached to the correct content item and reviewer.
+- Exact PR #97 head `647c4f0e57949d4659c9b4d084acd1f6835aa2ea` passed CI run #49181745789 and isolated browser run #49181745793.
+- Browser results: import retry 1/1 passed; two-reviewer workflow 3/3 passed; learner desktop/mobile journey 2/2 passed. Disposable DB reconciliation and Supabase cleanup passed.
+- Exact-head Vercel preview deployment `dpl_2tAhhEiwhjkjGmPSiXuEmPxV46ih` reached READY.
+- No production content, answer keys, review decisions or publication state changed. PR #97 remains draft/unmerged; real clinician qualification and clinical-content approval remain separate gates.
+
+## 2026-12-13
+- Installed seven additive Foundations import/review migrations in production (lesson/package mapping/assessment/boss import, clinical error-report review, atomic package imports, protected receipts). Verified production RPC availability and migration history.
+- No production content, private answer keys, review decisions or publication state changed during migration.
+- PR #97 exact head passed CI and isolated browser recovery run #64, including lost-response retry and two-reviewer review-flow tests on disposable Supabase.
+- Production Level 1 remains incomplete: the already-published lesson is attached to a draft level/quest; the ten-question assessment package and private answer keys have not been imported.
+
 ## 2026-12-12 — Clinical reviewer handover mapping and backup restore verified
 
 - Corrected all 12 section titles and package paths in the Foundations clinical reviewer handover so each section matches the actual draft JSON package and its first question slug. Independently checked all 12 mappings; checked the eight clinical-case handover paths.

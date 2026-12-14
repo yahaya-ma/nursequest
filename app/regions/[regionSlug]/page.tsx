@@ -17,9 +17,14 @@ export default async function RegionPage({ params }: { params: Promise<{ regionS
     .eq("slug", regionSlug).eq("publication_status", "published").maybeSingle();
   if (!region) notFound();
 
-  const { data: levels } = await supabase.from("levels")
+  const { data: publishedLevels } = await supabase.from("levels")
     .select("id,slug,title,description,sort_order,difficulty")
     .eq("region_id", region.id).eq("publication_status", "published").order("sort_order");
+  const publishedLevelIds = publishedLevels?.map((level) => level.id) ?? [];
+  const { data: publishedQuests } = publishedLevelIds.length
+    ? await supabase.from("quests").select("id,level_id").in("level_id", publishedLevelIds).eq("publication_status", "published")
+    : { data: [] };
+  const levels = publishedLevels?.filter((level) => publishedQuests?.some((quest) => quest.level_id === level.id)) ?? [];
 
   return (
     <main className="dashboard-shell">

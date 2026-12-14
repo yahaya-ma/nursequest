@@ -16,9 +16,9 @@
 | Package | Content | Required independent reviewers | Minimum reviewer profile |
 |---|---|---:|---|
 | Foundations Guardian boss battle | 10 cumulative theoretical questions across MCQ, multiple-select, true/false, matching and ordering | 1 | Currently licensed Nigerian Registered Nurse with relevant clinical practice and/or nursing education experience covering patient assessment, IPC, patient identification/specimen safety and documentation. An IPC practitioner or clinical educator with appropriate nursing credentials is preferred. |
-| Dosage Calculation Foundations | 15 questions, including 10 simulation-only calculation items | 2 distinct reviewers | Two currently registered professionals with demonstrable medication-calculation competence and recent medication-safety practice/teaching. Prefer experienced RNs with medication-calculation teaching or clinical medication-safety experience; a currently registered clinical pharmacist may serve as one reviewer if the platform's reviewer governance permits. |
+| Dosage Calculation Foundations | 15 questions, including 10 simulation-only calculation items | 1 qualified reviewer | One currently registered professional with demonstrable medication-calculation competence and recent medication-safety practice/teaching. Prefer experienced RNs with medication-calculation teaching or clinical medication-safety experience; a currently registered clinical pharmacist may serve as one reviewer if the platform's reviewer governance permits. |
 
-**Independence requirements:** Reviewers must not have authored the package or its keys. The two dosage reviewers must work independently before comparing results. Reviewers do not need to type or disclose their personal name in the review form. The authenticated NurseQuest account is retained internally for audit and independence. The reviewer selects their professional designation; the project owner verifies the reviewer's identity, current registration and relevant qualifications out of band before granting access. Do not collect registration numbers in the form or store them in public GitHub files. Record the review date, conflicts of interest, sources checked and decision in the protected workflow.
+**Independence requirements:** Reviewers must not have authored the package or its keys. The reviewer must complete the calculations independently before any external comparison. Reviewers do not need to type or disclose their personal name in the review form. The authenticated NurseQuest account is retained internally for audit and independence. The reviewer selects their professional designation; the project owner verifies the reviewer's identity, current registration and relevant qualifications out of band before granting access. Do not collect registration numbers in the form or store them in public GitHub files. Record the review date, conflicts of interest, sources checked and decision in the protected workflow.
 
 ## Reviewer A — Foundations Guardian
 
@@ -66,7 +66,7 @@ The structures above are schema instructions, not completed answer keys. The rev
 ## Reviewer A and Reviewer B — Dosage Calculation Foundations
 
 ### Independent review requirement
-Each reviewer must independently solve all 10 numerical questions using two methods where feasible (for example, dimensional analysis and an independent formula/reasonableness check). They must not share their proposed numerical answers until both worksheets are completed. Resolve every discrepancy before a private key is created.
+The reviewer must independently solve all 10 numerical questions using two methods where feasible (for example, dimensional analysis and an independent formula/reasonableness check). They must not share their proposed numerical answers until both worksheets are completed. Resolve every discrepancy before a private key is created.
 
 ### Numerical question worksheet
 
@@ -136,7 +136,7 @@ For dosage, Reviewer A and Reviewer B must each submit a separate completed deci
 
 - [ ] One qualified independent reviewer completes and signs off Foundations Guardian.
 - [ ] Every boss answer key and scoring rule is independently verified and stored only in the private overlay.
-- [ ] Two distinct qualified reviewers independently complete Dosage Calculation Foundations.
+- [ ] One qualified reviewer independently completes Dosage Calculation Foundations.
 - [ ] Both dosage reviewers independently solve every numerical item; discrepancies are resolved and documented.
 - [ ] Every private key passes the overlay validator and a second human review.
 - [ ] Every source and local-policy gap is closed or the affected item is removed/revised.
@@ -165,7 +165,7 @@ This source sheet replaces earlier blanket statements that the FMoH October 2025
 4. Where a national document requires a laboratory/facility SOP but does not prescribe its content, mark any proposed exact sequence as facility-dependent. Do not reconstruct the SOP from textbooks or personal memory.
 5. For NCDC IPC content, record that the manual's three-year review interval is due for confirmation. Review the official NCDC catalogue for replacement/revision, but do not interpret catalogue presence as formal revalidation.
 6. For NAFDAC ADR questions, ensure learners understand that suspected ADR pharmacovigilance is distinct from internal medication-error reporting. Do not present a single reporting form or route as the only available pathway without checking current NAFDAC instructions.
-7. For medication calculation, each of two independent qualified reviewers must solve every calculation item independently, before comparing; document units, dimensional cancellation, result, tolerance and any rounding rule. If no Nigerian/facility source supports rounding or administration context, retain arithmetic-only framing and remove clinical administration implication.
+7. For medication calculation, the qualified reviewer must solve every calculation item independently, before comparing; document units, dimensional cancellation, result, tolerance and any rounding rule. If no Nigerian/facility source supports rounding or administration context, retain arithmetic-only framing and remove clinical administration implication.
 
 ### Reviewer recruitment and qualification checks (owner-only, not stored in public repository)
 - Verify each reviewer identity and current Nigerian professional registration/licence status through the appropriate official professional register or Council verification channel before granting reviewer access. Record the verification date and evidence location in a restricted owner record, not in Git or the learner-facing database.
@@ -178,9 +178,9 @@ This source sheet replaces earlier blanket statements that the FMoH October 2025
 | Content group | Required independent reviewers | Release condition |
 |---|---:|---|
 | Levels 1–9 (general assessment, IPC, basic procedures) | 1 qualified Nigerian RN reviewer, with IPC/laboratory input for specialist claims as needed | Every item reviewed; unsupported items revised/removed; exact source clauses recorded. |
-| Levels 10–12 (medication safety, medication orders, dosage calculations) | 2 distinct qualified medication-calculation/medication-safety reviewers | Both independently review all 15 questions; both independently solve all 10 calculation items; reconcile every discrepancy. |
+| Levels 10–12 (medication safety, medication orders, dosage calculations) | 1 qualified independent medication-calculation/medication-safety reviewer | Reviewer independently reviews all 15 questions and solves all 10 calculation items; document any external check separately. |
 | Cases 01–06 | 1 qualified Nigerian RN reviewer; specialist consultation where needed | Every case decision, finding and rationale reviewed; Case 05 remains blocked until direct evidence for its identifier workflow exists or the scenario is reframed. |
-| Cases 07–08 | 2 distinct medication reviewers | Both reviewers independently assess the medication transition/order safety decision and evidence. |
+| Cases 07–08 | 1 qualified independent medication-safety reviewer | Reviewer assesses the medication transition/order safety decision and evidence. |
 | Foundations Guardian boss battle | 1 independent qualified Nigerian RN reviewer | All 10 questions and private keys reviewed; specimen ordering item held unless a direct national/facility source supports the exact sequence. |
 
 ### Readiness status

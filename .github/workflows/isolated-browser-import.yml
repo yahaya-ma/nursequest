@@ -16,15 +16,15 @@ permissions:
 
 concurrency:
   group: isolated-browser-import-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   browser-import-recovery:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
-      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
       NURSEQUEST_E2E_EMAIL: editor@nursequest.test
+      NURSEQUEST_LEARNER_EMAIL: learner@nursequest.test
     steps:
       - name: Check out PR source
         uses: actions/checkout@v4
@@ -46,6 +46,34 @@ jobs:
       - name: Initialise disposable local Supabase configuration
         run: supabase init
 
+      - name: Allocate isolated local Supabase ports
+        shell: bash
+        run: |
+          set -euo pipefail
+          OFFSET=$(((GITHUB_RUN_ID % 1000) * 10))
+          API_PORT=$((54321 + OFFSET))
+          DB_PORT=$((54322 + OFFSET))
+          python3 - "$API_PORT" "$DB_PORT" <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          config = Path("supabase/config.jsonc")
+          text = config.read_text()
+          def update_number(key, old_value, new_value):
+              global text
+              pattern = re.compile('("' + re.escape(key) + '"\\s*:\\s*)' + str(old_value) + '(\\s*[,}])')
+              text, count = pattern.subn(lambda match: match.group(1) + str(new_value) + match.group(2), text, count=1)
+              if count != 1:
+                  raise SystemExit(f"Could not update {key}={old_value} in {config}")
+          update_number("port", 54321, int(sys.argv[1]))
+          update_number("port", 54322, int(sys.argv[2]))
+          update_number("shadow_port", 54320, int(sys.argv[2]) - 2)
+          config.write_text(text)
+          PY
+          echo "DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:$DB_PORT/postgres" >> "$GITHUB_ENV"
+          echo "Allocated isolated API/DB ports for run $GITHUB_RUN_ID."
+      
       - name: Start isolated local Supabase stack
         run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,inbucket
 
@@ -72,16 +100,17 @@ jobs:
 
       - name: Generate ephemeral disposable editor password
         run: |
-          echo "NURSEQUEST_E2E_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+          EDITOR_PASSWORD="$(openssl rand -hex 24)"
+          echo "::add-mask::$EDITOR_PASSWORD"
+          echo "NURSEQUEST_E2E_PASSWORD=$EDITOR_PASSWORD" >> "$GITHUB_ENV"
 
-      - name: Create disposable editor and independent reviewer accounts
+      - name: Create disposable editor and qualified reviewer accounts
         shell: bash
         run: |
           set -euo pipefail
           REVIEWER_ONE_PASSWORD="$(openssl rand -hex 24)"
-          REVIEWER_TWO_PASSWORD="$(openssl rand -hex 24)"
+          echo "::add-mask::$REVIEWER_ONE_PASSWORD"
           echo "NURSEQUEST_REVIEWER_ONE_PASSWORD=$REVIEWER_ONE_PASSWORD" >> "$GITHUB_ENV"
-          echo "NURSEQUEST_REVIEWER_TWO_PASSWORD=$REVIEWER_TWO_PASSWORD" >> "$GITHUB_ENV"
 
           create_user() {
             local email="$1" password="$2" output="$3"
@@ -97,13 +126,16 @@ jobs:
 
           EDITOR_ID="$(create_user editor@nursequest.test "$NURSEQUEST_E2E_PASSWORD" /tmp/e2e-editor.json)"
           REVIEWER_ONE_ID="$(create_user reviewer-one@nursequest.test "$REVIEWER_ONE_PASSWORD" /tmp/e2e-reviewer-one.json)"
-          REVIEWER_TWO_ID="$(create_user reviewer-two@nursequest.test "$REVIEWER_TWO_PASSWORD" /tmp/e2e-reviewer-two.json)"
 
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
             -v editor_id="$EDITOR_ID" \
             -v reviewer_one_id="$REVIEWER_ONE_ID" \
-            -v reviewer_two_id="$REVIEWER_TWO_ID" \
             -f tests/database/foundations_reviewer_e2e_seed.sql
+          LEARNER_PASSWORD="$(openssl rand -hex 24)"
+          echo "::add-mask::$LEARNER_PASSWORD"
+          echo "NURSEQUEST_LEARNER_PASSWORD=$LEARNER_PASSWORD" >> "$GITHUB_ENV"
+          LEARNER_ID="$(create_user "$NURSEQUEST_LEARNER_EMAIL" "$LEARNER_PASSWORD" /tmp/e2e-learner.json)"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -v learner_id="$LEARNER_ID" -f tests/database/learner_browser_e2e_seed.sql
           echo "SUPABASE_SERVICE_ROLE_KEY=" >> "$GITHUB_ENV"
 
       - name: Install Playwright browser
@@ -126,31 +158,53 @@ jobs:
       - name: Run real-browser lost-response and retry test
         run: npx playwright test tests/e2e/foundations-import-retry.spec.mjs --reporter=line
 
-      - name: Run one-reviewer approval and second-reviewer queue-exclusion workflow
+      - name: Run one-reviewer clinical review browser workflow
         run: npx playwright test tests/e2e/foundations-reviewer-workflow.spec.mjs --reporter=line
+
+      - name: Run isolated learner desktop and mobile journey
+        run: npx playwright test tests/e2e/learner-foundations-journey.spec.mjs --reporter=line
+
+      - name: Run PWA offline shell and saved lesson browser test
+        run: npx playwright test tests/e2e/pwa-offline-shell.spec.mjs --reporter=line
+
+      - name: Run offline answer synchronization browser test
+        run: npx playwright test tests/e2e/offline-attempt-sync.spec.mjs --reporter=line
 
       - name: Verify receipt, review decisions and content records in disposable database
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
           DO $$
           DECLARE editor_id uuid;
-          DECLARE review_version_id uuid;
-          DECLARE reviewer_count integer;
-          DECLARE review_status text;
+          DECLARE learner_id uuid;
+          DECLARE offline_attempt_count integer;
+          DECLARE offline_response_count integer;
+          DECLARE offline_xp_count integer;
+          DECLARE completed_quest_count integer;
+          DECLARE reviewed_version_count integer;
+          DECLARE fully_approved_version_count integer;
           DECLARE receipt_count integer;
           DECLARE item_count integer;
           DECLARE version_count integer;
           BEGIN
             SELECT id INTO editor_id FROM auth.users WHERE email='editor@nursequest.test';
-            SELECT cv.id,cv.status INTO review_version_id,review_status
+            SELECT count(*) INTO reviewed_version_count
               FROM public.content_versions cv
               JOIN public.content_items ci ON ci.id=cv.content_item_id
-             WHERE ci.slug='e2e-one-reviewer-calculation';
-            SELECT count(distinct reviewer_id) INTO reviewer_count
-              FROM public.content_review_decisions
-             WHERE content_version_id=review_version_id AND decision='approved';
-            IF review_status <> 'reviewed' OR reviewer_count <> 1 THEN
-              RAISE EXCEPTION 'Expected reviewed status and one qualified independent approval; got %, %',review_status,reviewer_count;
+             WHERE ci.slug IN ('e2e-single-reviewer-calculation','e2e-single-reviewer-mcq')
+               AND cv.status='reviewed';
+            SELECT count(*) INTO fully_approved_version_count
+              FROM (
+                SELECT cv.id
+                  FROM public.content_versions cv
+                  JOIN public.content_items ci ON ci.id=cv.content_item_id
+                  JOIN public.content_review_decisions d ON d.content_version_id=cv.id
+                 WHERE ci.slug IN ('e2e-single-reviewer-calculation','e2e-single-reviewer-mcq')
+                   AND d.decision='approved'
+                 GROUP BY cv.id
+                HAVING count(DISTINCT d.reviewer_id)=1
+              ) approved;
+            IF reviewed_version_count <> 2 OR fully_approved_version_count <> 2 THEN
+              RAISE EXCEPTION 'Expected two reviewed items with one qualified approval each; got %, %',reviewed_version_count,fully_approved_version_count;
             END IF;
             SELECT count(*) INTO receipt_count
               FROM public.foundation_import_receipts
@@ -165,6 +219,44 @@ jobs:
               RAISE EXCEPTION 'Expected exactly one receipt/item/version; got %, %, %',
                 receipt_count,item_count,version_count;
             END IF;
+            IF (SELECT count(*) FROM public.levels WHERE slug='e2e-learner-level' AND publication_status='published') <> 1
+               OR (SELECT count(*) FROM public.quests WHERE slug='e2e-learner-quest' AND publication_status='published') <> 1
+               OR (SELECT count(*) FROM public.content_versions cv JOIN public.content_items ci ON ci.id=cv.content_item_id WHERE ci.slug='e2e-learner-lesson' AND cv.status='published') <> 1 THEN
+              RAISE EXCEPTION 'Synthetic learner fixture missing or duplicated';
+            END IF;
+            SELECT id INTO learner_id FROM auth.users WHERE email='learner@nursequest.test';
+            SELECT count(*) INTO offline_attempt_count
+              FROM public.question_attempts qa
+              JOIN public.content_versions cv ON cv.id=qa.content_version_id
+              JOIN public.content_items ci ON ci.id=cv.content_item_id
+             WHERE qa.user_id=learner_id AND ci.slug='e2e-learner-question'
+               AND qa.is_correct=true AND qa.client_submission_id IS NOT NULL;
+            SELECT count(*) INTO offline_response_count
+              FROM public.attempt_responses ar
+              JOIN public.question_attempts qa ON qa.id=ar.attempt_id
+              JOIN public.content_versions cv ON cv.id=qa.content_version_id
+              JOIN public.content_items ci ON ci.id=cv.content_item_id
+             WHERE qa.user_id=learner_id AND ci.slug='e2e-learner-question';
+            SELECT count(*) INTO offline_xp_count
+              FROM public.reward_ledger rl
+              JOIN public.question_attempts qa ON qa.id::text=rl.source_id
+             WHERE rl.user_id=learner_id AND rl.currency='xp'
+               AND rl.event_type='question_submitted' AND rl.source_type='question_attempt'
+               AND rl.amount=10 AND qa.user_id=learner_id
+               AND qa.content_version_id IN (
+                 SELECT cv.id FROM public.content_versions cv
+                 JOIN public.content_items ci ON ci.id=cv.content_item_id
+                 WHERE ci.slug='e2e-learner-question'
+               );
+            SELECT count(*) INTO completed_quest_count
+              FROM public.user_quest_progress p
+              JOIN public.quests q ON q.id=p.quest_id
+             WHERE p.user_id=learner_id AND q.slug='e2e-learner-quest' AND p.status='completed';
+            IF offline_attempt_count <> 1 OR offline_response_count <> 1
+               OR offline_xp_count <> 1 OR completed_quest_count <> 1 THEN
+              RAISE EXCEPTION 'Offline answer synchronization did not produce exactly one validated attempt, response, XP award and completed quest; got %, %, %, %',
+                offline_attempt_count,offline_response_count,offline_xp_count,completed_quest_count;
+            END IF;
             IF has_table_privilege('authenticated','public.foundation_import_receipts','SELECT')
                OR has_table_privilege('anon','public.foundation_import_receipts','SELECT') THEN
               RAISE EXCEPTION 'Client roles can read protected import receipts';
@@ -177,7 +269,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: nursequest-isolated-browser-test-logs
-          path: /tmp/nursequest-next.log
+          path: |
+            /tmp/nursequest-next.log
+            test-results/
+            playwright-report/
           if-no-files-found: ignore
 
       - name: Stop disposable Supabase stack
