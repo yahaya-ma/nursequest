@@ -7,7 +7,7 @@ INSERT INTO public.levels(
   region_id,slug,title,description,sort_order,difficulty,unlock_requirements,publication_status
 )
 SELECT r.id,'ci-format-level','CI Format Level',
-       'Disposable published level for question-format evaluator regression.',101,1,'{}'::jsonb,'published'
+       'Disposable published level for question-format evaluator regression.',0,1,'{}'::jsonb,'published'
 FROM public.regions r
 WHERE r.slug='vital-signs-patient-assessment';
 
