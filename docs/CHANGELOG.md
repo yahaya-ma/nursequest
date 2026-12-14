@@ -1,3 +1,12 @@
+## 2026-12-14 — Import, mapping and reviewer regression hardening
+- Updated Foundations quest mapping so boss-battle quests are treated as separate additional quests and do not count as the canonical ordinary quest for a level.
+- Isolated question-format and boss-completion database fixtures from the canonical Level 1 quest map; kept the test levels unlocked for their intended learner-session tests.
+- Made shared clinical-governance test identities idempotent and repaired malformed SQL dollar quoting in the validated-submission fixture.
+- Aligned reviewer test coverage with the approved one-qualified-reviewer policy. The newer level-wide browser workflow verifies one reviewer can submit all items atomically, author feedback is visible, and a synthetic learner can complete desktop/mobile navigation.
+- Exact PR #96 CI run #885 passed both CI jobs. PR #97 CI run #880 and isolated browser run #197 passed on SHA `f0875bdb0a42cc564b0c640a64b52f0f25c0f770`; PR #97's later fixture/path-trigger head still requires exact-head re-verification.
+- Boss-battle import database tests passed in PR #96 CI, including atomicity, idempotent replay, rollback and private-key authorization.
+- No production database, clinical content, answer keys, review decisions or publication state was changed.
+
 ## 2026-12-14 — Level-based clinical reviewer workflow
 - Grouped all submitted content items by learning level and curriculum order; one consolidated review form and submit action per level.
 - Added per-item assessment, comment, suggested correction, evidence and calculation working, plus one reviewer designation and optional overall level comment.
