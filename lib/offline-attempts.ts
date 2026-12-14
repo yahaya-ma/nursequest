@@ -33,27 +33,29 @@ function openDatabase(): Promise<IDBDatabase> {
   });
 }
 
-function validateAttempt(input: Omit<PendingOfflineAttempt, "createdAt" | "lastError">): OfflineAnswer {
+type OfflineAttemptInput = Omit<PendingOfflineAttempt, "createdAt" | "lastError" | "answer"> & { answer: unknown };
+
+function validateAttempt(input: OfflineAttemptInput): OfflineAnswer {
   if (!UUID_PATTERN.test(input.clientSubmissionId) ||
       !UUID_PATTERN.test(input.userId) ||
       !UUID_PATTERN.test(input.sessionId) ||
       !UUID_PATTERN.test(input.contentVersionId)) {
     throw new Error("This offline answer could not be identified safely. Reopen the quest while online.");
   }
-  let serialized: string;
+  let serialized: string | undefined;
   try {
     serialized = JSON.stringify(input.answer);
   } catch {
     throw new Error("This answer cannot be stored for later verification.");
   }
-  if (!serialized || serialized.length > 4000 || input.answer === null || input.answer === undefined) {
+  if (typeof serialized !== "string" || serialized.length > 4000 || input.answer === null || input.answer === undefined) {
     throw new Error("Enter a valid answer before saving it for synchronization.");
   }
   return JSON.parse(serialized) as OfflineAnswer;
 }
 
 export async function queueOfflineAttempt(
-  input: Omit<PendingOfflineAttempt, "createdAt" | "lastError">,
+  input: OfflineAttemptInput,
 ): Promise<void> {
   const answer = validateAttempt(input);
   const database = await openDatabase();
