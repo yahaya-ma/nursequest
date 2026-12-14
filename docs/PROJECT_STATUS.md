@@ -1,3 +1,40 @@
+# Latest implementation and release checkpoint — 2026-12-15
+
+## Verified repository and deployment state
+- Current `main` is `5c1b62915f637562ae9f2adc0b1938ec621ee0e8`. Its latest change after the code baseline `526436eb7d09fd14a4ad399a933af91ef14c3320` is documentation-only.
+- Exact-main CI run #959 passed both `verify` and `database-migrations` on `5c1b62915f637562ae9f2adc0b1938ec621ee0e8`.
+- Production Vercel deployment `dpl_GThAm2R5snF9DE9gepoAzfuNHyaz` is `READY`, target `production`, commit `526436eb7d09fd14a4ad399a933af91ef14c3320`, with aliases `nursequest-rho.vercel.app` and `nursequest-yahaya-ma.vercel.app`. The production code baseline is deployed; the newer main commit changes documentation only.
+- PR #97 latest branch head is `9cff2d7cf7f4fa649d72cac449f1439786d280ba`. Exact-head CI run #961 passed both jobs. Isolated browser recovery run #249 is still running; do not mark its browser gate passed until the run completes.
+- PR #97 run #247 failed because an offline-status locator matched two messages. The locator was corrected. Run #248 then passed import-retry, one-reviewer submission, author feedback and desktop/mobile learner journeys, but failed the offline-shell assertion because the test revisited a previously loaded dashboard route. The test now uses an uncached dashboard URL; run #249 is the verification of that correction. The Vercel preview for preceding application commit `e93bf287fd20bafba1ded3355fe86042afa48f78` is `READY`; the latest `9cff2d7` change is test-only and has no confirmed exact-head preview yet.
+- PR #104 is an open draft supporting the Foundations quest-map/reference-registration work. It is not the full lesson/case importer and does not include private-overlay tooling or the boss-battle package. GitHub reports its branch 7 commits behind main and not mergeable. Keep it draft.
+
+## Branch consolidation
+- PR #91 importer branch is 280 commits ahead and 33 behind current main; 23 changed files overlap with current-main changes.
+- PR #92 boss-battle branch is 568 commits ahead and 33 behind; 39 changed files overlap with current-main changes.
+- PR #97 review/PWA branch is 768 commits ahead and 33 behind; 39 changed files overlap with current-main changes.
+- These are stacked branches sharing an old merge base, not safe direct-merge candidates. Reconcile the overlapping files with a deliberate three-way port onto current main. Do not merge them wholesale, overwrite current dashboard/Nori changes, or replay/alter already-applied migration bodies.
+- No outstanding PR was merged during this checkpoint.
+
+## Live production Supabase verification (read-only)
+- Production migration ledger contains 33 applied versions through `20261214154303`.
+- `public.record_level_content_review(uuid,jsonb)` exists as SECURITY DEFINER with empty search_path; authenticated can execute it, anon/public cannot. `content_required_review_count` returns 1 for an existing content version.
+- Production contains 117 content items, 118 versions, 105 private answer keys and 118 review decisions. All 118 decisions are approved and belong to one distinct reviewer; 117 versions are published and one is reviewed. Preserve all historical decisions and reviewer identity. The reviewer account holder's identity, current registration, competence, independence and consent remain unverified; database role/decision records are not credential evidence.
+- Production has 12 published regular lesson quests, no boss-battle quest and zero Foundation import receipts (lesson, case or boss). No content import, new review decision or publication was performed during this checkpoint.
+- Direct table privileges deny anon/authenticated SELECT on private answer keys, import receipts and user_roles. Anon cannot read question attempts; authenticated has SELECT subject to RLS. Cross-user JWT/RLS isolation still needs a real separate-identity test.
+- Read-only function audit found 42 public SECURITY DEFINER functions: 41 use an empty search_path, one uses the fixed `pg_catalog` search_path; zero are executable by anon and 34 are executable by authenticated. Supabase Security Advisor reports the authenticated-callable functions for review; role-specific authorization and separate-user tests remain required.
+- Security Advisor also reports leaked-password protection disabled. This requires owner action in Supabase Auth settings; it was not changed here.
+- Three RLS-enabled/no-policy informational findings are `foundation_import_receipts`, `question_answer_keys` and `user_roles`; direct anon/authenticated SELECT grants are absent. Keep this disposition documented and continue testing the intended RPC-only access paths.
+
+## Clinical, backup and launch gates
+- No production boss battle or new Foundations package has been imported. Private answer keys for new boss/dosage packages must be authored and independently checked by a credential-verified reviewer; AI and validators cannot approve them.
+- The approved policy is one qualified independent reviewer for every content type, including medication/calculation content. Historical decisions are preserved, but the existing reviewer account is not credential-verified. Owner must verify professional identity, current registration, relevant competence, independence and consent before relying on that account for new clinical approval.
+- The Foundations source/reviewer audit still records evidence gaps: direct clause verification of the FMoH 2024 Patient Safety/Care Quality PDF, confirmation of the current NMCN Code edition, revalidation status of the 2021 IPC manual, and facility-specific SOPs for workflow-dependent claims.
+- Existing backup work is an application-database restore test with Vault excluded; a second encrypted off-device copy and complete Supabase-managed-service recovery are not confirmed. Do not describe this as a fully verified platform backup.
+- Remaining launch gates include conflict-safe importer/boss/reviewer integration, current-head browser verification, authenticated cross-user RLS/write-isolation tests, leaked-password protection, credential-verified human clinical review, private answer-key completion, supervised Android/PWA/offline testing, and the 20–30-person pilot.
+- Budget remains $0 / ₦0. No paid service or upgrade has been introduced.
+
+**Next single actionable task:** finish exact-head isolated browser run #249; then port the importer, reviewer workflow and boss-battle files onto current main through a conflict-safe integration branch and rerun the complete CI/browser suite. Keep all clinical content draft until qualified human review and publisher authorization.
+
 # Current execution checkpoint — 2026-12-15 (CI fixture isolation and reviewer/PWA verification)
 
 > This section is the current source of truth. Older dated checkpoints below are historical; later entries supersede their deployment, reviewer-count and production-inventory statements.
