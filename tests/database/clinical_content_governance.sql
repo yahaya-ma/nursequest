@@ -4,13 +4,15 @@
 INSERT INTO auth.users(id,email,email_confirmed_at,raw_user_meta_data) VALUES
 ('00000000-0000-4000-8000-000000000002','editor@nursequest.test',now(),'{"display_name":"CI Content Editor"}'),
 ('00000000-0000-4000-8000-000000000003','reviewer-one@nursequest.test',now(),'{"display_name":"CI Reviewer One"}'),
-('00000000-0000-4000-8000-000000000005','publisher@nursequest.test',now(),'{"display_name":"CI Publisher"}');
+('00000000-0000-4000-8000-000000000005','publisher@nursequest.test',now(),'{"display_name":"CI Publisher"}')
+ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.user_roles(user_id,role) VALUES
 ('00000000-0000-4000-8000-000000000002','content_editor'),
 ('00000000-0000-4000-8000-000000000002','clinical_reviewer'),
 ('00000000-0000-4000-8000-000000000003','clinical_reviewer'),
-('00000000-0000-4000-8000-000000000005','publisher');
+('00000000-0000-4000-8000-000000000005','publisher')
+ON CONFLICT DO NOTHING;
 
 INSERT INTO public.learning_topics(slug,title)
 VALUES ('ci-foundations-topic','CI Foundations Topic')
