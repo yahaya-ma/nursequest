@@ -802,3 +802,10 @@
 - Added a context-sensitive hint request to Nori that guides reasoning without revealing answers.
 
 - Built a fresh READY Vercel preview for Nori companion integration; removed an unused voice-state variable in the follow-up source commit.
+
+## 2026-12-14 — Consolidated MVP release gap audit
+- Merged PR #86, adding disposable two-identity PostgreSQL RLS regression coverage. This is not represented as live Supabase REST/API isolation.
+- Added `docs/RELEASE_GAP_AUDIT.md` with prioritized P0–P3 release gates, exact open PR dependencies, known deployment blockers, content status, security/PWA/QA gaps and completion criteria.
+- Updated `docs/PROJECT_STATUS.md` to identify current main commit `009db6eb3b28196f23138d5d6a2a79dc7b427df3`, the merged learner experience/Nori work, production deployment mismatch and the outstanding MVP gates.
+- No production data, clinical content, answer keys, review decisions, migrations or learner records changed in this documentation and test-only checkpoint.
+- Budget remains $0 / ₦0.
