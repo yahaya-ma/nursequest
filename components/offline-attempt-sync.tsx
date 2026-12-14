@@ -102,7 +102,7 @@ export default function OfflineAttemptSync() {
       setBusy(false);
       if (retryRequested.current) {
         retryRequested.current = false;
-        if (navigator.onLine) void syncPending();
+        void syncPending();
       }
     }
   }, []);
