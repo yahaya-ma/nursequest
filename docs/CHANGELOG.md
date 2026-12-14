@@ -815,3 +815,9 @@
 - Added the seven applied Foundation importer/error-report migrations and the level-review batch migration that were absent from main.
 - Updated the migration runbook with the full production ledger and explicit SQL-body verification caveat.
 - No live SQL or production data was changed.
+
+## 2026-12-14 — Production migration source reconciliation merged
+- Merged PR #102 as `4fa9cab5498727aef297985d4d3db66fe8b39c9f`.
+- Main now has 33 migration files matching all 33 live Supabase version/name ledger entries; no production SQL was executed.
+- Recorded targeted Security Advisor checks and the remaining leaked-password-protection owner action.
+- Post-merge CI and production deployment remain separate verification gates.
