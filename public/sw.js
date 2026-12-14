@@ -1,4 +1,4 @@
-const CACHE_NAME = "nursequest-shell-v1";
+const CACHE_NAME = "nursequest-shell-v2";
 const OFFLINE_URL = "/offline";
 const OFFLINE_LIBRARY_URL = "/offline-library";
 
@@ -13,7 +13,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)));
+    await Promise.all(keys.filter((key) => key.startsWith("nursequest-shell-") && key !== CACHE_NAME).map((key) => caches.delete(key)));
     await self.clients.claim();
   })());
 });
@@ -34,10 +34,11 @@ self.addEventListener("fetch", (event) => {
         }
         return response;
       } catch {
-        const cached = await caches.match(request);
+        const cache = await caches.open(CACHE_NAME);
+        const cached = await cache.match(request);
         if (cached) return cached;
-        if (url.pathname === OFFLINE_LIBRARY_URL) return await caches.match(OFFLINE_LIBRARY_URL) || await caches.match(OFFLINE_URL);
-        return await caches.match(OFFLINE_URL);
+        if (url.pathname === OFFLINE_LIBRARY_URL) return await cache.match(OFFLINE_LIBRARY_URL) || await cache.match(OFFLINE_URL);
+        return await cache.match(OFFLINE_URL);
       }
     })());
     return;
@@ -45,13 +46,11 @@ self.addEventListener("fetch", (event) => {
 
   if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || url.pathname === "/manifest.webmanifest") {
     event.respondWith((async () => {
-      const cached = await caches.match(request);
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request);
       if (cached) return cached;
       const response = await fetch(request);
-      if (response.ok) {
-        const cache = await caches.open(CACHE_NAME);
-        await cache.put(request, response.clone());
-      }
+      if (response.ok) await cache.put(request, response.clone());
       return response;
     })());
   }
