@@ -10,6 +10,7 @@ type NoriCompanionProps = {
   compact?: boolean;
   eventKey?: string;
   showControls?: boolean;
+  onHintRequest?: () => void;
 };
 
 export default function NoriCompanion({
@@ -18,6 +19,7 @@ export default function NoriCompanion({
   compact = false,
   eventKey = "",
   showControls = true,
+  onHintRequest,
 }: NoriCompanionProps) {
   const [voiceEnabled, setVoiceEnabled] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
@@ -105,6 +107,7 @@ export default function NoriCompanion({
         <p aria-live="polite">{message}</p>
         {showControls && (
           <div className="nori-companion-controls">
+            {onHintRequest && <button type="button" onClick={onHintRequest}>Need a hint?</button>}
             <button type="button" onClick={speak} disabled={!voiceAvailable} aria-label="Hear Nori speak this message">
               {voiceAvailable ? "▶ Hear Nori" : "Voice unavailable"}
             </button>
