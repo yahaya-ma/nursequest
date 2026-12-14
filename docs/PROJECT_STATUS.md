@@ -1323,3 +1323,17 @@ Verify GitHub Actions and Vercel status for corrected head `93e541cf8c35a9b4dcd8
 - No reviewer assignments, human clinical decisions, private answer-key approvals, production imports/migrations or publication were performed. All content remains draft/unsubmitted/unpublished. Budget remains $0 / ₦0.
 
 **Next single action:** verify and recruit the independent RN reviewer and two distinct medication-calculation reviewers, then assign the prepared review packets only after their credentials, competence, independence and consent are confirmed.
+
+
+## 2026-12-13 — Clinical evidence/package reconciliation checkpoint
+
+- Inspected the current PR #96 branch package JSON and the national-source audit, reference audit, reviewer-readiness tracker, pre-review and reviewer handovers. Confirmed the current inventory: 12 draft levels / 105 standalone questions, eight draft case decisions and 10 boss questions (123 scored items). All remain draft, not submitted and not published.
+- Corrected Level 8 specimen package metadata to reflect the directly inspected FMoH October 2025 National Laboratory QMS guideline: Chapter 6 §6.2 printed p.32; Chapters 7–9 printed pp.33–35. Updated lesson rationale/body to distinguish laboratory process governance from facility-specific bedside sequence.
+- Removed a duplicate FMoH QMS reference in the Foundations Guardian package and retained one canonical reference with the verified source scope.
+- Rechecked the FMoH policy download: official Ministry page lists the 2024 National Patient Safety and Care Quality Policy, but the linked Google Drive viewer still exposes no readable policy text. No clause-level claims added.
+- Rechecked NCDC catalogue: it still lists the September 2021 general IPC manual; formal revalidation after its stated three-year review interval remains unconfirmed. Rechecked NMCN Code page: professional content is accessible, but no clear edition/revision date is stated.
+- Rechecked the ABUTH SOP request thread 1a26b6910addecb3: only the sent request is present; no reply has arrived.
+- Current production private answer-key count remains 0 per last verified production inventory. AI-proposed overlays are not in Git and were not available in this repository inspection; they remain unverified and must not be imported.
+- No production data, reviewer decisions, migrations, imports or publication were changed. Budget remains $0 / ₦0.
+
+**Next single actionable task:** recover the exact ignored private answer-key candidate bundle from the trusted local checkout, compare it against the current Level 8 and boss package revisions, and run the repository overlay validator. If the bundle cannot be recovered, regenerate clearly marked unapproved candidates from the exact current package versions for subsequent independent verification; never place private keys in public Git.

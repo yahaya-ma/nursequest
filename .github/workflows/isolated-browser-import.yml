@@ -7,6 +7,7 @@ on:
       - "lib/**"
       - "supabase/migrations/**"
       - "tests/e2e/**"
+      - "tests/database/**"
       - ".github/workflows/isolated-browser-import.yml"
   workflow_dispatch:
 
@@ -73,23 +74,36 @@ jobs:
         run: |
           echo "NURSEQUEST_E2E_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
 
-      - name: Create disposable confirmed content-editor account
+      - name: Create disposable editor and independent reviewer accounts
+        shell: bash
         run: |
-          test -n "$NURSEQUEST_E2E_PASSWORD"
-          curl --fail-with-body --silent --show-error \
-            "$NEXT_PUBLIC_SUPABASE_URL/auth/v1/admin/users" \
-            -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
-            -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
-            -H "Content-Type: application/json" \
-            -d "{\"email\":\"editor@nursequest.test\",\"password\":\"$NURSEQUEST_E2E_PASSWORD\",\"email_confirm\":true}" \
-            > /tmp/e2e-user.json
-          USER_ID=$(node -e "const u=require('/tmp/e2e-user.json'); if(!u.id) process.exit(1); process.stdout.write(u.id)")
-          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -v user_id="$USER_ID" <<'SQL'
-          INSERT INTO public.user_roles(user_id, role)
-          VALUES (:'user_id'::uuid, 'content_editor')
-          ON CONFLICT DO NOTHING;
-          SQL
-          # Do not expose the disposable service-role key to build or browser steps.
+          set -euo pipefail
+          REVIEWER_ONE_PASSWORD="$(openssl rand -hex 24)"
+          REVIEWER_TWO_PASSWORD="$(openssl rand -hex 24)"
+          echo "NURSEQUEST_REVIEWER_ONE_PASSWORD=$REVIEWER_ONE_PASSWORD" >> "$GITHUB_ENV"
+          echo "NURSEQUEST_REVIEWER_TWO_PASSWORD=$REVIEWER_TWO_PASSWORD" >> "$GITHUB_ENV"
+
+          create_user() {
+            local email="$1" password="$2" output="$3"
+            curl --fail-with-body --silent --show-error \
+              "$NEXT_PUBLIC_SUPABASE_URL/auth/v1/admin/users" \
+              -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+              -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+              -H "Content-Type: application/json" \
+              -d "$(jq -n --arg email "$email" --arg password "$password" '{email:$email,password:$password,email_confirm:true}')" \
+              > "$output"
+            node -e "const u=require('$output'); if(!u.id) process.exit(1); process.stdout.write(u.id)"
+          }
+
+          EDITOR_ID="$(create_user editor@nursequest.test "$NURSEQUEST_E2E_PASSWORD" /tmp/e2e-editor.json)"
+          REVIEWER_ONE_ID="$(create_user reviewer-one@nursequest.test "$REVIEWER_ONE_PASSWORD" /tmp/e2e-reviewer-one.json)"
+          REVIEWER_TWO_ID="$(create_user reviewer-two@nursequest.test "$REVIEWER_TWO_PASSWORD" /tmp/e2e-reviewer-two.json)"
+
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
+            -v editor_id="$EDITOR_ID" \
+            -v reviewer_one_id="$REVIEWER_ONE_ID" \
+            -v reviewer_two_id="$REVIEWER_TWO_ID" \
+            -f tests/database/foundations_reviewer_e2e_seed.sql
           echo "SUPABASE_SERVICE_ROLE_KEY=" >> "$GITHUB_ENV"
 
       - name: Install Playwright browser
@@ -112,16 +126,32 @@ jobs:
       - name: Run real-browser lost-response and retry test
         run: npx playwright test tests/e2e/foundations-import-retry.spec.mjs --reporter=line
 
-      - name: Verify receipt and content records in disposable database
+      - name: Run one-reviewer approval and second-reviewer queue-exclusion workflow
+        run: npx playwright test tests/e2e/foundations-reviewer-workflow.spec.mjs --reporter=line
+
+      - name: Verify receipt, review decisions and content records in disposable database
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
           DO $$
           DECLARE editor_id uuid;
+          DECLARE review_version_id uuid;
+          DECLARE reviewer_count integer;
+          DECLARE review_status text;
           DECLARE receipt_count integer;
           DECLARE item_count integer;
           DECLARE version_count integer;
           BEGIN
             SELECT id INTO editor_id FROM auth.users WHERE email='editor@nursequest.test';
+            SELECT cv.id,cv.status INTO review_version_id,review_status
+              FROM public.content_versions cv
+              JOIN public.content_items ci ON ci.id=cv.content_item_id
+             WHERE ci.slug='e2e-one-reviewer-calculation';
+            SELECT count(distinct reviewer_id) INTO reviewer_count
+              FROM public.content_review_decisions
+             WHERE content_version_id=review_version_id AND decision='approved';
+            IF review_status <> 'reviewed' OR reviewer_count <> 1 THEN
+              RAISE EXCEPTION 'Expected reviewed status and one qualified independent approval; got %, %',review_status,reviewer_count;
+            END IF;
             SELECT count(*) INTO receipt_count
               FROM public.foundation_import_receipts
              WHERE actor_id=editor_id AND import_kind='lesson';
