@@ -798,3 +798,5 @@
 - Introduced the shared Nori companion illustration and event-driven quest feedback.
 - Added optional, user-initiated browser speech and opt-in sound effects; no paid services or dependencies.
 - Replaced the dashboard's CSS placeholder character with the shared companion.
+
+- Added a context-sensitive hint request to Nori that guides reasoning without revealing answers.
