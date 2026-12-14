@@ -24,8 +24,8 @@ async function signIn(page, reviewer) {
 async function submitWholeLevel(page, reviewerLabel, checkAtomicGuard = false) {
   const group = page.locator(".level-review-group");
   await expect(group).toHaveCount(1);
-  await expect(group.getByText("e2e-two-reviewer-calculation · v1")).toBeVisible();
-  await expect(group.getByText("e2e-two-reviewer-mcq · v1")).toBeVisible();
+  await expect(group.getByText("e2e-single-reviewer-calculation · v1")).toBeVisible();
+  await expect(group.getByText("e2e-single-reviewer-mcq · v1")).toBeVisible();
   await expect(group.locator('select[name^="assessment_"]')).toHaveCount(2);
   await expect(group.getByRole("button", { name: "Submit review for this entire level (2 items)" })).toHaveCount(1);
 
@@ -59,8 +59,8 @@ async function submitWholeLevel(page, reviewerLabel, checkAtomicGuard = false) {
 
   await expect(page).toHaveURL(/\/staff\?success=/, { timeout: 20000 });
   await expect(page.getByRole("status")).toContainText("independent review for this level was recorded");
-  await expect(page.getByText("e2e-two-reviewer-calculation · v1")).toHaveCount(0);
-  await expect(page.getByText("e2e-two-reviewer-mcq · v1")).toHaveCount(0);
+  await expect(page.getByText("e2e-single-reviewer-calculation · v1")).toHaveCount(0);
+  await expect(page.getByText("e2e-single-reviewer-mcq · v1")).toHaveCount(0);
 }
 
 test.describe.serial("level-wide independent clinical reviewer workflow", () => {
@@ -77,7 +77,7 @@ test.describe.serial("level-wide independent clinical reviewer workflow", () => 
     // The feedback card renders labels (e.g. "Comment:") in <strong> nodes,
     // so assert against each complete item card rather than an exact text node.
     const reviewerOneCalculation = feedback.locator(".staff-review-card")
-      .filter({ hasText: "e2e-two-reviewer-calculation · v1" })
+      .filter({ hasText: "e2e-single-reviewer-calculation · v1" })
       .filter({ hasText: "Reviewer one item-level reviewer comment." });
     await expect(reviewerOneCalculation).toHaveCount(1);
     await expect(reviewerOneCalculation).toContainText("Synthetic CI fixture evidence; not clinical guidance.");
@@ -85,7 +85,7 @@ test.describe.serial("level-wide independent clinical reviewer workflow", () => 
     await expect(reviewerOneCalculation).toContainText("Reviewer one independently reviewed both synthetic items in this level.");
 
     const reviewerOneMcq = feedback.locator(".staff-review-card")
-      .filter({ hasText: "e2e-two-reviewer-mcq · v1" })
+      .filter({ hasText: "e2e-single-reviewer-mcq · v1" })
       .filter({ hasText: "Reviewer one independently reviewed both synthetic items in this level." });
     await expect(reviewerOneMcq).toHaveCount(1);
 
