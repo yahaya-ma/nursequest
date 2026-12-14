@@ -171,7 +171,7 @@ export default async function DashboardPage() {
       </section>
 
       <section className="dashboard-section">
-        <div className="section-heading"><div><p className="eyebrow">BUILD A DAILY HABIT</p><h2>Today's missions</h2></div><Link href="/progress">View progress →</Link></div>
+        <div className="section-heading"><div><p className="eyebrow">BUILD A DAILY HABIT</p><h2>Today&apos;s missions</h2></div><Link href="/progress">View progress →</Link></div>
         {missionAssignmentError ? <p className="dashboard-inline-note">Missions could not refresh just now. Your learning progress is unaffected.</p> : null}
         <div className="dashboard-mission-grid">
           {missions.length ? missions.map((mission, index) => {
