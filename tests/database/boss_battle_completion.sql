@@ -8,7 +8,7 @@ INSERT INTO public.levels(
   region_id,slug,title,description,sort_order,difficulty,unlock_requirements,publication_status
 )
 SELECT r.id,'ci-boss-battle-level','CI Boss Battle Level',
-       'Disposable published level for boss completion regression.',100,1,'{}'::jsonb,'published'
+       'Disposable published level for boss completion regression.',-1,1,'{}'::jsonb,'published'
 FROM public.regions r
 WHERE r.slug='vital-signs-patient-assessment';
 
