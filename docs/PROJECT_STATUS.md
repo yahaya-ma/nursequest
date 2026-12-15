@@ -1,3 +1,18 @@
+## Nursing Journey profile — implementation checkpoint — 2026-12-15
+
+- Created isolated branch `feature/nursing-journey-profile` from verified integration head `3d92e3b8a6312d8f40988f44c2717d6f8de00e1c`. Existing PR #106 and the integration branch were not modified.
+- Signup remains limited to name, email and password; copy now explains that profile setup follows account creation.
+- First-run onboarding now offers pathway selection, optional country/institution, study year or experience range, topic interests and learning goals. Server actions validate allowed values and update only the authenticated learner's own profile row.
+- Redesigned Profile as My Nursing Journey with initials avatar, read-only Auth email, editable learner information, interest/goal chips and a link to the existing Progress screen.
+- Added migration draft `20261215130000_extend_learner_profiles.sql` with nullable/optional fields, bounded text and allowlisted arrays. No existing profile data is deleted or rewritten. Existing profile RLS ownership policy remains in force.
+- Added `test:nursing-journey-profile` contract tests and updated PRODUCT_REQUIREMENTS, DATABASE_SCHEMA, CHANGELOG and DECISIONS.
+- **Not yet verified:** exact-head TypeScript/lint/build, test suite, disposable migration execution, real-browser signup/onboarding/edit flow, mobile layout, and Vercel preview.
+- **Database boundary:** migration is committed to this feature branch only and has not been applied to disposable or production Supabase. No production data or user accounts were touched.
+- **Known limitation:** profile avatar uses a generated initial; no upload was added because the existing `avatar_key` storage/upload policy and asset flow have not been established. No fake upload control was introduced.
+- **Budget:** $0 / ₦0; no paid services added.
+
+**Next action:** open a draft PR against `integration/nursequest-mainline-clean-2026-12-15`, then run exact-head CI and isolated database/browser verification before requesting merge.
+
 ## Nori dashboard polish — verified and integrated — 2026-12-15
 
 - Follow-up PR #107 was merged into the existing integration branch as squash commit `2274619e16c08480493f0026bed4efdc81013ca3`; original release PR #106 remains open and unmerged.
