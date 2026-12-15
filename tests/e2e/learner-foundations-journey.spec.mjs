@@ -27,7 +27,7 @@ async function completeJourney(page, viewportLabel) {
 
   await expect(page.getByRole("heading", { name: "Welcome back, NurseQuest E2E Learner." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "E2E Learner Test Quest" })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Start learning/ })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: /^(Start learning|Continue learning)$/ })).toHaveAttribute(
     "href", "/regions/vital-signs-patient-assessment/levels/e2e-learner-level/quests/e2e-learner-quest"
   );
   await expect(page.getByRole("link", { name: "Revision practice" })).toBeVisible();
