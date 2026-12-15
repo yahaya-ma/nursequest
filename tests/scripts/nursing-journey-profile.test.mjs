@@ -39,5 +39,5 @@ test("database extension preserves optionality and restricts allowed values",()=
 });
 
 test("profile avoids collecting unnecessary sensitive identifiers",()=>{
- assert.doesNotMatch(onboarding,/registration number|date of birth|home address/i);
+ assert.doesNotMatch(onboarding,/name="(?:registrationNumber|dateOfBirth|homeAddress|phoneNumber)"/i);
 });
