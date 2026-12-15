@@ -25,16 +25,16 @@ async function completeJourney(page, viewportLabel) {
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page).toHaveURL(/\/dashboard(?:\?.*)?$/);
 
-  await expect(page.getByRole("heading", { name: "Welcome, NurseQuest E2E Learner." })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Continue with Vital Signs and Patient Assessment" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Welcome back, NurseQuest E2E Learner." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "E2E Learner Test Quest" })).toBeVisible();
   await expect(page.getByRole("link", { name: /Start learning/ })).toHaveAttribute(
-    "href", "/regions/vital-signs-patient-assessment"
+    "href", "/regions/vital-signs-patient-assessment/levels/e2e-learner-level/quests/e2e-learner-quest"
   );
-  await expect(page.getByRole("link", { name: "Review questions" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Revision practice" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Content workbench" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Review queue" })).toHaveCount(0);
 
-  await page.getByRole("link", { name: /Start learning/ }).click();
+  await page.getByRole("link", { name: /Vital Signs and Patient Assessment/ }).click();
   await expect(page).toHaveURL(/\/regions\/vital-signs-patient-assessment$/);
   await expect(page.getByRole("heading", { name: "Vital Signs and Patient Assessment" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "E2E Learner Test Level" })).toBeVisible();
