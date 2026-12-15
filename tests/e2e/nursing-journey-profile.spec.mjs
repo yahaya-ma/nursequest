@@ -53,7 +53,7 @@ test("new learner completes onboarding and can edit My Nursing Journey", async (
 
   await page.getByRole("link", { name: "View progress" }).click();
   await expect(page).toHaveURL(/\/progress$/);
-  await expect(page.getByRole("heading", { name: /Your learning progress/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your progress" })).toBeVisible();
 
   expect(consoleErrors, "mobile onboarding/profile console errors").toEqual([]);
   expect(pageErrors, "mobile onboarding/profile uncaught errors").toEqual([]);
@@ -61,6 +61,11 @@ test("new learner completes onboarding and can edit My Nursing Journey", async (
 
 test("profile layout remains usable on desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(baseURL + "/signup");
+  await expect(page.getByRole("heading", { name: /Create your account/ })).toBeVisible();
+  await expect(page.getByLabel(/name/i)).toBeVisible();
+  await expect(page.getByLabel("Email address")).toBeVisible();
+  await expect(page.getByLabel("Password")).toBeVisible();
   await page.goto(baseURL + "/login");
   await page.getByLabel("Email address").fill(email);
   await page.getByLabel("Password").fill(password);
