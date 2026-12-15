@@ -44,7 +44,11 @@ async function completeJourney(page, viewportLabel) {
   await expect(page.getByRole("heading", { name: "E2E Learner Test Level" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "E2E Learner Test Quest" })).toBeVisible();
 
-  await page.getByRole("link", { name: /Start quest/ }).click();
+  const questLink = page.getByRole("link", { name: /^(Start quest|Continue quest)$/ });
+  await expect(questLink).toHaveAttribute(
+    "href", "/regions/vital-signs-patient-assessment/levels/e2e-learner-level/quests/e2e-learner-quest"
+  );
+  await questLink.click();
   await expect(page).toHaveURL(/\/regions\/vital-signs-patient-assessment\/levels\/e2e-learner-level\/quests\/e2e-learner-quest$/);
   await expect(page.getByRole("heading", { name: "E2E Learner Test Quest" })).toBeVisible();
   await expect(page.getByText("Synthetic learner lesson")).toBeVisible();
