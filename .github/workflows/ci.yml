@@ -41,6 +41,8 @@ jobs:
         run: npm run test:clinical-review-workspace
       - name: Test learner dashboard navigation
         run: npm run test:dashboard-navigation
+      - name: Test Nursing Journey profile and onboarding
+        run: npm run test:nursing-journey-profile
       - name: Test Foundations controlled import contracts
         run: npm run test:foundations-controlled-import
       - name: Test Foundations reference preflight

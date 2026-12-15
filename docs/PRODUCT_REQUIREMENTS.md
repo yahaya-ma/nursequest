@@ -55,3 +55,12 @@ AI Nori, multiplayer/friend challenges, global leagues/leaderboards, advanced vi
 
 ## Platform and budget
 Mobile-first web/PWA; Next.js, React, TypeScript, Tailwind, Supabase, GitHub and Vercel free tier. Approved budget $0 / ₦0. No paid service, subscription, upgrade, domain, API or paid packaging without explicit prior approval.
+
+
+## Learner profile and onboarding
+- Account creation remains intentionally short: display name, email and password.
+- First-run onboarding captures the learner pathway and offers optional country, institution, study year or nursing-experience range, topic interests and learning goals.
+- Users can skip optional fields and edit them later from My Nursing Journey.
+- Profile progress details link to the existing Progress screen rather than duplicating a second source of truth for XP, streaks, achievements and mastery.
+- Do not collect date of birth, home address, phone number or professional registration number for MVP profile personalization.
+- Profile data is learner-editable and never grants clinical or staff authorization.

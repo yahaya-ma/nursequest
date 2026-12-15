@@ -262,3 +262,11 @@
 **Reason:** The package's Level 1 slug differs from the production curriculum slug. Explicit mapping avoids duplicate levels and unsafe identifier mutation. Reference reuse avoids creating duplicate clinical reference records.
 
 **Verification plan:** CI applies the migration and tests repeated quest-map/reference-upsert calls, exactly 12 levels and quests, no duplicate quests per level, and preservation of the existing Level 1 quest.
+
+
+## 2026-12-15 — Keep registration short; build the nursing journey after signup
+**Decision:** Signup collects only display name, email and password. The first-run onboarding step collects the required learning pathway plus optional professional/education context, topic interests and learning goals. The profile page is the editable home for those details.
+**Data minimization:** Do not request date of birth, home address, phone number or professional registration number for profile personalization. Email is read from Auth and remains read-only in the profile.
+**Progress display:** Profile links to the existing Progress screen rather than duplicating XP, streak, achievements or mastery calculations.
+**Security:** New fields remain on the existing learner-owned `profiles` row, protected by its existing RLS ownership policy. These fields do not influence role or credential authorization.
+**Status:** Implemented on isolated feature branch `feature/nursing-journey-profile`; disposable migration, CI and browser verification pending. No migration applied to Supabase.

@@ -911,3 +911,14 @@
 - Aligned medication and case reviewer metadata with the approved one-qualified-reviewer decision.
 - Updated the clinical governance fixture to verify one reviewer for high-risk calculations.
 - All imports remain draft-only; no production content or review state changed.
+
+
+## 2026-12-15 — Nursing Journey profile and onboarding (feature branch)
+
+- Expanded first-run onboarding with optional country, institution, study year/experience range, topic interests and learning goals while keeping account signup limited to name, email and password.
+- Redesigned Profile as My Nursing Journey with identity summary, editable learner details, interest/goal chips and a direct link to the existing Progress screen.
+- Added an additive profiles migration with bounded values and array allowlists; existing profile rows and the current ownership RLS model are preserved.
+- Added profile/onboarding contract tests. Verification and isolated browser tests are pending CI; migration has not been applied to any Supabase environment.
+- No production data, reviewer decisions, clinical content, rewards or publication state changed.
+
+- **Verification completed:** added and passed a disposable Playwright onboarding/profile journey covering learner onboarding, profile read/edit persistence, progress navigation, and desktop/mobile signup/profile layouts. Exact-head browser workflow and CI passed; exact-head Vercel preview is READY. No production data or deployment changed.
