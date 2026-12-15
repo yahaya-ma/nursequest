@@ -1,3 +1,16 @@
+## PR #108 merged — Nursing Journey profile integrated — 2026-12-15
+
+- PR #108 is merged into `integration/nursequest-mainline-clean-2026-12-15` as squash commit `e80309b7b075f7ed623d4f39206aa0bbe1b5a71b`; the PR is closed and merged.
+- Exact feature head: `8c94483643954f3691b779f3c2f58d3b9e019e43`.
+- Exact-head CI run `49523569011` passed TypeScript, lint, clinical/content validators, profile contract tests, PWA checks, production build, dependency audit, disposable migrations, RLS/grant checks, atomic import rollback and server-evaluated submission/reward tests.
+- Exact-head isolated browser run `49523569018` passed disposable Supabase startup/migrations, onboarding/profile edit persistence, desktop/mobile learner journeys, existing learner regression, PWA offline lesson, offline answer synchronization, disposable DB reconciliation and clean stack shutdown.
+- Exact-head Vercel preview `dpl_QeAncLnFwGc7Mjhe3ifjYh4i5e1q` reached READY at `https://nursequest-4dp3w1ywk-yahaya-ma.vercel.app`.
+- The squash merge triggered a new Vercel integration-branch deployment `dpl_FhLdJiaKYYzRuybAgjF3q6t8pCfz` for merge commit `e80309b7b075f7ed623d4f39206aa0bbe1b5a71b`; it was BUILDING at the time of this checkpoint. Verify READY before considering the integration deployment complete.
+- The additive profile migration `20261215130000_extend_learner_profiles.sql` was tested only against disposable CI Supabase. It has **not** been applied to production. No production data, learner records, clinical content, answer keys, reviewer decisions, rewards or publication state changed.
+- Signup remains short (name, email, password); optional learner details remain editable. Avatar upload remains excluded pending verification of the existing storage policy and asset flow.
+- No paid services or budget changes; budget remains $0 / ₦0.
+- **Next action:** verify the integration-branch Vercel deployment reaches READY. Then assess the remaining release gates in the existing release-gap audit; do not apply the learner-profile migration or deploy production without a separate release decision and production migration plan.
+
 ## Nursing Journey profile — implementation checkpoint — 2026-12-15
 
 - Created isolated branch `feature/nursing-journey-profile` from verified integration head `3d92e3b8a6312d8f40988f44c2717d6f8de00e1c`. Existing PR #106 and the integration branch were not modified.
