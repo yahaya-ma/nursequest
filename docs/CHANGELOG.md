@@ -922,3 +922,12 @@
 - No production data, reviewer decisions, clinical content, rewards or publication state changed.
 
 - **Verification completed:** added and passed a disposable Playwright onboarding/profile journey covering learner onboarding, profile read/edit persistence, progress navigation, and desktop/mobile signup/profile layouts. Exact-head browser workflow and CI passed; exact-head Vercel preview is READY. No production data or deployment changed.
+
+
+## 2026-12-15 — Nursing Journey profile merged into integration
+
+- Merged PR #108 as squash commit `e80309b7b075f7ed623d4f39206aa0bbe1b5a71b`.
+- Exact-head CI run `49523569011` and isolated browser run `49523569018` passed on `8c94483643954f3691b779f3c2f58d3b9e019e43`.
+- The matching Vercel preview reached READY. A new integration-branch deployment was triggered by the merge and must be checked separately.
+- The profile schema migration remains unapplied to production; no production data or learner records were changed.
+- No paid services or budget changes.
