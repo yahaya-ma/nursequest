@@ -25,6 +25,7 @@ jobs:
     env:
       NURSEQUEST_E2E_EMAIL: editor@nursequest.test
       NURSEQUEST_LEARNER_EMAIL: learner@nursequest.test
+      NURSEQUEST_ONBOARDING_EMAIL: onboarding@nursequest.test
     steps:
       - name: Check out PR source
         uses: actions/checkout@v4
@@ -136,6 +137,10 @@ jobs:
           echo "NURSEQUEST_LEARNER_PASSWORD=$LEARNER_PASSWORD" >> "$GITHUB_ENV"
           LEARNER_ID="$(create_user "$NURSEQUEST_LEARNER_EMAIL" "$LEARNER_PASSWORD" /tmp/e2e-learner.json)"
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -v learner_id="$LEARNER_ID" -f tests/database/learner_browser_e2e_seed.sql
+          ONBOARDING_PASSWORD="$(openssl rand -hex 24)"
+          echo "::add-mask::$ONBOARDING_PASSWORD"
+          echo "NURSEQUEST_ONBOARDING_PASSWORD=$ONBOARDING_PASSWORD" >> "$GITHUB_ENV"
+          create_user "$NURSEQUEST_ONBOARDING_EMAIL" "$ONBOARDING_PASSWORD" /tmp/e2e-onboarding.json >/dev/null
           echo "SUPABASE_SERVICE_ROLE_KEY=" >> "$GITHUB_ENV"
 
       - name: Install Playwright browser
@@ -163,6 +168,9 @@ jobs:
 
       - name: Run isolated learner desktop and mobile journey
         run: npx playwright test tests/e2e/learner-foundations-journey.spec.mjs --reporter=line
+
+      - name: Run Nursing Journey onboarding and profile browser test
+        run: npx playwright test tests/e2e/nursing-journey-profile.spec.mjs --reporter=line
 
       - name: Run PWA offline shell and saved lesson browser test
         run: npx playwright test tests/e2e/pwa-offline-shell.spec.mjs --reporter=line
