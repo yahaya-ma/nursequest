@@ -1,3 +1,80 @@
+## PR #108 merged — Nursing Journey profile integrated — 2026-12-15
+
+- PR #108 is merged into `integration/nursequest-mainline-clean-2026-12-15` as squash commit `e80309b7b075f7ed623d4f39206aa0bbe1b5a71b`; the PR is closed and merged.
+- Exact feature head: `8c94483643954f3691b779f3c2f58d3b9e019e43`.
+- Exact-head CI run `49523569011` passed TypeScript, lint, clinical/content validators, profile contract tests, PWA checks, production build, dependency audit, disposable migrations, RLS/grant checks, atomic import rollback and server-evaluated submission/reward tests.
+- Exact-head isolated browser run `49523569018` passed disposable Supabase startup/migrations, onboarding/profile edit persistence, desktop/mobile learner journeys, existing learner regression, PWA offline lesson, offline answer synchronization, disposable DB reconciliation and clean stack shutdown.
+- Exact-head Vercel preview `dpl_QeAncLnFwGc7Mjhe3ifjYh4i5e1q` reached READY at `https://nursequest-4dp3w1ywk-yahaya-ma.vercel.app`.
+- The squash merge triggered a new Vercel integration-branch deployment `dpl_FhLdJiaKYYzRuybAgjF3q6t8pCfz` for merge commit `e80309b7b075f7ed623d4f39206aa0bbe1b5a71b`; it was BUILDING at the time of this checkpoint. Verify READY before considering the integration deployment complete.
+- The additive profile migration `20261215130000_extend_learner_profiles.sql` was tested only against disposable CI Supabase. It has **not** been applied to production. No production data, learner records, clinical content, answer keys, reviewer decisions, rewards or publication state changed.
+- Signup remains short (name, email, password); optional learner details remain editable. Avatar upload remains excluded pending verification of the existing storage policy and asset flow.
+- No paid services or budget changes; budget remains $0 / ₦0.
+- **Next action:** verify the integration-branch Vercel deployment reaches READY. Then assess the remaining release gates in the existing release-gap audit; do not apply the learner-profile migration or deploy production without a separate release decision and production migration plan.
+
+## Nursing Journey profile — implementation checkpoint — 2026-12-15
+
+- Created isolated branch `feature/nursing-journey-profile` from verified integration head `3d92e3b8a6312d8f40988f44c2717d6f8de00e1c`. Existing PR #106 and the integration branch were not modified.
+- Signup remains limited to name, email and password; copy now explains that profile setup follows account creation.
+- First-run onboarding now offers pathway selection, optional country/institution, study year or experience range, topic interests and learning goals. Server actions validate allowed values and update only the authenticated learner's own profile row.
+- Redesigned Profile as My Nursing Journey with initials avatar, read-only Auth email, editable learner information, interest/goal chips and a link to the existing Progress screen.
+- Added migration draft `20261215130000_extend_learner_profiles.sql` with nullable/optional fields, bounded text and allowlisted arrays. No existing profile data is deleted or rewritten. Existing profile RLS ownership policy remains in force.
+- Added `test:nursing-journey-profile` contract tests and updated PRODUCT_REQUIREMENTS, DATABASE_SCHEMA, CHANGELOG and DECISIONS.
+- **Verified on commit `354be2aafab293893463c12312df51a293d11a55`:** CI run `49517236883` passed TypeScript, lint, all existing validators/contracts, the new Nursing Journey profile contract suite, production build, dependency audit, ordered disposable migration application, RLS/grant checks, atomic import rollback and server-evaluated submission/reward tests. The exact-SHA Vercel preview deployment `dpl_9vBbaf7BjoDNRokVu1nt9VGUVw63` reached READY at `https://nursequest-ga4lpilba-yahaya-ma.vercel.app`.
+- **Still pending:** isolated browser workflow `49517236879` has been created but is queued/not yet running. It must finish before claiming end-to-end learner browser verification. A public preview route fetch via the web viewer was inaccessible; the Vercel deployment itself is confirmed READY.
+- **Database boundary:** migration is committed to this feature branch only and has not been applied to disposable or production Supabase. No production data or user accounts were touched.
+- **Known limitation:** profile avatar uses a generated initial; no upload was added because the existing `avatar_key` storage/upload policy and asset flow have not been established. No fake upload control was introduced.
+- **Budget:** $0 / ₦0; no paid services added.
+
+**Next action:** open a draft PR against `integration/nursequest-mainline-clean-2026-12-15`, then run exact-head CI and isolated database/browser verification before requesting merge.
+
+## Nori dashboard polish — verified and integrated — 2026-12-15
+
+- Follow-up PR #107 was merged into the existing integration branch as squash commit `2274619e16c08480493f0026bed4efdc81013ca3`; original release PR #106 remains open and unmerged.
+- Fixed Nori companion styling with scoped responsive layout, clear spacing between name/descriptor/message, visible keyboard focus and responsive controls; retained the existing SVG Nori artwork and surrounding dashboard/lesson structure.
+- Removed the nonfunctional Sound on/off toggle. Added explicit user-initiated browser Speech Synthesis playback, Stop Nori while speaking, en-NG/en-GB/English voice preference and transparent device/browser voice fallback. No autoplay, external audio service or paid API.
+- Corrected mission status display: zero progress = NOT STARTED; positive progress = IN PROGRESS; completed_at = COMPLETED. Assignment, progress and reward rules unchanged.
+- CI run `49480127725` passed both verification and database-migrations jobs. Isolated browser run `49480127936` passed: application build/start, lost-response/retry, one-reviewer workflow, desktop/mobile learner journeys including Nori controls, PWA offline shell/saved lesson, offline answer synchronization, disposable database reconciliation and cleanup.
+- No production database/content, answer keys, reviewer decisions, migrations, publication state or XP/coins logic changed.
+
+**Next action:** re-verify the updated full PR #106 head after this integration commit, then continue the exact-head Vercel preview and production release gates.
+
+## Nori dashboard polish — 2026-12-15
+
+- Created isolated follow-up branch `fix/nori-dashboard-polish` from the verified NurseQuest integration head `c5f77bf8e73cdaac86ff50416dc687243fcba744`. Existing integration PR #106 and its 93-file scope are untouched.
+- Added scoped responsive styling for the existing `NoriCompanion` component. Name and descriptor now wrap with explicit spacing; character art, message, controls, focus states and narrow-screen layout are styled without replacing the established SVG character or dashboard structure.
+- Removed the misleading Sound on/off toggle. It did not control a useful dashboard sound event because no event key was passed. Replaced it with explicit user-initiated speech playback using the browser Speech Synthesis API, a Stop Nori control while speaking, voice selection preferring en-NG then en-GB/other English, and a truthful note that playback uses the device's available voice. No autoplay, audio files, external services or paid APIs.
+- Corrected daily mission states: zero progress = NOT STARTED; positive progress = IN PROGRESS; completed_at = COMPLETED. Rewards and mission assignment logic are unchanged.
+- Added browser journey assertions for the Nori companion and audio controls, and a dashboard contract test for zero-progress mission state. Verification is pending CI/browser runs on this branch.
+- No production data, clinical content, answer keys, reviewer decisions, migrations, publication state or reward logic changed.
+
+**Next action:** open a draft PR against `integration/nursequest-mainline-clean-2026-12-15`, run CI and isolated desktop/mobile browser verification, then merge the polish PR into the integration branch only after all checks pass.
+
+## Release verification checkpoint — 2026-12-15 (latest code/test head)
+
+- Clean current-main integration PR #106 remains the sole merge candidate. It contains 91 changed files, is based directly on current main, and GitHub reports it mergeable. No merge has been performed.
+- Latest application/test head: `ad5ddf86303df6652ba520c2c6c2d73a0cc8a726`.
+- Exact-head CI run #990 passed: TypeScript, lint, clinical content/package validators, boss-battle and dosage contracts, reviewer and navigation contracts, controlled import/reference preflight, private answer-key overlay validation, PWA shell validation, clinical-case and image-identification contracts, production build, dependency audit, ordered disposable migrations, RLS/grant checks, atomic import rollback, server-evaluated submissions and idempotent rewards.
+- Browser run #261 confirmed build/start, lost-response/retry and one-reviewer workflow; desktop journey passed. Mobile reached the level page but exposed a state-aware label difference (`Continue quest` after the desktop test had started the shared synthetic learner's session). The test now accepts both `Start quest` and `Continue quest` while asserting the exact quest URL.
+- Latest browser run #262 is running against disposable Supabase. It must pass the current desktop/mobile journey, offline shell/saved lesson, offline answer synchronization and final disposable-database reconciliation. Earlier runs skipped offline checks after learner-test failures; do not mark PWA complete until #262 passes.
+- Vercel exact-head preview is blocked by the free-plan deployment API limit (>100 deployments per 24 hours). No Vercel CLI/local source fallback is available in this environment. No paid upgrade or spend was made. Retry after the 24-hour quota reset.
+- Read-only production Supabase audit: sensitive tables `user_roles`, `question_answer_keys`, `foundation_import_receipts` have RLS enabled, no direct policies and no direct SELECT grants to anon/authenticated/service_role. Sampled privileged staff/reviewer/publisher/import/submission RPCs enforce role or `auth.uid()` ownership checks; all 34 SECURITY DEFINER functions have a fixed empty search_path; internal trigger functions checked are PostgreSQL-owner-only. Supabase flags leaked-password protection disabled; unchanged under the $0 budget. Performance backlog: 24 unindexed foreign keys, 12 multiple-permissive-policy groups, 3 unused indexes.
+- Production clinical content and reviewer decisions remain unchanged. No package imports, answer-key population, new approvals or publications occurred. Existing migration bodies and published material remain preserved.
+
+**Next action:** finish browser run #262. Then retry exact-head Vercel preview after the free deployment quota resets. Merge PR #106 only after browser, preview, final diff and clinical-review gates are satisfied.
+
+## Current-main integration verification — 2026-12-15
+
+- Draft/ready-for-review PR #106: `integration/nursequest-mainline-clean-2026-12-15` → `main`. The branch is 13 commits ahead, 0 behind, with 91 changed files and GitHub reports it mergeable.
+- The integration was assembled directly from current main, not by merging the old stacked branch histories. It includes Foundations importer and mapping, boss battle/dosage draft packages, one-qualified-reviewer workflow, staff review tools, offline answer synchronization, standalone offline library/fallback, and current-main Nori/dashboard/navigation.
+- Migration reconciliation is complete on this branch: old duplicate filenames `202612120002`–`202612120007` are absent; the production-renumbered files `20261213064617`–`20261213064627` are retained unchanged. The SQL bodies were byte-for-byte checked against the old equivalents. No production migration was replayed.
+- Exact-head CI run #982 passed both `verify` and `database-migrations`: TypeScript, lint, clinical content validators, boss/dosage/reviewer/import contracts, production build, dependency audit, ordered migration execution, RLS/grant checks, atomic import rollback, receipt replay and server-evaluated submission/idempotent reward tests.
+- Browser recovery runs #257/#258 are pending/in progress. The final offline-first PWA, reviewer submission, lost-response recovery and reconnection behavior are not yet certified until the latest-head browser run passes.
+- Exact-head Vercel preview remains unverified. The preview attempt failed on an intermediate integration commit before CSS repair; the current CI production build now passes. Vercel deployment creation returned the free-plan API limit (>100 deployments in 24 hours). No CLI fallback is available in this environment; do not upgrade or spend. Retry after the 24-hour quota reset.
+- PR #105 remains an unmergeable stacked integration draft; PR #104 remains mapping/reference-only. PR #106 is the clean current-main candidate.
+- Production remains unchanged: no clinical package import, reviewer approval, private answer-key population or publication occurred. Clinical packages remain draft pending credential-verified qualified human review and explicit publisher authorization.
+
+**Next action:** finish latest-head browser recovery, then retry exact-head Vercel preview after the free deployment quota resets. Merge PR #106 only after both gates pass and final diff review.
+
 ## Integration branch checkpoint — 2026-12-15
 
 - Created draft PR #105: `integration/nursequest-mainline-2026-12-15` → `main`, head `d78941183045e1764a5b79c305247d2e0045783b`. It assembles the importer, boss-battle, reviewer and PWA code from the stacked branch.
@@ -931,3 +1008,8 @@ When Vercel's free deployment window permits, verify exact-head previews for PR 
 - Medication level/case package metadata and review-check wording now follow the approved one-reviewer policy. The clinical governance test now verifies one qualified reviewer can approve high-risk calculation content, with publication still publisher-controlled.
 - All imports remain draft-only; no answer keys, review decisions or publication states are generated by the import map.
 - Exact-head CI and branch integration tests are pending. No production data was changed.
+
+- **Final browser verification passed on exact PR head `43ec568d33d0b2a67b31a226f3bb1f0580e76150`:** GitHub Actions browser run `49522931980` completed successfully. This includes disposable new-learner sign-in and onboarding, optional profile data persistence, profile read/edit persistence, navigation to Progress, signup/onboarding/profile desktop/mobile checks, reviewer workflow, existing learner desktop/mobile journey, PWA offline lesson, offline answer synchronization, and final disposable DB reconciliation. The local Supabase stack was stopped successfully.
+- **Final CI passed on the same exact PR head:** run `49522931901` succeeded, including TypeScript, lint, profile contract tests, existing validators, production build, dependency audit, and disposable database migration/RLS checks.
+- **Exact-head Vercel preview is READY:** deployment `dpl_7mxPevCYpbQyXdbptd7MfErKKESH`, URL `https://nursequest-dpqztzo7l-yahaya-ma.vercel.app`, SHA `43ec568d33d0b2a67b31a226f3bb1f0580e76150`.
+- **PR #108 remains open as a draft** against integration branch; merge state is clean. No merge or production deployment performed.

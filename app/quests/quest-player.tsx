@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import Image from "next/image";
 import { completeQuestSession, completeSpacedRepetitionReview, startQuestSession, startSpacedRepetitionSession, submitQuestion } from "./actions";
 import ReportContentForm from "./report-content-form";
 import OfflineSaveButton from "./offline-save-button";
 import NoriCompanion, { type NoriMood } from "@/components/nori-companion";
+import { queueOfflineAttempt } from "@/lib/offline-attempts";
 
 type LessonSection = { heading?: string; body?: string };
 type QuestionOption = { id: string; text: string };
@@ -53,12 +54,14 @@ function hasAnswer(value: AnswerValue | undefined): boolean {
 }
 
 export default function QuestPlayer({
+  userId,
   questId,
   items,
   mode = "quest",
   reviewItemId,
   questType = "practice",
 }: {
+  userId: string;
   questId: string;
   items: PlayerItem[];
   mode?: "quest" | "review";
@@ -70,12 +73,11 @@ export default function QuestPlayer({
   const [results, setResults] = useState<Record<string, { isCorrect: boolean; xpAwarded: number }>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [attemptFeedback, setAttemptFeedback] = useState<Record<string, string>>({});
+  const [queuedOffline, setQueuedOffline] = useState<Record<string, boolean>>({});
+  const resultsRef = useRef(results);
   const bossBattle = questType === "boss_battle";
   const requiredQuestionCount = items.filter((item) => item.itemType === "question" && item.isRequired).length;
   const bossCompletedCount = items.filter((item) => item.itemType === "question" && item.isRequired && results[item.id]?.isCorrect).length;
-  const questionItems = items.filter((item) => item.itemType === "question");
-  const answeredQuestionCount = questionItems.filter((item) => Boolean(results[item.id])).length;
-  const questionProgressPercent = questionItems.length ? Math.round((answeredQuestionCount / questionItems.length) * 100) : 0;
   const [pending, startTransition] = useTransition();
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [sessionError, setSessionError] = useState("");
@@ -84,6 +86,49 @@ export default function QuestPlayer({
   const [noriMessage, setNoriMessage] = useState("Welcome! Take your time, read each clinical clue carefully, and focus on the reasoning behind your answer.");
   const [noriMood, setNoriMood] = useState<NoriMood>("welcoming");
   const [noriEvent, setNoriEvent] = useState("quest-opened");
+  const questionItems = items.filter((item) => item.itemType === "question");
+  const answeredQuestionCount = questionItems.filter((item) => Boolean(results[item.id])).length;
+  const questionProgressPercent = questionItems.length ? Math.round((answeredQuestionCount / questionItems.length) * 100) : 0;
+  const completionInFlight = useRef(false);
+  const completedSessionIdRef = useRef<string | null>(null);
+
+  const finalizeSession = useCallback(async (targetSessionId: string) => {
+    if (completionInFlight.current || completedSessionIdRef.current === targetSessionId) return;
+    completionInFlight.current = true;
+    try {
+      if (mode === "review") {
+        const completion = await completeSpacedRepetitionReview(targetSessionId);
+        if (completion.ok) completedSessionIdRef.current = targetSessionId;
+        setCompletionMessage(completion.ok
+          ? "Review completed. Your next review is scheduled in " + completion.intervalDays + " days."
+          : completion.error);
+        if (completion.ok) {
+          setNoriMessage("Excellent work. Your review is complete, and the next recall session has been scheduled.");
+          setNoriMood("celebrating");
+          setNoriEvent(crypto.randomUUID());
+        }
+      } else {
+        const completion = await completeQuestSession(targetSessionId);
+        if (completion.ok) completedSessionIdRef.current = targetSessionId;
+        setCompletionMessage(completion.ok
+          ? completion.levelCompleted
+            ? "Quest completed. You have also completed this level."
+            : completion.nextLevelUnlocked
+              ? "Quest completed. The next level is now unlocked."
+              : "Quest completed. Your progress has been saved."
+          : completion.error);
+        if (completion.ok) {
+          setNoriMessage("Well done. Your learning progress has been confirmed by NurseQuest.");
+          setNoriMood("celebrating");
+          setNoriEvent(crypto.randomUUID());
+        }
+      }
+    } catch {
+      setCompletionMessage("We could not confirm completion. Keep this device and retry when connected.");
+    } finally {
+      completionInFlight.current = false;
+    }
+  }, [mode]);
 
   useEffect(() => {
     let active = true;
@@ -96,11 +141,15 @@ export default function QuestPlayer({
         setSessionError(result.error);
       } else {
         setSessionId(result.sessionId);
-        const restored: Record<string, { isCorrect: boolean; xpAwarded: number }> = {};
+        const restored: Record<string, { isCorrect: boolean; xpAwarded: number }> = { ...resultsRef.current };
         for (const item of items) {
           const saved = result.results[item.versionId];
-          if (saved && (!bossBattle || saved.isCorrect)) restored[item.id] = saved;
+          if (saved && (!bossBattle || saved.isCorrect)) {
+            const existing = restored[item.id];
+            if (!existing || existing.xpAwarded === 0) restored[item.id] = saved;
+          }
         }
+        resultsRef.current = restored;
         setResults(restored);
         if (Object.keys(restored).length) {
           setNoriMessage("Welcome back. Your progress has been restored. Continue carefully and use each explanation to strengthen your clinical reasoning.");
@@ -108,26 +157,8 @@ export default function QuestPlayer({
           setNoriEvent("session-restored");
         }
         const requiredQuestions = items.filter((item) => item.itemType === "question" && item.isRequired);
-        if (requiredQuestions.length > 0 && requiredQuestions.every((item) => Boolean(result.results[item.versionId]))) {
-          if (mode === "review") {
-            completeSpacedRepetitionReview(result.sessionId).then((completion) => {
-              if (!active) return;
-              setCompletionMessage(completion.ok
-                ? "Review completed. Your next review is scheduled in " + completion.intervalDays + " days."
-                : completion.error);
-            });
-          } else {
-            completeQuestSession(result.sessionId).then((completion) => {
-              if (!active) return;
-              setCompletionMessage(completion.ok
-                ? completion.levelCompleted
-                  ? "Quest completed. You have also completed this level."
-                  : completion.nextLevelUnlocked
-                    ? "Quest completed. The next level is now unlocked."
-                    : "Quest completed. Your progress has been saved."
-                : completion.error);
-            });
-          }
+        if (requiredQuestions.length > 0 && requiredQuestions.every((item) => Boolean(restored[item.id]))) {
+          void finalizeSession(result.sessionId);
         }
       }
       setSessionLoading(false);
@@ -137,7 +168,45 @@ export default function QuestPlayer({
       setSessionLoading(false);
     });
     return () => { active = false; };
-  }, [questId, items, mode, reviewItemId, bossBattle]);
+  }, [questId, items, mode, reviewItemId, bossBattle, finalizeSession]);
+
+  useEffect(() => { resultsRef.current = results; }, [results]);
+
+  useEffect(() => {
+    function handleOfflineAttemptSynced(event: Event) {
+      const detail = (event as CustomEvent<{ userId: string; contentVersionId: string; isCorrect: boolean; xpAwarded: number }>).detail;
+      if (!detail || detail.userId !== userId) return;
+      const item = items.find((candidate) => candidate.versionId === detail.contentVersionId);
+      if (!item) return;
+      setQueuedOffline((current) => ({ ...current, [item.id]: false }));
+      setErrors((current) => ({ ...current, [item.id]: "" }));
+      if (bossBattle && !detail.isCorrect) {
+        setAttemptFeedback((current) => ({ ...current, [item.id]: "Not quite. Review the question and try again. This offline attempt was checked by the server; incorrect boss battle attempts do not award XP." }));
+        setNoriMessage("Not quite. Revisit the patient information, identify the key clinical clue, and try again.");
+        setNoriMood("concerned");
+        setNoriEvent(crypto.randomUUID());
+        return;
+      }
+      setAttemptFeedback((current) => ({ ...current, [item.id]: "" }));
+      const nextResults = {
+        ...resultsRef.current,
+        [item.id]: { isCorrect: detail.isCorrect, xpAwarded: detail.xpAwarded },
+      };
+      resultsRef.current = nextResults;
+      setResults(nextResults);
+      setNoriMessage(detail.isCorrect
+        ? "Your saved answer has been checked by the server. Read the rationale and keep building your clinical reasoning."
+        : "Your saved answer has been checked by the server. Review the explanation and try again.");
+      setNoriMood(detail.isCorrect ? "celebrating" : "concerned");
+      setNoriEvent(crypto.randomUUID());
+      const requiredQuestions = items.filter((candidate) => candidate.itemType === "question" && candidate.isRequired);
+      if (requiredQuestions.length > 0 && requiredQuestions.every((candidate) => Boolean(nextResults[candidate.id])) && sessionId) {
+        void finalizeSession(sessionId);
+      }
+    }
+    window.addEventListener("nursequest:offline-attempt-synced", handleOfflineAttemptSynced);
+    return () => window.removeEventListener("nursequest:offline-attempt-synced", handleOfflineAttemptSynced);
+  }, [userId, items, bossBattle, mode, sessionId, finalizeSession]);
 
   function choose(itemId: string, value: AnswerValue) {
     if (results[itemId]) return;
@@ -158,7 +227,32 @@ export default function QuestPlayer({
     }
     const submissionId = crypto.randomUUID();
     startTransition(async () => {
-      const result = await submitQuestion(item.versionId, answer, submissionId, sessionId);
+      if (!navigator.onLine) {
+        try {
+          await queueOfflineAttempt({ userId, sessionId, contentVersionId: item.versionId, clientSubmissionId: submissionId, answer });
+          setQueuedOffline((current) => ({ ...current, [item.id]: true }));
+          window.dispatchEvent(new Event("nursequest:offline-attempt-queued"));
+          setErrors((current) => ({ ...current, [item.id]: "" }));
+        } catch (reason) {
+          setErrors((current) => ({ ...current, [item.id]: reason instanceof Error ? reason.message : "Could not save this answer offline." }));
+        }
+        return;
+      }
+      let result: Awaited<ReturnType<typeof submitQuestion>>;
+      try {
+        result = await submitQuestion(item.versionId, answer, submissionId, sessionId);
+      } catch {
+        try {
+          await queueOfflineAttempt({ userId, sessionId, contentVersionId: item.versionId, clientSubmissionId: submissionId, answer });
+          setQueuedOffline((current) => ({ ...current, [item.id]: true }));
+          window.dispatchEvent(new Event("nursequest:offline-attempt-queued"));
+          setAttemptFeedback((current) => ({ ...current, [item.id]: "" }));
+          setErrors((current) => ({ ...current, [item.id]: "" }));
+        } catch (reason) {
+          setErrors((current) => ({ ...current, [item.id]: reason instanceof Error ? reason.message : "We could not confirm or save this answer. Keep the quest open and retry when connected." }));
+        }
+        return;
+      }
       if (!result.ok) {
         setErrors((current) => ({ ...current, [item.id]: result.error }));
         return;
@@ -172,9 +266,10 @@ export default function QuestPlayer({
       }
       setAttemptFeedback((current) => ({ ...current, [item.id]: "" }));
       const nextResults = {
-        ...results,
+        ...resultsRef.current,
         [item.id]: { isCorrect: result.isCorrect, xpAwarded: result.xpAwarded },
       };
+      resultsRef.current = nextResults;
       setResults(nextResults);
       setNoriMessage(result.isCorrect
         ? "Well done! Your answer is correct. Read the rationale to understand why this is the safest choice."
@@ -183,29 +278,13 @@ export default function QuestPlayer({
       setNoriEvent(crypto.randomUUID());
       const requiredQuestions = items.filter((candidate) => candidate.itemType === "question" && candidate.isRequired);
       if (requiredQuestions.length > 0 && requiredQuestions.every((candidate) => Boolean(nextResults[candidate.id]))) {
-        if (mode === "review") {
-          const completion = await completeSpacedRepetitionReview(sessionId);
-          setCompletionMessage(completion.ok
-            ? "Review completed. Your next review is scheduled in " + completion.intervalDays + " days."
-            : completion.error);
-          if (completion.ok) { setNoriMood("celebrating"); setNoriEvent(crypto.randomUUID()); }
-        } else {
-          const completion = await completeQuestSession(sessionId);
-          setCompletionMessage(completion.ok
-            ? completion.levelCompleted
-              ? "Quest completed. You have also completed this level."
-              : completion.nextLevelUnlocked
-                ? "Quest completed. The next level is now unlocked."
-                : "Quest completed. Your progress has been saved."
-            : completion.error);
-          if (completion.ok) { setNoriMood("celebrating"); setNoriEvent(crypto.randomUUID()); }
-        }
+        await finalizeSession(sessionId);
       }
     });
   }
 
   function requestNoriHint() {
-    const target = items.find((item) => item.itemType === "question" && !results[item.id]);
+    const target = items.find((item) => item.itemType === "question" && !results[item.id] && !queuedOffline[item.id]);
     const format = target?.content.question_format;
     const hint = format === "calculation"
       ? "Check the unit requested and write down the known values before choosing the operation."
@@ -241,7 +320,13 @@ export default function QuestPlayer({
 
   return (
     <div className="quest-player">
-      <NoriCompanion message={completionMessage ? "Quest complete! You have finished this challenge. Take a moment to reflect on what you learned." : noriMessage} mood={completionMessage ? "celebrating" : noriMood} eventKey={noriEvent} showControls onHintRequest={requestNoriHint} />
+      <NoriCompanion
+        message={completionMessage ? "Quest complete! You have finished this challenge. Take a moment to reflect on what you learned." : noriMessage}
+        mood={completionMessage ? "celebrating" : noriMood}
+        eventKey={noriEvent}
+        showControls
+        onHintRequest={requestNoriHint}
+      />
       {bossBattle && mode === "quest" && (
         <section className="boss-battle-banner" aria-label="Boss battle progress">
           <p className="eyebrow">FINAL CHALLENGE · BOSS BATTLE</p>
@@ -263,13 +348,13 @@ export default function QuestPlayer({
       )}
       {completionMessage && <div className="answer-feedback correct" role="status"><strong>{mode === "review" ? "Review complete" : bossBattle ? "Boss defeated" : "Quest progress"}</strong><p>{completionMessage}</p></div>}
       {sessionError && <p className="form-error" role="alert">{sessionError}</p>}
-      {items.map((item) => {
+      {items.map((item, index) => {
         const content = item.content;
         const result = results[item.id];
         const format = content.question_format;
         const options = content.options ?? (format === "true_false" ? [{ id: "true", text: "True" }, { id: "false", text: "False" }] : []);
         const selected = answers[item.id] ?? (format === "ordering" ? (content.items ?? []).map((entry) => entry.id) : undefined);
-        const locked = Boolean(result) || pending;
+        const locked = Boolean(result) || Boolean(queuedOffline[item.id]) || pending;
         const matchingComplete = format !== "matching" || Boolean(content.left_items?.length) && (content.left_items ?? []).every((entry) => {
           const mapping = selected && !Array.isArray(selected) && typeof selected === "object" ? selected as Record<string, string> : {};
           return Boolean(mapping[entry.id]);
@@ -415,7 +500,8 @@ export default function QuestPlayer({
                       </div>
                     ) : null}
 
-                    {!result && <button className="primary-button" type="button" onClick={() => submit(item)} disabled={pending || !sessionId || !hasAnswer(selected) || !matchingComplete}>{pending ? "Checking…" : bossBattle ? "Submit challenge answer" : "Check answer"}</button>}
+                    {!result && !queuedOffline[item.id] && <button className="primary-button" type="button" onClick={() => submit(item)} disabled={pending || !sessionId || !hasAnswer(selected) || !matchingComplete}>{pending ? "Checking…" : bossBattle ? "Submit challenge answer" : "Check answer"}</button>}
+                    {queuedOffline[item.id] && <div className="answer-feedback queued" role="status"><strong>Saved on this device</strong><p>Your answer is waiting for a connection. NurseQuest will check it against the server answer key and award any XP only after synchronization. Keep this device and sign in to the same account.</p></div>}
                     {attemptFeedback[item.id] && <div className="answer-feedback incorrect" role="status"><strong>Try again</strong><p>{attemptFeedback[item.id]}</p></div>}
                     {errors[item.id] && <p className="form-error" role="alert">{errors[item.id]}</p>}
                     {result && (

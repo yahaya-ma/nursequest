@@ -9,7 +9,7 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
         <Link href="/" className="brand-mark">NQ <span>NurseQuest</span></Link>
         <p className="eyebrow">START YOUR JOURNEY</p>
         <h1>Every challenge makes you better.</h1>
-        <p className="muted">Create your account to begin building your nursing knowledge.</p>
+        <p className="muted">Create your account first. We’ll set up your nursing learning journey in the next step.</p>
         {error ? <p className="form-error" role="alert">{error}</p> : null}
         <form action={signUp} className="auth-form">
           <label htmlFor="displayName">Your name</label>

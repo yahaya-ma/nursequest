@@ -23,7 +23,7 @@ export default function OfflineLessonLibrary() {
     <section className="offline-library">
       <p className="eyebrow">THIS DEVICE ONLY</p>
       <h1>Offline lesson library</h1>
-      <p className="muted">Only published lesson text that you explicitly saved is available here. Questions, answer keys, learner progress and account data are never stored in this library.</p>
+      <p className="muted">Only published lesson text that you explicitly saved is available here. Questions and answer keys are never stored in this library. Answers submitted from an already-open quest may be held separately on this device until the server can validate them; rewards are never awarded offline.</p>
       {error&&<p className="form-error" role="alert">{error}</p>}
       {loading?<p className="muted">Loading saved lessons…</p>:null}
       {!loading&&!lessons.length?<div className="map-preparing"><h2>No lessons saved yet.</h2><p>Open a published lesson while online and choose “Save lesson for offline”.</p><Link className="primary-button" href="/worlds">Browse learning map</Link></div>:null}
@@ -33,7 +33,7 @@ export default function OfflineLessonLibrary() {
         {lesson.sections?.map((section,index)=><section className="lesson-section" key={index}>{section.heading&&<h3>{section.heading}</h3>}{section.body&&<p>{section.body}</p>}</section>)}
         <button type="button" className="text-button" onClick={()=>remove(lesson.id)}>Remove from this device</button>
       </article>)}
-      <p className="muted">Offline lessons are revision material only. Complete questions and sync progress when you are back online.</p>
+      <p className="muted">Offline lessons are revision material only. Answers from an already-open quest can be queued separately and are checked by the server after reconnection. New quests still require a connection.</p>
     </section>
   );
 }

@@ -1,3 +1,38 @@
+## 2026-12-15 — Nori companion and dashboard polish verified
+
+- Merged PR #107 into the NurseQuest integration branch as `2274619e16c08480493f0026bed4efdc81013ca3`; PR #106 remains open and unmerged.
+- Fixed Nori companion spacing and responsive layout; replaced the inert Sound off toggle with user-initiated browser speech and a working stop control, using available device voices. No external/paid audio service.
+- Corrected daily mission labels for zero-progress assignments.
+- CI `49480127725` passed; isolated browser `49480127936` passed reviewer workflow, desktop/mobile learner journeys, PWA offline shell/saved lesson, offline answer synchronization and database reconciliation. Disposable stack cleanup passed.
+- No production clinical content or data changed.
+
+## 2026-12-15 — Nori dashboard and audio-control polish
+
+- Isolated follow-up branch `fix/nori-dashboard-polish` created from verified integration head `c5f77bf8e73cdaac86ff50416dc687243fcba744`; PR #106 remains untouched.
+- Added responsive styling for Nori's companion panel to fix the run-together name/descriptor, cramped message and poorly laid out controls.
+- Removed nonfunctional Sound off toggle. Added user-initiated browser speech playback, Stop Nori while speaking, accessible labels/focus styles and honest browser/device voice fallback. No autoplay or paid/external audio service.
+- Corrected daily mission labels so 0 progress is NOT STARTED rather than IN PROGRESS.
+- Added E2E and contract assertions. CI/browser verification is pending.
+- No production or clinical content/data changes.
+
+## 2026-12-15 — CI #990 and production security review
+
+- Exact code/test head `ad5ddf86303df6652ba520c2c6c2d73a0cc8a726` passed CI #990: TypeScript, lint, content and package validators, reviewer/import/PWA contracts, production build, dependency audit and disposable PostgreSQL migration/RLS/import/submission tests.
+- Browser run #261 passed build/start, lost-response/retry, one-reviewer review and desktop learner journey. Mobile failed only because the shared test learner correctly saw `Continue quest` after the desktop test had already started the session; the E2E test now accepts `Start quest` or `Continue quest` with the same exact destination.
+- Browser run #262 is the current exact-code/test browser gate; PWA offline shell, saved lesson and offline answer synchronization are not certified until it passes.
+- Read-only Supabase security review found sensitive tables inaccessible by direct grants, and sampled privileged RPCs enforce role/ownership checks with fixed search_path. Leaked-password protection remains disabled; no paid plan change was made. Performance advisor findings are recorded in PROJECT_STATUS.
+- Vercel preview remains blocked by the free deployment API limit (>100/24h); retry after quota reset. No paid upgrade was made.
+- No production clinical content, answer keys, reviewer decisions, migration bodies or publication states changed.
+
+## 2026-12-15 — Clean current-main integration and CI verification
+
+- Created clean current-main PR #106 with 91 changed files, 13 commits ahead and 0 behind. It ports the Foundations importer, boss battle/dosage packages, reviewer workflow, staff tools, offline answer sync and static PWA fallback while preserving current main's Nori/dashboard/navigation.
+- Removed old duplicate migration filenames `202612120002`–`202612120007`; retained the production-renumbered migration files `20261213064617`–`20261213064627` unchanged. All six SQL bodies were byte-for-byte compared. No production migration was replayed.
+- Exact-head CI #982 passed TypeScript, lint, clinical content validators, boss/dosage/import/reviewer contracts, production build, dependency audit and disposable PostgreSQL migration/RLS/import/submission tests.
+- Browser recovery runs #257/#258 remain pending/in progress; no offline/PWA release claim yet.
+- Exact-head Vercel preview could not be created because the Vercel API reached the free-plan deployment limit of more than 100 deployments per 24 hours. The previous intermediate preview failed before the CSS repair; current GitHub production build passes. No paid upgrade or plan change was made.
+- No production content, reviewer decisions, answer keys or publication state changed.
+
 ## 2026-12-15 — Current-main integration branch prepared
 
 - Created draft PR #105 from `integration/nursequest-mainline-2026-12-15` to current main, assembling the stacked importer, boss-battle, reviewer and PWA implementation.
@@ -876,3 +911,23 @@
 - Aligned medication and case reviewer metadata with the approved one-qualified-reviewer decision.
 - Updated the clinical governance fixture to verify one reviewer for high-risk calculations.
 - All imports remain draft-only; no production content or review state changed.
+
+
+## 2026-12-15 — Nursing Journey profile and onboarding (feature branch)
+
+- Expanded first-run onboarding with optional country, institution, study year/experience range, topic interests and learning goals while keeping account signup limited to name, email and password.
+- Redesigned Profile as My Nursing Journey with identity summary, editable learner details, interest/goal chips and a direct link to the existing Progress screen.
+- Added an additive profiles migration with bounded values and array allowlists; existing profile rows and the current ownership RLS model are preserved.
+- Added profile/onboarding contract tests. Verification and isolated browser tests are pending CI; migration has not been applied to any Supabase environment.
+- No production data, reviewer decisions, clinical content, rewards or publication state changed.
+
+- **Verification completed:** added and passed a disposable Playwright onboarding/profile journey covering learner onboarding, profile read/edit persistence, progress navigation, and desktop/mobile signup/profile layouts. Exact-head browser workflow and CI passed; exact-head Vercel preview is READY. No production data or deployment changed.
+
+
+## 2026-12-15 — Nursing Journey profile merged into integration
+
+- Merged PR #108 as squash commit `e80309b7b075f7ed623d4f39206aa0bbe1b5a71b`.
+- Exact-head CI run `49523569011` and isolated browser run `49523569018` passed on `8c94483643954f3691b779f3c2f58d3b9e019e43`.
+- The matching Vercel preview reached READY. A new integration-branch deployment was triggered by the merge and must be checked separately.
+- The profile schema migration remains unapplied to production; no production data or learner records were changed.
+- No paid services or budget changes.

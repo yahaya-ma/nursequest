@@ -10,13 +10,18 @@
   "jurisdiction": "Nigeria",
   "references": [
     {
-      "key": "NIGERIA_PATIENT_SAFETY_POLICY_2024",
-      "title": "National Patient Safety and Care Quality Policy and Implementation Strategy",
-      "issuing_organization": "Federal Ministry of Health and Social Welfare, Nigeria",
+      "key": "NMCN_CODE",
+      "title": "Code of Professional Conduct for Nurses and Midwives in Nigeria",
+      "issuing_organization": "Nursing and Midwifery Council of Nigeria",
       "jurisdiction": "Nigeria",
-      "source_url": "https://health.gov.ng/hospital-services-policy/",
-      "publication_date": "2024",
-      "accessed_on": "2026-12-10"
+      "source_url": "https://nmcn.gov.ng/codec.html",
+      "publication_date": null,
+      "accessed_on": "2026-12-12",
+      "supports": [
+        "professional accountability",
+        "patient rights and safe professional practice"
+      ],
+      "localisation_caution": "Professional context only; this public page has not been verified as the source for a specific patient-identifier count or bedside identity-discrepancy workflow. Case remains evidence-blocked pending a direct Nigerian patient-identification source."
     }
   ],
   "case_brief": {
@@ -52,9 +57,9 @@
       "slug": "case-05-identity-discrepancy-decision-01",
       "is_required": true,
       "reference_keys": [
-        "NIGERIA_PATIENT_SAFETY_POLICY_2024"
+        "NMCN_CODE"
       ],
-      "rationale": "A mismatch requires a pause and resolution through the approved identity process. Never guess or collect under conflicting identity information.",
+      "rationale": "Proposed safety response: pause and resolve the discrepancy rather than guess. Evidence limitation: the currently cited NMCN Code provides professional context but does not establish the exact identifier set or operational discrepancy workflow. This case remains draft and must not be clinically approved or published until a direct Nigerian source or current facility policy supports the specific decision.",
       "content_json": {
         "schema_version": 1,
         "question_format": "mcq",
@@ -77,7 +82,7 @@
             "text": "Collect now and correct the labels later"
           }
         ],
-        "explanation": "A mismatch requires a pause and resolution through the approved identity process. Never guess or collect under conflicting identity information."
+        "explanation": "Proposed safety response: pause and resolve the discrepancy rather than guess. Evidence limitation: the currently cited NMCN Code provides professional context but does not establish the exact identifier set or operational discrepancy workflow. This case remains draft and must not be clinically approved or published until a direct Nigerian source or current facility policy supports the specific decision."
       }
     }
   ],
@@ -88,7 +93,7 @@
       "Verify every clinical statement, decision point, option, private answer key and rationale against current jurisdiction-appropriate sources.",
       "Confirm the action is within nursing scope and follows facility escalation policy.",
       "Check that the case brief remains context only and each decision point is stored as a separate required question item.",
-      "Medication-related case requires two distinct qualified reviewers; no real doses or administration instructions are included."
+      "One qualified independent clinical reviewer with relevant subject competence must review this case before publication; it remains a draft educational scenario."
     ]
   }
 }
