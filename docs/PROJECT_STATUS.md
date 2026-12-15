@@ -1,3 +1,16 @@
+## Release verification checkpoint — 2026-12-15 (latest code/test head)
+
+- Clean current-main integration PR #106 remains the sole merge candidate. It contains 91 changed files, is based directly on current main, and GitHub reports it mergeable. No merge has been performed.
+- Latest application/test head: `ad5ddf86303df6652ba520c2c6c2d73a0cc8a726`.
+- Exact-head CI run #990 passed: TypeScript, lint, clinical content/package validators, boss-battle and dosage contracts, reviewer and navigation contracts, controlled import/reference preflight, private answer-key overlay validation, PWA shell validation, clinical-case and image-identification contracts, production build, dependency audit, ordered disposable migrations, RLS/grant checks, atomic import rollback, server-evaluated submissions and idempotent rewards.
+- Browser run #261 confirmed build/start, lost-response/retry and one-reviewer workflow; desktop journey passed. Mobile reached the level page but exposed a state-aware label difference (`Continue quest` after the desktop test had started the shared synthetic learner's session). The test now accepts both `Start quest` and `Continue quest` while asserting the exact quest URL.
+- Latest browser run #262 is running against disposable Supabase. It must pass the current desktop/mobile journey, offline shell/saved lesson, offline answer synchronization and final disposable-database reconciliation. Earlier runs skipped offline checks after learner-test failures; do not mark PWA complete until #262 passes.
+- Vercel exact-head preview is blocked by the free-plan deployment API limit (>100 deployments per 24 hours). No Vercel CLI/local source fallback is available in this environment. No paid upgrade or spend was made. Retry after the 24-hour quota reset.
+- Read-only production Supabase audit: sensitive tables `user_roles`, `question_answer_keys`, `foundation_import_receipts` have RLS enabled, no direct policies and no direct SELECT grants to anon/authenticated/service_role. Sampled privileged staff/reviewer/publisher/import/submission RPCs enforce role or `auth.uid()` ownership checks; all 34 SECURITY DEFINER functions have a fixed empty search_path; internal trigger functions checked are PostgreSQL-owner-only. Supabase flags leaked-password protection disabled; unchanged under the $0 budget. Performance backlog: 24 unindexed foreign keys, 12 multiple-permissive-policy groups, 3 unused indexes.
+- Production clinical content and reviewer decisions remain unchanged. No package imports, answer-key population, new approvals or publications occurred. Existing migration bodies and published material remain preserved.
+
+**Next action:** finish browser run #262. Then retry exact-head Vercel preview after the free deployment quota resets. Merge PR #106 only after browser, preview, final diff and clinical-review gates are satisfied.
+
 ## Current-main integration verification — 2026-12-15
 
 - Draft/ready-for-review PR #106: `integration/nursequest-mainline-clean-2026-12-15` → `main`. The branch is 13 commits ahead, 0 behind, with 91 changed files and GitHub reports it mergeable.
