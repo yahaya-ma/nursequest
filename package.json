@@ -26,7 +26,8 @@
     "test:clinical-review-workspace": "node --test tests/scripts/clinical-review-workspace-contract.test.mjs",
     "test:foundations-controlled-import": "node --test tests/scripts/foundations-controlled-import-contract.test.mjs",
     "test:foundations-import-preflight": "node --test tests/scripts/foundations-import-preflight.test.mjs",
-    "test:dashboard-navigation": "node --test tests/scripts/dashboard-learner-navigation.test.mjs"
+    "test:dashboard-navigation": "node --test tests/scripts/dashboard-learner-navigation.test.mjs",
+    "test:nursing-journey-profile": "node --test tests/scripts/nursing-journey-profile.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
