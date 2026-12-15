@@ -3,6 +3,8 @@ import { test, expect } from "@playwright/test";
 const baseURL = "http://127.0.0.1:3000";
 const email = process.env.NURSEQUEST_ONBOARDING_EMAIL;
 const password = process.env.NURSEQUEST_ONBOARDING_PASSWORD;
+const learnerEmail = process.env.NURSEQUEST_LEARNER_EMAIL;
+const learnerPassword = process.env.NURSEQUEST_LEARNER_PASSWORD;
 
 test("new learner completes onboarding and can edit My Nursing Journey", async ({ page }) => {
   expect(email, "Disposable onboarding account email must be configured").toBeTruthy();
@@ -66,11 +68,15 @@ test("profile layout remains usable on desktop", async ({ page }) => {
   await expect(page.getByLabel(/name/i)).toBeVisible();
   await expect(page.getByLabel("Email address")).toBeVisible();
   await expect(page.getByLabel("Password")).toBeVisible();
+  expect(learnerEmail, "Disposable learner email must be configured").toBeTruthy();
+  expect(learnerPassword, "Disposable learner password must be configured").toBeTruthy();
   await page.goto(baseURL + "/login");
-  await page.getByLabel("Email address").fill(email);
-  await page.getByLabel("Password").fill(password);
+  await page.getByLabel("Email address").fill(learnerEmail);
+  await page.getByLabel("Password").fill(learnerPassword);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page).toHaveURL(/\/onboarding(?:\?.*)?$/);
-  await expect(page.getByRole("heading", { name: "Let's make your learning count." })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Complete my profile" })).toBeVisible();
+  await expect(page).toHaveURL(/\/dashboard(?:\?.*)?$/);
+  await page.goto(baseURL + "/profile");
+  await expect(page.getByRole("heading", { name: "My Nursing Journey" })).toBeVisible();
+  await page.getByRole("link", { name: "Edit profile" }).click();
+  await expect(page.getByRole("button", { name: "Save changes" })).toBeVisible();
 });
