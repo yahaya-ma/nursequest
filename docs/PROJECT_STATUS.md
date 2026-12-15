@@ -1,3 +1,16 @@
+## Current-main integration verification — 2026-12-15
+
+- Draft/ready-for-review PR #106: `integration/nursequest-mainline-clean-2026-12-15` → `main`. The branch is 13 commits ahead, 0 behind, with 91 changed files and GitHub reports it mergeable.
+- The integration was assembled directly from current main, not by merging the old stacked branch histories. It includes Foundations importer and mapping, boss battle/dosage draft packages, one-qualified-reviewer workflow, staff review tools, offline answer synchronization, standalone offline library/fallback, and current-main Nori/dashboard/navigation.
+- Migration reconciliation is complete on this branch: old duplicate filenames `202612120002`–`202612120007` are absent; the production-renumbered files `20261213064617`–`20261213064627` are retained unchanged. The SQL bodies were byte-for-byte checked against the old equivalents. No production migration was replayed.
+- Exact-head CI run #982 passed both `verify` and `database-migrations`: TypeScript, lint, clinical content validators, boss/dosage/reviewer/import contracts, production build, dependency audit, ordered migration execution, RLS/grant checks, atomic import rollback, receipt replay and server-evaluated submission/idempotent reward tests.
+- Browser recovery runs #257/#258 are pending/in progress. The final offline-first PWA, reviewer submission, lost-response recovery and reconnection behavior are not yet certified until the latest-head browser run passes.
+- Exact-head Vercel preview remains unverified. The preview attempt failed on an intermediate integration commit before CSS repair; the current CI production build now passes. Vercel deployment creation returned the free-plan API limit (>100 deployments in 24 hours). No CLI fallback is available in this environment; do not upgrade or spend. Retry after the 24-hour quota reset.
+- PR #105 remains an unmergeable stacked integration draft; PR #104 remains mapping/reference-only. PR #106 is the clean current-main candidate.
+- Production remains unchanged: no clinical package import, reviewer approval, private answer-key population or publication occurred. Clinical packages remain draft pending credential-verified qualified human review and explicit publisher authorization.
+
+**Next action:** finish latest-head browser recovery, then retry exact-head Vercel preview after the free deployment quota resets. Merge PR #106 only after both gates pass and final diff review.
+
 ## Integration branch checkpoint — 2026-12-15
 
 - Created draft PR #105: `integration/nursequest-mainline-2026-12-15` → `main`, head `d78941183045e1764a5b79c305247d2e0045783b`. It assembles the importer, boss-battle, reviewer and PWA code from the stacked branch.
