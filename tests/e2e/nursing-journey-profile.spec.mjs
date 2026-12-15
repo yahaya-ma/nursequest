@@ -62,7 +62,7 @@ test("new learner completes onboarding and can edit My Nursing Journey", async (
 test("profile layout remains usable on desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(baseURL + "/signup");
-  await expect(page.getByRole("heading", { name: /Create your account/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Every challenge makes you better." })).toBeVisible();
   await expect(page.getByLabel(/name/i)).toBeVisible();
   await expect(page.getByLabel("Email address")).toBeVisible();
   await expect(page.getByLabel("Password")).toBeVisible();
