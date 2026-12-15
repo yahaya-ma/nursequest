@@ -1,3 +1,12 @@
+## 2026-12-15 — CI #990 and production security review
+
+- Exact code/test head `ad5ddf86303df6652ba520c2c6c2d73a0cc8a726` passed CI #990: TypeScript, lint, content and package validators, reviewer/import/PWA contracts, production build, dependency audit and disposable PostgreSQL migration/RLS/import/submission tests.
+- Browser run #261 passed build/start, lost-response/retry, one-reviewer review and desktop learner journey. Mobile failed only because the shared test learner correctly saw `Continue quest` after the desktop test had already started the session; the E2E test now accepts `Start quest` or `Continue quest` with the same exact destination.
+- Browser run #262 is the current exact-code/test browser gate; PWA offline shell, saved lesson and offline answer synchronization are not certified until it passes.
+- Read-only Supabase security review found sensitive tables inaccessible by direct grants, and sampled privileged RPCs enforce role/ownership checks with fixed search_path. Leaked-password protection remains disabled; no paid plan change was made. Performance advisor findings are recorded in PROJECT_STATUS.
+- Vercel preview remains blocked by the free deployment API limit (>100/24h); retry after quota reset. No paid upgrade was made.
+- No production clinical content, answer keys, reviewer decisions, migration bodies or publication states changed.
+
 ## 2026-12-15 — Clean current-main integration and CI verification
 
 - Created clean current-main PR #106 with 91 changed files, 13 commits ahead and 0 behind. It ports the Foundations importer, boss battle/dosage packages, reviewer workflow, staff tools, offline answer sync and static PWA fallback while preserving current main's Nori/dashboard/navigation.
