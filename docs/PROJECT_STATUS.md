@@ -1,3 +1,14 @@
+## Nori dashboard polish — verified and integrated — 2026-12-15
+
+- Follow-up PR #107 was merged into the existing integration branch as squash commit `2274619e16c08480493f0026bed4efdc81013ca3`; original release PR #106 remains open and unmerged.
+- Fixed Nori companion styling with scoped responsive layout, clear spacing between name/descriptor/message, visible keyboard focus and responsive controls; retained the existing SVG Nori artwork and surrounding dashboard/lesson structure.
+- Removed the nonfunctional Sound on/off toggle. Added explicit user-initiated browser Speech Synthesis playback, Stop Nori while speaking, en-NG/en-GB/English voice preference and transparent device/browser voice fallback. No autoplay, external audio service or paid API.
+- Corrected mission status display: zero progress = NOT STARTED; positive progress = IN PROGRESS; completed_at = COMPLETED. Assignment, progress and reward rules unchanged.
+- CI run `49480127725` passed both verification and database-migrations jobs. Isolated browser run `49480127936` passed: application build/start, lost-response/retry, one-reviewer workflow, desktop/mobile learner journeys including Nori controls, PWA offline shell/saved lesson, offline answer synchronization, disposable database reconciliation and cleanup.
+- No production database/content, answer keys, reviewer decisions, migrations, publication state or XP/coins logic changed.
+
+**Next action:** re-verify the updated full PR #106 head after this integration commit, then continue the exact-head Vercel preview and production release gates.
+
 ## Nori dashboard polish — 2026-12-15
 
 - Created isolated follow-up branch `fix/nori-dashboard-polish` from the verified NurseQuest integration head `c5f77bf8e73cdaac86ff50416dc687243fcba744`. Existing integration PR #106 and its 93-file scope are untouched.
