@@ -920,3 +920,5 @@
 - Added an additive profiles migration with bounded values and array allowlists; existing profile rows and the current ownership RLS model are preserved.
 - Added profile/onboarding contract tests. Verification and isolated browser tests are pending CI; migration has not been applied to any Supabase environment.
 - No production data, reviewer decisions, clinical content, rewards or publication state changed.
+
+- **Verification completed:** added and passed a disposable Playwright onboarding/profile journey covering learner onboarding, profile read/edit persistence, progress navigation, and desktop/mobile signup/profile layouts. Exact-head browser workflow and CI passed; exact-head Vercel preview is READY. No production data or deployment changed.
