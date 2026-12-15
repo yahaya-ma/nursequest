@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export type NoriMood = "welcoming" | "thinking" | "encouraging" | "celebrating" | "concerned";
 
@@ -8,6 +8,7 @@ type NoriCompanionProps = {
   message: string;
   mood?: NoriMood;
   compact?: boolean;
+  /** Kept for call-site compatibility; audio cues are intentionally not autoplayed. */
   eventKey?: string;
   showControls?: boolean;
   onHintRequest?: () => void;
@@ -17,60 +18,67 @@ export default function NoriCompanion({
   message,
   mood = "welcoming",
   compact = false,
-  eventKey = "",
   showControls = true,
   onHintRequest,
 }: NoriCompanionProps) {
-  const [soundEnabled, setSoundEnabled] = useState(false);
   const [voiceAvailable, setVoiceAvailable] = useState(false);
-  const previousEvent = useRef("");
+  const [speaking, setSpeaking] = useState(false);
 
   useEffect(() => {
-    setVoiceAvailable(typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window);
+    if (typeof window === "undefined" || !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      setVoiceAvailable(false);
+      return;
+    }
+
+    const updateAvailability = () => setVoiceAvailable(true);
+    updateAvailability();
+    window.speechSynthesis.addEventListener?.("voiceschanged", updateAvailability);
+
+    return () => {
+      window.speechSynthesis.removeEventListener?.("voiceschanged", updateAvailability);
+      window.speechSynthesis.cancel();
+    };
+  }, []);
+
+  const stopSpeaking = useCallback(() => {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setSpeaking(false);
   }, []);
 
   const speak = useCallback(() => {
-    if (!voiceAvailable || !("speechSynthesis" in window)) return;
+    if (!voiceAvailable || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(message);
-    utterance.lang = "en-NG";
+    const voices = window.speechSynthesis.getVoices();
+    const preferredVoice = voices.find((voice) => voice.lang.toLowerCase() === "en-ng")
+      ?? voices.find((voice) => voice.lang.toLowerCase() === "en-gb")
+      ?? voices.find((voice) => voice.lang.toLowerCase().startsWith("en"));
+    if (preferredVoice) utterance.voice = preferredVoice;
+    utterance.lang = preferredVoice?.lang ?? "en-NG";
     utterance.rate = 0.96;
     utterance.pitch = 1.04;
+    utterance.onstart = () => setSpeaking(true);
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
     window.speechSynthesis.speak(utterance);
   }, [message, voiceAvailable]);
 
-  useEffect(() => {
-    if (!eventKey || eventKey === previousEvent.current) return;
-    const shouldPlay = soundEnabled;
-    previousEvent.current = eventKey;
-    if (!shouldPlay || typeof window === "undefined") return;
-    const AudioContextClass = window.AudioContext;
-    if (!AudioContextClass) return;
-    const context = new AudioContextClass();
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-    const celebratory = mood === "celebrating" || mood === "encouraging";
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(celebratory ? 660 : 420, context.currentTime);
-    oscillator.frequency.exponentialRampToValueAtTime(celebratory ? 880 : 330, context.currentTime + 0.12);
-    gain.gain.setValueAtTime(0.0001, context.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.075, context.currentTime + 0.018);
-    gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.2);
-    oscillator.connect(gain);
-    gain.connect(context.destination);
-    oscillator.start();
-    oscillator.stop(context.currentTime + 0.21);
-    oscillator.onended = () => { void context.close(); };
-  }, [eventKey, mood, soundEnabled]);
-
   useEffect(() => () => {
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
   }, []);
 
   return (
-    <section className={`nori-companion ${compact ? "nori-companion-compact" : ""} nori-mood-${mood}`} aria-label="Nori learning companion">
+    <section
+      className={`nori-companion ${compact ? "nori-companion-compact" : ""} nori-mood-${mood}`}
+      aria-label="Nori learning companion"
+    >
       <div className="nori-companion-art" aria-hidden="true">
-        <svg viewBox="0 0 220 244" role="img" focusable="false">
+        <svg viewBox="0 0 220 244" focusable="false">
           <defs>
             <linearGradient id="nori-scrubs" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#4cb4a7"/><stop offset="1" stopColor="#176d70"/></linearGradient>
             <linearGradient id="nori-skin" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#a85e3d"/><stop offset="1" stopColor="#75402f"/></linearGradient>
@@ -102,19 +110,31 @@ export default function NoriCompanion({
         </svg>
       </div>
       <div className="nori-companion-copy">
-        <div className="nori-companion-heading"><strong>Nori</strong><span>Your learning companion</span></div>
-        <p aria-live="polite">{message}</p>
+        <div className="nori-companion-heading">
+          <strong>Nori</strong>
+          <span>Your learning companion</span>
+        </div>
+        <p className="nori-companion-message" aria-live="polite">{message}</p>
         {showControls && (
-          <div className="nori-companion-controls">
-            {onHintRequest && <button type="button" onClick={onHintRequest}>Need a hint?</button>}
-            <button type="button" onClick={speak} disabled={!voiceAvailable} aria-label="Hear Nori speak this message">
-              {voiceAvailable ? "▶ Hear Nori" : "Voice unavailable"}
-            </button>
-            <button type="button" className={soundEnabled ? "is-active" : ""} aria-pressed={soundEnabled} onClick={() => setSoundEnabled((value) => !value)}>
-              {soundEnabled ? "Sound on" : "Sound off"}
-            </button>
+          <div className="nori-companion-controls" aria-label="Nori audio controls">
+            {onHintRequest && <button type="button" className="nori-hint-button" onClick={onHintRequest}>Need a hint?</button>}
+            {speaking ? (
+              <button type="button" className="nori-voice-button" onClick={stopSpeaking}>Stop Nori</button>
+            ) : (
+              <button
+                type="button"
+                className="nori-voice-button"
+                onClick={speak}
+                disabled={!voiceAvailable}
+                aria-label="Listen to Nori"
+                title={voiceAvailable ? "Hear Nori read this message aloud" : "Speech playback is not supported by this browser"}
+              >
+                {voiceAvailable ? "▶ Listen to Nori" : "Voice unavailable"}
+              </button>
+            )}
           </div>
         )}
+        <p className="nori-audio-note">Voice playback uses your device&apos;s available speech voice.</p>
       </div>
     </section>
   );
