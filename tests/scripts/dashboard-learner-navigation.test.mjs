@@ -23,3 +23,9 @@ test("staff workbench navigation is rendered only for authorized staff", () => {
     "staff link must be inside the isStaff conditional"
   );
 });
+
+
+test("dashboard does not label zero-progress missions as in progress", () => {
+  assert.match(dashboard, /current > 0 \? "mission-status mission-started" : "mission-status mission-not-started"/);
+  assert.match(dashboard, /current > 0 \? "IN PROGRESS" : "NOT STARTED"/);
+});

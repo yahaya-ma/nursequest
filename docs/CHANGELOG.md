@@ -1,3 +1,12 @@
+## 2026-12-15 — Nori dashboard and audio-control polish
+
+- Isolated follow-up branch `fix/nori-dashboard-polish` created from verified integration head `c5f77bf8e73cdaac86ff50416dc687243fcba744`; PR #106 remains untouched.
+- Added responsive styling for Nori's companion panel to fix the run-together name/descriptor, cramped message and poorly laid out controls.
+- Removed nonfunctional Sound off toggle. Added user-initiated browser speech playback, Stop Nori while speaking, accessible labels/focus styles and honest browser/device voice fallback. No autoplay or paid/external audio service.
+- Corrected daily mission labels so 0 progress is NOT STARTED rather than IN PROGRESS.
+- Added E2E and contract assertions. CI/browser verification is pending.
+- No production or clinical content/data changes.
+
 ## 2026-12-15 — CI #990 and production security review
 
 - Exact code/test head `ad5ddf86303df6652ba520c2c6c2d73a0cc8a726` passed CI #990: TypeScript, lint, content and package validators, reviewer/import/PWA contracts, production build, dependency audit and disposable PostgreSQL migration/RLS/import/submission tests.

@@ -31,6 +31,10 @@ async function completeJourney(page, viewportLabel) {
     "href", "/regions/vital-signs-patient-assessment/levels/e2e-learner-level/quests/e2e-learner-quest"
   );
   await expect(page.getByRole("link", { name: "Revision practice" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Nori learning companion" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Listen to Nori" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sound off" })).toHaveCount(0);
+  await expect(page.getByText("Your learning companion")).toBeVisible();
   await expect(page.getByRole("link", { name: "Content workbench" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Review queue" })).toHaveCount(0);
 
