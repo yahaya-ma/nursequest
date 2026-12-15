@@ -1693,3 +1693,163 @@ button, a { touch-action: manipulation; }
 /* Shared Nori companion presentation and accessible audio controls */
  .quest-player > .nori-companion { margin: 0 0 18px; } 
  .dashboard-hero > .nori-companion { align-self:stretch; } 
+
+
+/* Nori companion: intentionally scoped so existing dashboard and lesson layouts remain intact. */
+.nori-companion {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 17px 15px;
+  border: 1px solid rgba(226,247,241,.2);
+  border-radius: 20px;
+  background: rgba(255,255,255,.075);
+  color: #f7fbfa;
+}
+.nori-companion-art {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  place-items: center;
+}
+.nori-companion-art svg {
+  display: block;
+  width: min(100%,156px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,.16));
+}
+.nori-companion-copy {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.nori-companion-heading {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px 7px;
+  line-height: 1.4;
+}
+.nori-companion-heading strong {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 850;
+}
+.nori-companion-heading span {
+  color: #d6e9e7;
+  font-size: 11px;
+}
+.nori-companion-message {
+  max-width: 34ch;
+  margin: 0;
+  color: #edf6f4;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.nori-companion-controls {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 2px;
+}
+.nori-companion-controls button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 7px 11px;
+  border: 1px solid rgba(232,248,243,.34);
+  border-radius: 10px;
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background .16s ease, transform .16s ease, border-color .16s ease;
+}
+.nori-companion-controls button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(255,255,255,.65);
+  background: rgba(255,255,255,.2);
+}
+.nori-companion-controls button:focus-visible {
+  outline: 3px solid #b8e9df;
+  outline-offset: 3px;
+}
+.nori-companion-controls button:disabled {
+  cursor: not-allowed;
+  opacity: .65;
+}
+.nori-companion-controls .nori-voice-button {
+  border-color: #e4f3ef;
+  background: #f7fbfa;
+  color: #173a50;
+}
+.nori-companion-controls .nori-voice-button:hover:not(:disabled) {
+  background: #dff1ec;
+}
+.nori-audio-note {
+  margin: 0;
+  color: rgba(235,247,244,.7);
+  font-size: 9px;
+  line-height: 1.45;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .nori-companion-compact {
+    grid-template-columns: minmax(88px,.42fr) minmax(0,1fr);
+    align-items: center;
+    justify-items: stretch;
+    gap: 12px;
+    padding: 13px;
+  }
+  .nori-companion-compact .nori-companion-art svg {
+    width: min(100%,118px);
+  }
+  .nori-companion-compact .nori-companion-copy {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .nori-companion-compact .nori-companion-heading {
+    justify-content: flex-start;
+  }
+  .nori-companion-compact .nori-companion-controls {
+    justify-content: flex-start;
+  }
+  .nori-companion-compact .nori-audio-note {
+    text-align: left;
+  }
+}
+@media (max-width: 380px) {
+  .nori-companion-compact {
+    grid-template-columns: 76px minmax(0,1fr);
+    gap: 9px;
+    padding: 11px;
+  }
+  .nori-companion-heading span { font-size: 10px; }
+  .nori-companion-message { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nori-companion-controls button { transition: none; }
+  .nori-companion-controls button:hover:not(:disabled) { transform: none; }
+}
