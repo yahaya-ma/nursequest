@@ -26,7 +26,7 @@ test("new learner completes onboarding and can edit My Nursing Journey", async (
   await page.getByLabel("Country").fill("Nigeria");
   await page.getByLabel("School or institution").fill("Disposable Test Nursing School");
   await page.getByLabel("Current study year").selectOption("300");
-  await page.getByLabel("Patient assessment").check();
+  await page.getByRole("checkbox", { name: "Patient assessment", exact: true }).check();
   await page.getByLabel("Pharmacology").check();
   await page.getByLabel("Improve clinical reasoning").check();
   await page.getByLabel("Prepare for nursing exams").check();
