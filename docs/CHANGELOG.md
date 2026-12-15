@@ -1,3 +1,11 @@
+## 2026-12-15 — Nori companion and dashboard polish verified
+
+- Merged PR #107 into the NurseQuest integration branch as `2274619e16c08480493f0026bed4efdc81013ca3`; PR #106 remains open and unmerged.
+- Fixed Nori companion spacing and responsive layout; replaced the inert Sound off toggle with user-initiated browser speech and a working stop control, using available device voices. No external/paid audio service.
+- Corrected daily mission labels for zero-progress assignments.
+- CI `49480127725` passed; isolated browser `49480127936` passed reviewer workflow, desktop/mobile learner journeys, PWA offline shell/saved lesson, offline answer synchronization and database reconciliation. Disposable stack cleanup passed.
+- No production clinical content or data changed.
+
 ## 2026-12-15 — Nori dashboard and audio-control polish
 
 - Isolated follow-up branch `fix/nori-dashboard-polish` created from verified integration head `c5f77bf8e73cdaac86ff50416dc687243fcba744`; PR #106 remains untouched.
