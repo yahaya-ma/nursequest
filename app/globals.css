@@ -1853,3 +1853,6 @@ button, a { touch-action: manipulation; }
   .nori-companion-controls button { transition: none; }
   .nori-companion-controls button:hover:not(:disabled) { transform: none; }
 }
+
+.mission-not-started { background:#edf2f5;color:#607282; }
+.mission-started { background:#fff4e5;color:#8b5f22; }
