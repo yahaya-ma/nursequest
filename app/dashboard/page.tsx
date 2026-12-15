@@ -206,7 +206,7 @@ export default async function DashboardPage() {
             const target = Math.max(1, Number(mission.progress?.target ?? 1));
             const percent = Math.min(100, Math.round((current / target) * 100));
             return <article className="dashboard-mission" key={mission.mission_id}>
-              <span className={mission.completed_at ? "mission-status mission-done" : "mission-status"}>{mission.completed_at ? "COMPLETED" : "IN PROGRESS"}</span>
+              <span className={mission.completed_at ? "mission-status mission-done" : current > 0 ? "mission-status mission-started" : "mission-status mission-not-started"}>{mission.completed_at ? "COMPLETED" : current > 0 ? "IN PROGRESS" : "NOT STARTED"}</span>
               <h3>{details?.title ?? "Daily learning mission"}</h3><p>{details?.description ?? "Build a steady learning habit."}</p>
               <div className="mission-progress-line"><span style={{ width: `${percent}%` }} /></div>
               <small>{current} / {target} completed</small>
