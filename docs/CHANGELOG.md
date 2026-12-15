@@ -1,3 +1,12 @@
+## 2026-12-15 — Clean current-main integration and CI verification
+
+- Created clean current-main PR #106 with 91 changed files, 13 commits ahead and 0 behind. It ports the Foundations importer, boss battle/dosage packages, reviewer workflow, staff tools, offline answer sync and static PWA fallback while preserving current main's Nori/dashboard/navigation.
+- Removed old duplicate migration filenames `202612120002`–`202612120007`; retained the production-renumbered migration files `20261213064617`–`20261213064627` unchanged. All six SQL bodies were byte-for-byte compared. No production migration was replayed.
+- Exact-head CI #982 passed TypeScript, lint, clinical content validators, boss/dosage/import/reviewer contracts, production build, dependency audit and disposable PostgreSQL migration/RLS/import/submission tests.
+- Browser recovery runs #257/#258 remain pending/in progress; no offline/PWA release claim yet.
+- Exact-head Vercel preview could not be created because the Vercel API reached the free-plan deployment limit of more than 100 deployments per 24 hours. The previous intermediate preview failed before the CSS repair; current GitHub production build passes. No paid upgrade or plan change was made.
+- No production content, reviewer decisions, answer keys or publication state changed.
+
 ## 2026-12-15 — Current-main integration branch prepared
 
 - Created draft PR #105 from `integration/nursequest-mainline-2026-12-15` to current main, assembling the stacked importer, boss-battle, reviewer and PWA implementation.
