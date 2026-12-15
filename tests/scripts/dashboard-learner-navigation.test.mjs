@@ -17,8 +17,9 @@ test("revision practice remains available to every learner", () => {
 });
 
 test("staff workbench navigation is rendered only for authorized staff", () => {
-  const gate = learnerNavMenu.indexOf("{isStaff ? (");
-  const staffLink = learnerNavMenu.indexOf('<Link href="/staff"');
-  const gateEnd = learnerNavMenu.indexOf(") : null;", gate);
-  assert.ok(gate >= 0 && staffLink > gate && gateEnd > staffLink, "staff link must be inside the isStaff conditional");
+  assert.match(
+    learnerNavMenu,
+    /\{isStaff\s*\?\s*\([\s\S]*?<Link href="\/staff"[\s\S]*?\)\s*:\s*null\}/,
+    "staff link must be inside the isStaff conditional"
+  );
 });
