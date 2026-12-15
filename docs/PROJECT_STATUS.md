@@ -1,3 +1,14 @@
+## Nori dashboard polish — 2026-12-15
+
+- Created isolated follow-up branch `fix/nori-dashboard-polish` from the verified NurseQuest integration head `c5f77bf8e73cdaac86ff50416dc687243fcba744`. Existing integration PR #106 and its 93-file scope are untouched.
+- Added scoped responsive styling for the existing `NoriCompanion` component. Name and descriptor now wrap with explicit spacing; character art, message, controls, focus states and narrow-screen layout are styled without replacing the established SVG character or dashboard structure.
+- Removed the misleading Sound on/off toggle. It did not control a useful dashboard sound event because no event key was passed. Replaced it with explicit user-initiated speech playback using the browser Speech Synthesis API, a Stop Nori control while speaking, voice selection preferring en-NG then en-GB/other English, and a truthful note that playback uses the device's available voice. No autoplay, audio files, external services or paid APIs.
+- Corrected daily mission states: zero progress = NOT STARTED; positive progress = IN PROGRESS; completed_at = COMPLETED. Rewards and mission assignment logic are unchanged.
+- Added browser journey assertions for the Nori companion and audio controls, and a dashboard contract test for zero-progress mission state. Verification is pending CI/browser runs on this branch.
+- No production data, clinical content, answer keys, reviewer decisions, migrations, publication state or reward logic changed.
+
+**Next action:** open a draft PR against `integration/nursequest-mainline-clean-2026-12-15`, run CI and isolated desktop/mobile browser verification, then merge the polish PR into the integration branch only after all checks pass.
+
 ## Release verification checkpoint — 2026-12-15 (latest code/test head)
 
 - Clean current-main integration PR #106 remains the sole merge candidate. It contains 91 changed files, is based directly on current main, and GitHub reports it mergeable. No merge has been performed.
